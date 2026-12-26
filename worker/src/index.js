@@ -10,6 +10,7 @@ const MAX_BODY_BYTES = 8 * 1024;
 const MAX_NAME_LEN = 80;
 const MAX_CONTACT_LEN = 120;
 const MAX_MESSAGE_LEN = 1500;
+const RATE_LIMIT_SECONDS = 10;
 
 function parseAllowedOrigins(env) {
   const raw = String(env.ALLOWED_ORIGINS || "https://son1do.github.io");
@@ -72,6 +73,26 @@ export default {
         JSON.stringify({ level: "warn", event: "origin_blocked", requestId, origin })
       );
       return jsonResponse({ ok: false, error: "Origin not allowed." }, 403, corsHeaders);
+    }
+
+    // Lightweight per-IP cooldown using Cloudflare Cache API
+    const clientIp = request.headers.get("CF-Connecting-IP") || "";
+    let rateCacheKey = null;
+    if (clientIp && typeof caches !== "undefined" && caches.default) {
+      rateCacheKey = new Request(
+        `https://rate-limit.internal/contact/${encodeURIComponent(clientIp)}`
+      );
+      const cached = await caches.default.match(rateCacheKey);
+      if (cached) {
+        console.log(
+          JSON.stringify({ level: "warn", event: "rate_limited", requestId })
+        );
+        return jsonResponse(
+          { ok: false, error: "連続送信を防ぐため、少し時間をおいてから再度お試しください。" },
+          429,
+          { ...corsHeaders, "Retry-After": String(RATE_LIMIT_SECONDS) }
+        );
+      }
     }
 
     const webhookUrl = String(env.DISCORD_WEBHOOK_URL || "").trim();
@@ -169,6 +190,15 @@ export default {
           { ok: false, error: "送信に失敗しました。時間をおいて再度お試しください。" },
           502,
           corsHeaders
+        );
+      }
+
+      if (rateCacheKey && typeof caches !== "undefined" && caches.default) {
+        await caches.default.put(
+          rateCacheKey,
+          new Response("1", {
+            headers: { "Cache-Control": `public, max-age=${RATE_LIMIT_SECONDS}` },
+          })
         );
       }
 
