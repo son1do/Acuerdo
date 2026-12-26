@@ -162,18 +162,18 @@ window.SONIDO_DATA = {
   ],
   "screenshots": [
     {
-      "title": "Final Fantasy XIV（サンプル）",
+      "title": "ffxiv 20260429 230440 545",
       "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "assets/screenshots/ff14/ にスクリーンショット画像を入れると自動で表示されます。",
-      "image": "./assets/screenshots/sample-ff14.svg"
+      "date": "2026.04.29",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20260429_230440_545.png"
     },
     {
-      "title": "VRChat（サンプル）",
-      "game": "VRChat",
-      "date": "2026.12.26",
-      "caption": "assets/screenshots/vrchat/ にスクリーンショット画像を入れると自動で表示されます。",
-      "image": "./assets/screenshots/sample-vrc.svg"
+      "title": "ffxiv 20260426 180141 077",
+      "game": "Final Fantasy XIV",
+      "date": "2026.04.26",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20260426_180141_077.png"
     }
   ]
 };
