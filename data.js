@@ -41,6 +41,10 @@ window.SONIDO_DATA = {
         "value": "RME Fireface UCX II"
       },
       {
+        "label": "Amp",
+        "value": "TEAC AI-503"
+      },
+      {
         "label": "Speaker",
         "value": "DALI ZENSOR1"
       },
