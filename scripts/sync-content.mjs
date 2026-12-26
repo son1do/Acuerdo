@@ -409,6 +409,7 @@ async function fetchLetterboxdFilms() {
 const SCREENSHOT_GROUPS = [
   { dir: "ff14", game: "Final Fantasy XIV" },
   { dir: "vrchat", game: "VRChat" },
+  { dir: "bns", game: "Blade & Soul" },
 ];
 const IMAGE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"]);
 

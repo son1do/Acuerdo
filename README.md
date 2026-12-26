@@ -36,6 +36,7 @@
 - `assets/ogp.png` — SNS シェア用の 1200×630 OGP 画像
 - `assets/screenshots/ff14/` — Final Fantasy XIV のスクリーンショット画像を配置するフォルダ
 - `assets/screenshots/vrchat/` — VRChat のスクリーンショット画像を配置するフォルダ
+- `assets/screenshots/bns/` — Blade & Soul のスクリーンショット画像を配置するフォルダ
 - `assets/photos/` — リアルで撮影した写真を配置するフォルダ
 - `assets/thumbs/` — ギャラリー一覧表示用の軽量サムネイル（幅 640px WebP）を格納するフォルダ
 - `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
@@ -58,7 +59,7 @@ node scripts/sync-content.mjs
 ## コンテンツの編集・スクリーンショット追加方法
 
 1. `platforms` / `site` は `data.js` を編集してください。
-2. 画像を追加したい場合は、ゲームスクショは `assets/screenshots/ff14/`・`assets/screenshots/vrchat/` へ、リアル写真は `assets/photos/` へ入れ、以下を実行すると WebP 最適化・サムネイル生成・`data.js` 反映まで一括で完了します。
+2. 画像を追加したい場合は、ゲームスクショは `assets/screenshots/ff14/`・`assets/screenshots/vrchat/`・`assets/screenshots/bns/` へ、リアル写真は `assets/photos/` へ入れ、以下を実行すると WebP 最適化・サムネイル生成・`data.js` 反映まで一括で完了します。
 
 ```powershell
 node scripts/optimize-images.mjs

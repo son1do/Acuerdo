@@ -6,6 +6,7 @@ const ROOT_DIR = process.cwd();
 const GROUPS = [
   { src: path.join(ROOT_DIR, "assets", "screenshots", "ff14"), thumb: path.join(ROOT_DIR, "assets", "thumbs", "ff14") },
   { src: path.join(ROOT_DIR, "assets", "screenshots", "vrchat"), thumb: path.join(ROOT_DIR, "assets", "thumbs", "vrchat") },
+  { src: path.join(ROOT_DIR, "assets", "screenshots", "bns"), thumb: path.join(ROOT_DIR, "assets", "thumbs", "bns") },
   { src: path.join(ROOT_DIR, "assets", "photos"), thumb: path.join(ROOT_DIR, "assets", "thumbs", "photos") },
 ];
 
