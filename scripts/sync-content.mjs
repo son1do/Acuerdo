@@ -778,6 +778,60 @@ function scanLocalArt(existingArt) {
   return discovered;
 }
 
+async function syncYoutubePlaylistTracks(playlists) {
+  if (!Array.isArray(playlists) || playlists.length === 0) return playlists;
+  const updated = [];
+  for (const pl of playlists) {
+    const rawUrl = String(pl && pl.url ? pl.url : "");
+    const listMatch = rawUrl.match(/(?:youtube\.com|youtu\.be)\/.*[?&]list=([a-zA-Z0-9_-]+)/);
+    if (!listMatch) {
+      updated.push(pl);
+      continue;
+    }
+    const listId = listMatch[1];
+    try {
+      const res = await fetchWithTimeout(
+        `https://www.youtube.com/feeds/videos.xml?playlist_id=${encodeURIComponent(listId)}`,
+        { headers: { "User-Agent": USER_AGENT } }
+      );
+      if (!res.ok) {
+        updated.push(pl);
+        continue;
+      }
+      const xml = await res.text();
+      const tracks = [];
+      const entryRegex = /<entry>([\s\S]*?)<\/entry>/g;
+      let m;
+      while ((m = entryRegex.exec(xml)) !== null) {
+        const block = m[1];
+        const idMatch = block.match(/<yt:videoId>([^<]+)<\/yt:videoId>/);
+        const titleMatch = block.match(/<title>([\s\S]*?)<\/title>/);
+        const authorMatch = block.match(/<author>[\s\S]*?<name>([\s\S]*?)<\/name>/);
+        const vid = idMatch ? idMatch[1].trim() : "";
+        const title = decodeHtmlEntities(titleMatch ? titleMatch[1] : "").trim();
+        const author = decodeHtmlEntities(authorMatch ? authorMatch[1] : "").trim();
+        if (!vid || !title) continue;
+        tracks.push({
+          id: vid,
+          title,
+          author,
+          thumb: `https://i.ytimg.com/vi/${vid}/mqdefault.jpg`,
+          url: `https://www.youtube.com/watch?v=${vid}&list=${listId}`,
+        });
+      }
+      if (tracks.length > 0) {
+        updated.push({ ...pl, tracks });
+        console.log(`Synced ${tracks.length} YouTube tracks for "${pl.title || listId}".`);
+      } else {
+        updated.push(pl);
+      }
+    } catch {
+      updated.push(pl);
+    }
+  }
+  return updated;
+}
+
 function serializeDataJs(data) {
   return `/**
  * Sonido ホームページ設定ファイル
@@ -852,9 +906,10 @@ async function main() {
   const nextScreenshots = scanLocalScreenshots(current.screenshots || []);
   const nextPhotos = scanLocalPhotos(current.photos || []);
   const nextArt = scanLocalArt(current.art || []);
+  const nextPlaylists = await syncYoutubePlaylistTracks(current.site.spotifyPlaylists || []);
 
   const payloadWithoutSyncedAt = {
-    site: { ...current.site },
+    site: { ...current.site, spotifyPlaylists: nextPlaylists },
     platforms: current.platforms,
     works: nextWorks,
     allWorks: nextAllWorks,
@@ -882,6 +937,7 @@ async function main() {
   const updated = {
     site: {
       ...current.site,
+      spotifyPlaylists: nextPlaylists,
       syncedAt,
     },
     platforms: current.platforms,

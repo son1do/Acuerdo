@@ -84,7 +84,114 @@ window.SONIDO_DATA = {
       },
       {
         "title": "Chill",
-        "url": "https://www.youtube.com/playlist?list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+        "url": "https://www.youtube.com/playlist?list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM",
+        "tracks": [
+          {
+            "id": "ptiK8U4WlSc",
+            "title": "Fujii Kaze - Michi Teyu Ku (Overflowing) / Official Video",
+            "author": "Fujii Kaze",
+            "thumb": "https://i.ytimg.com/vi/ptiK8U4WlSc/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=ptiK8U4WlSc&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "YB0eRwdZjMo",
+            "title": "椎名林檎 - 青春の瞬き",
+            "author": "SheenaRingoVEVO",
+            "thumb": "https://i.ytimg.com/vi/YB0eRwdZjMo/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=YB0eRwdZjMo&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "8kiL6vN_bsM",
+            "title": "Cö shu Nie – 夢をみせて（Official Video）",
+            "author": "Cö shu Nie Official Channel",
+            "thumb": "https://i.ytimg.com/vi/8kiL6vN_bsM/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=8kiL6vN_bsM&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "cCx4I4Fk5FE",
+            "title": "きのこ帝国 - クロノスタシス(MV)",
+            "author": "UK.PROJECT official",
+            "thumb": "https://i.ytimg.com/vi/cCx4I4Fk5FE/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=cCx4I4Fk5FE&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "D_Oyplmhhv0",
+            "title": "星野源 – 喜劇 (Official Video)",
+            "author": "星野源 Gen Hoshino",
+            "thumb": "https://i.ytimg.com/vi/D_Oyplmhhv0/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=D_Oyplmhhv0&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "Z2Qd4KJv7Ew",
+            "title": "österreich – 楽園の君 (Official Video) /  “東京喰種トーキョーグール:re” 最終章ED",
+            "author": "Sony Music (Japan)",
+            "thumb": "https://i.ytimg.com/vi/Z2Qd4KJv7Ew/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=Z2Qd4KJv7Ew&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "W4TtTzSxqv8",
+            "title": "tofubeats「ふめつのこころ」",
+            "author": "Warner Music Japan",
+            "thumb": "https://i.ytimg.com/vi/W4TtTzSxqv8/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=W4TtTzSxqv8&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "OEPEuLuyyYo",
+            "title": "Rie fu「Life is Like a Boat」Official Music Video",
+            "author": "MUSIC Liverary",
+            "thumb": "https://i.ytimg.com/vi/OEPEuLuyyYo/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=OEPEuLuyyYo&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "aqoeNOw4_uQ",
+            "title": "indigo la End「名前は片想い」",
+            "author": "indigo la End Official YouTube Channel",
+            "thumb": "https://i.ytimg.com/vi/aqoeNOw4_uQ/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=aqoeNOw4_uQ&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "r01cEH34NNc",
+            "title": "RADWIMPS - 27 - なんでもないや (movie ver.)",
+            "author": "Mo-chan",
+            "thumb": "https://i.ytimg.com/vi/r01cEH34NNc/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=r01cEH34NNc&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "QJ8P-81gYA8",
+            "title": "Cö shu Nie – give it back (Official Video) / TVアニメ『呪術廻戦』第2クール エンディング主題歌",
+            "author": "Cö shu Nie Official Channel",
+            "thumb": "https://i.ytimg.com/vi/QJ8P-81gYA8/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=QJ8P-81gYA8&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "sS99NE4tmPQ",
+            "title": "ラブリーサマーちゃん「202 feat. 泉まくら」Music Video",
+            "author": "Bubbly Summer (バブリーサマー)",
+            "thumb": "https://i.ytimg.com/vi/sS99NE4tmPQ/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=sS99NE4tmPQ&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "riOmQviqIh0",
+            "title": "椎名林檎 - 旬",
+            "author": "SheenaRingoVEVO",
+            "thumb": "https://i.ytimg.com/vi/riOmQviqIh0/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=riOmQviqIh0&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "wtG3NGjlPsk",
+            "title": "ぼくのりりっくのぼうよみ - 「朝焼けと熱帯魚」ミュージックビデオ",
+            "author": "Victor Entertainment",
+            "thumb": "https://i.ytimg.com/vi/wtG3NGjlPsk/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=wtG3NGjlPsk&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "dhweqnnDUnI",
+            "title": "ウンディーネ",
+            "author": "Yui Makino - Topic",
+            "thumb": "https://i.ytimg.com/vi/dhweqnnDUnI/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=dhweqnnDUnI&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          }
+        ]
       }
     ],
     "copyright": "© 2026 Sonido/Acuerdo",
@@ -1937,16 +2044,16 @@ window.SONIDO_DATA = {
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
     },
     {
       "title": "",

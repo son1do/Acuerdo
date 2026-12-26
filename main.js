@@ -282,8 +282,46 @@
           }
           const ytListMatch = rawUrl.match(/(?:youtube\.com|youtu\.be)\/.*[?&]list=([a-zA-Z0-9_-]+)/);
           if (ytListMatch) {
-            const embedUrl = `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(ytListMatch[1])}`;
             const title = pl.title || "YouTube Playlist";
+            const tracks = Array.isArray(pl.tracks) ? pl.tracks : [];
+            if (tracks.length > 0) {
+              return `
+                <article class="surface-elevated spotify-card youtube-card">
+                  <div class="spotify-card-head">
+                    <div class="yt-card-title-wrap">
+                      <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
+                      <span class="metric-label">${tracks.length} 曲 · YouTube</span>
+                    </div>
+                    <a class="film-ext-link" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">YouTube で再生 ↗</a>
+                  </div>
+                  <ol class="yt-track-list">
+                    ${tracks
+                      .map(
+                        (tr, idx) => `
+                          <li class="yt-track-item">
+                            <a class="yt-track-link" href="${escapeHtml(tr.url)}" target="_blank" rel="noopener noreferrer">
+                              <span class="yt-track-num">${String(idx + 1).padStart(2, "0")}</span>
+                              <img
+                                class="yt-track-thumb"
+                                src="${escapeHtml(tr.thumb)}"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                              />
+                              <div class="yt-track-meta">
+                                <span class="yt-track-title">${escapeHtml(tr.title)}</span>
+                                <span class="yt-track-author">${escapeHtml(tr.author || "")}</span>
+                              </div>
+                            </a>
+                          </li>
+                        `
+                      )
+                      .join("")}
+                  </ol>
+                </article>
+              `;
+            }
+            const embedUrl = `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(ytListMatch[1])}`;
             return `
               <article class="surface-elevated spotify-card youtube-card">
                 <div class="spotify-card-head">
