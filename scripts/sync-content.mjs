@@ -346,7 +346,7 @@ function scanLocalScreenshots(existingScreenshots) {
 
       if (existing) {
         discovered.push({
-          title: existing.title || path.parse(entry.name).name,
+          title: existing.title || "",
           game: existing.game || group.game,
           date: existing.date || extractDateFromFilename(entry.name, stat.mtime),
           caption: existing.caption || "",
@@ -354,7 +354,7 @@ function scanLocalScreenshots(existingScreenshots) {
         });
       } else {
         discovered.push({
-          title: path.parse(entry.name).name.replace(/[_-]+/g, " "),
+          title: "",
           game: group.game,
           date: extractDateFromFilename(entry.name, stat.mtime),
           caption: "",

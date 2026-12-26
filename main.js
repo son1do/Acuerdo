@@ -160,6 +160,8 @@
 
     // Gallery Feed + Lightbox Modal
     const galleryGrid = document.getElementById("gallery-grid");
+    const galleryActions = document.getElementById("gallery-actions");
+    const galleryMoreBtn = document.getElementById("gallery-more-btn");
     const galleryEmpty = document.getElementById("gallery-empty");
     const galleryFilterWrap = document.getElementById("gallery-filter-wrap");
     const galleryFilter = document.getElementById("gallery-filter");
@@ -175,7 +177,11 @@
     const lightboxPrev = document.getElementById("lightbox-prev");
     const lightboxNext = document.getElementById("lightbox-next");
 
+    const INITIAL_VISIBLE = 6;
+    const STEP_VISIBLE = 12;
+
     let currentShots = [...screenshots];
+    let visibleCount = INITIAL_VISIBLE;
     let activeShotIndex = -1;
 
     function updateLightbox() {
@@ -183,12 +189,17 @@
       const item = currentShots[activeShotIndex];
       if (lightboxImg) {
         lightboxImg.src = item.image;
-        lightboxImg.alt = item.title || item.game || "スクリーンショット";
+        lightboxImg.alt = item.title || `${item.game || "Game"} スクリーンショット`;
       }
       if (lightboxGame) lightboxGame.textContent = item.game || "";
       if (lightboxDate) lightboxDate.textContent = item.date || "";
-      if (lightboxTitle) lightboxTitle.textContent = item.title || "";
-      if (lightboxDesc) lightboxDesc.textContent = item.caption || "";
+      if (lightboxTitle) {
+        lightboxTitle.textContent = item.title || `${item.game || "Screenshot"}`;
+      }
+      if (lightboxDesc) {
+        lightboxDesc.textContent = item.caption || "";
+        lightboxDesc.hidden = !item.caption;
+      }
       if (lightboxCounter) {
         lightboxCounter.textContent = `${activeShotIndex + 1} / ${currentShots.length}`;
       }
@@ -216,18 +227,15 @@
       updateLightbox();
     }
 
-    function renderGallery(gameFilter) {
+    function paintGalleryCards() {
       if (!galleryGrid) return;
-      currentShots =
-        gameFilter && gameFilter !== "all"
-          ? screenshots.filter((s) => s.game === gameFilter)
-          : [...screenshots];
+      const slice = currentShots.slice(0, visibleCount);
 
       if (galleryEmpty) {
         galleryEmpty.hidden = currentShots.length > 0;
       }
 
-      galleryGrid.innerHTML = currentShots
+      galleryGrid.innerHTML = slice
         .map(
           (shot, idx) => `
             <button type="button" class="gallery-card" data-shot-index="${idx}">
@@ -235,7 +243,7 @@
                 <img
                   class="gallery-thumb"
                   src="${escapeHtml(shot.image)}"
-                  alt="${escapeHtml(shot.title || shot.game || "スクリーンショット")}"
+                  alt="${escapeHtml(shot.title || `${shot.game || "Game"} スクリーンショット`)}"
                   loading="lazy"
                   decoding="async"
                 />
@@ -245,13 +253,47 @@
                   <span class="work-meta">${escapeHtml(shot.game || "")}</span>
                   <time class="film-date">${escapeHtml(shot.date || "")}</time>
                 </div>
-                <h3 class="gallery-title">${escapeHtml(shot.title || "")}</h3>
+                ${shot.title ? `<h3 class="gallery-title">${escapeHtml(shot.title)}</h3>` : ""}
                 ${shot.caption ? `<p class="gallery-desc">${escapeHtml(shot.caption)}</p>` : ""}
               </div>
             </button>
           `
         )
         .join("");
+
+      if (galleryActions && galleryMoreBtn) {
+        if (currentShots.length <= INITIAL_VISIBLE) {
+          galleryActions.hidden = true;
+        } else {
+          galleryActions.hidden = false;
+          const remaining = currentShots.length - visibleCount;
+          if (remaining > 0) {
+            galleryMoreBtn.textContent = `もっと見る（残り ${remaining} 枚）`;
+          } else {
+            galleryMoreBtn.textContent = "最初の 6 枚に戻す";
+          }
+        }
+      }
+    }
+
+    function renderGallery(gameFilter) {
+      currentShots =
+        gameFilter && gameFilter !== "all"
+          ? screenshots.filter((s) => s.game === gameFilter)
+          : [...screenshots];
+      visibleCount = INITIAL_VISIBLE;
+      paintGalleryCards();
+    }
+
+    if (galleryMoreBtn) {
+      galleryMoreBtn.addEventListener("click", () => {
+        if (visibleCount < currentShots.length) {
+          visibleCount = Math.min(visibleCount + STEP_VISIBLE, currentShots.length);
+        } else {
+          visibleCount = INITIAL_VISIBLE;
+        }
+        paintGalleryCards();
+      });
     }
 
     if (galleryFilter && galleryFilterWrap) {

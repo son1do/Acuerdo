@@ -893,10 +893,16 @@ button {
 }
 
 .gallery-card-body {
-  padding: 14px 16px 16px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
+}
+
+.gallery-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
 }
 
 .gallery-card-top {
