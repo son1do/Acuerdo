@@ -38,10 +38,6 @@ window.SONIDO_DATA = {
     ],
     "aboutEnvironment": [
       {
-        "label": "OS",
-        "value": "Windows 11"
-      },
-      {
         "label": "IDE/Editor",
         "value": "VSCode · AndroidStudio"
       },
@@ -50,8 +46,16 @@ window.SONIDO_DATA = {
         "value": "TypeScript · JavaScript · Python · C++ · Kotlin · Java"
       },
       {
-        "label": "Platforms",
-        "value": "GitHub · Cloudflare Workers · Spotify"
+        "label": "VR / Audio",
+        "value": "Updating..."
+      },
+      {
+        "label": "Peripherals",
+        "value": "Updating..."
+      },
+      {
+        "label": "PC Specs",
+        "value": "Updating..."
       }
     ],
     "copyright": "© 2026 Sonido/Acuerdo",
