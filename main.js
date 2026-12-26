@@ -253,6 +253,41 @@
     renderMetaRows(document.getElementById("about-meta-list"), site.aboutDetails);
     renderMetaRows(document.getElementById("about-favorites-list"), site.aboutFavorites);
     renderMetaRows(document.getElementById("about-env-list"), site.aboutEnvironment);
+
+    // Spotify Playlists Embed Section (About Page)
+    const playlistsSection = document.getElementById("playlists");
+    const playlistsGrid = document.getElementById("about-playlists-grid");
+    if (playlistsSection && playlistsGrid && Array.isArray(site.spotifyPlaylists) && site.spotifyPlaylists.length > 0) {
+      const embedsHtml = site.spotifyPlaylists
+        .map((pl) => {
+          const match = String(pl.url || "").match(/open\.spotify\.com\/(playlist|album|track)\/([a-zA-Z0-9]+)/);
+          if (!match) return "";
+          const embedUrl = `https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0`;
+          const title = pl.title || "Spotify Playlist";
+          return `
+            <article class="surface-elevated spotify-card">
+              <div class="spotify-card-head">
+                <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
+                <a class="film-ext-link" href="${escapeHtml(pl.url)}" target="_blank" rel="noopener noreferrer">Spotify で開く ↗</a>
+              </div>
+              <iframe
+                class="spotify-embed"
+                src="${escapeHtml(embedUrl)}"
+                title="${escapeHtml(title)} (Spotify)"
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              ></iframe>
+            </article>
+          `;
+        })
+        .filter(Boolean)
+        .join("");
+
+      if (embedsHtml) {
+        playlistsGrid.innerHTML = embedsHtml;
+        playlistsSection.hidden = false;
+      }
+    }
     if (footerCopyEl) {
       footerCopyEl.textContent = site.syncedAt
         ? `${site.copyright} · Last synced ${site.syncedAt}`

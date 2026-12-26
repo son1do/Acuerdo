@@ -69,6 +69,16 @@ window.SONIDO_DATA = {
         "value": "Updating..."
       }
     ],
+    "spotifyPlaylists": [
+      {
+        "title": "Playlist_sonido",
+        "url": "https://open.spotify.com/playlist/3bqn2r9ltzOPVoQ72yjGZp"
+      },
+      {
+        "title": "変拍子",
+        "url": "https://open.spotify.com/playlist/6e5gYIPVZmZukAvwrySwM7"
+      }
+    ],
     "copyright": "© 2026 Sonido/Acuerdo",
     "contactEndpoint": "https://sonido-contact-webhook.mktsonido.workers.dev",
     "syncedAt": "2026.12.27"
