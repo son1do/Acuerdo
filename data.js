@@ -28,7 +28,7 @@ window.SONIDO_DATA = {
       }
     ],
     "copyright": "© 2026 Sonido/Acuerdo",
-    "contactEndpoint": "",
+    "contactEndpoint": "https://sonido-contact-webhook.mktsonido.workers.dev",
     "syncedAt": "2026.12.26"
   },
   "platforms": [
