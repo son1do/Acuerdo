@@ -247,8 +247,8 @@
           let valMarkup;
           if (row.url) {
             valMarkup = `<a class="about-meta-link" href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.value)} ↗</a>`;
-          } else if (useTags && String(row.value || "").includes("·")) {
-            const tags = String(row.value)
+          } else if (useTags) {
+            const tags = String(row.value || "")
               .split("·")
               .map((s) => s.trim())
               .filter(Boolean);
@@ -271,7 +271,7 @@
 
     renderMetaRows(document.getElementById("about-meta-list"), site.aboutDetails);
     renderMetaRows(document.getElementById("about-favorites-list"), site.aboutFavorites, true);
-    renderMetaRows(document.getElementById("about-env-list"), site.aboutEnvironment);
+    renderMetaRows(document.getElementById("about-env-list"), site.aboutEnvironment, true);
 
     // Music Playlists Embed Section (#2 Chill search, #3 lazy mount in Home tab, #18 play overlay, #22 platform icons)
     const playlistsGrid = document.getElementById("music-playlists-grid");
