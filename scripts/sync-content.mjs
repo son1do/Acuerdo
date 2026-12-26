@@ -7,6 +7,7 @@ const DATA_PATH = path.join(ROOT_DIR, "data.js");
 
 const GITHUB_USER = process.env.GITHUB_USER || "son1do";
 const NOTE_ID = process.env.NOTE_ID || "sonido3";
+const LETTERBOXD_USER = process.env.LETTERBOXD_USER || "Sonido3";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 
 const USER_AGENT = "SonidoHomepage-Sync/1.0";
@@ -229,11 +230,88 @@ async function fetchPinnedWorks(existingWorks) {
   return works;
 }
 
+function formatStarRating(numericRating) {
+  const num = Number(numericRating);
+  if (!Number.isFinite(num) || num <= 0) return "";
+  const full = Math.floor(num);
+  const half = num - full >= 0.5 ? "½" : "";
+  return "★".repeat(full) + half;
+}
+
+async function fetchLetterboxdFilms() {
+  const rssUrl = `https://letterboxd.com/${LETTERBOXD_USER}/rss/`;
+  const res = await fetch(rssUrl, {
+    headers: { "User-Agent": "Mozilla/5.0" },
+  });
+  if (!res.ok) {
+    throw new Error(`Letterboxd RSS request failed: HTTP ${res.status}`);
+  }
+  const xml = await res.text();
+  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+  const films = [];
+  let match;
+
+  while ((match = itemRegex.exec(xml)) !== null) {
+    const block = match[1];
+    const filmTitleMatch = block.match(
+      /<letterboxd:filmTitle>([\s\S]*?)<\/letterboxd:filmTitle>/
+    );
+    if (!filmTitleMatch) continue;
+
+    const title = decodeHtmlEntities(filmTitleMatch[1]).trim();
+    const yearMatch = block.match(
+      /<letterboxd:filmYear>([\s\S]*?)<\/letterboxd:filmYear>/
+    );
+    const ratingMatch = block.match(
+      /<letterboxd:memberRating>([\s\S]*?)<\/letterboxd:memberRating>/
+    );
+    const watchedMatch = block.match(
+      /<letterboxd:watchedDate>([\s\S]*?)<\/letterboxd:watchedDate>/
+    );
+    const linkMatch = block.match(/<link>([\s\S]*?)<\/link>/);
+    const descMatch = block.match(/<description>([\s\S]*?)<\/description>/);
+
+    const descHtml = decodeHtmlEntities(descMatch ? descMatch[1] : "");
+    const posterMatch = descHtml.match(/<img[^>]+src="([^"]+)"/);
+    const poster = posterMatch ? posterMatch[1] : "";
+
+    const reviewText = descHtml
+      .replace(/<p>\s*<img[^>]*>\s*<\/p>/gi, "")
+      .replace(/<br\s*\/?>/gi, " ")
+      .replace(/<\/p>\s*<p>/gi, " ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const isWatchedOnly = /^Watched on /i.test(reviewText);
+    const review = isWatchedOnly ? "" : reviewText;
+
+    const rawDate = watchedMatch ? watchedMatch[1].trim() : "";
+    const watchedDate = rawDate ? rawDate.replace(/-/g, ".") : "";
+    const rating = ratingMatch ? ratingMatch[1].trim() : "";
+
+    films.push({
+      title,
+      year: yearMatch ? yearMatch[1].trim() : "",
+      rating,
+      ratingText: formatStarRating(rating),
+      watchedDate,
+      poster,
+      review,
+      url: decodeHtmlEntities(linkMatch ? linkMatch[1] : "").trim(),
+    });
+
+    if (films.length >= 6) break;
+  }
+
+  return films;
+}
+
 function serializeDataJs(data) {
   return `/**
  * Sonido ホームページ設定ファイル
  * URLやプロフィール、Noteの記事一覧はこのファイルを編集するだけで更新できます。
- * works と notes は GitHub Actions (scripts/sync-content.mjs) により自動同期されます。
+ * works・notes・films は GitHub Actions (scripts/sync-content.mjs) により自動同期されます。
  */
 window.SONIDO_DATA = ${JSON.stringify(data, null, 2)};
 `;
@@ -243,6 +321,7 @@ async function main() {
   const current = loadCurrentData();
   let nextWorks = current.works || [];
   let nextNotes = current.notes || [];
+  let nextFilms = current.films || [];
   let failures = 0;
 
   try {
@@ -271,7 +350,20 @@ async function main() {
     console.error("Failed to sync Note RSS:", err.message);
   }
 
-  if (failures === 2) {
+  try {
+    const fetchedFilms = await fetchLetterboxdFilms();
+    if (fetchedFilms.length > 0) {
+      nextFilms = fetchedFilms;
+      console.log(`Synced ${fetchedFilms.length} Letterboxd films.`);
+    } else {
+      console.warn("No Letterboxd films returned; keeping existing films.");
+    }
+  } catch (err) {
+    failures++;
+    console.error("Failed to sync Letterboxd RSS:", err.message);
+  }
+
+  if (failures === 3) {
     process.exit(1);
   }
 
@@ -280,6 +372,7 @@ async function main() {
     platforms: current.platforms,
     works: nextWorks,
     notes: nextNotes,
+    films: nextFilms,
   };
 
   const nextContent = serializeDataJs(updated);

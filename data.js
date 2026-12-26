@@ -1,7 +1,7 @@
 /**
  * Sonido ホームページ設定ファイル
  * URLやプロフィール、Noteの記事一覧はこのファイルを編集するだけで更新できます。
- * works と notes は GitHub Actions (scripts/sync-content.mjs) により自動同期されます。
+ * works・notes・films は GitHub Actions (scripts/sync-content.mjs) により自動同期されます。
  */
 window.SONIDO_DATA = {
   "site": {
@@ -59,6 +59,13 @@ window.SONIDO_DATA = {
       "handle": "twitch.tv/mkt_sonido",
       "description": "ライブ配信を行っています。",
       "url": "https://www.twitch.tv/mkt_sonido"
+    },
+    {
+      "id": "letterboxd",
+      "name": "Letterboxd",
+      "handle": "@Sonido3",
+      "description": "観た映画のレビューや評価を記録しています。",
+      "url": "https://letterboxd.com/Sonido3/"
     }
   ],
   "works": [
@@ -109,6 +116,48 @@ window.SONIDO_DATA = {
       "date": "2026.12.13",
       "summary": "Spotifyを聴きながら作業やゲームをする人に向けて、コンパクトさとリッチなUIを両立した常駐ミニプレイヤーを自作した記録です。",
       "url": "https://note.com/sonido3/n/n7b52522676cd"
+    }
+  ],
+  "films": [
+    {
+      "title": "Witch on the Holy Night",
+      "year": "2026",
+      "rating": "3.0",
+      "ratingText": "★★★",
+      "watchedDate": "2026.12.01",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/8/2/6/0/3/4/826034-witch-on-the-holy-night-0-600-0-900-crop.jpg?v=2ec20c390c",
+      "review": "",
+      "url": "https://letterboxd.com/sonido3/film/witch-on-the-holy-night/"
+    },
+    {
+      "title": "Ratatouille",
+      "year": "2007",
+      "rating": "4.0",
+      "ratingText": "★★★★",
+      "watchedDate": "2026.11.09",
+      "poster": "https://a.ltrbxd.com/resized/sm/upload/n8/rl/pc/se/jEiEU8viSb8CIIHcfprVr2V6XDz-0-600-0-900-crop.jpg?v=25e13045f0",
+      "review": "料理の才能を秘めたネズミと、料理の才能ゼロの青年が料理界に革命を齎す 約２０年前の映画とは思えない映像のクオリティ...Pixerすごい ネズミがシェフを目指すという突飛な設定でありながらストーリー展開に納得感があり、レミーとリングイニが友情を深めていくところや料理シーンが素晴らしかった 「誰もが優れた芸術家になれるわけではないが、芸術家はどこからでも生まれ得る」料理評論家イーゴのセリフが心に深く響く温かい物語 ディズニーはいいぞ",
+      "url": "https://letterboxd.com/sonido3/film/ratatouille/"
+    },
+    {
+      "title": "Until the T-Shirt Dries",
+      "year": "2026",
+      "rating": "4.0",
+      "ratingText": "★★★★",
+      "watchedDate": "2026.11.07",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/2/1/3/5/7/1621357-until-the-t-shirt-dries-0-600-0-900-crop.jpg?v=a2a31b4ae3",
+      "review": "身近な人に抱く わかりあえなさ を描くヒューマンドラマ 登場人物がそれぞれ抱える秘密、コインランドリーそしてバスの中で何があったのか、少しずつ解き明かされる Silentの監督と同じとのことでドラマ全体の雰囲気が似ていて、余韻を感じるような演出がされている 失踪癖については、身近にも同じように突然消えていった友人がいたので、本人の心理状態とか説明されていて、見てよかったと思った。 家族ってなんなんだろな、人付き合いって難しいな、他人の理解できない部分も受け入れてあげようと思った",
+      "url": "https://letterboxd.com/sonido3/film/until-the-t-shirt-dries/"
+    },
+    {
+      "title": "Resident Evil",
+      "year": "2026",
+      "rating": "4.0",
+      "ratingText": "★★★★",
+      "watchedDate": "2026.11.07",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/0/2/7/1/7/1302717-untitled-resident-evil-reboot-0-600-0-900-crop.jpg?v=a688bf1bc7",
+      "review": "等身大のバイオハザード バイオハザードの主人公といえば、格闘◯銃撃戦◯頭脳◯のイメージがあるが、これは運び屋の一般人 実際にゾンビに遭遇したとしたらこうなるよな～ を映画で良く表現してくれている 事前情報どおりジャンプスケアは多めで、映画館でみてよかったな～と思える作品 終盤まで結末が分からない、没入感高く楽しませてくれる映画",
+      "url": "https://letterboxd.com/sonido3/film/resident-evil-2026/"
     }
   ]
 };

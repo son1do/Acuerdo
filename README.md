@@ -1,7 +1,7 @@
 # Sonido Homepage
 
 [Atmospheric Glass DESIGN.md](https://github.com/google-labs-code/design.md/blob/main/examples/atmospheric-glass/DESIGN.md) と [Material 3 Canonical Layouts](https://m3.material.io/foundations/layout/canonical-examples/overview) をベースに設計した、Sonido の個人ホームページです。  
-音楽をテーマにした動く背景の上に、X・GitHub・Note・Bluesky・YouTube・Twitch のリンクと Note 記事ブラウザを配置しています。
+音楽をテーマにした動く背景の上に、X・GitHub・Note・Bluesky・YouTube・Twitch・Letterboxd のリンク、Works、Note 記事ブラウザ、映画レビューを配置しています。
 
 ## 特徴
 
@@ -14,7 +14,7 @@
   - Level 1（動的背景＋グレイン）、Level 2（Standard Glass `blur(20px)`, `rgba(255,255,255,0.1)`, `rounded-lg`）、Level 3（Elevated Glass `blur(40px)`, `rgba(255,255,255,0.2)`, `rounded-xl`）の3層構造と 1px 光沢ボーダー
 - **Material 3 Canonical Layouts**:
   - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane・右に固定 Supporting Pane、Medium（600–959px）では Supporting Pane が 2 列グリッドへ移行、Compact（〜599px）では 1 列にスタック
-  - **Feed**: Works（制作物ピックアップ）を Expanded / Medium では 2 列グリッド、Compact では 1 列で表示
+  - **Feed**: Works（制作物ピックアップ）と Films（Letterboxd 映画レビュー）を Expanded / Medium では 2 列グリッド、Compact では 1 列で表示
   - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペイン（日付・タイトル・要約・記事リンク）が即座に切り替わる構造＋リアルタイム検索
 - **ビルド不要の静的構成**: HTML / CSS / JS のみで構成され、GitHub Pages 等にそのまま公開可能
 
@@ -22,16 +22,16 @@
 
 - `index.html` — M3 Supporting Pane / List-Detail のページ構造・フォント・SVGファビコン
 - `styles.css` — Atmospheric Glass のトークン定義、ガラス階層、M3 ウィンドウサイズクラス（Expanded / Medium / Compact）のレスポンシブ設計
-- `data.js` — プロフィール、各種 SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch）、Works（制作物）、Note 記事一覧の設定データ
+- `data.js` — プロフィール、各種 SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch / Letterboxd）、Works（制作物）、Note 記事、Films（映画レビュー）の設定データ
 - `main.js` — 音楽系サウンドウェーブ Canvas 背景、モード切替、List-Detail 選択、リアルタイム検索
-- `scripts/sync-content.mjs` — GitHub の Pinned リポジトリと Note RSS を取得し、`data.js` の `works` / `notes` を自動更新する同期スクリプト
+- `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS を取得し、`data.js` の `works` / `notes` / `films` を自動更新する同期スクリプト
 - `.github/workflows/sync-content.yml` — 毎日 JST 06:00 および手動実行（`workflow_dispatch`）で `data.js` を自動同期・コミットする GitHub Actions ワークフロー
 
-## GitHub Pin・Note 記事の自動同期
+## GitHub Pin・Note 記事・Letterboxd の自動同期
 
-`.github/workflows/sync-content.yml` により、**毎日 JST 06:00** に `github.com/son1do` の Pinned リポジトリと `note.com/sonido3/rss` を取得し、変更があれば `data.js` を自動コミットします。
+`.github/workflows/sync-content.yml` により、**毎日 JST 06:00** に `github.com/son1do` の Pinned リポジトリ、`note.com/sonido3/rss`、`letterboxd.com/Sonido3/rss/` を取得し、変更があれば `data.js` を自動コミットします。
 
-- **GitHub から手動で今すぐ同期する**: リポジトリの **Actions > Sync GitHub Pins and Note Articles > Run workflow** をクリック
+- **GitHub から手動で今すぐ同期する**: リポジトリの **Actions > Sync GitHub Pins, Note, and Letterboxd > Run workflow** をクリック
 - **ローカルで同期を実行する**:
 
 ```powershell

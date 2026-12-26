@@ -31,6 +31,11 @@
       <path d="M11 7v4" />
       <path d="M16 7v4" />
     </svg>`,
+    letterboxd: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="6.5" cy="12" r="3.5" />
+      <circle cx="12" cy="12" r="3.5" />
+      <circle cx="17.5" cy="12" r="3.5" />
+    </svg>`,
     arrowUpRight: `<svg class="work-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M7 17 17 7" />
       <path d="M7 7h10v10" />
@@ -50,7 +55,7 @@
      Render Site Content (Supporting Pane + List-Detail)
      -------------------------------------------------------------------------- */
   function renderSite() {
-    const { site, platforms, works = [], notes } = data;
+    const { site, platforms, works = [], notes = [], films = [] } = data;
 
     document.title = site.name;
     const brandEl = document.getElementById("brand-name");
@@ -113,6 +118,44 @@
     const githubProfileLink = document.getElementById("github-profile-link");
     if (githubProfileLink && githubPlatform) {
       githubProfileLink.href = githubPlatform.url;
+    }
+
+    // Films Feed Grid (Letterboxd)
+    const filmsGrid = document.getElementById("films-grid");
+    if (filmsGrid) {
+      filmsGrid.innerHTML = films
+        .map((f) => {
+          const yearMarkup = f.year
+            ? `<span class="film-year">${escapeHtml(f.year)}</span>`
+            : "";
+          const reviewText = f.review || "Letterboxd で視聴ログを記録しました。";
+          return `
+            <a class="film-card" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">
+              <img
+                class="film-poster"
+                src="${escapeHtml(f.poster)}"
+                alt="${escapeHtml(f.title)} ポスター"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="film-body">
+                <div class="film-top">
+                  <span class="film-rating" aria-label="評価 ${escapeHtml(f.ratingText || "")}">${escapeHtml(f.ratingText || "")}</span>
+                  <time class="film-date">${escapeHtml(f.watchedDate || "")}</time>
+                </div>
+                <h3 class="film-title">${escapeHtml(f.title)}${yearMarkup}</h3>
+                <p class="film-review">${escapeHtml(reviewText)}</p>
+              </div>
+            </a>
+          `;
+        })
+        .join("");
+    }
+
+    const letterboxdPlatform = platforms.find((p) => p.id === "letterboxd");
+    const letterboxdProfileLink = document.getElementById("letterboxd-profile-link");
+    if (letterboxdProfileLink && letterboxdPlatform) {
+      letterboxdProfileLink.href = letterboxdPlatform.url;
     }
 
     // Note profile CTA

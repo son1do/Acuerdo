@@ -1,4 +1,4 @@
-name: Sync GitHub Pins and Note Articles
+name: Sync GitHub Pins, Note, and Letterboxd
 
 on:
   schedule:
@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Sync pinned GitHub repos and Note RSS
+      - name: Sync pinned GitHub repos, Note RSS, and Letterboxd RSS
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sync-content.mjs
@@ -39,5 +39,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.js
-          git commit -m "sync GitHub pinned repos and Note articles"
+          git commit -m "sync GitHub pins, Note articles, and Letterboxd films"
           git push
