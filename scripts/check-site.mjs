@@ -47,8 +47,13 @@ if (fs.existsSync(dataPath)) {
   check(Array.isArray(data.works) && data.works.length > 0, "data.js: missing works");
   check(Array.isArray(data.allWorks) && data.allWorks.length > 0, "data.js: missing allWorks");
 
+  const seenImages = new Set();
   const media = [...(data.screenshots || []), ...(data.photos || [])];
   for (const item of media) {
+    if (item.image) {
+      check(!seenImages.has(item.image), `Duplicate media path in data.js: ${item.image}`);
+      seenImages.add(item.image);
+    }
     if (item.image && item.image.startsWith("./")) {
       const p = path.join(ROOT, item.image.slice(2));
       check(fs.existsSync(p), `Missing media file: ${item.image}`);
@@ -56,6 +61,21 @@ if (fs.existsSync(dataPath)) {
     if (item.thumb && item.thumb.startsWith("./")) {
       const p = path.join(ROOT, item.thumb.slice(2));
       check(fs.existsSync(p), `Missing thumb file: ${item.thumb}`);
+    }
+  }
+
+  for (const [label, list] of [
+    ["platforms", data.platforms || []],
+    ["works", data.works || []],
+    ["allWorks", data.allWorks || []],
+    ["notes", data.notes || []],
+    ["films", data.films || []],
+  ]) {
+    for (const entry of list) {
+      check(
+        typeof entry.url === "string" && /^https?:\/\//i.test(entry.url),
+        `data.js: invalid url in ${label} (${entry.title || entry.name || "unknown"})`
+      );
     }
   }
   console.log(
