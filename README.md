@@ -24,6 +24,21 @@
 - `styles.css` — Atmospheric Glass のトークン定義、ガラス階層、M3 ウィンドウサイズクラス（Expanded / Medium / Compact）のレスポンシブ設計
 - `data.js` — プロフィール、各種 SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch）、Works（制作物）、Note 記事一覧の設定データ
 - `main.js` — 音楽系サウンドウェーブ Canvas 背景、モード切替、List-Detail 選択、リアルタイム検索
+- `scripts/sync-content.mjs` — GitHub の Pinned リポジトリと Note RSS を取得し、`data.js` の `works` / `notes` を自動更新する同期スクリプト
+- `.github/workflows/sync-content.yml` — 毎日 JST 06:00 および手動実行（`workflow_dispatch`）で `data.js` を自動同期・コミットする GitHub Actions ワークフロー
+
+## GitHub Pin・Note 記事の自動同期
+
+`.github/workflows/sync-content.yml` により、**毎日 JST 06:00** に `github.com/son1do` の Pinned リポジトリと `note.com/sonido3/rss` を取得し、変更があれば `data.js` を自動コミットします。
+
+- **GitHub から手動で今すぐ同期する**: リポジトリの **Actions > Sync GitHub Pins and Note Articles > Run workflow** をクリック
+- **ローカルで同期を実行する**:
+
+```powershell
+node scripts/sync-content.mjs
+```
+
+（※既存の `works` や `notes` にある手動調整済みの説明文は、同じ URL の項目であれば自動で維持されます）
 
 ## URL・Note 記事の編集方法
 

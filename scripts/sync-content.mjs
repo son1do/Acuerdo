@@ -1,0 +1,297 @@
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+
+const ROOT_DIR = process.cwd();
+const DATA_PATH = path.join(ROOT_DIR, "data.js");
+
+const GITHUB_USER = process.env.GITHUB_USER || "son1do";
+const NOTE_ID = process.env.NOTE_ID || "sonido3";
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
+
+const USER_AGENT = "SonidoHomepage-Sync/1.0";
+
+function loadCurrentData() {
+  const source = fs.readFileSync(DATA_PATH, "utf8");
+  const sandbox = { window: {} };
+  vm.runInNewContext(source, sandbox);
+  if (!sandbox.window.SONIDO_DATA) {
+    throw new Error("Failed to read window.SONIDO_DATA from data.js");
+  }
+  return sandbox.window.SONIDO_DATA;
+}
+
+function decodeHtmlEntities(text) {
+  return String(text || "")
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&#x27;/g, "'")
+    .replace(/&#x2F;/g, "/");
+}
+
+function stripTags(html) {
+  return decodeHtmlEntities(html)
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function formatDateJst(pubDate) {
+  const d = new Date(pubDate);
+  if (Number.isNaN(d.getTime())) return "";
+  const jst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+  const yyyy = jst.getUTCFullYear();
+  const mm = String(jst.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(jst.getUTCDate()).padStart(2, "0");
+  return `${yyyy}.${mm}.${dd}`;
+}
+
+function summarizeText(rawText, fallbackTitle) {
+  let cleaned = stripTags(rawText)
+    .replace(/続きをみる\s*$/u, "")
+    .trim();
+  if (!cleaned) {
+    return `${fallbackTitle} についての記事です。`;
+  }
+  if (cleaned.length > 110) {
+    cleaned = `${cleaned.slice(0, 108).trim()}…`;
+  }
+  return cleaned;
+}
+
+async function fetchNoteArticles(existingNotes) {
+  const rssUrl = `https://note.com/${NOTE_ID}/rss`;
+  const res = await fetch(rssUrl, {
+    headers: { "User-Agent": USER_AGENT },
+  });
+  if (!res.ok) {
+    throw new Error(`Note RSS request failed: HTTP ${res.status}`);
+  }
+  const xml = await res.text();
+  const existingByUrl = new Map(existingNotes.map((n) => [n.url, n]));
+
+  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+  const articles = [];
+  let match;
+
+  while ((match = itemRegex.exec(xml)) !== null) {
+    const block = match[1];
+    const titleMatch = block.match(/<title>([\s\S]*?)<\/title>/);
+    const linkMatch = block.match(/<link>([\s\S]*?)<\/link>/);
+    const dateMatch = block.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
+    const descMatch = block.match(/<description>([\s\S]*?)<\/description>/);
+
+    const title = decodeHtmlEntities(titleMatch ? titleMatch[1] : "").trim();
+    const url = decodeHtmlEntities(linkMatch ? linkMatch[1] : "").trim();
+    const date = formatDateJst(dateMatch ? dateMatch[1].trim() : "");
+    const existing = existingByUrl.get(url);
+
+    if (!title || !url) continue;
+
+    const summary =
+      existing && existing.summary
+        ? existing.summary
+        : summarizeText(descMatch ? descMatch[1] : "", title);
+
+    articles.push({ title, date, summary, url });
+  }
+
+  return articles;
+}
+
+async function fetchRepoSummary(repoName) {
+  const headers = {
+    "User-Agent": USER_AGENT,
+    Accept: "application/vnd.github+json",
+  };
+  if (GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${GITHUB_TOKEN}`;
+  }
+
+  const res = await fetch(
+    `https://api.github.com/repos/${GITHUB_USER}/${repoName}`,
+    { headers }
+  );
+  if (!res.ok) {
+    return { description: "", language: "", topics: [] };
+  }
+  const repo = await res.json();
+  let description = (repo.description || "").trim();
+
+  if (!description && repo.default_branch) {
+    try {
+      const rmRes = await fetch(
+        `https://raw.githubusercontent.com/${GITHUB_USER}/${repoName}/${repo.default_branch}/README.md`,
+        { headers: { "User-Agent": USER_AGENT } }
+      );
+      if (rmRes.ok) {
+        const md = await rmRes.text();
+        const firstParagraph = md
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .find(
+            (l) =>
+              l.length > 0 &&
+              !l.startsWith("#") &&
+              !l.startsWith("<") &&
+              !l.startsWith("![") &&
+              !l.startsWith("---")
+          );
+        if (firstParagraph) {
+          description = firstParagraph
+            .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+            .replace(/[*_`]/g, "")
+            .trim();
+        }
+      }
+    } catch {
+      // Ignore README fetch failure
+    }
+  }
+
+  return {
+    description,
+    language: repo.language || "",
+    topics: Array.isArray(repo.topics) ? repo.topics : [],
+  };
+}
+
+async function fetchPinnedWorks(existingWorks) {
+  const profileUrl = `https://github.com/${GITHUB_USER}`;
+  const res = await fetch(profileUrl, {
+    headers: { "User-Agent": "Mozilla/5.0" },
+  });
+  if (!res.ok) {
+    throw new Error(`GitHub profile request failed: HTTP ${res.status}`);
+  }
+  const html = await res.text();
+  const listMatch = html.match(
+    /<ol[^>]*js-pinned-items-reorder-list[^>]*>([\s\S]*?)<\/ol>/
+  );
+  if (!listMatch) {
+    throw new Error("Pinned repositories list not found on GitHub profile");
+  }
+
+  const existingByUrl = new Map(existingWorks.map((w) => [w.url, w]));
+  const liRegex = /<li[^>]*>([\s\S]*?)<\/li>/g;
+  const works = [];
+  let match;
+
+  while ((match = liRegex.exec(listMatch[1])) !== null) {
+    const li = match[1];
+    const hrefMatch = li.match(/href="(\/[^"/]+\/[^"/]+)"/);
+    if (!hrefMatch) continue;
+
+    const repoPath = hrefMatch[1];
+    const repoName = repoPath.split("/")[2];
+    const url = `https://github.com${repoPath}`;
+    const langMatch = li.match(
+      /itemprop="programmingLanguage"[^>]*>([^<]+)</
+    );
+    const descMatch = li.match(/pinned-item-desc[^>]*>([\s\S]*?)<\/p>/);
+
+    const existing = existingByUrl.get(url);
+    const scrapedLang = langMatch ? stripTags(langMatch[1]) : "";
+    const scrapedDesc = descMatch ? stripTags(descMatch[1]) : "";
+
+    if (existing) {
+      works.push({
+        title: repoName,
+        category: existing.category || "GitHub",
+        stack: existing.stack || scrapedLang || "GitHub",
+        description:
+          existing.description ||
+          scrapedDesc ||
+          `${repoName} のリポジトリです。`,
+        url,
+      });
+      continue;
+    }
+
+    const meta = await fetchRepoSummary(repoName);
+    const description =
+      scrapedDesc || meta.description || `${repoName} のリポジトリです。`;
+    const language = scrapedLang || meta.language || "Repository";
+
+    works.push({
+      title: repoName,
+      category: meta.topics[0] || "Project",
+      stack: language,
+      description,
+      url,
+    });
+  }
+
+  return works;
+}
+
+function serializeDataJs(data) {
+  return `/**
+ * Sonido ホームページ設定ファイル
+ * URLやプロフィール、Noteの記事一覧はこのファイルを編集するだけで更新できます。
+ * works と notes は GitHub Actions (scripts/sync-content.mjs) により自動同期されます。
+ */
+window.SONIDO_DATA = ${JSON.stringify(data, null, 2)};
+`;
+}
+
+async function main() {
+  const current = loadCurrentData();
+  let nextWorks = current.works || [];
+  let nextNotes = current.notes || [];
+  let failures = 0;
+
+  try {
+    const fetchedWorks = await fetchPinnedWorks(nextWorks);
+    if (fetchedWorks.length > 0) {
+      nextWorks = fetchedWorks;
+      console.log(`Synced ${fetchedWorks.length} pinned GitHub repositories.`);
+    } else {
+      console.warn("No pinned repositories returned; keeping existing works.");
+    }
+  } catch (err) {
+    failures++;
+    console.error("Failed to sync GitHub pinned repos:", err.message);
+  }
+
+  try {
+    const fetchedNotes = await fetchNoteArticles(nextNotes);
+    if (fetchedNotes.length > 0) {
+      nextNotes = fetchedNotes;
+      console.log(`Synced ${fetchedNotes.length} Note articles.`);
+    } else {
+      console.warn("No Note articles returned; keeping existing notes.");
+    }
+  } catch (err) {
+    failures++;
+    console.error("Failed to sync Note RSS:", err.message);
+  }
+
+  if (failures === 2) {
+    process.exit(1);
+  }
+
+  const updated = {
+    site: current.site,
+    platforms: current.platforms,
+    works: nextWorks,
+    notes: nextNotes,
+  };
+
+  const nextContent = serializeDataJs(updated);
+  const prevContent = fs.readFileSync(DATA_PATH, "utf8");
+
+  if (nextContent === prevContent) {
+    console.log("No changes detected in data.js.");
+    return;
+  }
+
+  fs.writeFileSync(DATA_PATH, nextContent, "utf8");
+  console.log("Updated data.js successfully.");
+}
+
+main();
