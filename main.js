@@ -57,7 +57,10 @@
   function renderSite() {
     const { site, platforms, works = [], notes = [], films = [], screenshots = [] } = data;
 
-    document.title = site.name;
+    document.title =
+      document.getElementById("gallery")?.getAttribute("data-gallery-mode") === "page"
+        ? `Gallery | ${site.name}`
+        : site.name;
     const brandEl = document.getElementById("brand-name");
     const heroTitleEl = document.getElementById("hero-title");
     const heroSubtitleEl = document.getElementById("hero-subtitle");
@@ -158,13 +161,24 @@
       letterboxdProfileLink.href = letterboxdPlatform.url;
     }
 
-    // Gallery Feed + Lightbox Modal
+    // Gallery Feed + Lightbox Modal (supports both Home preview & Dedicated Gallery page)
+    const gallerySection = document.getElementById("gallery");
+    const galleryMode = gallerySection ? gallerySection.getAttribute("data-gallery-mode") || "page" : "page";
+    const isPreviewMode = galleryMode === "preview";
+
     const galleryGrid = document.getElementById("gallery-grid");
     const galleryActions = document.getElementById("gallery-actions");
     const galleryMoreBtn = document.getElementById("gallery-more-btn");
     const galleryEmpty = document.getElementById("gallery-empty");
+    const galleryCount = document.getElementById("gallery-count");
     const galleryFilterWrap = document.getElementById("gallery-filter-wrap");
     const galleryFilter = document.getElementById("gallery-filter");
+    const gallerySort = document.getElementById("gallery-sort");
+    const galleryPageLinkLabel = document.getElementById("gallery-page-link-label");
+
+    if (galleryPageLinkLabel && screenshots.length > 0) {
+      galleryPageLinkLabel.textContent = `すべてのギャラリーを見る (${screenshots.length})`;
+    }
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
@@ -177,9 +191,11 @@
     const lightboxPrev = document.getElementById("lightbox-prev");
     const lightboxNext = document.getElementById("lightbox-next");
 
-    const INITIAL_VISIBLE = 6;
-    const STEP_VISIBLE = 12;
+    const INITIAL_VISIBLE = isPreviewMode ? 4 : 18;
+    const STEP_VISIBLE = 18;
 
+    let currentGame = "all";
+    let currentSort = "newest";
     let currentShots = [...screenshots];
     let visibleCount = INITIAL_VISIBLE;
     let activeShotIndex = -1;
@@ -235,6 +251,10 @@
         galleryEmpty.hidden = currentShots.length > 0;
       }
 
+      if (galleryCount) {
+        galleryCount.textContent = `${currentShots.length} 枚のスクリーンショット`;
+      }
+
       galleryGrid.innerHTML = slice
         .map(
           (shot, idx) => `
@@ -262,7 +282,7 @@
         .join("");
 
       if (galleryActions && galleryMoreBtn) {
-        if (currentShots.length <= INITIAL_VISIBLE) {
+        if (isPreviewMode || currentShots.length <= INITIAL_VISIBLE) {
           galleryActions.hidden = true;
         } else {
           galleryActions.hidden = false;
@@ -270,17 +290,25 @@
           if (remaining > 0) {
             galleryMoreBtn.textContent = `もっと見る（残り ${remaining} 枚）`;
           } else {
-            galleryMoreBtn.textContent = "最初の 6 枚に戻す";
+            galleryMoreBtn.textContent = `最初の ${INITIAL_VISIBLE} 枚に戻す`;
           }
         }
       }
     }
 
-    function renderGallery(gameFilter) {
-      currentShots =
-        gameFilter && gameFilter !== "all"
-          ? screenshots.filter((s) => s.game === gameFilter)
+    function renderGallery() {
+      const filtered =
+        currentGame && currentGame !== "all"
+          ? screenshots.filter((s) => s.game === currentGame)
           : [...screenshots];
+
+      filtered.sort((a, b) =>
+        currentSort === "oldest"
+          ? (a.date || "").localeCompare(b.date || "")
+          : (b.date || "").localeCompare(a.date || "")
+      );
+
+      currentShots = filtered;
       visibleCount = INITIAL_VISIBLE;
       paintGalleryCards();
     }
@@ -305,9 +333,17 @@
           ...games.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`),
         ].join("");
         galleryFilter.addEventListener("change", (e) => {
-          renderGallery(e.target.value);
+          currentGame = e.target.value;
+          renderGallery();
         });
       }
+    }
+
+    if (gallerySort) {
+      gallerySort.addEventListener("change", (e) => {
+        currentSort = e.target.value;
+        renderGallery();
+      });
     }
 
     if (galleryGrid) {
@@ -334,7 +370,7 @@
       if (e.key === "ArrowRight") stepLightbox(1);
     });
 
-    renderGallery("all");
+    renderGallery();
 
     // Note profile CTA
     const notePlatform = platforms.find((p) => p.id === "note");

@@ -260,7 +260,8 @@ button {
   transition: color var(--duration-fast) var(--ease-out);
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.is-current {
   color: var(--primary);
 }
 
@@ -905,6 +906,58 @@ button {
   padding-top: 4px;
 }
 
+/* Dedicated Gallery Page (Wide 3-column M3 Feed) */
+.gallery-page-main {
+  padding-top: 104px;
+  padding-bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.gallery-page-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gallery-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.gallery-page-title {
+  font-size: clamp(2.75rem, 6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--primary);
+  text-shadow: 0 4px 20px rgba(11, 19, 38, 0.22);
+}
+
+.gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+}
+
+.gallery-toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gallery-grid-wide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .gallery-card-top {
   display: flex;
   align-items: center;
@@ -1246,6 +1299,10 @@ button {
     padding-top: 88px;
   }
 
+  .gallery-grid-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .supporting-pane {
     position: static;
     display: grid;
@@ -1274,6 +1331,7 @@ button {
   .works-grid,
   .films-grid,
   .gallery-grid,
+  .gallery-grid-wide,
   .supporting-pane {
     grid-template-columns: 1fr;
   }

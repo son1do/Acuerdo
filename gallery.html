@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Sonido</title>
+  <meta name="description" content="Sonido のゲームスクリーンショットギャラリー（Final Fantasy XIV / VRChat）。" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='50%25' stop-color='%237E22CE'/%3E%3Cstop offset='100%25' stop-color='%23DB2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,sans-serif' font-size='34' font-weight='700'%3ES%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Level 1: Music-Inspired Atmospheric Canvas + Grain -->
+  <div class="ambient-stage" aria-hidden="true">
+    <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="shell header-inner">
+      <a href="./index.html" class="brand-wordmark" id="brand-name">Sonido</a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./index.html#works" class="nav-link">Works</a>
+        <a href="./index.html#notes" class="nav-link">Note</a>
+        <a href="./index.html#films" class="nav-link">Films</a>
+        <a href="./gallery.html" class="nav-link is-current" aria-current="page">Gallery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="shell gallery-page-main">
+    <section class="gallery-page-hero">
+      <div class="gallery-page-head">
+        <div>
+          <h1 class="gallery-page-title">Gallery</h1>
+          <p class="hero-subtitle">
+            Final Fantasy XIV や VRChat で撮影したスクリーンショットのアーカイブです。クリックで拡大表示できます。
+          </p>
+        </div>
+        <a href="./index.html" class="button-ghost">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          <span>ホームに戻る</span>
+        </a>
+      </div>
+
+      <div class="glass-card-standard gallery-toolbar">
+        <p class="metric-label" id="gallery-count" aria-live="polite"></p>
+        <div class="gallery-toolbar-controls">
+          <label class="gallery-filter-wrap" id="gallery-filter-wrap" for="gallery-filter" hidden>
+            <span class="sr-only">ゲームタイトルで絞り込み</span>
+            <select id="gallery-filter" class="glass-select"></select>
+          </label>
+          <label class="gallery-filter-wrap" for="gallery-sort">
+            <span class="sr-only">並び替え</span>
+            <select id="gallery-sort" class="glass-select">
+              <option value="newest">新しい順</option>
+              <option value="oldest">古い順</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery" data-gallery-mode="page" aria-label="スクリーンショット一覧">
+      <div class="gallery-grid gallery-grid-wide" id="gallery-grid"></div>
+      <div class="gallery-actions" id="gallery-actions" hidden>
+        <button type="button" class="button-ghost" id="gallery-more-btn"></button>
+      </div>
+      <div class="glass-card-standard gallery-empty" id="gallery-empty" hidden>
+        <p>スクリーンショットはまだ登録されていません。<code>assets/screenshots/ff14/</code> または <code>assets/screenshots/vrchat/</code> に画像を追加して同期してください。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p class="footer-copy" id="footer-copy">© 2026 Sonido</p>
+      <div class="footer-links" id="footer-links"></div>
+    </div>
+  </footer>
+
+  <!-- Level 3 Elevated Glass Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="glass-card-elevated lightbox-dialog">
+      <div class="lightbox-top">
+        <div class="lightbox-meta">
+          <span class="work-meta" id="lightbox-game"></span>
+          <time class="film-date" id="lightbox-date"></time>
+        </div>
+        <button type="button" class="icon-button" id="lightbox-close" aria-label="閉じる">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-bottom">
+        <div class="lightbox-caption">
+          <h3 class="lightbox-title" id="lightbox-title"></h3>
+          <p class="lightbox-desc" id="lightbox-desc"></p>
+        </div>
+        <div class="lightbox-nav">
+          <button type="button" class="icon-button" id="lightbox-prev" aria-label="前のスクリーンショット">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <span class="metric-label" id="lightbox-counter"></span>
+          <button type="button" class="icon-button" id="lightbox-next" aria-label="次のスクリーンショット">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

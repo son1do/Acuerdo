@@ -33,7 +33,7 @@
         <a href="#works" class="nav-link">Works</a>
         <a href="#notes" class="nav-link">Note</a>
         <a href="#films" class="nav-link">Films</a>
-        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="./gallery.html" class="nav-link">Gallery</a>
         <a href="#links" class="nav-link">Links</a>
         <a href="#about" class="nav-link">About</a>
       </nav>
@@ -156,24 +156,24 @@
         <div class="films-grid" id="films-grid"></div>
       </section>
 
-      <!-- Material 3 Canonical Layout: Feed for Game Screenshots -->
-      <section class="gallery-section" id="gallery" aria-labelledby="gallery-heading">
+      <!-- Material 3 Canonical Layout: Feed Preview for Game Screenshots -->
+      <section class="gallery-section" id="gallery" data-gallery-mode="preview" aria-labelledby="gallery-heading">
         <div class="works-header">
           <div>
             <h2 class="section-title" id="gallery-heading">Gallery</h2>
-            <p class="section-subtitle">Final Fantasy XIV や VRChat のスクリーンショットをまとめています。クリックで拡大表示できます。</p>
+            <p class="section-subtitle">Final Fantasy XIV や VRChat の最新スクリーンショットです。専用ページですべて閲覧できます。</p>
           </div>
-          <label class="gallery-filter-wrap" id="gallery-filter-wrap" for="gallery-filter" hidden>
-            <span class="sr-only">ゲームタイトルで絞り込み</span>
-            <select id="gallery-filter" class="glass-select"></select>
-          </label>
+          <a href="./gallery.html" class="button-ghost" id="gallery-page-link">
+            <span id="gallery-page-link-label">すべてのギャラリーを見る</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
         </div>
         <div class="gallery-grid" id="gallery-grid"></div>
-        <div class="gallery-actions" id="gallery-actions" hidden>
-          <button type="button" class="button-ghost" id="gallery-more-btn"></button>
-        </div>
         <div class="glass-card-standard gallery-empty" id="gallery-empty" hidden>
-          <p>スクリーンショットはまだ登録されていません。<code>assets/screenshots/</code> に画像を追加し、<code>data.js</code> の <code>screenshots</code> に追記するとここに表示されます。</p>
+          <p>スクリーンショットはまだ登録されていません。<code>assets/screenshots/ff14/</code> または <code>assets/screenshots/vrchat/</code> に画像を追加してください。</p>
         </div>
       </section>
     </div>

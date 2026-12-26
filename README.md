@@ -14,13 +14,14 @@
   - Level 1（動的背景＋グレイン）、Level 2（Standard Glass `blur(20px)`, `rgba(255,255,255,0.1)`, `rounded-lg`）、Level 3（Elevated Glass `blur(40px)`, `rgba(255,255,255,0.2)`, `rounded-xl`）の3層構造と 1px 光沢ボーダー
 - **Material 3 Canonical Layouts**:
   - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane・右に固定 Supporting Pane、Medium（600–959px）では Supporting Pane が 2 列グリッドへ移行、Compact（〜599px）では 1 列にスタック
-  - **Feed**: Works（制作物ピックアップ）、Films（Letterboxd 映画レビュー）、Gallery（ゲームスクリーンショット＋拡大ライトボックス）を Expanded / Medium では 2 列グリッド、Compact では 1 列で表示
+  - **Feed**: Works（制作物ピックアップ）、Films（Letterboxd 映画レビュー）、Gallery プレビューを 2 列（Compact で 1 列）で表示し、専用ギャラリーページ（`gallery.html`）では全幅 3 列グリッド（Medium 2 列 / Compact 1 列）＋並び替え・絞り込み・拡大ライトボックスを提供
   - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペイン（日付・タイトル・要約・記事リンク）が即座に切り替わる構造＋リアルタイム検索
 - **ビルド不要の静的構成**: HTML / CSS / JS のみで構成され、GitHub Pages 等にそのまま公開可能
 
 ## ファイル構成
 
-- `index.html` — M3 Supporting Pane / List-Detail のページ構造・フォント・SVGファビコン
+- `index.html` — M3 Supporting Pane / List-Detail のトップページ構造・フォント・SVGファビコン
+- `gallery.html` — ゲームスクリーンショット専用の 3 列ワイドギャラリーページ（並び替え・ゲーム別絞り込み・ライトボックス対応）
 - `styles.css` — Atmospheric Glass のトークン定義、ガラス階層、M3 ウィンドウサイズクラス（Expanded / Medium / Compact）のレスポンシブ設計
 - `data.js` — プロフィール、各種 SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch / Letterboxd）、Works（制作物）、Note 記事、Films（映画レビュー）、Gallery（スクリーンショット）の設定データ
 - `assets/screenshots/ff14/` — Final Fantasy XIV のスクリーンショット画像を配置するフォルダ
