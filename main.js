@@ -283,16 +283,15 @@
       youtube: `<svg class="platform-mini-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><polygon points="10 9.5 15.5 12 10 14.5 10 9.5" fill="currentColor" stroke="none"/></svg>`,
     };
 
-    function renderYtTrackItems(tracks) {
+    function renderPlaylistTrackItems(tracks, showThumb) {
       if (tracks.length === 0) {
         return `<li class="yt-track-empty">一致する曲が見つかりませんでした。</li>`;
       }
       return tracks
-        .map(
-          (tr) => `
-            <li class="yt-track-item">
-              <a class="yt-track-link" href="${escapeHtml(tr.url)}" target="_blank" rel="noopener noreferrer">
-                <span class="yt-track-num">${String(tr._num).padStart(2, "0")}</span>
+        .map((tr) => {
+          const thumbHtml =
+            showThumb && tr.thumb
+              ? `
                 <div class="yt-track-thumb-wrap">
                   <img
                     class="yt-track-thumb"
@@ -305,14 +304,22 @@
                     <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>
                   </span>
                 </div>
+              `
+              : "";
+          return `
+            <li class="yt-track-item">
+              <a class="yt-track-link" href="${escapeHtml(tr.url)}" target="_blank" rel="noopener noreferrer">
+                <span class="yt-track-num">${String(tr._num).padStart(2, "0")}</span>
+                ${thumbHtml}
                 <div class="yt-track-meta">
                   <span class="yt-track-title">${escapeHtml(tr.title)}</span>
                   <span class="yt-track-author">${escapeHtml(tr.author || "")}</span>
                 </div>
+                ${showThumb ? "" : ICONS.arrowUpRight}
               </a>
             </li>
-          `
-        )
+          `;
+        })
         .join("");
     }
 
@@ -326,31 +333,62 @@
         return;
       }
       musicPlaylistsMounted = true;
-      const ytTracksStore = [];
+      const tracksStore = [];
 
       const embedsHtml = site.spotifyPlaylists
         .map((pl) => {
           const rawUrl = String(pl.url || "");
           const spotifyMatch = rawUrl.match(/open\.spotify\.com\/(playlist|album|track)\/([a-zA-Z0-9]+)/);
           if (spotifyMatch) {
-            const embedUrl = `https://open.spotify.com/embed/${spotifyMatch[1]}/${spotifyMatch[2]}?utm_source=generator&theme=0`;
             const title = pl.title || "Spotify Playlist";
+            const indexedTracks = (Array.isArray(pl.tracks) ? pl.tracks : []).map((tr, idx) => ({
+              ...tr,
+              _num: idx + 1,
+              _hay: normalizeSearchText(`${tr.title || ""} ${tr.author || ""}`),
+            }));
+            const storeIdx = tracksStore.length;
+            tracksStore.push({ tracks: indexedTracks, showThumb: false, service: "Spotify" });
+            const coverHtml = pl.cover
+              ? `<a class="spotify-cover-link" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer"><img class="spotify-cover-img" src="${escapeHtml(pl.cover)}" alt="${escapeHtml(title)} カバー" loading="lazy" decoding="async" /></a>`
+              : "";
             return `
-              <article class="surface-elevated spotify-card">
-                <div class="spotify-card-head">
-                  <span class="spotify-card-title-row">
-                    ${MUSIC_BADGE_ICONS.spotify}
-                    <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
-                  </span>
-                  <a class="film-ext-link" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">Spotify で開く ↗</a>
+              <article class="surface-elevated spotify-card" data-pl-store="${storeIdx}">
+                <div class="spotify-card-banner">
+                  ${coverHtml}
+                  <div class="spotify-banner-meta">
+                    <span class="spotify-card-title-row">
+                      ${MUSIC_BADGE_ICONS.spotify}
+                      <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
+                    </span>
+                    <span class="metric-label" data-pl-count="${storeIdx}">${indexedTracks.length} 曲 · Spotify</span>
+                    <a class="button-secondary button-compact spotify-open-btn" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">
+                      <span>Spotify で聴く</span>
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7" />
+                        <path d="M7 7h10v10" />
+                      </svg>
+                    </a>
+                  </div>
                 </div>
-                <iframe
-                  class="spotify-embed"
-                  src="${escapeHtml(embedUrl)}"
-                  title="${escapeHtml(title)} (Spotify)"
-                  loading="lazy"
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                ></iframe>
+                <label class="search-wrap yt-search-wrap">
+                  <span class="sr-only">${escapeHtml(title)} 内を検索</span>
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                  </svg>
+                  <input
+                    type="search"
+                    id="pl-search-${storeIdx}"
+                    name="pl-search-${storeIdx}"
+                    class="input-field yt-search-input"
+                    data-pl-search="${storeIdx}"
+                    placeholder="曲名・アーティストで検索 (${indexedTracks.length} 曲)"
+                    autocomplete="off"
+                  />
+                </label>
+                <ol class="yt-track-list spotify-track-list" data-pl-list="${storeIdx}">
+                  ${renderPlaylistTrackItems(indexedTracks, false)}
+                </ol>
               </article>
             `;
           }
@@ -363,17 +401,17 @@
               _hay: normalizeSearchText(`${tr.title || ""} ${tr.author || ""}`),
             }));
             if (indexedTracks.length > 0) {
-              const storeIdx = ytTracksStore.length;
-              ytTracksStore.push(indexedTracks);
+              const storeIdx = tracksStore.length;
+              tracksStore.push({ tracks: indexedTracks, showThumb: true, service: "YouTube" });
               return `
-                <article class="surface-elevated spotify-card youtube-card" data-yt-store="${storeIdx}">
+                <article class="surface-elevated spotify-card youtube-card" data-pl-store="${storeIdx}">
                   <div class="spotify-card-head">
                     <div class="yt-card-title-wrap">
                       <span class="spotify-card-title-row">
                         ${MUSIC_BADGE_ICONS.youtube}
                         <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
                       </span>
-                      <span class="metric-label" data-yt-count="${storeIdx}">${indexedTracks.length} 曲 · YouTube</span>
+                      <span class="metric-label" data-pl-count="${storeIdx}">${indexedTracks.length} 曲 · YouTube</span>
                     </div>
                     <a class="film-ext-link" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">YouTube で再生 ↗</a>
                   </div>
@@ -385,16 +423,16 @@
                     </svg>
                     <input
                       type="search"
-                      id="yt-search-${storeIdx}"
-                      name="yt-search-${storeIdx}"
+                      id="pl-search-${storeIdx}"
+                      name="pl-search-${storeIdx}"
                       class="input-field yt-search-input"
-                      data-yt-search="${storeIdx}"
+                      data-pl-search="${storeIdx}"
                       placeholder="曲名・アーティストで検索 (${indexedTracks.length} 曲)"
                       autocomplete="off"
                     />
                   </label>
-                  <ol class="yt-track-list" data-yt-list="${storeIdx}">
-                    ${renderYtTrackItems(indexedTracks)}
+                  <ol class="yt-track-list" data-pl-list="${storeIdx}">
+                    ${renderPlaylistTrackItems(indexedTracks, true)}
                   </ol>
                 </article>
               `;
@@ -407,21 +445,23 @@
 
       if (embedsHtml) {
         playlistsGrid.innerHTML = embedsHtml;
-        playlistsGrid.querySelectorAll("[data-yt-search]").forEach((input) => {
-          const idx = Number(input.getAttribute("data-yt-search"));
-          const listEl = playlistsGrid.querySelector(`[data-yt-list="${idx}"]`);
-          const countEl = playlistsGrid.querySelector(`[data-yt-count="${idx}"]`);
-          const allTracks = ytTracksStore[idx] || [];
+        playlistsGrid.querySelectorAll("[data-pl-search]").forEach((input) => {
+          const idx = Number(input.getAttribute("data-pl-search"));
+          const listEl = playlistsGrid.querySelector(`[data-pl-list="${idx}"]`);
+          const countEl = playlistsGrid.querySelector(`[data-pl-count="${idx}"]`);
+          const entry = tracksStore[idx];
+          if (!entry) return;
+          const allTracks = entry.tracks;
           const onFilter = () => {
             const tokens = normalizeSearchText(input.value).trim().split(/\s+/).filter(Boolean);
             const filtered = tokens.length
               ? allTracks.filter((tr) => tokens.every((t) => tr._hay.includes(t)))
               : allTracks;
-            if (listEl) listEl.innerHTML = renderYtTrackItems(filtered);
+            if (listEl) listEl.innerHTML = renderPlaylistTrackItems(filtered, entry.showThumb);
             if (countEl) {
               countEl.textContent = tokens.length
-                ? `${filtered.length} / ${allTracks.length} 曲 · YouTube`
-                : `${allTracks.length} 曲 · YouTube`;
+                ? `${filtered.length} / ${allTracks.length} 曲 · ${entry.service}`
+                : `${allTracks.length} 曲 · ${entry.service}`;
             }
           };
           input.addEventListener("input", onFilter);

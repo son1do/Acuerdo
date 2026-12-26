@@ -861,11 +861,92 @@ async function fetchYoutubeTracksFromRss(listId) {
   return tracks;
 }
 
+async function fetchSpotifyPlaylistDetails(playlistId) {
+  let cover = "";
+  try {
+    const oeRes = await fetchWithTimeout(
+      `https://open.spotify.com/oembed?url=${encodeURIComponent(
+        `https://open.spotify.com/playlist/${playlistId}`
+      )}`,
+      { headers: { "User-Agent": USER_AGENT } }
+    );
+    if (oeRes.ok) {
+      const oe = await oeRes.json();
+      if (oe && oe.thumbnail_url) cover = oe.thumbnail_url;
+    }
+  } catch {
+    // Ignore oEmbed failure
+  }
+
+  const tracks = [];
+  try {
+    const res = await fetchWithTimeout(
+      `https://open.spotify.com/embed/playlist/${encodeURIComponent(playlistId)}`,
+      {
+        headers: {
+          "User-Agent":
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+          "Accept-Language": "ja,en;q=0.9",
+        },
+      }
+    );
+    if (res.ok) {
+      const html = await res.text();
+      const nd = html.match(
+        /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/
+      );
+      if (nd) {
+        const parsed = JSON.parse(nd[1]);
+        const ent =
+          parsed &&
+          parsed.props &&
+          parsed.props.pageProps &&
+          parsed.props.pageProps.state &&
+          parsed.props.pageProps.state.data &&
+          parsed.props.pageProps.state.data.entity;
+        const list = (ent && Array.isArray(ent.trackList) && ent.trackList) || [];
+        for (const t of list) {
+          const title = String(t.title || "").trim();
+          const author = String(t.subtitle || "").trim();
+          const uriMatch = String(t.uri || "").match(/spotify:track:([a-zA-Z0-9]+)/);
+          const url = uriMatch
+            ? `https://open.spotify.com/track/${uriMatch[1]}`
+            : `https://open.spotify.com/playlist/${playlistId}`;
+          if (!title) continue;
+          tracks.push({ title, author, url });
+        }
+      }
+    }
+  } catch {
+    // Ignore embed metadata fetch failure
+  }
+
+  return { cover, tracks };
+}
+
 async function syncYoutubePlaylistTracks(playlists) {
   if (!Array.isArray(playlists) || playlists.length === 0) return playlists;
   const updated = [];
   for (const pl of playlists) {
     const rawUrl = String(pl && pl.url ? pl.url : "");
+    const spMatch = rawUrl.match(/open\.spotify\.com\/playlist\/([a-zA-Z0-9]+)/);
+    if (spMatch) {
+      const spId = spMatch[1];
+      try {
+        const { cover, tracks } = await fetchSpotifyPlaylistDetails(spId);
+        const nextPl = { ...pl };
+        if (cover) nextPl.cover = cover;
+        if (tracks.length > 0) {
+          nextPl.tracks = tracks;
+          console.log(`Synced ${tracks.length} Spotify tracks for "${pl.title || spId}".`);
+        }
+        updated.push(nextPl);
+      } catch {
+        updated.push(pl);
+      }
+      continue;
+    }
+
     const listMatch = rawUrl.match(/(?:youtube\.com|youtu\.be)\/.*[?&]list=([a-zA-Z0-9_-]+)/);
     if (!listMatch) {
       updated.push(pl);

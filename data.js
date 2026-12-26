@@ -80,11 +80,597 @@ window.SONIDO_DATA = {
     "spotifyPlaylists": [
       {
         "title": "Playlist_sonido",
-        "url": "https://open.spotify.com/playlist/3bqn2r9ltzOPVoQ72yjGZp"
+        "url": "https://open.spotify.com/playlist/3bqn2r9ltzOPVoQ72yjGZp",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
+        "tracks": [
+          {
+            "title": "TOKYO VAMPIRE HOTEL",
+            "author": "tricot",
+            "url": "https://open.spotify.com/track/2MlKz4cjyY60eG2bz1uSlE"
+          },
+          {
+            "title": "Virtual Insanity - Remastered",
+            "author": "ジャミロクワイ",
+            "url": "https://open.spotify.com/track/0dCr3qIupWh36ilLjRHi4P"
+          },
+          {
+            "title": "クロノスタシス",
+            "author": "きのこ帝国",
+            "url": "https://open.spotify.com/track/6Mavd9uk89Y9OTdvcDTfGG"
+          },
+          {
+            "title": "9番目の「？」",
+            "author": "カラスは真っ白",
+            "url": "https://open.spotify.com/track/0LzE9bgCntm7R64o4WiBl6"
+          },
+          {
+            "title": "僕らまだアンダーグラウンド",
+            "author": "Eve",
+            "url": "https://open.spotify.com/track/2G4pRFifFAlzozdqOq56uw"
+          },
+          {
+            "title": "自傷無色",
+            "author": "ササノマリイ",
+            "url": "https://open.spotify.com/track/2UgVu6N3rivSiDI7mIF7YQ"
+          },
+          {
+            "title": "VORACITY",
+            "author": "MYTH & ROID",
+            "url": "https://open.spotify.com/track/7yOLuFybUDhSML2c2guLqD"
+          },
+          {
+            "title": "Your Star",
+            "author": "塞壬唱片-MSR, DJ Okawari, ステファニー",
+            "url": "https://open.spotify.com/track/3vSoVqNk3vvMNaki3YeuFa"
+          },
+          {
+            "title": "Undertopia",
+            "author": "塞壬唱片-MSR, Adam Gubman, Moonlist",
+            "url": "https://open.spotify.com/track/0kCkx3AREMYFBRSOE9UWDi"
+          },
+          {
+            "title": "テレキャスター・ストライプ",
+            "author": "ポルカドットスティングレイ",
+            "url": "https://open.spotify.com/track/6VqbXgaIC4LFVM4TERyEHT"
+          },
+          {
+            "title": "きらり",
+            "author": "藤井 風",
+            "url": "https://open.spotify.com/track/51oc6MEsXTpnPn6GOw5VuP"
+          },
+          {
+            "title": "少女ロボット",
+            "author": "ともさかりえ",
+            "url": "https://open.spotify.com/track/6nnBnTA74HPoNALkG4kkJE"
+          },
+          {
+            "title": "fake!fake!",
+            "author": "カラスは真っ白",
+            "url": "https://open.spotify.com/track/38SkjMlvb3HUC5DivCNSJR"
+          },
+          {
+            "title": "New Stranger",
+            "author": "sora tob sakana",
+            "url": "https://open.spotify.com/track/6kltnuSXoHrwX9RE43ToU3"
+          },
+          {
+            "title": "ラブレター・フロム・何か？",
+            "author": "ecosystem",
+            "url": "https://open.spotify.com/track/1dBHWsFBN3Q6KzcWn82270"
+          },
+          {
+            "title": "ふめつのこころ",
+            "author": "tofubeats",
+            "url": "https://open.spotify.com/track/0bAm5w73IyOfqzeNXhE1Yb"
+          },
+          {
+            "title": "すべりだい",
+            "author": "椎名林檎",
+            "url": "https://open.spotify.com/track/6gFHChN4ZbKzxThzHjLWuE"
+          },
+          {
+            "title": "ツキナミ",
+            "author": "分島花音",
+            "url": "https://open.spotify.com/track/3PGQK4xqyb8iMvf4mCoFri"
+          },
+          {
+            "title": "蜜蜂",
+            "author": "DUSTCELL",
+            "url": "https://open.spotify.com/track/6oDv2ylQf1fiqOMp7UWcV8"
+          },
+          {
+            "title": "Rain",
+            "author": "秦 基博",
+            "url": "https://open.spotify.com/track/0U32q8CZRRo7xCzyiaZw5f"
+          },
+          {
+            "title": "四角運命",
+            "author": "三月のパンタシア",
+            "url": "https://open.spotify.com/track/004jQqW1CdYt5d6wZJX3Gn"
+          },
+          {
+            "title": "パステルレイン",
+            "author": "三月のパンタシア",
+            "url": "https://open.spotify.com/track/6LgbWb24tqwQYOz2LznkMD"
+          },
+          {
+            "title": "北上のススメ",
+            "author": "ネクライトーキー",
+            "url": "https://open.spotify.com/track/4mz73tXbsKITt5gc3OQOqO"
+          },
+          {
+            "title": "スパークル",
+            "author": "RADWIMPS",
+            "url": "https://open.spotify.com/track/1HdqMIGjLm8wkL4vWDcFPm"
+          },
+          {
+            "title": "なんでもないや - movie ver.",
+            "author": "RADWIMPS",
+            "url": "https://open.spotify.com/track/3SMpsXpVrFju2OUzFtJPws"
+          },
+          {
+            "title": "キャッチーを科学する",
+            "author": "アルカラ",
+            "url": "https://open.spotify.com/track/2MKfu6ymftfFxFGtnMGggJ"
+          },
+          {
+            "title": "わたしがわたし",
+            "author": "相対性理論",
+            "url": "https://open.spotify.com/track/7uB90AHjDwiC5YthZeFfrq"
+          },
+          {
+            "title": "Teenager Forever",
+            "author": "King Gnu",
+            "url": "https://open.spotify.com/track/7wnOPAiqvIG4dTvEInj0YT"
+          },
+          {
+            "title": "カルマの犬",
+            "author": "paranoid void",
+            "url": "https://open.spotify.com/track/3aXSCmnTPMhQdUnDkVuNuj"
+          },
+          {
+            "title": "202 feat. 泉まくら - New Mix",
+            "author": "ラブリーサマーちゃん",
+            "url": "https://open.spotify.com/track/75HcneiRhhR7rSz9wNp5I3"
+          },
+          {
+            "title": "能動的三分間",
+            "author": "東京事変",
+            "url": "https://open.spotify.com/track/4veOvrYiK224LWEqHX39vv"
+          },
+          {
+            "title": "ウンディーネ",
+            "author": "牧野由依",
+            "url": "https://open.spotify.com/track/4gpO9yuVjymsfTVehDXw3Q"
+          },
+          {
+            "title": "Habit",
+            "author": "SEKAI NO OWARI",
+            "url": "https://open.spotify.com/track/2uMNMcjjUz8oNIxjIu20qE"
+          },
+          {
+            "title": "色彩 -Album Ver.-",
+            "author": "la la larks",
+            "url": "https://open.spotify.com/track/3soZEQKCYsFcr1w2A4nP0r"
+          },
+          {
+            "title": "あいつら全員同窓会",
+            "author": "ずっと真夜中でいいのに。",
+            "url": "https://open.spotify.com/track/2VIK6jaaKghS4QPHr6sAkv"
+          },
+          {
+            "title": "ダブルシャッフル",
+            "author": "水樹奈々",
+            "url": "https://open.spotify.com/track/2fP2NoqPvzIVyAgSa1gIqJ"
+          },
+          {
+            "title": "感電",
+            "author": "米津玄師",
+            "url": "https://open.spotify.com/track/6H0PLsSYMzDOqhLgyOlzIj"
+          },
+          {
+            "title": "ミュージック",
+            "author": "サカナクション",
+            "url": "https://open.spotify.com/track/21kn2sWOZANPZHGOpW7pG9"
+          },
+          {
+            "title": "雨傘",
+            "author": "椎名林檎",
+            "url": "https://open.spotify.com/track/4qPrY9JrP0sstNe3u2XaBJ"
+          },
+          {
+            "title": "アブノーマルが足りない",
+            "author": "アルカラ",
+            "url": "https://open.spotify.com/track/7sysovQbZk5ZLxWJwVt6f7"
+          },
+          {
+            "title": "Feel so good",
+            "author": "supercell",
+            "url": "https://open.spotify.com/track/2dNwNlVPI5KJNU9dyXjHp7"
+          },
+          {
+            "title": "花に夕景",
+            "author": "三月のパンタシア",
+            "url": "https://open.spotify.com/track/0m1CQpqvRCEpG8tPH3cyaW"
+          },
+          {
+            "title": "Perfect Day",
+            "author": "supercell",
+            "url": "https://open.spotify.com/track/2zzMxDVoIh3lOdFG78UixL"
+          },
+          {
+            "title": "丸の内サディスティック",
+            "author": "UNCHAIN",
+            "url": "https://open.spotify.com/track/5ZZbg1wID5TK0ffKS6GrhB"
+          },
+          {
+            "title": "絶対的な関係",
+            "author": "赤い公園",
+            "url": "https://open.spotify.com/track/5dAjQ3lhy1ODL40vDzfF3b"
+          },
+          {
+            "title": "アルケミラ",
+            "author": "リーガルリリー",
+            "url": "https://open.spotify.com/track/1QBkrW9kGVFGHd1eS2Hsiw"
+          },
+          {
+            "title": "飛翔するmeme",
+            "author": "花譜, たなか",
+            "url": "https://open.spotify.com/track/2xE7eUMv2Lkb3e0VFVt3f4"
+          },
+          {
+            "title": "BADモード",
+            "author": "宇多田ヒカル",
+            "url": "https://open.spotify.com/track/3TxjMrMGWFP0jkIy0tVvVn"
+          },
+          {
+            "title": "わたしをみて",
+            "author": "長谷川白紙",
+            "url": "https://open.spotify.com/track/64waVjChjs3uLFefWXe7PQ"
+          },
+          {
+            "title": "BLUEMOON",
+            "author": "Kenichiro Nishihara, kojikoji",
+            "url": "https://open.spotify.com/track/37kvXE6pY1XzSW74q7yWdT"
+          },
+          {
+            "title": "獣の理",
+            "author": "東京事変",
+            "url": "https://open.spotify.com/track/0pUQH30znBxboQoTtmh9Oe"
+          },
+          {
+            "title": "101",
+            "author": "三月のパンタシア",
+            "url": "https://open.spotify.com/track/0gGK1x0kvta5bChjn0qWxB"
+          },
+          {
+            "title": "天国の改札 - Leaks From His Laptop",
+            "author": "キタニタツヤ",
+            "url": "https://open.spotify.com/track/7dIvHqdCVZGukFm7t5pCDm"
+          },
+          {
+            "title": "琥珀色の街、上海蟹の朝",
+            "author": "くるり",
+            "url": "https://open.spotify.com/track/2A0zCiphI5e6Vxat20qyEv"
+          },
+          {
+            "title": "KissHug",
+            "author": "aiko",
+            "url": "https://open.spotify.com/track/6RtUMYhAsnV15bWK9cBxX2"
+          },
+          {
+            "title": "SYMPHONIA",
+            "author": "中島美嘉",
+            "url": "https://open.spotify.com/track/6gWo9AIwl1daqN9dejI3bc"
+          },
+          {
+            "title": "JET",
+            "author": "ポルカドットスティングレイ",
+            "url": "https://open.spotify.com/track/0UFmgncRMHavVzYxtpF0IZ"
+          },
+          {
+            "title": "Dogs and Ducks",
+            "author": "tricot",
+            "url": "https://open.spotify.com/track/6XANNQ4GfMK8fubNkEcYzI"
+          },
+          {
+            "title": "撫で肩の…………",
+            "author": "諭吉佳作/men",
+            "url": "https://open.spotify.com/track/3IrEkmpDqdTGjVEMWPChCR"
+          },
+          {
+            "title": "RPG",
+            "author": "School Food Punishment",
+            "url": "https://open.spotify.com/track/2YebOq72ztNfxnTGK25DLH"
+          },
+          {
+            "title": "RE-SO-LA",
+            "author": "H ZETTRIO",
+            "url": "https://open.spotify.com/track/7tOB0QcIilnKhFKgB2bbp9"
+          },
+          {
+            "title": "互いの宇宙",
+            "author": "JYOCHO",
+            "url": "https://open.spotify.com/track/2ZAkKj4bPw2NM5bgLPOSVz"
+          },
+          {
+            "title": "キェルツェの螺旋",
+            "author": "the cabs",
+            "url": "https://open.spotify.com/track/2u4FOyJgTFdBT3Olot9WeS"
+          },
+          {
+            "title": "Can't Stop",
+            "author": "レッド・ホット・チリ・ペッパーズ",
+            "url": "https://open.spotify.com/track/3ZOEytgrvLwQaqXreDs2Jx"
+          },
+          {
+            "title": "朝焼けと熱帯魚",
+            "author": "ぼくのりりっくのぼうよみ",
+            "url": "https://open.spotify.com/track/2urm0Jwd3BFhFD9lATn0b9"
+          },
+          {
+            "title": "美しい仕打ち",
+            "author": "DADARAY",
+            "url": "https://open.spotify.com/track/78ooMD2FIztNsssiTafmPG"
+          },
+          {
+            "title": "帝都モダン",
+            "author": "相対性理論",
+            "url": "https://open.spotify.com/track/5g8sL2a0paID0eQWIgXbbq"
+          },
+          {
+            "title": "共犯",
+            "author": "椿屋四重奏",
+            "url": "https://open.spotify.com/track/6xIRQhI2LZPLmfWdekFHKA"
+          },
+          {
+            "title": "痛いよ",
+            "author": "清 竜人",
+            "url": "https://open.spotify.com/track/0lxEVfWUdKaGrFbUnuQXU9"
+          },
+          {
+            "title": "キッズ・ノーリターン",
+            "author": "相対性理論",
+            "url": "https://open.spotify.com/track/7EgyGGX3kX0Yu7eS3g3Mio"
+          },
+          {
+            "title": "幾望の月",
+            "author": "なきゃむりゃ",
+            "url": "https://open.spotify.com/track/4D2ClJQgqUmhwirFCsXCpW"
+          },
+          {
+            "title": "Take Five",
+            "author": "The Dave Brubeck Quartet",
+            "url": "https://open.spotify.com/track/1YQWosTIljIvxAgHWTp7KP"
+          },
+          {
+            "title": "RUN",
+            "author": "Answer to Remember, KID FRESINO",
+            "url": "https://open.spotify.com/track/6QweZcdyjELgWUfpiby01l"
+          },
+          {
+            "title": "Levitation 21",
+            "author": "Tigran Hamasyan",
+            "url": "https://open.spotify.com/track/1krOC3Z336sOU2VX9dlRun"
+          },
+          {
+            "title": "BLUE",
+            "author": "相対性理論, 渋谷慶一郎",
+            "url": "https://open.spotify.com/track/2Or0mDtvaVBBUAlxBghUfs"
+          },
+          {
+            "title": "Morning Sun",
+            "author": "清 竜人",
+            "url": "https://open.spotify.com/track/0FVRKsO6fudlh0yKdLhPjA"
+          },
+          {
+            "title": "All My Life(Re-Recording)",
+            "author": "清 竜人",
+            "url": "https://open.spotify.com/track/2n2AXHSJFqyYQQHiOhyXBM"
+          },
+          {
+            "title": "不可幸力",
+            "author": "Vaundy",
+            "url": "https://open.spotify.com/track/5FV7H961h0lHQinxRf1B2j"
+          },
+          {
+            "title": "くだらないの中に",
+            "author": "星野 源",
+            "url": "https://open.spotify.com/track/1HD7YyTYAQ4LPussdtj7Ui"
+          },
+          {
+            "title": "Eureka",
+            "author": "星野 源",
+            "url": "https://open.spotify.com/track/0ZNbXoRUhaSMhYcL4LWDg9"
+          },
+          {
+            "title": "KIMOCHI",
+            "author": "ZAZEN BOYS",
+            "url": "https://open.spotify.com/track/0f9mNkRoYeUWQ2axXZczoA"
+          }
+        ]
       },
       {
         "title": "変拍子",
-        "url": "https://open.spotify.com/playlist/6e5gYIPVZmZukAvwrySwM7"
+        "url": "https://open.spotify.com/playlist/6e5gYIPVZmZukAvwrySwM7",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
+        "tracks": [
+          {
+            "title": "Levitation 21",
+            "author": "Tigran Hamasyan",
+            "url": "https://open.spotify.com/track/1krOC3Z336sOU2VX9dlRun"
+          },
+          {
+            "title": "キッズ・ノーリターン",
+            "author": "相対性理論",
+            "url": "https://open.spotify.com/track/7EgyGGX3kX0Yu7eS3g3Mio"
+          },
+          {
+            "title": "幾望の月",
+            "author": "なきゃむりゃ",
+            "url": "https://open.spotify.com/track/4D2ClJQgqUmhwirFCsXCpW"
+          },
+          {
+            "title": "節約家",
+            "author": "tricot",
+            "url": "https://open.spotify.com/track/1FVhFKw3SqrnM172t8owB8"
+          },
+          {
+            "title": "無能",
+            "author": "Österreich",
+            "url": "https://open.spotify.com/track/6WbzmuCMKIjA3l53B7NGRo"
+          },
+          {
+            "title": "完璧な庭",
+            "author": "People In The Box",
+            "url": "https://open.spotify.com/track/6Q3GrFmsc6B6gt2PjQYbOp"
+          },
+          {
+            "title": "旧市街",
+            "author": "People In The Box",
+            "url": "https://open.spotify.com/track/14XQQumWWG3flPxxvV4Fcv"
+          },
+          {
+            "title": "ナナヒツジ",
+            "author": "シナリオアート",
+            "url": "https://open.spotify.com/track/59aKg62mM7FY925Sm59jEV"
+          },
+          {
+            "title": "蝋人形",
+            "author": "キリクと魔女",
+            "url": "https://open.spotify.com/track/2T27R8fTWa8tY51SCJB3iN"
+          },
+          {
+            "title": "EverythingChanges",
+            "author": "宇宙コンビニ",
+            "url": "https://open.spotify.com/track/2OApHkMKThhp2NnYbOq1Fy"
+          },
+          {
+            "title": "pure circle",
+            "author": "JYOCHO",
+            "url": "https://open.spotify.com/track/7B0uIBySzD5soqZGfLl7EA"
+          },
+          {
+            "title": "光の加減で話した",
+            "author": "宇宙コンビニ",
+            "url": "https://open.spotify.com/track/56b2vraJwOaoz8E8dFWJ1m"
+          },
+          {
+            "title": "ハルシオン",
+            "author": "ポルカドットスティングレイ",
+            "url": "https://open.spotify.com/track/0kIMfhOl71Eik5DmrqbBbG"
+          },
+          {
+            "title": "99.974℃",
+            "author": "tricot",
+            "url": "https://open.spotify.com/track/7LFKm6NfrHlIinKoGwbtuX"
+          },
+          {
+            "title": "ナナヒツジ (Album Mix)",
+            "author": "シナリオアート",
+            "url": "https://open.spotify.com/track/1CxnS1UxsugM3vrHJLN7Bh"
+          },
+          {
+            "title": "Words That Bind Us",
+            "author": "Nothing’s Carved In Stone",
+            "url": "https://open.spotify.com/track/1Oyi8WstpZMYAptiIF5vC5"
+          },
+          {
+            "title": "孤独の発明",
+            "author": "toe",
+            "url": "https://open.spotify.com/track/5JEQw0IWeaG1VF2xcfMhrW"
+          },
+          {
+            "title": "she see sea",
+            "author": "Ivy to Fraudulent Game",
+            "url": "https://open.spotify.com/track/0QW6rP182DB06DGYKtOaXN"
+          },
+          {
+            "title": "sugoi kawaii JYOCHO",
+            "author": "JYOCHO",
+            "url": "https://open.spotify.com/track/2d9N3L54wlBSddaHMX7NLq"
+          },
+          {
+            "title": "アポリア",
+            "author": "ヨルシカ",
+            "url": "https://open.spotify.com/track/7ugSlmtBWNMAgTpdvBPcIh"
+          },
+          {
+            "title": "Same Blue",
+            "author": "Official髭男dism",
+            "url": "https://open.spotify.com/track/3tRgmNTaFYgtbt7XCy6Les"
+          },
+          {
+            "title": "99.974℃",
+            "author": "tricot",
+            "url": "https://open.spotify.com/track/1bhmtYR8dE9XtRAJzQwbZe"
+          },
+          {
+            "title": "MATHRHYTHM",
+            "author": "水中スピカ",
+            "url": "https://open.spotify.com/track/2NnwT3reaFZLgCTj9tev3g"
+          },
+          {
+            "title": "cinema",
+            "author": "YOURNESS",
+            "url": "https://open.spotify.com/track/025c6kObTaRqOu72rfkvTo"
+          },
+          {
+            "title": "エアリアルエイリアン",
+            "author": "UNISON SQUARE GARDEN",
+            "url": "https://open.spotify.com/track/6isLzwny8GICuIfSdqTIt9"
+          },
+          {
+            "title": "斜陽",
+            "author": "cinema staff",
+            "url": "https://open.spotify.com/track/37A6tszDj9Oxnz400IufIM"
+          },
+          {
+            "title": "キェルツェの螺旋",
+            "author": "the cabs",
+            "url": "https://open.spotify.com/track/2u4FOyJgTFdBT3Olot9WeS"
+          },
+          {
+            "title": "二月の兵隊",
+            "author": "the cabs",
+            "url": "https://open.spotify.com/track/4wGGGUjOg76W9OgKkBg4QF"
+          },
+          {
+            "title": "煌々と輝く - Reproduced 2025",
+            "author": "神はサイコロを振らない",
+            "url": "https://open.spotify.com/track/2lOszkSL0JaXdDTGIEzjt5"
+          },
+          {
+            "title": "37秒で",
+            "author": "yeti let you notice",
+            "url": "https://open.spotify.com/track/69W8z3Y0BMLzAiegpVf8Ai"
+          },
+          {
+            "title": "牧師曰く",
+            "author": "yeti let you notice",
+            "url": "https://open.spotify.com/track/3a3fUFRYyIn56VTWSK1mwi"
+          },
+          {
+            "title": "billion billion",
+            "author": "indigo la End",
+            "url": "https://open.spotify.com/track/7AkdyLoO4gD2jqbk32DYef"
+          },
+          {
+            "title": "スプーンで乾杯",
+            "author": "indigo la End",
+            "url": "https://open.spotify.com/track/0p88xQkdusL55LvWc5ahNA"
+          },
+          {
+            "title": "うつろう",
+            "author": "Stereo Type",
+            "url": "https://open.spotify.com/track/0tHCmAAh5bwPAq4gVpdKsH"
+          },
+          {
+            "title": "ドミノのお告げ",
+            "author": "Österreich",
+            "url": "https://open.spotify.com/track/3W0xU7bapUhgC3JNuarcqI"
+          }
+        ]
       },
       {
         "title": "Chill",
