@@ -129,7 +129,8 @@
       : "page";
     const isPreviewMode = galleryMode === "preview";
 
-    document.title = galleryMode === "page" ? `Gallery | ${site.name}` : site.name;
+    const pageTitle = document.body ? document.body.getAttribute("data-page-title") : "";
+    document.title = pageTitle ? `${pageTitle} | ${site.name}` : site.name;
 
     const brandEl = document.getElementById("brand-name");
     const heroTitleEl = document.getElementById("hero-title");

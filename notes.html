@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Note | Sonido/Acuerdo</title>
+  <meta name="description" content="Sonido/Acuerdo の Note 記事アーカイブ。検索・絞り込みに対応しています。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sonido/Acuerdo" />
+  <meta property="og:title" content="Note | Sonido/Acuerdo" />
+  <meta property="og:description" content="Note で公開している技術メモ・制作記録の記事一覧。" />
+  <meta property="og:image" content="./assets/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Note | Sonido/Acuerdo" />
+  <meta name="twitter:description" content="Note で公開している技術メモ・制作記録の記事一覧。" />
+  <meta name="twitter:image" content="./assets/ogp.png" />
+  <meta name="theme-color" content="#08080a" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+</head>
+<body data-page-title="Note">
+  <!-- Subtle Membrane Ambient Mesh -->
+  <div class="membrane-page-bg" aria-hidden="true">
+    <canvas id="membrane-canvas" class="membrane-canvas"></canvas>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="shell header-inner">
+      <a href="./index.html" class="brand-wordmark">
+        <img src="./assets/icon.svg" alt="" class="brand-icon" width="28" height="28" />
+        <span id="brand-name">Sonido/Acuerdo</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="./works.html" class="nav-link">Works</a>
+        <a href="./notes.html" class="nav-link is-current" aria-current="page">Note</a>
+        <a href="./films.html" class="nav-link">Films</a>
+        <a href="./gallery.html" class="nav-link">Gallery</a>
+        <a href="./index.html#links" class="nav-link">Links</a>
+        <a href="./index.html#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="shell gallery-page-main">
+    <section class="gallery-page-hero">
+      <div class="gallery-page-head">
+        <div>
+          <h1 class="gallery-page-title">Note</h1>
+          <p class="section-subtitle">
+            制作の裏側や技術メモをまとめた記事アーカイブです。キーワードで絞り込めます。
+          </p>
+        </div>
+        <div class="page-head-actions">
+          <a href="#" id="note-profile-link" class="button-primary" target="_blank" rel="noopener noreferrer">
+            <span>Note ですべて見る</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+          <a href="./index.html" class="button-secondary button-compact">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>ホームに戻る</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-elevated notes-pane" id="notes" aria-label="Note記事一覧">
+      <div class="notes-header">
+        <label class="search-wrap notes-page-search" for="note-search">
+          <span class="sr-only">Noteの記事を検索</span>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            id="note-search"
+            class="input-field"
+            placeholder="記事タイトルやキーワードで絞り込む"
+            autocomplete="off"
+          />
+        </label>
+        <p class="metric-label notes-count" id="notes-count" aria-live="polite"></p>
+      </div>
+
+      <div class="list-detail-grid">
+        <div class="notes-list-col">
+          <ul class="notes-list" id="notes-list" role="listbox" aria-label="Note記事一覧"></ul>
+          <div class="notes-empty" id="notes-empty" hidden>
+            <p>一致する記事が見つかりませんでした。</p>
+          </div>
+        </div>
+
+        <article class="note-detail-col" id="note-detail" aria-live="polite">
+          <p class="metric-label" id="detail-date"></p>
+          <h2 class="detail-title" id="detail-title"></h2>
+          <p class="detail-summary" id="detail-summary"></p>
+          <div class="detail-action">
+            <a href="#" id="detail-url" class="button-primary" target="_blank" rel="noopener noreferrer">
+              <span>Noteで記事を読む</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p class="footer-copy" id="footer-copy">© 2026 Sonido/Acuerdo</p>
+      <div class="footer-links" id="footer-links"></div>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -49,6 +49,10 @@
   --duration-base: 240ms;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
 /* ==========================================================================
    Base & Reset
    ========================================================================== */
@@ -1205,6 +1209,18 @@ button {
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
+}
+
+.page-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.notes-page-search {
+  flex: 1 1 320px;
+  max-width: 520px;
 }
 
 .gallery-page-title {

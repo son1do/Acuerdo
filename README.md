@@ -21,8 +21,11 @@
 
 ## ファイル構成
 
-- `index.html` — Membrane 100vh ヒーロー＋M3 Supporting Pane / List-Detail のトップページ
-- `gallery.html` — ゲームスクリーンショット・リアル写真専用の 3 列ワイドギャラリーページ（All / Game / Photo タブ切替・並び替え・ライトボックス対応）
+- `index.html` — Membrane 100vh ヒーロー＋M3 Supporting Pane / 4 タブ統合のトップページ
+- `works.html` — 制作物・GitHub Pinned リポジトリの専用ページ
+- `notes.html` — Note 記事（List-Detail＋検索ハイライト）の専用ページ
+- `films.html` — Letterboxd 映画レビュー（SVG スター＋全文展開）の専用ページ
+- `gallery.html` — ゲームスクリーンショット・リアル写真専用の 3 列ワイドギャラリーページ（All / Game / Photo タブ切替・年別フィルタ・密度切替・並び替え・ライトボックス対応）
 - `styles.css` — Membrane カラー・タイポグラフィ・M3 レスポンシブブレイクポイントのスタイル
 - `data.js` — プロフィール、SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch / Letterboxd）、Works、Note 記事、Films、Gallery の設定データ
 - `main.js` — 50×30 スプリング物理メッシュ Canvas、GSAP 入場アニメーション、データ描画、List-Detail 検索、ギャラリー・ライトボックス制御
