@@ -66,7 +66,7 @@
       </div>
     </div>
 
-    <div class="hero-scroll-hairline" aria-hidden="true"></div>
+    <a href="#content-tabs" class="hero-scroll-hairline" aria-label="コンテンツへスクロール"></a>
   </section>
 
   <!-- Material 3 Canonical Layout: Supporting Pane (Primary + Supporting) -->
@@ -133,13 +133,22 @@
               <h2 class="section-title" id="works-heading">Works</h2>
               <p class="section-subtitle">GitHub で Pin している制作物とリポジトリです。</p>
             </div>
-            <a href="#" id="github-profile-link" class="button-secondary button-compact" target="_blank" rel="noopener noreferrer">
-              <span>GitHub を見る</span>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M7 7h10v10" />
-              </svg>
-            </a>
+            <div class="page-head-actions">
+              <a href="./works.html" class="button-secondary button-compact" id="works-page-link">
+                <span id="works-page-link-label">すべてのリポジトリを見る</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#" id="github-profile-link" class="button-secondary button-compact" target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
           </div>
           <div class="works-grid" id="works-grid"></div>
         </section>
@@ -194,6 +203,13 @@
           </div>
 
           <div class="notes-footer">
+            <a href="./notes.html" class="button-secondary button-compact">
+              <span>Note 専用ページへ</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
             <a href="#" id="note-profile-link" class="button-secondary button-compact" target="_blank" rel="noopener noreferrer">
               <span>Noteですべての記事を見る</span>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -211,13 +227,22 @@
               <h2 class="section-title" id="films-heading">Films</h2>
               <p class="section-subtitle">Letterboxd に記録している最近の映画レビューと視聴ログです。</p>
             </div>
-            <a href="#" id="letterboxd-profile-link" class="button-secondary button-compact" target="_blank" rel="noopener noreferrer">
-              <span>Letterboxd を見る</span>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M7 7h10v10" />
-              </svg>
-            </a>
+            <div class="page-head-actions">
+              <a href="./films.html" class="button-secondary button-compact">
+                <span>Films 専用ページへ</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#" id="letterboxd-profile-link" class="button-secondary button-compact" target="_blank" rel="noopener noreferrer">
+                <span>Letterboxd</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
           </div>
           <div class="films-grid" id="films-grid"></div>
         </section>
@@ -298,6 +323,12 @@
           <time class="film-date" id="lightbox-date"></time>
         </div>
         <div class="lightbox-top-actions">
+          <a href="#" class="icon-button" id="lightbox-open" target="_blank" rel="noopener noreferrer" aria-label="原寸画像を新しいタブで開く" title="新しいタブで開く">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
           <button type="button" class="icon-button" id="lightbox-share" aria-label="この写真のリンクをコピー" title="リンクをコピー">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />

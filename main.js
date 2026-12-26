@@ -153,7 +153,11 @@
     }
     if (heroSubtitleEl && site.subtitle) heroSubtitleEl.textContent = site.subtitle;
     if (aboutTextEl) aboutTextEl.textContent = site.about;
-    if (footerCopyEl) footerCopyEl.textContent = site.copyright;
+    if (footerCopyEl) {
+      footerCopyEl.textContent = site.syncedAt
+        ? `${site.copyright} · Last synced ${site.syncedAt}`
+        : site.copyright;
+    }
 
     // Supporting Pane: Links
     const platformList = document.getElementById("platform-list");
@@ -265,7 +269,7 @@
       window.addEventListener("hashchange", () => syncFromHash(true));
     }
 
-    // Works Feed Grid (#15 live stars & updatedAt, supports Pinned on Home & All Repos on works.html)
+    // Works Feed Grid (#15 live stars & updatedAt, #6 search & sort, #8 homepage link)
     const worksSection = document.getElementById("works");
     const worksMode = worksSection ? worksSection.getAttribute("data-works-mode") || "pinned" : "pinned";
     const worksSource = worksMode === "all" && allWorks.length > 0 ? allWorks : works;
@@ -273,13 +277,45 @@
     const worksCount = document.getElementById("works-count");
     const worksLangWrap = document.getElementById("works-lang-wrap");
     const worksLangFilter = document.getElementById("works-lang-filter");
+    const worksSearch = document.getElementById("works-search");
+    const worksSort = document.getElementById("works-sort");
+    const worksPageLinkLabel = document.getElementById("works-page-link-label");
 
-    function renderWorks(langFilter) {
+    if (worksPageLinkLabel && allWorks.length > 0) {
+      worksPageLinkLabel.textContent = `すべてのリポジトリを見る (${allWorks.length})`;
+    }
+
+    let currentWorkLang = "all";
+    let currentWorkQuery = "";
+    let currentWorkSort = "updated";
+
+    function renderWorks() {
       if (!worksGrid) return;
-      const list =
-        langFilter && langFilter !== "all"
-          ? worksSource.filter((w) => (w.language || "Other") === langFilter)
-          : worksSource;
+      let list = [...worksSource];
+
+      if (currentWorkLang && currentWorkLang !== "all") {
+        list = list.filter((w) => (w.language || "Other") === currentWorkLang);
+      }
+
+      if (currentWorkQuery) {
+        const q = currentWorkQuery.toLowerCase();
+        list = list.filter(
+          (w) =>
+            (w.title || "").toLowerCase().includes(q) ||
+            (w.description || "").toLowerCase().includes(q) ||
+            (w.stack || "").toLowerCase().includes(q)
+        );
+      }
+
+      if (worksMode === "all") {
+        if (currentWorkSort === "pinned") {
+          list.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+        } else if (currentWorkSort === "name") {
+          list.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+        } else {
+          list.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+        }
+      }
 
       if (worksCount) {
         worksCount.textContent = `${list.length} リポジトリ`;
@@ -288,6 +324,11 @@
       worksGrid.innerHTML = list
         .map((w) => {
           const statsParts = [];
+          if (w.homepage) {
+            statsParts.push(
+              `<a class="work-live-link" href="${escapeHtml(w.homepage)}" target="_blank" rel="noopener noreferrer">Live ↗</a>`
+            );
+          }
           if (typeof w.stars === "number" && w.stars > 0) {
             statsParts.push(`<span class="work-star">★ ${w.stars}</span>`);
           }
@@ -299,6 +340,28 @@
             : "";
           const categoryLabel =
             worksMode === "all" && w.pinned ? `Pinned · ${w.category}` : w.category;
+
+          if (w.homepage) {
+            return `
+              <article class="work-card">
+                <div>
+                  <div class="work-card-top">
+                    <span class="work-meta">${escapeHtml(categoryLabel)}</span>
+                    <a href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(w.title)} を GitHub で開く">${ICONS.arrowUpRight}</a>
+                  </div>
+                  <h3 class="work-title">
+                    <a class="film-title-link" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(w.title)}</a>
+                  </h3>
+                  <p class="work-desc">${escapeHtml(w.description)}</p>
+                </div>
+                <div class="work-footer">
+                  <p class="work-stack">${escapeHtml(w.stack)}</p>
+                  ${statsHtml}
+                </div>
+              </article>
+            `;
+          }
+
           return `
             <a class="work-card" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">
               <div>
@@ -330,12 +393,29 @@
           ...langs.map((l) => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`),
         ].join("");
         worksLangFilter.addEventListener("change", (e) => {
-          renderWorks(e.target.value);
+          currentWorkLang = e.target.value;
+          renderWorks();
         });
       }
     }
 
-    renderWorks("all");
+    if (worksSearch) {
+      const handleWorksSearch = (e) => {
+        currentWorkQuery = e.target.value.trim();
+        renderWorks();
+      };
+      worksSearch.addEventListener("input", handleWorksSearch);
+      worksSearch.addEventListener("search", handleWorksSearch);
+    }
+
+    if (worksSort) {
+      worksSort.addEventListener("change", (e) => {
+        currentWorkSort = e.target.value;
+        renderWorks();
+      });
+    }
+
+    renderWorks();
 
     const githubPlatform = platforms.find((p) => p.id === "github");
     const githubProfileLink = document.getElementById("github-profile-link");
@@ -443,6 +523,7 @@
     const lightboxTitle = document.getElementById("lightbox-title");
     const lightboxDesc = document.getElementById("lightbox-desc");
     const lightboxCounter = document.getElementById("lightbox-counter");
+    const lightboxOpen = document.getElementById("lightbox-open");
     const lightboxShare = document.getElementById("lightbox-share");
     const lightboxClose = document.getElementById("lightbox-close");
     const lightboxPrev = document.getElementById("lightbox-prev");
@@ -576,6 +657,9 @@
       }
       if (lightboxCounter) {
         lightboxCounter.textContent = `${activeShotIndex + 1} / ${currentShots.length}`;
+      }
+      if (lightboxOpen) {
+        lightboxOpen.href = item.image;
       }
       syncUrlPhotoParam(getPhotoId(item));
       preloadAdjacent(activeShotIndex);
@@ -1390,6 +1474,7 @@
     window.addEventListener("resize", buildGrid, { passive: true });
 
     if (isHero) {
+      const heroContent = heroSection.querySelector(".membrane-content");
       heroSection.addEventListener(
         "mousemove",
         (e) => {
@@ -1397,6 +1482,12 @@
           mouse.x = e.clientX - rect.left;
           mouse.y = e.clientY - rect.top;
           mouse.inside = true;
+          // #14 Subtle Hero Content Parallax
+          if (heroContent && !reducedMotion) {
+            const nx = (mouse.x / Math.max(rect.width, 1) - 0.5) * 2;
+            const ny = (mouse.y / Math.max(rect.height, 1) - 0.5) * 2;
+            heroContent.style.transform = `translate3d(${(-nx * 4).toFixed(2)}px, ${(-ny * 3).toFixed(2)}px, 0)`;
+          }
         },
         { passive: true }
       );
@@ -1405,6 +1496,9 @@
         mouse.pressing = false;
         mouse.x = -9999;
         mouse.y = -9999;
+        if (heroContent) {
+          heroContent.style.transform = "";
+        }
       });
       heroSection.addEventListener("mousedown", (e) => {
         mouse.pressing = true;
@@ -1568,10 +1662,33 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+     #3 Back to Top Floating Button
+     -------------------------------------------------------------------------- */
+  function initBackToTop() {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "back-to-top";
+    btn.setAttribute("aria-label", "ページ上部へ戻る");
+    btn.title = "ページ上部へ戻る";
+    btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>`;
+    document.body.appendChild(btn);
+
+    const update = () => {
+      btn.classList.toggle("is-visible", window.scrollY > 420);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    btn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   renderSite();
   initHeaderScroll();
   initScrollReveal();
   initCardSpotlights();
+  initBackToTop();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initMembrane);
   } else {

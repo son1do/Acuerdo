@@ -78,11 +78,33 @@
         </div>
       </div>
       <div class="surface-card gallery-toolbar">
-        <p class="metric-label" id="works-count" aria-live="polite"></p>
+        <label class="search-wrap works-search-wrap" for="works-search">
+          <span class="sr-only">リポジトリを検索</span>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            id="works-search"
+            class="input-field"
+            placeholder="リポジトリ名・説明で検索"
+            autocomplete="off"
+          />
+        </label>
         <div class="gallery-toolbar-controls">
+          <p class="metric-label" id="works-count" aria-live="polite"></p>
           <label class="gallery-filter-wrap" id="works-lang-wrap" for="works-lang-filter" hidden>
             <span class="sr-only">言語で絞り込み</span>
             <select id="works-lang-filter" class="surface-select"></select>
+          </label>
+          <label class="gallery-filter-wrap" for="works-sort">
+            <span class="sr-only">並び替え</span>
+            <select id="works-sort" class="surface-select">
+              <option value="updated">更新日順</option>
+              <option value="pinned">Pin 優先</option>
+              <option value="name">名前順</option>
+            </select>
           </label>
         </div>
       </div>
