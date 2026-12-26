@@ -12,7 +12,7 @@ window.SONIDO_DATA = {
     "aboutFavorites": [
       {
         "label": "Music",
-        "value": "aiko · 椿屋四重奏 · SchoolFoodPunishment · ZAZEN BOYS · tricot · サカナクション · 椎名林檎 · 藤井風"
+        "value": "aiko · 椿屋四重奏 · SchoolFoodPunishment · ZAZEN BOYS · tricot · サカナクション · 椎名林檎 · 藤井風 · supercell · 星野源 · 相対性理論 · 清竜人"
       },
       {
         "label": "Games",
