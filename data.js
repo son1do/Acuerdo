@@ -106,37 +106,33 @@ window.SONIDO_DATA = {
   ],
 
   /**
-   * Noteの記事一覧
-   * 記事URLが決まったら配列の各オブジェクトを書き換えてください。
+   * Noteの記事一覧（https://note.com/sonido3 の公開記事）
+   * 新しい記事を公開したら配列の先頭に追加してください。
    */
   notes: [
     {
-      title: "Glassmorphismと音波アニメーションで個人サイトを作った話",
-      date: "2026.12.20",
+      title:
+        "スクショも、写真加工も、AI背景透過も、画面録画も。Windows作業を1本で完結させるアプリ「Snipex」を作りました",
+      date: "2026.12.18",
       summary:
-        "Atmospheric Glassの透明感と、音楽の波形をイメージした動く背景を軽量なCanvasで実装した記録です。色の重ね方や視認性の調整ポイントをまとめました。",
-      url: "https://note.com/sonido3",
+        "Windowsでのスクリーンショット撮影、画像編集、AI背景透過、容量圧縮、画面録画までを1本で完結させる自作アプリ「Snipex」の紹介記事です。",
+      url: "https://note.com/sonido3/n/nb5d813a46903",
     },
     {
-      title: "作業用プレイリストと開発環境の心地よい関係",
-      date: "2026.12.08",
+      title:
+        "TweetDeck 難民が欲しかった機能を全部詰め込んだ。複数 SNS × 複数アカウント対応ビューア「MultiTimeline」",
+      date: "2026.12.15",
       summary:
-        "集中したいとき・アイデアを広げたいときに聴いている音楽の選び方と、日々のコーディングを快適にする小さな工夫について書いています。",
-      url: "https://note.com/sonido3",
+        "あのマルチカラム体験を今のSNS時代に復活させる、複数SNS・複数アカウント対応ビューア「MultiTimeline」の紹介記事です。",
+      url: "https://note.com/sonido3/n/nd3beb126c835",
     },
     {
-      title: "新しい技術に触れるときの学び方とメモの残し方",
-      date: "2026.11.24",
+      title:
+        "Spotifyを聴きながら作業・ゲームする人のために、極小＆リッチな常駐ミニプレイヤーを自作した話",
+      date: "2026.12.13",
       summary:
-        "ドキュメントを読むだけでなく、小さく動かしながらアウトプットに繋げる習慣づくりと、Noteに記事を書き続けるコツを整理しました。",
-      url: "https://note.com/sonido3",
-    },
-    {
-      title: "Sonidoとしての発信をはじめます",
-      date: "2026.11.10",
-      summary:
-        "これからX・GitHub・Note・配信などでどんなことを発信していくか、テーマと活動スタンスの自己紹介記事です。",
-      url: "https://note.com/sonido3",
+        "Spotifyを聴きながら作業やゲームをする人に向けて、コンパクトさとリッチなUIを両立した常駐ミニプレイヤーを自作した記録です。",
+      url: "https://note.com/sonido3/n/n7b52522676cd",
     },
   ],
 };
