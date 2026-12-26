@@ -2248,5 +2248,38 @@ window.SONIDO_DATA = {
     }
   ],
   "photos": [],
-  "art": []
+  "art": [
+    {
+      "title": "",
+      "game": "Art",
+      "date": "2026.12.13",
+      "caption": "",
+      "image": "./assets/art/Gemini_Generated_Image_q533ihq533ihq533.webp",
+      "thumb": "./assets/thumbs/art/Gemini_Generated_Image_q533ihq533ihq533.webp"
+    },
+    {
+      "title": "",
+      "game": "Art",
+      "date": "2026.11.21",
+      "caption": "",
+      "image": "./assets/art/47fadf73-aa6e-4739-8948-609e31bcdc50.webp",
+      "thumb": "./assets/thumbs/art/47fadf73-aa6e-4739-8948-609e31bcdc50.webp"
+    },
+    {
+      "title": "",
+      "game": "Art",
+      "date": "2026.07.03",
+      "caption": "",
+      "image": "./assets/art/3887857-3-removebg-preview.webp",
+      "thumb": "./assets/thumbs/art/3887857-3-removebg-preview.webp"
+    },
+    {
+      "title": "",
+      "game": "Art",
+      "date": "2026.06.26",
+      "caption": "",
+      "image": "./assets/art/Sonido_transparent.webp",
+      "thumb": "./assets/thumbs/art/Sonido_transparent.webp"
+    }
+  ]
 };
