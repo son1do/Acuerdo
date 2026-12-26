@@ -112,6 +112,37 @@ async function fetchNoteArticles(existingNotes) {
   return articles;
 }
 
+async function fetchReadmeLead(repoName, defaultBranch) {
+  if (!defaultBranch) return "";
+  try {
+    const rmRes = await fetchWithTimeout(
+      `https://raw.githubusercontent.com/${GITHUB_USER}/${repoName}/${defaultBranch}/README.md`,
+      { headers: { "User-Agent": USER_AGENT } }
+    );
+    if (!rmRes.ok) return "";
+    const md = await rmRes.text();
+    const firstParagraph = md
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .find(
+        (l) =>
+          l.length > 0 &&
+          !l.startsWith("#") &&
+          !l.startsWith("<") &&
+          !l.startsWith("![") &&
+          !l.startsWith("---") &&
+          !l.startsWith("```")
+      );
+    if (!firstParagraph) return "";
+    return firstParagraph
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/[*_`]/g, "")
+      .trim();
+  } catch {
+    return "";
+  }
+}
+
 async function fetchRepoSummary(repoName) {
   const headers = {
     "User-Agent": USER_AGENT,
@@ -126,40 +157,12 @@ async function fetchRepoSummary(repoName) {
     { headers }
   );
   if (!res.ok) {
-    return { description: "", language: "", topics: [] };
+    return { description: "", language: "", topics: [], stars: 0, updatedAt: "" };
   }
   const repo = await res.json();
   let description = (repo.description || "").trim();
-
-  if (!description && repo.default_branch) {
-    try {
-      const rmRes = await fetchWithTimeout(
-        `https://raw.githubusercontent.com/${GITHUB_USER}/${repoName}/${repo.default_branch}/README.md`,
-        { headers: { "User-Agent": USER_AGENT } }
-      );
-      if (rmRes.ok) {
-        const md = await rmRes.text();
-        const firstParagraph = md
-          .split(/\r?\n/)
-          .map((l) => l.trim())
-          .find(
-            (l) =>
-              l.length > 0 &&
-              !l.startsWith("#") &&
-              !l.startsWith("<") &&
-              !l.startsWith("![") &&
-              !l.startsWith("---")
-          );
-        if (firstParagraph) {
-          description = firstParagraph
-            .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-            .replace(/[*_`]/g, "")
-            .trim();
-        }
-      }
-    } catch {
-      // Ignore README fetch failure
-    }
+  if (!description) {
+    description = await fetchReadmeLead(repoName, repo.default_branch);
   }
 
   return {
@@ -169,6 +172,70 @@ async function fetchRepoSummary(repoName) {
     stars: typeof repo.stargazers_count === "number" ? repo.stargazers_count : 0,
     updatedAt: repo.pushed_at ? formatDateJst(repo.pushed_at) : "",
   };
+}
+
+async function fetchAllPublicRepos(existingAllWorks, pinnedWorks) {
+  const headers = {
+    "User-Agent": USER_AGENT,
+    Accept: "application/vnd.github+json",
+  };
+  if (GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${GITHUB_TOKEN}`;
+  }
+
+  const res = await fetchWithTimeout(
+    `https://api.github.com/users/${GITHUB_USER}/repos?type=owner&sort=pushed&per_page=100`,
+    { headers }
+  );
+  if (!res.ok) {
+    throw new Error(`GitHub repos list request failed: HTTP ${res.status}`);
+  }
+  const repos = await res.json();
+  if (!Array.isArray(repos)) return existingAllWorks;
+
+  const pinnedByUrl = new Map(pinnedWorks.map((w) => [w.url, w]));
+  const existingByUrl = new Map(existingAllWorks.map((w) => [w.url, w]));
+  const result = [];
+
+  for (const repo of repos) {
+    if (repo.fork || repo.private) continue;
+    const url = repo.html_url;
+    const pinned = pinnedByUrl.get(url);
+    const existing = existingByUrl.get(url);
+    const language = repo.language || "";
+    const updatedAt = repo.pushed_at ? formatDateJst(repo.pushed_at) : "";
+    const stars = typeof repo.stargazers_count === "number" ? repo.stargazers_count : 0;
+
+    let description =
+      (pinned && pinned.description) ||
+      (existing && existing.description) ||
+      (repo.description || "").trim();
+
+    if (!description) {
+      description = await fetchReadmeLead(repo.name, repo.default_branch);
+    }
+    if (!description) {
+      description = `${repo.name} の公開リポジトリです。`;
+    }
+
+    result.push({
+      title: repo.name,
+      category:
+        (pinned && pinned.category) ||
+        (existing && existing.category) ||
+        (Array.isArray(repo.topics) && repo.topics[0]) ||
+        (language || "Repository"),
+      language: language || "Other",
+      stack: (pinned && pinned.stack) || language || "Repository",
+      description,
+      stars,
+      updatedAt,
+      pinned: Boolean(pinned),
+      url,
+    });
+  }
+
+  return result;
 }
 
 async function fetchPinnedWorks(existingWorks) {
@@ -464,6 +531,7 @@ window.SONIDO_DATA = ${JSON.stringify(data, null, 2)};
 async function main() {
   const current = loadCurrentData();
   let nextWorks = current.works || [];
+  let nextAllWorks = current.allWorks || [];
   let nextNotes = current.notes || [];
   let nextFilms = current.films || [];
   let failures = 0;
@@ -479,6 +547,16 @@ async function main() {
   } catch (err) {
     failures++;
     console.error("Failed to sync GitHub pinned repos:", err.message);
+  }
+
+  try {
+    const fetchedAllWorks = await fetchAllPublicRepos(nextAllWorks, nextWorks);
+    if (fetchedAllWorks.length > 0) {
+      nextAllWorks = fetchedAllWorks;
+      console.log(`Synced ${fetchedAllWorks.length} public GitHub repositories.`);
+    }
+  } catch (err) {
+    console.error("Failed to sync all public GitHub repos:", err.message);
   }
 
   try {
@@ -518,6 +596,7 @@ async function main() {
     site: current.site,
     platforms: current.platforms,
     works: nextWorks,
+    allWorks: nextAllWorks,
     notes: nextNotes,
     films: nextFilms,
     screenshots: nextScreenshots,

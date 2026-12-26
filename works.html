@@ -56,7 +56,7 @@
         <div>
           <h1 class="gallery-page-title">Works</h1>
           <p class="section-subtitle">
-            GitHub で Pin している個人開発のアプリ・ツール・Bot の一覧です。
+            GitHub（son1do）で公開しているすべてのリポジトリ一覧です。
           </p>
         </div>
         <div class="page-head-actions">
@@ -75,9 +75,18 @@
           </a>
         </div>
       </div>
+      <div class="surface-card gallery-toolbar">
+        <p class="metric-label" id="works-count" aria-live="polite"></p>
+        <div class="gallery-toolbar-controls">
+          <label class="gallery-filter-wrap" id="works-lang-wrap" for="works-lang-filter" hidden>
+            <span class="sr-only">言語で絞り込み</span>
+            <select id="works-lang-filter" class="surface-select"></select>
+          </label>
+        </div>
+      </div>
     </section>
 
-    <section class="works-section" id="works" aria-label="制作物一覧">
+    <section class="works-section" id="works" data-works-mode="all" aria-label="公開リポジトリ一覧">
       <div class="works-grid" id="works-grid"></div>
     </section>
   </main>

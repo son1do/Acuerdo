@@ -117,6 +117,7 @@
       site,
       platforms = [],
       works = [],
+      allWorks = [],
       notes = [],
       films = [],
       screenshots = [],
@@ -261,10 +262,27 @@
       window.addEventListener("hashchange", () => syncFromHash(true));
     }
 
-    // Works Feed Grid (#15 live stars & updatedAt)
+    // Works Feed Grid (#15 live stars & updatedAt, supports Pinned on Home & All Repos on works.html)
+    const worksSection = document.getElementById("works");
+    const worksMode = worksSection ? worksSection.getAttribute("data-works-mode") || "pinned" : "pinned";
+    const worksSource = worksMode === "all" && allWorks.length > 0 ? allWorks : works;
     const worksGrid = document.getElementById("works-grid");
-    if (worksGrid) {
-      worksGrid.innerHTML = works
+    const worksCount = document.getElementById("works-count");
+    const worksLangWrap = document.getElementById("works-lang-wrap");
+    const worksLangFilter = document.getElementById("works-lang-filter");
+
+    function renderWorks(langFilter) {
+      if (!worksGrid) return;
+      const list =
+        langFilter && langFilter !== "all"
+          ? worksSource.filter((w) => (w.language || "Other") === langFilter)
+          : worksSource;
+
+      if (worksCount) {
+        worksCount.textContent = `${list.length} リポジトリ`;
+      }
+
+      worksGrid.innerHTML = list
         .map((w) => {
           const statsParts = [];
           if (typeof w.stars === "number" && w.stars > 0) {
@@ -276,11 +294,13 @@
           const statsHtml = statsParts.length
             ? `<div class="work-stats">${statsParts.join("")}</div>`
             : "";
+          const categoryLabel =
+            worksMode === "all" && w.pinned ? `Pinned · ${w.category}` : w.category;
           return `
             <a class="work-card" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">
               <div>
                 <div class="work-card-top">
-                  <span class="work-meta">${escapeHtml(w.category)}</span>
+                  <span class="work-meta">${escapeHtml(categoryLabel)}</span>
                   ${ICONS.arrowUpRight}
                 </div>
                 <h3 class="work-title">${escapeHtml(w.title)}</h3>
@@ -295,6 +315,24 @@
         })
         .join("");
     }
+
+    if (worksMode === "all" && worksLangFilter && worksLangWrap) {
+      const langs = Array.from(
+        new Set(worksSource.map((w) => w.language || "Other").filter(Boolean))
+      );
+      if (langs.length > 1) {
+        worksLangWrap.hidden = false;
+        worksLangFilter.innerHTML = [
+          `<option value="all">すべての言語 (${worksSource.length})</option>`,
+          ...langs.map((l) => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`),
+        ].join("");
+        worksLangFilter.addEventListener("change", (e) => {
+          renderWorks(e.target.value);
+        });
+      }
+    }
+
+    renderWorks("all");
 
     const githubPlatform = platforms.find((p) => p.id === "github");
     const githubProfileLink = document.getElementById("github-profile-link");

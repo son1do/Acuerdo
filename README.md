@@ -22,7 +22,7 @@
 ## ファイル構成
 
 - `index.html` — Membrane 100vh ヒーロー＋M3 Supporting Pane / 4 タブ統合のトップページ
-- `works.html` — 制作物・GitHub Pinned リポジトリの専用ページ
+- `works.html` — GitHub の全公開リポジトリ一覧ページ（言語フィルタ・更新日・スター数表示対応）
 - `notes.html` — Note 記事（List-Detail＋検索ハイライト）の専用ページ
 - `films.html` — Letterboxd 映画レビュー（SVG スター＋全文展開）の専用ページ
 - `gallery.html` — ゲームスクリーンショット・リアル写真専用の 3 列ワイドギャラリーページ（All / Game / Photo タブ切替・年別フィルタ・密度切替・並び替え・ライトボックス対応）
