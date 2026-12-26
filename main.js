@@ -220,7 +220,7 @@
       "PC Specs": `<svg class="about-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>`,
     };
 
-    function renderMetaRows(el, rows) {
+    function renderMetaRows(el, rows, useTags = false) {
       if (!el) return;
       const visibleRows = Array.isArray(rows)
         ? rows.filter((row) => {
@@ -236,9 +236,20 @@
       el.hidden = false;
       el.innerHTML = visibleRows
         .map((row) => {
-          const valMarkup = row.url
-            ? `<a class="about-meta-link" href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.value)} ↗</a>`
-            : escapeHtml(row.value);
+          let valMarkup;
+          if (row.url) {
+            valMarkup = `<a class="about-meta-link" href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.value)} ↗</a>`;
+          } else if (useTags && String(row.value || "").includes("·")) {
+            const tags = String(row.value)
+              .split("·")
+              .map((s) => s.trim())
+              .filter(Boolean);
+            valMarkup = `<div class="about-tag-list">${tags
+              .map((t) => `<span class="about-tag">${escapeHtml(t)}</span>`)
+              .join("")}</div>`;
+          } else {
+            valMarkup = escapeHtml(row.value);
+          }
           const iconSvg = GEAR_ICONS[row.label] || "";
           return `
             <div class="about-meta-row">
@@ -251,12 +262,64 @@
     }
 
     renderMetaRows(document.getElementById("about-meta-list"), site.aboutDetails);
-    renderMetaRows(document.getElementById("about-favorites-list"), site.aboutFavorites);
+    renderMetaRows(document.getElementById("about-favorites-list"), site.aboutFavorites, true);
     renderMetaRows(document.getElementById("about-env-list"), site.aboutEnvironment);
 
-    // Music Playlists Embed Section (Spotify & YouTube on Music Page & Home Music Tab)
+    // Music Playlists Embed Section (#2 Chill search, #3 lazy mount in Home tab, #18 play overlay, #22 platform icons)
     const playlistsGrid = document.getElementById("music-playlists-grid");
-    if (playlistsGrid && Array.isArray(site.spotifyPlaylists) && site.spotifyPlaylists.length > 0) {
+    const musicTabPanel = playlistsGrid ? playlistsGrid.closest('[data-content-panel="music"]') : null;
+    let musicPlaylistsMounted = false;
+
+    const MUSIC_BADGE_ICONS = {
+      spotify: `<svg class="platform-mini-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 10.5c2.6-.7 5.6-.5 8 .8"/><path d="M8.5 13.5c2.1-.5 4.5-.3 6.5.7"/><path d="M9.5 16.3c1.6-.3 3.3-.2 4.8.5"/></svg>`,
+      youtube: `<svg class="platform-mini-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><polygon points="10 9.5 15.5 12 10 14.5 10 9.5" fill="currentColor" stroke="none"/></svg>`,
+    };
+
+    function renderYtTrackItems(tracks) {
+      if (tracks.length === 0) {
+        return `<li class="yt-track-empty">一致する曲が見つかりませんでした。</li>`;
+      }
+      return tracks
+        .map(
+          (tr) => `
+            <li class="yt-track-item">
+              <a class="yt-track-link" href="${escapeHtml(tr.url)}" target="_blank" rel="noopener noreferrer">
+                <span class="yt-track-num">${String(tr._num).padStart(2, "0")}</span>
+                <div class="yt-track-thumb-wrap">
+                  <img
+                    class="yt-track-thumb"
+                    src="${escapeHtml(tr.thumb)}"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="yt-play-overlay" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+                  </span>
+                </div>
+                <div class="yt-track-meta">
+                  <span class="yt-track-title">${escapeHtml(tr.title)}</span>
+                  <span class="yt-track-author">${escapeHtml(tr.author || "")}</span>
+                </div>
+              </a>
+            </li>
+          `
+        )
+        .join("");
+    }
+
+    function mountMusicPlaylists() {
+      if (
+        musicPlaylistsMounted ||
+        !playlistsGrid ||
+        !Array.isArray(site.spotifyPlaylists) ||
+        site.spotifyPlaylists.length === 0
+      ) {
+        return;
+      }
+      musicPlaylistsMounted = true;
+      const ytTracksStore = [];
+
       const embedsHtml = site.spotifyPlaylists
         .map((pl) => {
           const rawUrl = String(pl.url || "");
@@ -267,7 +330,10 @@
             return `
               <article class="surface-elevated spotify-card">
                 <div class="spotify-card-head">
-                  <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
+                  <span class="spotify-card-title-row">
+                    ${MUSIC_BADGE_ICONS.spotify}
+                    <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
+                  </span>
                   <a class="film-ext-link" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">Spotify で開く ↗</a>
                 </div>
                 <iframe
@@ -283,62 +349,48 @@
           const ytListMatch = rawUrl.match(/(?:youtube\.com|youtu\.be)\/.*[?&]list=([a-zA-Z0-9_-]+)/);
           if (ytListMatch) {
             const title = pl.title || "YouTube Playlist";
-            const tracks = Array.isArray(pl.tracks) ? pl.tracks : [];
-            if (tracks.length > 0) {
+            const indexedTracks = (Array.isArray(pl.tracks) ? pl.tracks : []).map((tr, idx) => ({
+              ...tr,
+              _num: idx + 1,
+              _hay: normalizeSearchText(`${tr.title || ""} ${tr.author || ""}`),
+            }));
+            if (indexedTracks.length > 0) {
+              const storeIdx = ytTracksStore.length;
+              ytTracksStore.push(indexedTracks);
               return `
-                <article class="surface-elevated spotify-card youtube-card">
+                <article class="surface-elevated spotify-card youtube-card" data-yt-store="${storeIdx}">
                   <div class="spotify-card-head">
                     <div class="yt-card-title-wrap">
-                      <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
-                      <span class="metric-label">${tracks.length} 曲 · YouTube</span>
+                      <span class="spotify-card-title-row">
+                        ${MUSIC_BADGE_ICONS.youtube}
+                        <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
+                      </span>
+                      <span class="metric-label" data-yt-count="${storeIdx}">${indexedTracks.length} 曲 · YouTube</span>
                     </div>
                     <a class="film-ext-link" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">YouTube で再生 ↗</a>
                   </div>
-                  <ol class="yt-track-list">
-                    ${tracks
-                      .map(
-                        (tr, idx) => `
-                          <li class="yt-track-item">
-                            <a class="yt-track-link" href="${escapeHtml(tr.url)}" target="_blank" rel="noopener noreferrer">
-                              <span class="yt-track-num">${String(idx + 1).padStart(2, "0")}</span>
-                              <img
-                                class="yt-track-thumb"
-                                src="${escapeHtml(tr.thumb)}"
-                                alt=""
-                                loading="lazy"
-                                decoding="async"
-                              />
-                              <div class="yt-track-meta">
-                                <span class="yt-track-title">${escapeHtml(tr.title)}</span>
-                                <span class="yt-track-author">${escapeHtml(tr.author || "")}</span>
-                              </div>
-                            </a>
-                          </li>
-                        `
-                      )
-                      .join("")}
+                  <label class="search-wrap yt-search-wrap">
+                    <span class="sr-only">${escapeHtml(title)} 内を検索</span>
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m20 20-3.5-3.5" />
+                    </svg>
+                    <input
+                      type="search"
+                      id="yt-search-${storeIdx}"
+                      name="yt-search-${storeIdx}"
+                      class="input-field yt-search-input"
+                      data-yt-search="${storeIdx}"
+                      placeholder="曲名・アーティストで検索 (${indexedTracks.length} 曲)"
+                      autocomplete="off"
+                    />
+                  </label>
+                  <ol class="yt-track-list" data-yt-list="${storeIdx}">
+                    ${renderYtTrackItems(indexedTracks)}
                   </ol>
                 </article>
               `;
             }
-            const embedUrl = `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(ytListMatch[1])}`;
-            return `
-              <article class="surface-elevated spotify-card youtube-card">
-                <div class="spotify-card-head">
-                  <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
-                  <a class="film-ext-link" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">YouTube で開く ↗</a>
-                </div>
-                <iframe
-                  class="youtube-embed"
-                  src="${escapeHtml(embedUrl)}"
-                  title="${escapeHtml(title)} (YouTube)"
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                ></iframe>
-              </article>
-            `;
           }
           return "";
         })
@@ -347,7 +399,31 @@
 
       if (embedsHtml) {
         playlistsGrid.innerHTML = embedsHtml;
+        playlistsGrid.querySelectorAll("[data-yt-search]").forEach((input) => {
+          const idx = Number(input.getAttribute("data-yt-search"));
+          const listEl = playlistsGrid.querySelector(`[data-yt-list="${idx}"]`);
+          const countEl = playlistsGrid.querySelector(`[data-yt-count="${idx}"]`);
+          const allTracks = ytTracksStore[idx] || [];
+          const onFilter = () => {
+            const tokens = normalizeSearchText(input.value).trim().split(/\s+/).filter(Boolean);
+            const filtered = tokens.length
+              ? allTracks.filter((tr) => tokens.every((t) => tr._hay.includes(t)))
+              : allTracks;
+            if (listEl) listEl.innerHTML = renderYtTrackItems(filtered);
+            if (countEl) {
+              countEl.textContent = tokens.length
+                ? `${filtered.length} / ${allTracks.length} 曲 · YouTube`
+                : `${allTracks.length} 曲 · YouTube`;
+            }
+          };
+          input.addEventListener("input", onFilter);
+          input.addEventListener("search", onFilter);
+        });
       }
+    }
+
+    if (playlistsGrid && (!musicTabPanel || !musicTabPanel.hidden)) {
+      mountMusicPlaylists();
     }
     if (footerCopyEl) {
       footerCopyEl.textContent = site.syncedAt
@@ -476,16 +552,30 @@
         });
       }
 
+      const latestArt = [...art]
+        .filter((a) => a.date)
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0];
+      if (latestArt) {
+        activityItems.push({
+          kind: "Art",
+          title: latestArt.title || "イラストを追加",
+          date: latestArt.date,
+          url: "./gallery.html?tab=art",
+          external: false,
+        });
+      }
+
       activityItems.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
       recentActivityList.innerHTML = activityItems
         .slice(0, 5)
         .map((item) => {
           const extAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+          const dotClass = `activity-dot activity-dot-${item.kind.toLowerCase()}`;
           return `
             <li class="activity-item">
               <a class="activity-link" href="${escapeHtml(item.url)}"${extAttrs}>
                 <div class="activity-top">
-                  <span class="activity-kind">${escapeHtml(item.kind)}</span>
+                  <span class="activity-kind"><span class="${dotClass}" aria-hidden="true"></span>${escapeHtml(item.kind)}</span>
                   <time class="activity-date">${escapeHtml(item.date)}</time>
                 </div>
                 <span class="activity-title">${escapeHtml(item.title)}</span>
@@ -533,6 +623,9 @@
             panel.classList.add("is-entering");
           }
         });
+        if (tabKey === "music") {
+          mountMusicPlaylists();
+        }
         updateContentIndicator();
         if (shouldScroll) {
           const tabsRoot = document.getElementById("content-tabs");
@@ -649,6 +742,8 @@
       if (worksMode === "all") {
         if (currentWorkSort === "pinned") {
           list.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+        } else if (currentWorkSort === "created") {
+          list.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
         } else if (currentWorkSort === "name") {
           list.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
         } else {
@@ -824,7 +919,7 @@
         currentWorkQuery = qParam;
         worksSearch.value = qParam;
       }
-      if (sortParam && ["updated", "pinned", "name"].includes(sortParam) && worksSort) {
+      if (sortParam && ["updated", "created", "pinned", "name"].includes(sortParam) && worksSort) {
         currentWorkSort = sortParam;
         worksSort.value = sortParam;
       }
@@ -1979,10 +2074,10 @@
       noteProfileLink.href = notePlatform.url;
     }
 
-    // Footer links
+    // Footer links (+ #23 RSS link)
     const footerLinks = document.getElementById("footer-links");
     if (footerLinks) {
-      footerLinks.innerHTML = platforms
+      const platformHtml = platforms
         .map(
           (p) => `
             <a class="footer-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
@@ -1991,6 +2086,17 @@
           `
         )
         .join("");
+      const rssLinkHtml = `
+        <a class="footer-link footer-rss-link" href="./feed.xml" target="_blank" rel="noopener noreferrer" aria-label="RSS フィード">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 11a9 9 0 0 1 9 9" />
+            <path d="M4 4a16 16 0 0 1 16 16" />
+            <circle cx="5" cy="19" r="1" fill="currentColor" />
+          </svg>
+          <span>RSS</span>
+        </a>
+      `;
+      footerLinks.innerHTML = platformHtml + rssLinkHtml;
     }
 
     // List-Detail for Note Articles
@@ -2333,6 +2439,24 @@
           }
           updateCharCount();
           setContactStatus("送信しました。ご連絡ありがとうございます。", "is-success");
+          // #20 Contact Success Celebration Sparks
+          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const rect = contactSubmit.getBoundingClientRect();
+            const cx = rect.left + rect.width * 0.5;
+            const cy = rect.top + rect.height * 0.5;
+            for (let i = 0; i < 14; i++) {
+              const spark = document.createElement("span");
+              spark.className = "contact-spark";
+              const ang = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.35;
+              const dist = 36 + Math.random() * 48;
+              spark.style.left = `${cx}px`;
+              spark.style.top = `${cy}px`;
+              spark.style.setProperty("--dx", `${(Math.cos(ang) * dist).toFixed(1)}px`);
+              spark.style.setProperty("--dy", `${(Math.sin(ang) * dist - 14).toFixed(1)}px`);
+              document.body.appendChild(spark);
+              setTimeout(() => spark.remove(), 720);
+            }
+          }
         } catch (err) {
           setContactStatus(
             err instanceof Error && err.message
@@ -3907,11 +4031,107 @@
     startOrbitalLoop();
   }
 
+  /* --------------------------------------------------------------------------
+     #6 Nav Link Hover Prefetch
+     -------------------------------------------------------------------------- */
+  function initNavPrefetch() {
+    const prefetched = new Set();
+    document.querySelectorAll('.site-nav a[href$=".html"]').forEach((link) => {
+      link.addEventListener(
+        "pointerenter",
+        () => {
+          const href = link.getAttribute("href");
+          if (!href || prefetched.has(href)) return;
+          prefetched.add(href);
+          const el = document.createElement("link");
+          el.rel = "prefetch";
+          el.href = href;
+          document.head.appendChild(el);
+        },
+        { passive: true, once: true }
+      );
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     #7 Gallery Floating Current Year Pill
+     -------------------------------------------------------------------------- */
+  function initGalleryYearPill() {
+    const galleryEl = document.getElementById("gallery");
+    const gridEl = document.getElementById("gallery-grid");
+    if (!galleryEl || !gridEl || galleryEl.getAttribute("data-gallery-mode") === "preview") {
+      return;
+    }
+    const pill = document.createElement("div");
+    pill.className = "gallery-year-pill";
+    pill.setAttribute("aria-hidden", "true");
+    document.body.appendChild(pill);
+
+    let ticking = false;
+    const updateYear = () => {
+      ticking = false;
+      if (window.scrollY < 320) {
+        pill.classList.remove("is-visible");
+        return;
+      }
+      const cards = gridEl.querySelectorAll(".gallery-card");
+      let activeYear = "";
+      for (let i = 0; i < cards.length; i++) {
+        const rect = cards[i].getBoundingClientRect();
+        if (rect.bottom >= 110) {
+          const timeEl = cards[i].querySelector(".film-date");
+          const y = timeEl ? (timeEl.textContent || "").slice(0, 4) : "";
+          if (/^20\d{2}$/.test(y)) {
+            activeYear = y;
+            break;
+          }
+        }
+      }
+      if (activeYear) {
+        pill.textContent = `${activeYear} 年`;
+        pill.classList.add("is-visible");
+      } else {
+        pill.classList.remove("is-visible");
+      }
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateYear);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  /* --------------------------------------------------------------------------
+     #16 Lightweight PWA Service Worker Registration
+     -------------------------------------------------------------------------- */
+  function initServiceWorker() {
+    if (
+      !("serviceWorker" in navigator) ||
+      (window.location.protocol !== "https:" &&
+        window.location.hostname !== "127.0.0.1" &&
+        window.location.hostname !== "localhost")
+    ) {
+      return;
+    }
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
   renderSite();
   initHeaderScroll();
   initScrollReveal();
   initCardSpotlights();
   initBackToTop();
+  initNavPrefetch();
+  initGalleryYearPill();
+  initServiceWorker();
   initOrbitalGame();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initMembrane);

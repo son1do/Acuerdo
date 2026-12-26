@@ -399,6 +399,36 @@ button {
   pointer-events: auto;
 }
 
+/* #24 404 Quick Navigation Chips */
+.notfound-quick-links {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.notfound-chip {
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background-color: rgba(16, 16, 19, 0.72);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.notfound-chip:hover {
+  border-color: var(--border-warm);
+  color: var(--accent-ivory);
+  background-color: var(--surface-hover);
+}
+
 /* #24 & #2 Clickable Hero Scroll Hairline (#13 overflow hidden) */
 .hero-scroll-hairline {
   position: absolute;
@@ -2066,11 +2096,28 @@ button {
 }
 
 .activity-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--accent-ivory);
 }
+
+/* #19 Recent Updates Category Dot */
+.activity-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.activity-dot-work { background-color: #7aa7ff; }
+.activity-dot-note { background-color: #8be9b8; }
+.activity-dot-film { background-color: #f5ebd2; }
+.activity-dot-gallery { background-color: #c69eff; }
+.activity-dot-art { background-color: #f4a4c4; }
 
 .activity-date {
   font-size: 0.75rem;
@@ -2307,6 +2354,58 @@ button {
   flex-wrap: wrap;
 }
 
+/* #21 About Favorites Tag Pills */
+.about-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.about-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.about-tag:hover {
+  border-color: var(--border-warm);
+  color: var(--accent-ivory);
+}
+
+/* #22 Music Platform Icon Badge */
+.spotify-card-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.platform-mini-badge {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-ivory);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.yt-search-wrap {
+  width: 100%;
+  max-width: 340px;
+}
+
+.yt-search-input {
+  height: 34px;
+  font-size: var(--text-xs);
+}
+
 .yt-track-list {
   list-style: none;
   margin: 0;
@@ -2317,6 +2416,70 @@ button {
   max-height: 460px;
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 235, 210, 0.24) transparent;
+}
+
+/* #17 Dark Custom Scrollbar */
+.yt-track-list::-webkit-scrollbar,
+.notes-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.yt-track-list::-webkit-scrollbar-track,
+.notes-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.yt-track-list::-webkit-scrollbar-thumb,
+.notes-list::-webkit-scrollbar-thumb {
+  background-color: rgba(245, 235, 210, 0.2);
+  border-radius: 9999px;
+}
+
+.yt-track-list::-webkit-scrollbar-thumb:hover,
+.notes-list::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(245, 235, 210, 0.36);
+}
+
+/* #18 YouTube Track Play Overlay */
+.yt-track-thumb-wrap {
+  position: relative;
+  width: 64px;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--bg);
+  flex-shrink: 0;
+}
+
+.yt-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(8, 8, 10, 0.48);
+  color: var(--accent-ivory);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.yt-play-overlay svg {
+  width: 16px;
+  height: 16px;
+}
+
+.yt-track-link:hover .yt-play-overlay {
+  opacity: 1;
+}
+
+.yt-track-empty {
+  grid-column: 1 / -1;
+  padding: 20px 8px;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
 }
 
 .yt-track-item {
@@ -2350,12 +2513,10 @@ button {
 }
 
 .yt-track-thumb {
-  width: 64px;
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 6px;
-  background-color: var(--bg);
-  flex-shrink: 0;
+  display: block;
 }
 
 .yt-track-meta {
@@ -2751,6 +2912,78 @@ button {
 
 .footer-link:hover {
   color: var(--text-primary);
+}
+
+/* #23 Footer RSS Link */
+.footer-rss-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent-ivory);
+  opacity: 0.78;
+}
+
+.footer-rss-link:hover {
+  opacity: 1;
+  color: var(--accent-ivory);
+}
+
+.footer-rss-link svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* #7 Gallery Floating Current Year Pill */
+.gallery-year-pill {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 44;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-warm);
+  background-color: rgba(16, 16, 19, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--accent-ivory);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.gallery-year-pill.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* #20 Contact Success Celebration Spark */
+@keyframes contactSparkFly {
+  0% {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.2);
+  }
+}
+
+.contact-spark {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-ivory);
+  box-shadow: 0 0 8px rgba(245, 235, 210, 0.75);
+  pointer-events: none;
+  z-index: 90;
+  animation: contactSparkFly 680ms var(--ease-out) forwards;
 }
 
 /* ==========================================================================
