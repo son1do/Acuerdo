@@ -65,8 +65,12 @@ window.SONIDO_DATA = {
         "value": "SHURE SM7dB · AKG C214 · Sennheiser MKE600"
       },
       {
-        "label": "Peripherals",
-        "value": "Updating..."
+        "label": "Mouse",
+        "value": "Razer Basilisk V4 Pro"
+      },
+      {
+        "label": "Keyboard",
+        "value": "LogicoolG PRO X2 RAPID"
       },
       {
         "label": "PC Specs",
