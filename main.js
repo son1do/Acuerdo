@@ -1865,6 +1865,7 @@
     const clickRipples = [];
     const starbursts = [];
     let stars = [];
+    let milkyWayDust = [];
     let meteors = [];
     let nextMeteorAt = null;
 
@@ -1900,14 +1901,32 @@
           color,
         });
       }
+
+      if (isHero && milkyWayDust.length === 0) {
+        const dustCount = 120;
+        for (let i = 0; i < dustCount; i++) {
+          const along = Math.random() * 1.4 - 0.7; // -0.7 .. 0.7 along diagonal band
+          const spread = (Math.random() + Math.random() + Math.random() - 1.5) * 0.16; // soft gaussian-like spread
+          milkyWayDust.push({
+            along,
+            spread,
+            r: 0.45 + Math.random() * 0.85,
+            alpha: 0.08 + Math.random() * 0.22,
+            warm: Math.random() < 0.35,
+          });
+        }
+      }
     }
 
-    function spawnMeteor() {
-      const fromRight = Math.random() < 0.55;
-      const startX = fromRight
-        ? width * (0.45 + Math.random() * 0.52)
-        : width * (0.05 + Math.random() * 0.5);
-      const startY = height * (0.04 + Math.random() * 0.32);
+    function spawnMeteor(originX, originY) {
+      const hasOrigin = typeof originX === "number" && typeof originY === "number";
+      const fromRight = hasOrigin ? originX > width * 0.5 : Math.random() < 0.55;
+      const startX = hasOrigin
+        ? originX
+        : fromRight
+          ? width * (0.45 + Math.random() * 0.52)
+          : width * (0.05 + Math.random() * 0.5);
+      const startY = hasOrigin ? originY : height * (0.04 + Math.random() * 0.32);
       const angle = fromRight
         ? Math.PI * (0.72 + Math.random() * 0.14)
         : Math.PI * (0.14 + Math.random() * 0.14);
@@ -2077,6 +2096,40 @@
         g.addColorStop(1, "rgba(8, 8, 10, 0)");
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, width, height);
+      }
+
+      // 2.5 #19 Diagonal Milky Way dust band (hero only)
+      if (isHero) {
+        const diag = Math.hypot(width, height);
+        const bandHalf = Math.min(width, height) * 0.24;
+        ctx.save();
+        ctx.translate(
+          width * 0.5 - smoothMouse.nx * 10,
+          height * 0.48 - smoothMouse.ny * 7
+        );
+        ctx.rotate(-0.38);
+
+        const bandGrad = ctx.createLinearGradient(0, -bandHalf, 0, bandHalf);
+        bandGrad.addColorStop(0, "rgba(8, 8, 10, 0)");
+        bandGrad.addColorStop(0.28, "rgba(88, 114, 184, 0.055)");
+        bandGrad.addColorStop(0.5, "rgba(245, 235, 210, 0.048)");
+        bandGrad.addColorStop(0.72, "rgba(88, 114, 184, 0.05)");
+        bandGrad.addColorStop(1, "rgba(8, 8, 10, 0)");
+        ctx.fillStyle = bandGrad;
+        ctx.fillRect(-diag * 0.6, -bandHalf, diag * 1.2, bandHalf * 2);
+
+        for (let i = 0; i < milkyWayDust.length; i++) {
+          const d = milkyWayDust[i];
+          const dx = d.along * diag;
+          const dy = d.spread * diag;
+          ctx.fillStyle = d.warm
+            ? `rgba(245, 235, 210, ${d.alpha.toFixed(3)})`
+            : `rgba(196, 214, 255, ${d.alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(dx, dy, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
       }
 
       // 3. Multi-layer twinkling starfield (+ #11 interactive constellation lines near cursor)
@@ -2415,6 +2468,28 @@
 
     if (isHero) {
       const heroContent = heroSection.querySelector(".membrane-content");
+      const heroParallax = { x: 0, y: 0 };
+      let heroScrollRatio = 0;
+
+      function applyHeroContentTransform() {
+        if (!heroContent || reducedMotion) return;
+        const scale = 1 - heroScrollRatio * 0.06;
+        const tx = heroParallax.x;
+        const ty = heroParallax.y - heroScrollRatio * 28;
+        heroContent.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        heroContent.style.opacity = String(Math.max(0.18, 1 - heroScrollRatio * 0.82).toFixed(3));
+      }
+
+      // #21 Scroll-linked Depth Fade Transition
+      const updateHeroScrollDepth = () => {
+        if (!heroContent || reducedMotion) return;
+        const h = Math.max(heroSection.offsetHeight || window.innerHeight, 1);
+        heroScrollRatio = Math.min(1, Math.max(0, window.scrollY / (h * 0.78)));
+        applyHeroContentTransform();
+      };
+      updateHeroScrollDepth();
+      window.addEventListener("scroll", updateHeroScrollDepth, { passive: true });
+
       heroSection.addEventListener(
         "mousemove",
         (e) => {
@@ -2426,7 +2501,9 @@
           if (heroContent && !reducedMotion) {
             const nx = (mouse.x / Math.max(rect.width, 1) - 0.5) * 2;
             const ny = (mouse.y / Math.max(rect.height, 1) - 0.5) * 2;
-            heroContent.style.transform = `translate3d(${(-nx * 4).toFixed(2)}px, ${(-ny * 3).toFixed(2)}px, 0)`;
+            heroParallax.x = -nx * 4;
+            heroParallax.y = -ny * 3;
+            applyHeroContentTransform();
           }
         },
         { passive: true }
@@ -2436,9 +2513,9 @@
         mouse.pressing = false;
         mouse.x = -9999;
         mouse.y = -9999;
-        if (heroContent) {
-          heroContent.style.transform = "";
-        }
+        heroParallax.x = 0;
+        heroParallax.y = 0;
+        applyHeroContentTransform();
       });
       heroSection.addEventListener("mousedown", (e) => {
         mouse.pressing = true;
@@ -2468,6 +2545,21 @@
           }
           if (starbursts.length > 48) starbursts.splice(0, starbursts.length - 48);
         }
+      });
+      // #20 Double-click Meteor + Gravity Ripple Trigger
+      heroSection.addEventListener("dblclick", (e) => {
+        if (reducedMotion) return;
+        const rect = heroSection.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const clickY = e.clientY - rect.top;
+        clickRipples.push({
+          x: clickX,
+          y: clickY,
+          radius: 22,
+          alpha: 0.48,
+        });
+        if (clickRipples.length > 6) clickRipples.shift();
+        spawnMeteor(clickX, clickY);
       });
       window.addEventListener("mouseup", () => {
         mouse.pressing = false;
