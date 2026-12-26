@@ -12,10 +12,6 @@ window.SONIDO_DATA = {
       {
         "label": "Focus",
         "value": "便利ツール開発 · 音楽 · 映画鑑賞"
-      },
-      {
-        "label": "Stack",
-        "value": "TypeScript · Electron · React · Python"
       }
     ],
     "aboutFavorites": [
