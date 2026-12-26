@@ -778,6 +778,89 @@ function scanLocalArt(existingArt) {
   return discovered;
 }
 
+async function fetchYoutubeTracksFromPage(listId) {
+  const res = await fetchWithTimeout(
+    `https://www.youtube.com/playlist?list=${encodeURIComponent(listId)}`,
+    {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept-Language": "ja,en;q=0.9",
+      },
+    }
+  );
+  if (!res.ok) return [];
+  const html = await res.text();
+  const match = html.match(/var ytInitialData = (\{[\s\S]*?\});<\/script>/);
+  if (!match) return [];
+  const parsed = JSON.parse(match[1]);
+  const tracks = [];
+  const seen = new Set();
+
+  function walk(node) {
+    if (!node || typeof node !== "object") return;
+    if (node.playlistVideoRenderer) {
+      const v = node.playlistVideoRenderer;
+      const vid = v.videoId;
+      const title =
+        (v.title && Array.isArray(v.title.runs) && v.title.runs.map((x) => x.text).join("")) ||
+        (v.title && v.title.simpleText) ||
+        "";
+      const author =
+        (v.shortBylineText &&
+          Array.isArray(v.shortBylineText.runs) &&
+          v.shortBylineText.runs.map((x) => x.text).join("")) ||
+        "";
+      if (vid && title && !seen.has(vid)) {
+        seen.add(vid);
+        tracks.push({
+          id: vid,
+          title: title.trim(),
+          author: author.trim(),
+          thumb: `https://i.ytimg.com/vi/${vid}/mqdefault.jpg`,
+          url: `https://www.youtube.com/watch?v=${vid}&list=${listId}`,
+        });
+      }
+    }
+    for (const val of Object.values(node)) {
+      walk(val);
+    }
+  }
+
+  walk(parsed);
+  return tracks;
+}
+
+async function fetchYoutubeTracksFromRss(listId) {
+  const res = await fetchWithTimeout(
+    `https://www.youtube.com/feeds/videos.xml?playlist_id=${encodeURIComponent(listId)}`,
+    { headers: { "User-Agent": USER_AGENT } }
+  );
+  if (!res.ok) return [];
+  const xml = await res.text();
+  const tracks = [];
+  const entryRegex = /<entry>([\s\S]*?)<\/entry>/g;
+  let m;
+  while ((m = entryRegex.exec(xml)) !== null) {
+    const block = m[1];
+    const idMatch = block.match(/<yt:videoId>([^<]+)<\/yt:videoId>/);
+    const titleMatch = block.match(/<title>([\s\S]*?)<\/title>/);
+    const authorMatch = block.match(/<author>[\s\S]*?<name>([\s\S]*?)<\/name>/);
+    const vid = idMatch ? idMatch[1].trim() : "";
+    const title = decodeHtmlEntities(titleMatch ? titleMatch[1] : "").trim();
+    const author = decodeHtmlEntities(authorMatch ? authorMatch[1] : "").trim();
+    if (!vid || !title) continue;
+    tracks.push({
+      id: vid,
+      title,
+      author,
+      thumb: `https://i.ytimg.com/vi/${vid}/mqdefault.jpg`,
+      url: `https://www.youtube.com/watch?v=${vid}&list=${listId}`,
+    });
+  }
+  return tracks;
+}
+
 async function syncYoutubePlaylistTracks(playlists) {
   if (!Array.isArray(playlists) || playlists.length === 0) return playlists;
   const updated = [];
@@ -790,34 +873,9 @@ async function syncYoutubePlaylistTracks(playlists) {
     }
     const listId = listMatch[1];
     try {
-      const res = await fetchWithTimeout(
-        `https://www.youtube.com/feeds/videos.xml?playlist_id=${encodeURIComponent(listId)}`,
-        { headers: { "User-Agent": USER_AGENT } }
-      );
-      if (!res.ok) {
-        updated.push(pl);
-        continue;
-      }
-      const xml = await res.text();
-      const tracks = [];
-      const entryRegex = /<entry>([\s\S]*?)<\/entry>/g;
-      let m;
-      while ((m = entryRegex.exec(xml)) !== null) {
-        const block = m[1];
-        const idMatch = block.match(/<yt:videoId>([^<]+)<\/yt:videoId>/);
-        const titleMatch = block.match(/<title>([\s\S]*?)<\/title>/);
-        const authorMatch = block.match(/<author>[\s\S]*?<name>([\s\S]*?)<\/name>/);
-        const vid = idMatch ? idMatch[1].trim() : "";
-        const title = decodeHtmlEntities(titleMatch ? titleMatch[1] : "").trim();
-        const author = decodeHtmlEntities(authorMatch ? authorMatch[1] : "").trim();
-        if (!vid || !title) continue;
-        tracks.push({
-          id: vid,
-          title,
-          author,
-          thumb: `https://i.ytimg.com/vi/${vid}/mqdefault.jpg`,
-          url: `https://www.youtube.com/watch?v=${vid}&list=${listId}`,
-        });
+      let tracks = await fetchYoutubeTracksFromPage(listId);
+      if (tracks.length === 0) {
+        tracks = await fetchYoutubeTracksFromRss(listId);
       }
       if (tracks.length > 0) {
         updated.push({ ...pl, tracks });
