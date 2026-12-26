@@ -51,6 +51,48 @@
       .replace(/'/g, "&#39;");
   }
 
+  function legacyCopyText(text) {
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      ta.style.pointerEvents = "none";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      if (ok) resolve();
+      else reject(new Error("Copy failed"));
+    });
+  }
+
+  function copyTextWithFallback(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).catch(() => legacyCopyText(text));
+    }
+    return legacyCopyText(text);
+  }
+
+  function syncQueryParams(updates) {
+    if (!window.history || !window.history.replaceState) return;
+    const url = new URL(window.location.href);
+    Object.entries(updates).forEach(([key, val]) => {
+      if (val === null || val === undefined || val === "") {
+        url.searchParams.delete(key);
+      } else {
+        url.searchParams.set(key, String(val));
+      }
+    });
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }
+
   /* --------------------------------------------------------------------------
      #21 Sliding Tab Indicator Helper
      -------------------------------------------------------------------------- */
@@ -423,6 +465,60 @@
         .join("");
     }
 
+    const worksLangBar = document.getElementById("works-lang-bar");
+
+    function renderWorksLangBar() {
+      if (worksMode !== "all" || !worksLangBar || worksSource.length === 0) return;
+      const counts = new Map();
+      worksSource.forEach((w) => {
+        const lang = w.language || "Other";
+        counts.set(lang, (counts.get(lang) || 0) + 1);
+      });
+      const entries = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+      if (entries.length < 2) {
+        worksLangBar.hidden = true;
+        return;
+      }
+      const total = worksSource.length;
+      worksLangBar.hidden = false;
+      worksLangBar.innerHTML = `
+        <div class="works-lang-track">
+          ${entries
+            .map(([lang, cnt]) => {
+              const pct = ((cnt / total) * 100).toFixed(2);
+              const color = LANG_COLORS[lang] || "#8a8a96";
+              return `<button type="button" class="works-lang-segment" data-lang-pick="${escapeHtml(lang)}" style="width:${pct}%;background-color:${color}" title="${escapeHtml(lang)}: ${cnt} (${Math.round((cnt / total) * 100)}%)" aria-label="${escapeHtml(lang)} で絞り込み"></button>`;
+            })
+            .join("")}
+        </div>
+        <div class="works-lang-legend">
+          ${entries
+            .map(([lang, cnt]) => {
+              const pct = Math.round((cnt / total) * 100);
+              const color = LANG_COLORS[lang] || "#8a8a96";
+              const active = currentWorkLang === lang;
+              return `
+                <button type="button" class="works-lang-chip${active ? " is-active" : ""}" data-lang-pick="${escapeHtml(lang)}" aria-pressed="${active ? "true" : "false"}">
+                  <span class="lang-dot" style="background-color:${color}" aria-hidden="true"></span>
+                  <span>${escapeHtml(lang)}</span>
+                  <span class="works-lang-pct">${pct}%</span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
+    function syncWorksQuery() {
+      if (worksMode !== "all") return;
+      syncQueryParams({
+        q: currentWorkQuery || null,
+        lang: currentWorkLang !== "all" ? currentWorkLang : null,
+        sort: currentWorkSort !== "updated" ? currentWorkSort : null,
+      });
+    }
+
     if (worksMode === "all" && worksLangFilter && worksLangWrap) {
       const langs = Array.from(
         new Set(worksSource.map((w) => w.language || "Other").filter(Boolean))
@@ -433,16 +529,53 @@
           `<option value="all">すべての言語 (${worksSource.length})</option>`,
           ...langs.map((l) => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`),
         ].join("");
+        const wp = new URLSearchParams(window.location.search);
+        const langParam = wp.get("lang");
+        if (langParam && langs.includes(langParam)) {
+          currentWorkLang = langParam;
+          worksLangFilter.value = langParam;
+        }
         worksLangFilter.addEventListener("change", (e) => {
           currentWorkLang = e.target.value;
+          syncWorksQuery();
           renderWorks();
+          renderWorksLangBar();
         });
       }
+    }
+
+    if (worksMode === "all") {
+      const wp = new URLSearchParams(window.location.search);
+      const qParam = (wp.get("q") || "").trim();
+      const sortParam = wp.get("sort");
+      if (qParam && worksSearch) {
+        currentWorkQuery = qParam;
+        worksSearch.value = qParam;
+      }
+      if (sortParam && ["updated", "pinned", "name"].includes(sortParam) && worksSort) {
+        currentWorkSort = sortParam;
+        worksSort.value = sortParam;
+      }
+    }
+
+    if (worksLangBar) {
+      worksLangBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-lang-pick]");
+        if (!btn) return;
+        const picked = btn.getAttribute("data-lang-pick");
+        if (!picked) return;
+        currentWorkLang = currentWorkLang === picked ? "all" : picked;
+        if (worksLangFilter) worksLangFilter.value = currentWorkLang;
+        syncWorksQuery();
+        renderWorks();
+        renderWorksLangBar();
+      });
     }
 
     if (worksSearch) {
       const handleWorksSearch = (e) => {
         currentWorkQuery = e.target.value.trim();
+        syncWorksQuery();
         renderWorks();
       };
       worksSearch.addEventListener("input", handleWorksSearch);
@@ -452,11 +585,13 @@
     if (worksSort) {
       worksSort.addEventListener("change", (e) => {
         currentWorkSort = e.target.value;
+        syncWorksQuery();
         renderWorks();
       });
     }
 
     renderWorks();
+    renderWorksLangBar();
 
     const githubPlatform = platforms.find((p) => p.id === "github");
     const githubProfileLink = document.getElementById("github-profile-link");
@@ -548,6 +683,58 @@
         .join("");
     }
 
+    const filmsStats = document.getElementById("films-stats");
+    if (filmsMode === "all" && filmsStats && films.length > 0) {
+      const rated = films.filter((f) => Number(f.rating || 0) > 0);
+      const avgRating =
+        rated.length > 0
+          ? (rated.reduce((sum, f) => sum + Number(f.rating), 0) / rated.length).toFixed(2)
+          : "—";
+      const topCount = rated.filter((f) => Number(f.rating) >= 4).length;
+      const reviewCount = films.filter((f) => f.review && f.review.trim().length > 0).length;
+      filmsStats.hidden = false;
+      filmsStats.innerHTML = `
+        <div class="film-stat-item">
+          <span class="film-stat-label">視聴ログ</span>
+          <strong class="film-stat-value">${films.length} 本</strong>
+        </div>
+        <div class="film-stat-item">
+          <span class="film-stat-label">平均評価</span>
+          <strong class="film-stat-value film-stat-value-accent">★ ${avgRating}</strong>
+        </div>
+        <div class="film-stat-item">
+          <span class="film-stat-label">★4 以上</span>
+          <strong class="film-stat-value">${topCount} 本</strong>
+        </div>
+        <div class="film-stat-item">
+          <span class="film-stat-label">レビュー付き</span>
+          <strong class="film-stat-value">${reviewCount} 本</strong>
+        </div>
+      `;
+    }
+
+    function syncFilmsQuery() {
+      if (filmsMode !== "all") return;
+      syncQueryParams({
+        rating: currentFilmMinRating > 0 ? currentFilmMinRating : null,
+        sort: currentFilmSort !== "watched" ? currentFilmSort : null,
+      });
+    }
+
+    if (filmsMode === "all") {
+      const fp = new URLSearchParams(window.location.search);
+      const ratingParam = Number(fp.get("rating") || 0);
+      const sortParam = fp.get("sort");
+      if ([3, 4].includes(ratingParam) && filmsRatingFilter) {
+        currentFilmMinRating = ratingParam;
+        filmsRatingFilter.value = String(ratingParam);
+      }
+      if (sortParam && ["watched", "rating", "year"].includes(sortParam) && filmsSort) {
+        currentFilmSort = sortParam;
+        filmsSort.value = sortParam;
+      }
+    }
+
     if (filmsGrid) {
       renderFilms();
 
@@ -566,6 +753,7 @@
     if (filmsRatingFilter) {
       filmsRatingFilter.addEventListener("change", (e) => {
         currentFilmMinRating = Number(e.target.value) || 0;
+        syncFilmsQuery();
         renderFilms();
       });
     }
@@ -573,6 +761,7 @@
     if (filmsSort) {
       filmsSort.addEventListener("change", (e) => {
         currentFilmSort = e.target.value;
+        syncFilmsQuery();
         renderFilms();
       });
     }
@@ -614,6 +803,8 @@
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
     const lightboxMedia = lightbox ? lightbox.querySelector(".lightbox-media") : null;
+    const lightboxRetry = document.getElementById("lightbox-retry");
+    const lightboxProgress = document.getElementById("lightbox-progress");
     const lightboxGame = document.getElementById("lightbox-game");
     const lightboxDate = document.getElementById("lightbox-date");
     const lightboxTitle = document.getElementById("lightbox-title");
@@ -638,16 +829,29 @@
     let currentDensity = "3";
     let currentShots = [...allMedia];
     let visibleCount = INITIAL_VISIBLE;
+    let renderedCount = 0;
     let activeShotIndex = -1;
     let lastFocusedBeforeLightbox = null;
     let lightboxCloseTimer = null;
     let slideshowTimer = null;
     const preloadedUrls = new Set();
 
+    function restartSlideshowProgress() {
+      if (!lightboxProgress) return;
+      lightboxProgress.hidden = false;
+      lightboxProgress.classList.remove("is-running");
+      void lightboxProgress.offsetWidth;
+      lightboxProgress.classList.add("is-running");
+    }
+
     function stopSlideshow() {
       if (slideshowTimer !== null) {
         clearInterval(slideshowTimer);
         slideshowTimer = null;
+      }
+      if (lightboxProgress) {
+        lightboxProgress.classList.remove("is-running");
+        lightboxProgress.hidden = true;
       }
       if (lightboxPlay) {
         lightboxPlay.classList.remove("is-playing");
@@ -671,12 +875,14 @@
         lightboxPlay.title = "スライドショー一時停止";
         lightboxPlay.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
       }
+      restartSlideshowProgress();
       slideshowTimer = setInterval(() => {
         if (!lightbox || lightbox.hidden || document.hidden) {
           stopSlideshow();
           return;
         }
         stepLightbox(1);
+        restartSlideshowProgress();
       }, 4000);
     }
 
@@ -770,10 +976,15 @@
       if (currentShots.length < 2) return;
       const neighbors = [
         currentShots[(index + 1) % currentShots.length],
+        currentShots[(index + 2) % currentShots.length],
         currentShots[(index - 1 + currentShots.length) % currentShots.length],
       ];
       neighbors.forEach((n) => {
         if (n && n.image && !preloadedUrls.has(n.image)) {
+          if (preloadedUrls.size >= 60) {
+            const oldest = preloadedUrls.values().next().value;
+            if (oldest) preloadedUrls.delete(oldest);
+          }
           preloadedUrls.add(n.image);
           const pre = new Image();
           pre.src = n.image;
@@ -785,6 +996,7 @@
       if (!lightbox || activeShotIndex < 0 || activeShotIndex >= currentShots.length) return;
       const item = currentShots[activeShotIndex];
       if (lightboxMedia) lightboxMedia.classList.remove("is-img-fallback");
+      if (lightboxRetry) lightboxRetry.hidden = true;
       if (lightboxImg) {
         lightboxImg.src = item.image;
         lightboxImg.alt = item.title || `${item.game || "Gallery"} 写真`;
@@ -893,27 +1105,8 @@
       updateLightbox();
     }
 
-    function paintGalleryCards() {
-      if (!galleryGrid) return;
-      const slice = currentShots.slice(0, visibleCount);
-
-      if (galleryEmpty) {
-        galleryEmpty.hidden = currentShots.length > 0;
-        if (galleryEmptyText && currentShots.length === 0) {
-          galleryEmptyText.innerHTML =
-            currentTab === "photo"
-              ? "リアルの写真はまだ登録されていません。<code>assets/photos/</code> に画像を入れて <code>node scripts/sync-content.mjs</code>（または GitHub へプッシュ）を実行するとここに表示されます。"
-              : "画像がまだ登録されていません。<code>assets/screenshots/</code> または <code>assets/photos/</code> に画像を追加して同期してください。";
-        }
-      }
-
-      if (galleryCount) {
-        galleryCount.textContent = `${currentShots.length} 枚`;
-      }
-
-      galleryGrid.innerHTML = slice
-        .map(
-          (shot, idx) => `
+    function renderGalleryCardHtml(shot, idx) {
+      return `
             <button type="button" class="gallery-card" data-shot-index="${idx}">
               <div class="gallery-thumb-wrap">
                 <img
@@ -933,12 +1126,12 @@
                 ${shot.caption ? `<p class="gallery-desc">${escapeHtml(shot.caption)}</p>` : ""}
               </div>
             </button>
-          `
-        )
-        .join("");
+          `;
+    }
 
-      // #25 Mark loaded thumbnails to fade in and stop shimmer
-      galleryGrid.querySelectorAll(".gallery-thumb").forEach((img) => {
+    function bindThumbLoadFade(rootEl) {
+      rootEl.querySelectorAll(".gallery-thumb:not(.is-bound)").forEach((img) => {
+        img.classList.add("is-bound");
         const markLoaded = () => {
           img.classList.add("is-loaded");
           if (img.parentElement) img.parentElement.classList.add("is-loaded");
@@ -949,6 +1142,43 @@
           img.addEventListener("load", markLoaded, { once: true });
         }
       });
+    }
+
+    function paintGalleryCards(append = false) {
+      if (!galleryGrid) return;
+      const targetCount = Math.min(visibleCount, currentShots.length);
+
+      if (galleryEmpty) {
+        galleryEmpty.hidden = currentShots.length > 0;
+        if (galleryEmptyText && currentShots.length === 0) {
+          galleryEmptyText.innerHTML =
+            currentTab === "photo"
+              ? "リアルの写真はまだ登録されていません。<code>assets/photos/</code> に画像を入れて <code>node scripts/sync-content.mjs</code>（または GitHub へプッシュ）を実行するとここに表示されます。"
+              : "画像がまだ登録されていません。<code>assets/screenshots/</code> または <code>assets/photos/</code> に画像を追加して同期してください。";
+        }
+      }
+
+      if (galleryCount) {
+        galleryCount.textContent = `${currentShots.length} 枚`;
+      }
+
+      if (append && renderedCount > 0 && targetCount > renderedCount) {
+        const added = currentShots.slice(renderedCount, targetCount);
+        const startIdx = renderedCount;
+        galleryGrid.insertAdjacentHTML(
+          "beforeend",
+          added.map((shot, offset) => renderGalleryCardHtml(shot, startIdx + offset)).join("")
+        );
+        renderedCount = targetCount;
+      } else {
+        const slice = currentShots.slice(0, targetCount);
+        galleryGrid.innerHTML = slice
+          .map((shot, idx) => renderGalleryCardHtml(shot, idx))
+          .join("");
+        renderedCount = slice.length;
+      }
+
+      bindThumbLoadFade(galleryGrid);
 
       if (galleryActions && galleryMoreBtn) {
         if (isPreviewMode || currentShots.length <= INITIAL_VISIBLE) {
@@ -1030,10 +1260,11 @@
       galleryMoreBtn.addEventListener("click", () => {
         if (visibleCount < currentShots.length) {
           visibleCount = Math.min(visibleCount + STEP_VISIBLE, currentShots.length);
+          paintGalleryCards(true);
         } else {
           visibleCount = INITIAL_VISIBLE;
+          paintGalleryCards(false);
         }
-        paintGalleryCards();
       });
     }
 
@@ -1127,35 +1358,6 @@
       });
     }
 
-    function copyTextWithFallback(text) {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
-      }
-      return legacyCopy(text);
-    }
-
-    function legacyCopy(text) {
-      return new Promise((resolve, reject) => {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        ta.style.pointerEvents = "none";
-        document.body.appendChild(ta);
-        ta.select();
-        let ok = false;
-        try {
-          ok = document.execCommand("copy");
-        } catch {
-          ok = false;
-        }
-        document.body.removeChild(ta);
-        if (ok) resolve();
-        else reject(new Error("Copy failed"));
-      });
-    }
-
     if (lightboxShare) {
       lightboxShare.addEventListener("click", async () => {
         try {
@@ -1171,6 +1373,22 @@
     if (lightboxImg && lightboxMedia) {
       lightboxImg.addEventListener("error", () => {
         lightboxMedia.classList.add("is-img-fallback");
+        if (lightboxRetry) lightboxRetry.hidden = false;
+      });
+      lightboxImg.addEventListener("load", () => {
+        lightboxMedia.classList.remove("is-img-fallback");
+        if (lightboxRetry) lightboxRetry.hidden = true;
+      });
+    }
+
+    if (lightboxRetry && lightboxImg) {
+      lightboxRetry.addEventListener("click", () => {
+        const item = currentShots[activeShotIndex];
+        if (!item || !item.image) return;
+        if (lightboxMedia) lightboxMedia.classList.remove("is-img-fallback");
+        lightboxRetry.hidden = true;
+        const sep = item.image.includes("?") ? "&" : "?";
+        lightboxImg.src = `${item.image}${sep}retry=${Date.now()}`;
       });
     }
 
@@ -1195,13 +1413,13 @@
       });
     }
 
-    // #4 Infinite Scroll on Dedicated Gallery Page
+    // #4 Infinite Scroll on Dedicated Gallery Page (#1 diff append)
     if (!isPreviewMode && galleryActions && typeof IntersectionObserver !== "undefined") {
       const infiniteObserver = new IntersectionObserver(
         (entries) => {
           if (entries[0] && entries[0].isIntersecting && visibleCount < currentShots.length) {
             visibleCount = Math.min(visibleCount + STEP_VISIBLE, currentShots.length);
-            paintGalleryCards();
+            paintGalleryCards(true);
           }
         },
         { rootMargin: "240px 0px" }
@@ -1270,6 +1488,10 @@
     window.addEventListener("keydown", (e) => {
       if (!lightbox || lightbox.hidden || !lightbox.classList.contains("is-open")) return;
       if (e.key === "Escape") closeLightbox();
+      if (e.key === " " && document.activeElement && document.activeElement.tagName !== "BUTTON" && document.activeElement.tagName !== "A") {
+        e.preventDefault();
+        toggleSlideshow();
+      }
       if (e.key === "ArrowLeft") {
         stopSlideshow();
         stepLightbox(-1);
@@ -1380,9 +1602,13 @@
     const searchInput = document.getElementById("note-search");
     const detailPanel = document.getElementById("note-detail");
     const detailDate = document.getElementById("detail-date");
+    const detailReadTime = document.getElementById("detail-read-time");
     const detailTitle = document.getElementById("detail-title");
     const detailSummary = document.getElementById("detail-summary");
     const detailUrl = document.getElementById("detail-url");
+    const detailCopyUrl = document.getElementById("detail-copy-url");
+    const isDedicatedNotesPage = pageTitle === "Note";
+    let activeNoteUrl = "";
 
     function normalizeSearchText(str) {
       return String(str || "")
@@ -1454,10 +1680,17 @@
       if (!detailPanel) return;
       if (!item) {
         detailPanel.hidden = true;
+        activeNoteUrl = "";
         return;
       }
       detailPanel.hidden = false;
+      activeNoteUrl = item.url || "";
       if (detailDate) detailDate.innerHTML = highlightText(item.date, activeTokens);
+      if (detailReadTime) {
+        const chars = String(item.summary || "").length + String(item.title || "").length;
+        const mins = Math.max(2, Math.round(chars / 45));
+        detailReadTime.textContent = `Note 記事 · 読了目安 約 ${mins} 分`;
+      }
       if (detailTitle) detailTitle.innerHTML = highlightText(item.title, activeTokens);
       if (detailSummary) detailSummary.innerHTML = highlightText(item.summary, activeTokens);
       if (detailUrl) detailUrl.href = item.url;
@@ -1516,6 +1749,24 @@
       renderDetail(activeItem);
     }
 
+    if (detailCopyUrl) {
+      detailCopyUrl.addEventListener("click", async () => {
+        if (!activeNoteUrl) return;
+        try {
+          await copyTextWithFallback(activeNoteUrl);
+          const span = detailCopyUrl.querySelector("span");
+          detailCopyUrl.classList.add("is-copied");
+          if (span) span.textContent = "コピーしました";
+          setTimeout(() => {
+            detailCopyUrl.classList.remove("is-copied");
+            if (span) span.textContent = "リンクをコピー";
+          }, 1500);
+        } catch {
+          // Clipboard copy unavailable
+        }
+      });
+    }
+
     if (notesList) {
       notesList.addEventListener("click", (e) => {
         const btn = e.target.closest(".note-row-btn");
@@ -1524,6 +1775,12 @@
         if (Number.isNaN(parsedId)) return;
         selectedId = parsedId;
         renderNotes(searchInput ? searchInput.value : "");
+        if (
+          detailPanel &&
+          window.matchMedia("(max-width: 720px)").matches
+        ) {
+          detailPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       });
 
       // #12 Keyboard Up/Down navigation for Note list
@@ -1544,10 +1801,20 @@
       });
     }
 
-    renderNotes("");
+    const initialNoteQuery = isDedicatedNotesPage
+      ? (new URLSearchParams(window.location.search).get("q") || "").trim()
+      : "";
+    if (initialNoteQuery && searchInput) {
+      searchInput.value = initialNoteQuery;
+    }
+    renderNotes(initialNoteQuery);
     if (searchInput) {
       const handleSearch = (e) => {
-        renderNotes(e.target.value);
+        const val = e.target.value;
+        if (isDedicatedNotesPage) {
+          syncQueryParams({ q: val.trim() || null });
+        }
+        renderNotes(val);
       };
       searchInput.addEventListener("input", handleSearch);
       searchInput.addEventListener("search", handleSearch);
@@ -1596,6 +1863,7 @@
     const mouse = { x: -9999, y: -9999, inside: false, pressing: false };
     const smoothMouse = { nx: 0, ny: 0 };
     const clickRipples = [];
+    const starbursts = [];
     let stars = [];
     let meteors = [];
     let nextMeteorAt = null;
@@ -1811,7 +2079,8 @@
         ctx.fillRect(0, 0, width, height);
       }
 
-      // 3. Multi-layer twinkling starfield
+      // 3. Multi-layer twinkling starfield (+ #11 interactive constellation lines near cursor)
+      const nearCursorStars = [];
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         if (!reducedMotion) {
@@ -1825,6 +2094,12 @@
 
         const px = s.nx * width - smoothMouse.nx * 16 * s.depth;
         const py = s.ny * height - smoothMouse.ny * 12 * s.depth;
+        if (isHero && mouse.inside && !reducedMotion && nearCursorStars.length < 18) {
+          const dMouse = Math.hypot(px - mouse.x, py - mouse.y);
+          if (dMouse < 185) {
+            nearCursorStars.push({ x: px, y: py, dMouse });
+          }
+        }
         const twinkle = reducedMotion
           ? 0.85
           : 0.58 + 0.42 * Math.sin(timeSec * s.twinkleSpeed + s.twinklePhase);
@@ -1856,6 +2131,32 @@
         ctx.beginPath();
         ctx.arc(px, py, s.r, 0, Math.PI * 2);
         ctx.fill();
+      }
+
+      // #11 Interactive constellation lines linking stars near cursor
+      if (isHero && nearCursorStars.length > 1) {
+        ctx.lineWidth = 0.65;
+        let lineCount = 0;
+        for (let i = 0; i < nearCursorStars.length && lineCount < 24; i++) {
+          for (let j = i + 1; j < nearCursorStars.length && lineCount < 24; j++) {
+            const a = nearCursorStars[i];
+            const b = nearCursorStars[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < 130) {
+              const mouseFade = 1 - Math.max(a.dMouse, b.dMouse) / 185;
+              const distFade = 1 - dist / 130;
+              const lineAlpha = Math.min(0.28, mouseFade * distFade * 0.38);
+              if (lineAlpha > 0.015) {
+                ctx.strokeStyle = `rgba(218, 230, 255, ${lineAlpha.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+                lineCount++;
+              }
+            }
+          }
+        }
       }
 
       // 4. Celestial orbit rings & drifting satellites (hero only)
@@ -2068,6 +2369,24 @@
         ctx.stroke();
       }
 
+      // #11 Click Stardust Particles
+      for (let i = starbursts.length - 1; i >= 0; i--) {
+        const p = starbursts[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.965;
+        p.vy *= 0.965;
+        p.alpha *= 0.955;
+        if (p.alpha < 0.015) {
+          starbursts.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, ${p.alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       // Seamless bottom fade into page obsidian background
       if (isHero) {
         const fadeH = Math.min(180, height * 0.24);
@@ -2124,13 +2443,31 @@
       heroSection.addEventListener("mousedown", (e) => {
         mouse.pressing = true;
         const rect = heroSection.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const clickY = e.clientY - rect.top;
         clickRipples.push({
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
+          x: clickX,
+          y: clickY,
           radius: 14,
           alpha: 0.34,
         });
         if (clickRipples.length > 5) clickRipples.shift();
+        if (!reducedMotion) {
+          for (let i = 0; i < 12; i++) {
+            const ang = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
+            const spd = 1.2 + Math.random() * 2.4;
+            starbursts.push({
+              x: clickX,
+              y: clickY,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              r: 0.9 + Math.random() * 1.1,
+              alpha: 0.78,
+              color: STAR_PALETTE[Math.floor(Math.random() * STAR_PALETTE.length)],
+            });
+          }
+          if (starbursts.length > 48) starbursts.splice(0, starbursts.length - 48);
+        }
       });
       window.addEventListener("mouseup", () => {
         mouse.pressing = false;

@@ -182,7 +182,10 @@
             </div>
 
             <article class="note-detail-col" id="note-detail" aria-live="polite">
-              <p class="metric-label" id="detail-date"></p>
+              <div class="detail-meta-row">
+                <p class="metric-label" id="detail-date"></p>
+                <span class="metric-label detail-read-time" id="detail-read-time"></span>
+              </div>
               <h3 class="detail-title" id="detail-title"></h3>
               <p class="detail-summary" id="detail-summary"></p>
               <div class="detail-action">
@@ -193,6 +196,13 @@
                     <path d="M7 7h10v10" />
                   </svg>
                 </a>
+                <button type="button" id="detail-copy-url" class="button-secondary button-compact">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                  </svg>
+                  <span>リンクをコピー</span>
+                </button>
               </div>
             </article>
           </div>
@@ -346,6 +356,12 @@
       </div>
       <div class="lightbox-media">
         <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+        <button type="button" class="button-secondary button-compact lightbox-retry-btn" id="lightbox-retry" hidden>
+          画像を再読み込み
+        </button>
+      </div>
+      <div class="lightbox-progress" id="lightbox-progress" hidden aria-hidden="true">
+        <span class="lightbox-progress-fill" id="lightbox-progress-fill"></span>
       </div>
       <div class="lightbox-bottom">
         <div class="lightbox-caption">
