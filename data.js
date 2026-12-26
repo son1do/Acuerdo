@@ -81,6 +81,10 @@ window.SONIDO_DATA = {
       {
         "title": "変拍子",
         "url": "https://open.spotify.com/playlist/6e5gYIPVZmZukAvwrySwM7"
+      },
+      {
+        "title": "Chill",
+        "url": "https://www.youtube.com/playlist?list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
       }
     ],
     "copyright": "© 2026 Sonido/Acuerdo",

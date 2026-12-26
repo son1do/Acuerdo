@@ -2296,6 +2296,20 @@ button {
   background-color: var(--bg);
 }
 
+.youtube-card {
+  grid-column: 1 / -1;
+}
+
+.youtube-embed {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 480px;
+  border: 0;
+  border-radius: 12px;
+  display: block;
+  background-color: var(--bg);
+}
+
 /* Contact Page 2-Column Layout + Orbital Rhythm Mini Game */
 .contact-layout {
   display: grid;

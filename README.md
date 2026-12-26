@@ -25,7 +25,7 @@
 - `works.html` — GitHub の全公開リポジトリ一覧ページ（キーワード検索・言語フィルタ・更新日／Pin 優先／名前順ソート・更新日／スター数／Live URL 表示対応）
 - `notes.html` — Note 記事（List-Detail＋検索ハイライト）の専用ページ
 - `films.html` — Letterboxd 映画レビュー（邦題・原題併記・キーワード検索・SVG スター・全文展開・評価フィルタ・視聴日／評価／公開年ソート対応）の専用ページ
-- `music.html` — お気に入りの Spotify プレイリスト（ダークテーマ埋め込み）をまとめた専用ページ
+- `music.html` — お気に入りの Spotify / YouTube プレイリストをまとめた専用ページ
 - `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用の 3 列ワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・並び替え・リセット・無限スクロール・スライドショー対応ライトボックス）
 - `links.html` — SNS・GitHub・Note・YouTube・Twitch・Letterboxd の全アカウントを 2 列カード（ハンドルワンクリックコピー付き）でまとめた専用リンクページ
 - `about.html` — プロフィール・Favorites・Environment をまとめた 2 カラム専用ページ

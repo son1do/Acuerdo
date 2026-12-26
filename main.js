@@ -254,30 +254,55 @@
     renderMetaRows(document.getElementById("about-favorites-list"), site.aboutFavorites);
     renderMetaRows(document.getElementById("about-env-list"), site.aboutEnvironment);
 
-    // Spotify Playlists Embed Section (Music Page & Home Music Tab)
+    // Music Playlists Embed Section (Spotify & YouTube on Music Page & Home Music Tab)
     const playlistsGrid = document.getElementById("music-playlists-grid");
     if (playlistsGrid && Array.isArray(site.spotifyPlaylists) && site.spotifyPlaylists.length > 0) {
       const embedsHtml = site.spotifyPlaylists
         .map((pl) => {
-          const match = String(pl.url || "").match(/open\.spotify\.com\/(playlist|album|track)\/([a-zA-Z0-9]+)/);
-          if (!match) return "";
-          const embedUrl = `https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0`;
-          const title = pl.title || "Spotify Playlist";
-          return `
-            <article class="surface-elevated spotify-card">
-              <div class="spotify-card-head">
-                <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
-                <a class="film-ext-link" href="${escapeHtml(pl.url)}" target="_blank" rel="noopener noreferrer">Spotify で開く ↗</a>
-              </div>
-              <iframe
-                class="spotify-embed"
-                src="${escapeHtml(embedUrl)}"
-                title="${escapeHtml(title)} (Spotify)"
-                loading="lazy"
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              ></iframe>
-            </article>
-          `;
+          const rawUrl = String(pl.url || "");
+          const spotifyMatch = rawUrl.match(/open\.spotify\.com\/(playlist|album|track)\/([a-zA-Z0-9]+)/);
+          if (spotifyMatch) {
+            const embedUrl = `https://open.spotify.com/embed/${spotifyMatch[1]}/${spotifyMatch[2]}?utm_source=generator&theme=0`;
+            const title = pl.title || "Spotify Playlist";
+            return `
+              <article class="surface-elevated spotify-card">
+                <div class="spotify-card-head">
+                  <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
+                  <a class="film-ext-link" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">Spotify で開く ↗</a>
+                </div>
+                <iframe
+                  class="spotify-embed"
+                  src="${escapeHtml(embedUrl)}"
+                  title="${escapeHtml(title)} (Spotify)"
+                  loading="lazy"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                ></iframe>
+              </article>
+            `;
+          }
+          const ytListMatch = rawUrl.match(/(?:youtube\.com|youtu\.be)\/.*[?&]list=([a-zA-Z0-9_-]+)/);
+          if (ytListMatch) {
+            const embedUrl = `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(ytListMatch[1])}`;
+            const title = pl.title || "YouTube Playlist";
+            return `
+              <article class="surface-elevated spotify-card youtube-card">
+                <div class="spotify-card-head">
+                  <h3 class="spotify-card-title">${escapeHtml(title)}</h3>
+                  <a class="film-ext-link" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">YouTube で開く ↗</a>
+                </div>
+                <iframe
+                  class="youtube-embed"
+                  src="${escapeHtml(embedUrl)}"
+                  title="${escapeHtml(title)} (YouTube)"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </article>
+            `;
+          }
+          return "";
         })
         .filter(Boolean)
         .join("");
