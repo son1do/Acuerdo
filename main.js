@@ -1204,7 +1204,10 @@
       const sortCandidate = params.get("sort") || saved.sort;
       const densityCandidate = saved.density;
 
-      if (["all", "game", "photo", "art"].includes(tabCandidate)) {
+      const availableTabs = new Set(["all", "game"]);
+      if (photos.length > 0) availableTabs.add("photo");
+      if (art.length > 0) availableTabs.add("art");
+      if (availableTabs.has(tabCandidate)) {
         currentTab = tabCandidate;
       }
       if (["newest", "oldest"].includes(sortCandidate)) {
@@ -1526,7 +1529,10 @@
 
     if (galleryTabs.length > 0) {
       galleryTabs.forEach((t) => {
-        const active = t.getAttribute("data-gallery-tab") === currentTab;
+        const key = t.getAttribute("data-gallery-tab");
+        if (key === "photo") t.hidden = photos.length === 0;
+        if (key === "art") t.hidden = art.length === 0;
+        const active = key === currentTab;
         t.classList.toggle("is-active", active);
         t.setAttribute("aria-selected", active ? "true" : "false");
       });
