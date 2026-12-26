@@ -15,10 +15,6 @@ window.SONIDO_DATA = {
         "value": "aiko · 椿屋四重奏 · SchoolFoodPunishment · ZAZEN BOYS · tricot · サカナクション · 椎名林檎 · 藤井風"
       },
       {
-        "label": "Films",
-        "value": "ヒューマンドラマ · SF · アニメーション · ホラー"
-      },
-      {
         "label": "Games",
         "value": "Final Fantasy XIV · VRChat · League of Legends · Splatoon3"
       },
