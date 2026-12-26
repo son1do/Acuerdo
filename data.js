@@ -12,7 +12,7 @@ window.SONIDO_DATA = {
     "aboutFavorites": [
       {
         "label": "Music",
-        "value": "Rock · Electronic · Game & Film Soundtracks"
+        "value": "aiko · 椿屋四重奏 · SchoolFoodPunishment · ZAZEN BOYS · サカナクション · 椎名林檎 · 藤井風"
       },
       {
         "label": "Films",
@@ -24,7 +24,7 @@ window.SONIDO_DATA = {
       },
       {
         "label": "Activities",
-        "value": "便利ツール開発 · スクリーンショット撮影 · 配信"
+        "value": "Programming · Game · Movies"
       }
     ],
     "aboutEnvironment": [
