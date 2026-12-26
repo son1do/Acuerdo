@@ -307,6 +307,71 @@ async function fetchLetterboxdFilms() {
   return films;
 }
 
+const SCREENSHOT_GROUPS = [
+  { dir: "ff14", game: "Final Fantasy XIV" },
+  { dir: "vrchat", game: "VRChat" },
+];
+const IMAGE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"]);
+
+function extractDateFromFilename(filename, mtime) {
+  const m = filename.match(/(20\d{2})[-_.]?(\d{2})[-_.]?(\d{2})/);
+  if (m) {
+    return `${m[1]}.${m[2]}.${m[3]}`;
+  }
+  const jst = new Date(mtime.getTime() + 9 * 60 * 60 * 1000);
+  const yyyy = jst.getUTCFullYear();
+  const mm = String(jst.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(jst.getUTCDate()).padStart(2, "0");
+  return `${yyyy}.${mm}.${dd}`;
+}
+
+function scanLocalScreenshots(existingScreenshots) {
+  const baseDir = path.join(ROOT_DIR, "assets", "screenshots");
+  const existingByImage = new Map(existingScreenshots.map((s) => [s.image, s]));
+  const discovered = [];
+
+  for (const group of SCREENSHOT_GROUPS) {
+    const dirPath = path.join(baseDir, group.dir);
+    if (!fs.existsSync(dirPath)) continue;
+
+    const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+    for (const entry of entries) {
+      if (!entry.isFile()) continue;
+      const ext = path.extname(entry.name).toLowerCase();
+      if (!IMAGE_EXTENSIONS.has(ext)) continue;
+
+      const relPath = `./assets/screenshots/${group.dir}/${entry.name}`;
+      const existing = existingByImage.get(relPath);
+      const stat = fs.statSync(path.join(dirPath, entry.name));
+
+      if (existing) {
+        discovered.push({
+          title: existing.title || path.parse(entry.name).name,
+          game: existing.game || group.game,
+          date: existing.date || extractDateFromFilename(entry.name, stat.mtime),
+          caption: existing.caption || "",
+          image: relPath,
+        });
+      } else {
+        discovered.push({
+          title: path.parse(entry.name).name.replace(/[_-]+/g, " "),
+          game: group.game,
+          date: extractDateFromFilename(entry.name, stat.mtime),
+          caption: "",
+          image: relPath,
+        });
+      }
+    }
+  }
+
+  if (discovered.length === 0) {
+    return existingScreenshots;
+  }
+
+  discovered.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  return discovered;
+}
+
 function serializeDataJs(data) {
   return `/**
  * Sonido ホームページ設定ファイル
@@ -367,13 +432,15 @@ async function main() {
     process.exit(1);
   }
 
+  const nextScreenshots = scanLocalScreenshots(current.screenshots || []);
+
   const updated = {
     site: current.site,
     platforms: current.platforms,
     works: nextWorks,
     notes: nextNotes,
     films: nextFilms,
-    screenshots: current.screenshots || [],
+    screenshots: nextScreenshots,
   };
 
   const nextContent = serializeDataJs(updated);

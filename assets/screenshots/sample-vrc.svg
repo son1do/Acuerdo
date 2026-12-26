@@ -17,7 +17,7 @@
     <path d="M0 470 Q 320 380 640 470 T 1280 470"/>
     <path d="M0 520 Q 320 430 640 520 T 1280 520" stroke-opacity="0.6"/>
   </g>
-  <rect x="440" y="250" width="400" height="220" rx="24" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
-  <text x="640" y="346" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="30" font-weight="700">VRChat Screenshot</text>
-  <text x="640" y="392" text-anchor="middle" fill="#DAE2FD" font-family="Inter, sans-serif" font-size="18" font-weight="500">assets/screenshots/ に画像を配置して差し替え</text>
+  <rect x="410" y="250" width="460" height="220" rx="24" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <text x="640" y="346" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="28" font-weight="700">VRChat</text>
+  <text x="640" y="392" text-anchor="middle" fill="#DAE2FD" font-family="Inter, sans-serif" font-size="18" font-weight="500">assets/screenshots/vrchat/ に画像を配置</text>
 </svg>

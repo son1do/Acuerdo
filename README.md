@@ -23,7 +23,8 @@
 - `index.html` — M3 Supporting Pane / List-Detail のページ構造・フォント・SVGファビコン
 - `styles.css` — Atmospheric Glass のトークン定義、ガラス階層、M3 ウィンドウサイズクラス（Expanded / Medium / Compact）のレスポンシブ設計
 - `data.js` — プロフィール、各種 SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch / Letterboxd）、Works（制作物）、Note 記事、Films（映画レビュー）、Gallery（スクリーンショット）の設定データ
-- `assets/screenshots/` — ゲームや VRChat のスクリーンショット画像を配置するフォルダ
+- `assets/screenshots/ff14/` — Final Fantasy XIV のスクリーンショット画像を配置するフォルダ
+- `assets/screenshots/vrchat/` — VRChat のスクリーンショット画像を配置するフォルダ
 - `main.js` — 音楽系サウンドウェーブ Canvas 背景、モード切替、List-Detail 選択、リアルタイム検索
 - `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS を取得し、`data.js` の `works` / `notes` / `films` を自動更新する同期スクリプト
 - `.github/workflows/sync-content.yml` — 毎日 JST 06:00 および手動実行（`workflow_dispatch`）で `data.js` を自動同期・コミットする GitHub Actions ワークフロー
@@ -48,7 +49,7 @@ node scripts/sync-content.mjs
 1. `platforms` 配列の各項目（`x`, `github`, `note`, `bluesky`, `youtube`, `twitch`）の `handle`・`description`・`url` を編集してください。
 2. `works` 配列に制作物や GitHub リポジトリ（`title`, `category`, `stack`, `description`, `url`）を追加・編集してください。
 3. `notes` 配列に Note の記事（`title`, `date`, `summary`, `url`）を追加・編集してください。
-4. ゲームのスクリーンショットを追加したい場合は、`assets/screenshots/` フォルダに画像（`.png` / `.jpg` / `.webp` 等）を入れ、`data.js` の `screenshots` 配列に `{ title, game, date, caption, image }` を追加してください。
+4. スクリーンショットを追加したい場合は、`assets/screenshots/ff14/`（Final Fantasy XIV）または `assets/screenshots/vrchat/`（VRChat）に画像（`.png` / `.jpg` / `.webp` 等）を入れ、`node scripts/sync-content.mjs` を実行するか GitHub にプッシュするだけで自動反映されます（タイトルやコメントを個別に編集したい場合は `data.js` の `screenshots` を編集してください）。
 5. 必要に応じて `site` の `subtitle` や `about` の文章を書き換えてください。
 
 ## ローカルでの確認方法

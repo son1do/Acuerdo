@@ -162,18 +162,18 @@ window.SONIDO_DATA = {
   ],
   "screenshots": [
     {
-      "title": "VRChat ワールド撮影（サンプル）",
-      "game": "VRChat",
+      "title": "Final Fantasy XIV（サンプル）",
+      "game": "Final Fantasy XIV",
       "date": "2026.12.26",
-      "caption": "assets/screenshots/ にスクショを入れて data.js の image パスを書き換えると差し替えられます。",
-      "image": "./assets/screenshots/sample-vrc.svg"
+      "caption": "assets/screenshots/ff14/ にスクリーンショット画像を入れると自動で表示されます。",
+      "image": "./assets/screenshots/sample-ff14.svg"
     },
     {
-      "title": "ゲームプレイ記録（サンプル）",
-      "game": "Game",
+      "title": "VRChat（サンプル）",
+      "game": "VRChat",
       "date": "2026.12.26",
-      "caption": "好きなゲーム名・撮影日・コメントと一緒に追加でき、クリックで拡大表示できます。",
-      "image": "./assets/screenshots/sample-game.svg"
+      "caption": "assets/screenshots/vrchat/ にスクリーンショット画像を入れると自動で表示されます。",
+      "image": "./assets/screenshots/sample-vrc.svg"
     }
   ]
 };
