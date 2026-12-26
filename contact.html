@@ -77,6 +77,15 @@
       <section class="surface-elevated contact-page-card" id="contact" aria-label="お問い合わせフォーム">
         <form class="contact-form" id="contact-form" novalidate>
           <div class="contact-field">
+            <label class="contact-label" for="contact-category">カテゴリ</label>
+            <select id="contact-category" name="category" class="surface-select contact-select">
+              <option value="ご感想・メッセージ">ご感想・メッセージ</option>
+              <option value="制作・開発の相談">制作・開発の相談</option>
+              <option value="ゲーム・VRChat">ゲーム・VRChat</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+          <div class="contact-field">
             <label class="contact-label" for="contact-name">お名前 / ハンドル <span class="contact-req">*</span></label>
             <input
               type="text"
@@ -139,20 +148,26 @@
             <h2 class="pane-title orbital-title" id="orbital-game-heading">Orbital Rhythm</h2>
             <p class="orbital-sub">光る弧に衛星が重なる瞬間にクリック / Space</p>
           </div>
-          <button
-            type="button"
-            class="icon-button orbital-sound-btn"
-            id="orbital-sound-toggle"
-            aria-label="サウンドをミュート"
-            title="サウンド ON/OFF"
-            aria-pressed="false"
-          >
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-            </svg>
-          </button>
+          <div class="orbital-head-controls">
+            <div class="orbital-mode-toggle" role="group" aria-label="難易度選択">
+              <button type="button" class="orbital-mode-btn is-active" data-orbital-mode="normal" aria-pressed="true">Normal</button>
+              <button type="button" class="orbital-mode-btn" data-orbital-mode="hard" aria-pressed="false">Hard</button>
+            </div>
+            <button
+              type="button"
+              class="icon-button orbital-sound-btn"
+              id="orbital-sound-toggle"
+              aria-label="サウンドをミュート"
+              title="サウンド ON/OFF"
+              aria-pressed="false"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <div class="orbital-stats">

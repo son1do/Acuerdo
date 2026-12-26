@@ -243,12 +243,41 @@
         : site.copyright;
     }
 
-    // Supporting Pane: Links
+    // Supporting Pane / Dedicated Links Page
     const platformList = document.getElementById("platform-list");
     if (platformList) {
+      const isGridLinks = platformList.classList.contains("platform-list-grid");
       platformList.innerHTML = platforms
         .map((p) => {
           const icon = ICONS[p.id] || ICONS.note;
+          if (isGridLinks) {
+            return `
+              <article class="platform-item platform-item-card">
+                <a class="platform-card-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+                  <span class="platform-icon-wrap">${icon}</span>
+                  <div class="platform-meta">
+                    <div class="platform-head">
+                      <span class="platform-name">${escapeHtml(p.name)}</span>
+                      <span class="platform-handle">${escapeHtml(p.handle)}</span>
+                    </div>
+                    <p class="platform-desc">${escapeHtml(p.description)}</p>
+                  </div>
+                </a>
+                <button
+                  type="button"
+                  class="platform-copy-btn"
+                  data-copy-handle="${escapeHtml(p.handle)}"
+                  aria-label="${escapeHtml(p.name)} のハンドル ${escapeHtml(p.handle)} をコピー"
+                  title="ハンドルをコピー (${escapeHtml(p.handle)})"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </button>
+              </article>
+            `;
+          }
           return `
             <a class="platform-item" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
               <span class="platform-icon-wrap">${icon}</span>
@@ -260,6 +289,96 @@
                 <p class="platform-desc">${escapeHtml(p.description)}</p>
               </div>
             </a>
+          `;
+        })
+        .join("");
+
+      if (isGridLinks) {
+        platformList.addEventListener("click", async (e) => {
+          const btn = e.target.closest("[data-copy-handle]");
+          if (!btn) return;
+          const handle = btn.getAttribute("data-copy-handle");
+          if (!handle) return;
+          try {
+            await copyTextWithFallback(handle);
+            btn.classList.add("is-copied");
+            btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+            setTimeout(() => {
+              btn.classList.remove("is-copied");
+              btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+            }, 1400);
+          } catch {
+            // Clipboard unavailable
+          }
+        });
+      }
+    }
+
+    // #14 Recent Activity Feed (Latest 5 across Works / Note / Films / Gallery)
+    const recentActivityList = document.getElementById("recent-activity-list");
+    if (recentActivityList) {
+      const activityItems = [];
+      (allWorks.length > 0 ? allWorks : works).forEach((w) => {
+        if (w.updatedAt) {
+          activityItems.push({
+            kind: "Work",
+            title: w.title,
+            date: w.updatedAt,
+            url: w.url,
+            external: true,
+          });
+        }
+      });
+      notes.forEach((n) => {
+        if (n.date) {
+          activityItems.push({
+            kind: "Note",
+            title: n.title,
+            date: n.date,
+            url: n.url,
+            external: true,
+          });
+        }
+      });
+      films.forEach((f) => {
+        if (f.watchedDate) {
+          activityItems.push({
+            kind: "Film",
+            title: f.titleJa || f.title,
+            date: f.watchedDate,
+            url: f.url,
+            external: true,
+          });
+        }
+      });
+      const latestShot = [...screenshots, ...photos]
+        .filter((s) => s.date)
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0];
+      if (latestShot) {
+        activityItems.push({
+          kind: "Gallery",
+          title: `${latestShot.game || "Photo"} スクリーンショット更新`,
+          date: latestShot.date,
+          url: "./gallery.html",
+          external: false,
+        });
+      }
+
+      activityItems.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      recentActivityList.innerHTML = activityItems
+        .slice(0, 5)
+        .map((item) => {
+          const extAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+          return `
+            <li class="activity-item">
+              <a class="activity-link" href="${escapeHtml(item.url)}"${extAttrs}>
+                <div class="activity-top">
+                  <span class="activity-kind">${escapeHtml(item.kind)}</span>
+                  <time class="activity-date">${escapeHtml(item.date)}</time>
+                </div>
+                <span class="activity-title">${escapeHtml(item.title)}</span>
+              </a>
+            </li>
           `;
         })
         .join("");
@@ -1889,6 +2008,7 @@
 
     // Contact Form -> Cloudflare Worker -> Discord Webhook
     const contactForm = document.getElementById("contact-form");
+    const contactCategory = document.getElementById("contact-category");
     const contactName = document.getElementById("contact-name");
     const contactReply = document.getElementById("contact-reply");
     const contactMessage = document.getElementById("contact-message");
@@ -1911,6 +2031,7 @@
       const saveContactDraft = () => {
         try {
           const draft = {
+            category: contactCategory ? contactCategory.value : "",
             name: contactName.value,
             contact: contactReply ? contactReply.value : "",
             message: contactMessage.value,
@@ -1928,6 +2049,9 @@
       try {
         const saved = JSON.parse(sessionStorage.getItem(CONTACT_DRAFT_KEY) || "null");
         if (saved && typeof saved === "object") {
+          if (contactCategory && typeof saved.category === "string" && saved.category) {
+            contactCategory.value = saved.category;
+          }
           if (typeof saved.name === "string" && !contactName.value) contactName.value = saved.name;
           if (contactReply && typeof saved.contact === "string" && !contactReply.value) {
             contactReply.value = saved.contact;
@@ -1945,6 +2069,7 @@
         contactCharCount.textContent = `${contactMessage.value.length} / 1500`;
       };
       updateCharCount();
+      if (contactCategory) contactCategory.addEventListener("change", saveContactDraft);
       contactName.addEventListener("input", saveContactDraft);
       if (contactReply) contactReply.addEventListener("input", saveContactDraft);
       contactMessage.addEventListener("input", () => {
@@ -1954,6 +2079,7 @@
 
       contactForm.addEventListener("submit", async (e) => {
         e.preventDefault();
+        const category = contactCategory ? contactCategory.value : "ご感想・メッセージ";
         const name = contactName.value.trim();
         const contact = contactReply ? contactReply.value.trim() : "";
         const message = contactMessage.value.trim();
@@ -1990,7 +2116,7 @@
           const res = await fetch(endpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name, contact, message, website }),
+            body: JSON.stringify({ category, name, contact, message, website }),
           });
           const body = await res.json().catch(() => ({}));
           if (!res.ok || !body.ok) {
@@ -2950,11 +3076,34 @@
     const actionBtn = document.getElementById("orbital-action-btn");
     const feedbackEl = document.getElementById("orbital-feedback");
     const soundBtn = document.getElementById("orbital-sound-toggle");
+    const modeButtons = Array.from(document.querySelectorAll("[data-orbital-mode]"));
 
-    const BEST_KEY = "sonido_orbital_best_v1";
+    const DIFFICULTIES = {
+      normal: {
+        bestKey: "sonido_orbital_best_v1",
+        baseSpeed: 1.65,
+        speedStep: 0.11,
+        maxSpeed: 4.2,
+        baseArc: 0.42,
+        minArc: 0.24,
+        arcStep: 0.009,
+        scoreMult: 1,
+      },
+      hard: {
+        bestKey: "sonido_orbital_best_hard_v1",
+        baseSpeed: 2.35,
+        speedStep: 0.14,
+        maxSpeed: 5.4,
+        baseArc: 0.3,
+        minArc: 0.16,
+        arcStep: 0.008,
+        scoreMult: 1.5,
+      },
+    };
     const MAX_LIVES = 3;
     const SCALE_NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 987.77, 1174.66, 1318.51];
 
+    let difficulty = "normal";
     let width = 360;
     let height = 360;
     let dpr = 1;
@@ -2963,10 +3112,21 @@
     let combo = 0;
     let lives = MAX_LIVES;
     let best = 0;
-    try {
-      best = Number(localStorage.getItem(BEST_KEY) || 0) || 0;
-    } catch {
-      best = 0;
+
+    function loadBest() {
+      try {
+        best = Number(localStorage.getItem(DIFFICULTIES[difficulty].bestKey) || 0) || 0;
+      } catch {
+        best = 0;
+      }
+    }
+    loadBest();
+
+    function getRank(s) {
+      if (s >= 2000) return "S";
+      if (s >= 1000) return "A";
+      if (s >= 400) return "B";
+      return "C";
     }
 
     let angle = -Math.PI / 2;
@@ -3070,9 +3230,10 @@
     }
 
     function pickNextTarget() {
+      const cfg = DIFFICULTIES[difficulty];
       const offset = (Math.PI * 0.55 + Math.random() * Math.PI * 0.85) * direction;
       targetAngle = (angle + offset + Math.PI * 4) % (Math.PI * 2);
-      targetHalf = Math.max(0.24, 0.42 - combo * 0.009);
+      targetHalf = Math.max(cfg.minArc, cfg.baseArc - combo * cfg.arcStep);
     }
 
     function spawnHitEffects(cx, cy, radius, colorRgb, count) {
@@ -3095,16 +3256,17 @@
     }
 
     function startGame() {
+      const cfg = DIFFICULTIES[difficulty];
       state = "playing";
       score = 0;
       combo = 0;
       lives = MAX_LIVES;
-      speed = 1.65;
+      speed = cfg.baseSpeed;
       direction = 1;
       angle = -Math.PI / 2;
       trail.length = 0;
       pickNextTarget();
-      flashText = "START";
+      flashText = difficulty === "hard" ? "HARD START" : "START";
       flashColor = "#f5ebd2";
       flashAlpha = 0.9;
       if (feedbackEl) feedbackEl.textContent = "光る弧に合わせてクリック / Space";
@@ -3117,6 +3279,7 @@
         return;
       }
 
+      const cfg = DIFFICULTIES[difficulty];
       const cx = width * 0.5;
       const cy = height * 0.5;
       const radius = Math.min(width, height) * 0.34;
@@ -3125,19 +3288,19 @@
       if (diff <= targetHalf) {
         const isPerfect = diff <= targetHalf * 0.44;
         combo += 1;
-        const mult = 1 + Math.min(4, Math.floor(combo / 5) * 0.5);
+        const mult = (1 + Math.min(4, Math.floor(combo / 5) * 0.5)) * cfg.scoreMult;
         const pts = Math.round((isPerfect ? 100 : 50) * mult);
         score += pts;
         if (score > best) {
           best = score;
           try {
-            localStorage.setItem(BEST_KEY, String(best));
+            localStorage.setItem(cfg.bestKey, String(best));
           } catch {
             // Ignore storage errors
           }
         }
         direction *= -1;
-        speed = Math.min(4.2, 1.65 + combo * 0.11);
+        speed = Math.min(cfg.maxSpeed, cfg.baseSpeed + combo * cfg.speedStep);
         spawnHitEffects(
           cx,
           cy,
@@ -3160,10 +3323,11 @@
         playTone("miss", 0);
         if (lives <= 0) {
           state = "gameover";
-          flashText = "GAME OVER";
+          const rank = getRank(score);
+          flashText = `RANK ${rank}`;
           flashColor = "#f4a4a4";
           flashAlpha = 1;
-          if (feedbackEl) feedbackEl.textContent = `Score: ${score} — Click / Space to retry`;
+          if (feedbackEl) feedbackEl.textContent = `Rank ${rank} · Score ${score} — Click / Space to retry`;
         } else {
           flashText = "MISS";
           flashColor = "#f4a4a4";
@@ -3216,6 +3380,30 @@
         startGame();
       });
     }
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextMode = btn.getAttribute("data-orbital-mode");
+        if (!nextMode || !DIFFICULTIES[nextMode] || nextMode === difficulty) return;
+        difficulty = nextMode;
+        modeButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        loadBest();
+        state = "idle";
+        score = 0;
+        combo = 0;
+        lives = MAX_LIVES;
+        targetHalf = DIFFICULTIES[difficulty].baseArc;
+        if (feedbackEl) {
+          feedbackEl.textContent =
+            difficulty === "hard" ? "Hard mode (1.5x) — Click / Space" : "Click / Space to start";
+        }
+        updateHud();
+      });
+    });
 
     if (soundBtn) {
       soundBtn.addEventListener("click", () => {
@@ -3430,11 +3618,14 @@
         ctx.fillText("TO PLAY", cx, cy + 12);
       } else if (state === "gameover") {
         ctx.fillStyle = "#f4a4a4";
-        ctx.font = '600 15px "Geist", sans-serif';
-        ctx.fillText("GAME OVER", cx, cy - 10);
+        ctx.font = '600 13px "Geist", sans-serif';
+        ctx.fillText("GAME OVER", cx, cy - 16);
         ctx.fillStyle = "#f5ebd2";
-        ctx.font = '500 13px "Geist", sans-serif';
-        ctx.fillText(`SCORE ${score}`, cx, cy + 12);
+        ctx.font = '600 18px "Playfair Display", serif';
+        ctx.fillText(`RANK ${getRank(score)}`, cx, cy + 4);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.font = '400 11px "Geist", sans-serif';
+        ctx.fillText(`SCORE ${score}`, cx, cy + 22);
       } else if (flashAlpha > 0.04) {
         ctx.save();
         ctx.globalAlpha = Math.min(1, flashAlpha);
