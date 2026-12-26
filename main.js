@@ -197,13 +197,19 @@
 
     function renderMetaRows(el, rows) {
       if (!el) return;
-      if (!Array.isArray(rows) || rows.length === 0) {
+      const visibleRows = Array.isArray(rows)
+        ? rows.filter((row) => {
+            const val = String(row && row.value ? row.value : "").trim();
+            return val.length > 0 && !/^updating\.{0,3}$/i.test(val);
+          })
+        : [];
+      if (visibleRows.length === 0) {
         el.innerHTML = "";
         el.hidden = true;
         return;
       }
       el.hidden = false;
-      el.innerHTML = rows
+      el.innerHTML = visibleRows
         .map((row) => {
           const valMarkup = row.url
             ? `<a class="about-meta-link" href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.value)} ↗</a>`
@@ -643,7 +649,11 @@
             (b.watchedDate || "").localeCompare(a.watchedDate || "")
         );
       } else if (currentFilmSort === "year") {
-        list.sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
+        list.sort(
+          (a, b) =>
+            Number(b.year || 0) - Number(a.year || 0) ||
+            (b.watchedDate || "").localeCompare(a.watchedDate || "")
+        );
       } else {
         list.sort((a, b) => (b.watchedDate || "").localeCompare(a.watchedDate || ""));
       }
@@ -3093,16 +3103,33 @@
 
     function resizeCanvas() {
       const rect = canvas.parentElement.getBoundingClientRect();
-      width = Math.max(200, Math.floor(rect.width));
-      height = Math.max(200, Math.floor(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextW = Math.max(200, Math.floor(rect.width));
+      const nextH = Math.max(200, Math.floor(rect.height));
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (nextW === width && nextH === height && nextDpr === dpr && canvas.width > 0) {
+        return;
+      }
+      width = nextW;
+      height = nextH;
+      dpr = nextDpr;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     resizeCanvas();
-    window.addEventListener("resize", resizeCanvas, { passive: true });
+    let orbitalResizeTimer = null;
+    window.addEventListener(
+      "resize",
+      () => {
+        if (orbitalResizeTimer) clearTimeout(orbitalResizeTimer);
+        orbitalResizeTimer = setTimeout(() => {
+          orbitalResizeTimer = null;
+          resizeCanvas();
+        }, 120);
+      },
+      { passive: true }
+    );
     updateHud();
 
     canvas.addEventListener("pointerdown", (e) => {
@@ -3129,7 +3156,9 @@
     }
 
     window.addEventListener("keydown", (e) => {
-      if (e.code !== "Space") return;
+      const isSpace = e.code === "Space";
+      const isEnterRetry = e.code === "Enter" && state !== "playing";
+      if (!isSpace && !isEnterRetry) return;
       const tag = document.activeElement ? document.activeElement.tagName : "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON" || tag === "A") {
         return;
@@ -3139,6 +3168,39 @@
     });
 
     let lastTime = performance.now();
+    let rafId = null;
+    let isGameVisible = true;
+
+    function startOrbitalLoop() {
+      if (rafId === null && isGameVisible && !document.hidden) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+
+    function stopOrbitalLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    if (typeof IntersectionObserver !== "undefined") {
+      const gameObserver = new IntersectionObserver(
+        (entries) => {
+          isGameVisible = Boolean(entries[0] && entries[0].isIntersecting);
+          if (isGameVisible) startOrbitalLoop();
+          else stopOrbitalLoop();
+        },
+        { threshold: 0.01 }
+      );
+      gameObserver.observe(canvas);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopOrbitalLoop();
+      else startOrbitalLoop();
+    });
 
     function frame(now) {
       const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
@@ -3313,10 +3375,14 @@
         ctx.fillText(`${combo}x`, cx, cy);
       }
 
-      requestAnimationFrame(frame);
+      if (!isGameVisible || document.hidden) {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(frame);
     }
 
-    requestAnimationFrame(frame);
+    startOrbitalLoop();
   }
 
   renderSite();
