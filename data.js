@@ -5,10 +5,10 @@
  */
 window.SONIDO_DATA = {
   "site": {
-    "name": "Sonido",
+    "name": "Sonido/Acuerdo",
     "subtitle": "音楽のリズムとコードの設計、日々の発見をひとつの場所に。",
     "about": "音楽を聴きながらソフトウェア開発やデザイン、VRChatや配信を楽しんでいます。日々の発信はXやBlueskyへ、コードはGitHubへ、記事はNoteへまとめています。",
-    "copyright": "© 2026 Sonido"
+    "copyright": "© 2026 Sonido/Acuerdo"
   },
   "platforms": [
     {

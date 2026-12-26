@@ -1,6 +1,6 @@
-# Sonido Homepage
+# Sonido/Acuerdo
 
-**Membrane** インタラクティブデザインと [Material 3 Canonical Layouts](https://m3.material.io/foundations/layout/canonical-examples/overview) を組み合わせて構築した、Sonido の個人ホームページです。  
+**Membrane** インタラクティブデザインと [Material 3 Canonical Layouts](https://m3.material.io/foundations/layout/canonical-examples/overview) を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。  
 50×30 のスプリング物理メッシュが動くフルビューポートヒーローの下に、Works（GitHub Pin）、Note 記事ブラウザ、Letterboxd 映画レビュー、ゲームスクリーンショットギャラリー、各種 SNS リンクを配置しています。
 
 ## 特徴

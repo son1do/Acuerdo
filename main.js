@@ -75,11 +75,18 @@
 
     const brandEl = document.getElementById("brand-name");
     const heroTitleEl = document.getElementById("hero-title");
+    const heroTitleDimEl = document.getElementById("hero-title-dim");
     const aboutTextEl = document.getElementById("about-text");
     const footerCopyEl = document.getElementById("footer-copy");
 
     if (brandEl) brandEl.textContent = site.name;
-    if (heroTitleEl) heroTitleEl.textContent = site.name;
+    if (heroTitleEl && heroTitleDimEl && site.name.includes("/")) {
+      const slashIdx = site.name.indexOf("/");
+      heroTitleEl.textContent = site.name.slice(0, slashIdx);
+      heroTitleDimEl.textContent = site.name.slice(slashIdx);
+    } else if (heroTitleEl) {
+      heroTitleEl.textContent = site.name;
+    }
     if (aboutTextEl) aboutTextEl.textContent = site.about;
     if (footerCopyEl) footerCopyEl.textContent = site.copyright;
 

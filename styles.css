@@ -1352,26 +1352,34 @@ button {
   }
 
   .header-inner {
-    gap: 10px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    column-gap: 12px;
   }
 
   .brand-wordmark {
-    gap: 6px;
-    font-size: 1.125rem;
+    gap: 8px;
+    font-size: 1.15rem;
   }
 
   .brand-icon {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 6px;
   }
 
   .site-nav {
-    gap: 10px;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
   }
 
   .nav-link {
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
+  }
+
+  .membrane-title {
+    font-size: clamp(2.5rem, 11vw, 3.6rem);
   }
 
   .content-tab-bar {
