@@ -1,9 +1,15 @@
-name: Sync GitHub Pins, Note, and Letterboxd
+name: Sync GitHub Pins, Note, Letterboxd, and Images
 
 on:
   schedule:
     # Run daily at 06:00 JST (21:00 UTC)
     - cron: "0 21 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/screenshots/**"
+      - "assets/photos/**"
   workflow_dispatch:
 
 permissions:
@@ -25,19 +31,29 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Sync pinned GitHub repos, Note RSS, and Letterboxd RSS
+      - name: Ensure ffmpeg is available
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+
+      - name: Optimize newly added images to WebP and generate thumbnails
+        run: node scripts/optimize-images.mjs
+
+      - name: Sync GitHub repos, Note RSS, Letterboxd RSS, and local media
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sync-content.mjs
 
-      - name: Commit updated data.js if changed
+      - name: Commit updated assets and data.js if changed
         run: |
-          if git diff --quiet data.js; then
+          git add -A data.js assets/screenshots/ assets/photos/ assets/thumbs/
+          if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.js
-          git commit -m "sync GitHub pins, Note articles, and Letterboxd films"
+          git commit -m "sync content and optimize gallery images [skip ci]"
           git push

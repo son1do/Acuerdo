@@ -38,13 +38,13 @@
 - `assets/thumbs/` — ギャラリー一覧表示用の軽量サムネイル（幅 640px WebP）を格納するフォルダ
 - `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
 - `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS、ローカル画像をスキャンして `data.js` を自動更新する同期スクリプト
-- `.github/workflows/sync-content.yml` — 毎日 JST 06:00 および手動実行（`workflow_dispatch`）で `data.js` を自動同期・コミットする GitHub Actions ワークフロー
+- `.github/workflows/sync-content.yml` — 毎日 JST 06:00・画像追加プッシュ時・手動実行で WebP 最適化＆サムネイル生成と `data.js` 同期を自動実行・コミットする GitHub Actions ワークフロー
 
-## GitHub Pin・Note 記事・Letterboxd の自動同期
+## GitHub Pin・Note 記事・Letterboxd・画像の自動同期
 
-`.github/workflows/sync-content.yml` により、**毎日 JST 06:00** に `github.com/son1do` の Pinned リポジトリ、`note.com/sonido3/rss`、`letterboxd.com/Sonido3/rss/` を取得し、変更があれば `data.js` を自動コミットします。
+`.github/workflows/sync-content.yml` により、**毎日 JST 06:00** および `assets/screenshots/`・`assets/photos/` への画像プッシュ時に自動で WebP 最適化・サムネイル生成・各種外部データ同期を実行し、変更があれば自動コミットします。
 
-- **GitHub から手動で今すぐ同期する**: リポジトリの **Actions > Sync GitHub Pins, Note, and Letterboxd > Run workflow** をクリック
+- **GitHub から手動で今すぐ同期する**: リポジトリの **Actions > Sync GitHub Pins, Note, Letterboxd, and Images > Run workflow** をクリック
 - **ローカルで同期を実行する**:
 
 ```powershell
