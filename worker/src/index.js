@@ -9,6 +9,13 @@
 const MAX_BODY_BYTES = 8 * 1024;
 const MAX_NAME_LEN = 80;
 const MAX_CONTACT_LEN = 120;
+const MAX_CATEGORY_LEN = 40;
+const CATEGORY_COLORS = {
+  "ご感想・メッセージ": 0xf5ebd2,
+  "制作・開発の相談": 0x7aa7ff,
+  "ゲーム・VRChat": 0x8be9b8,
+  "その他": 0xa0a0ad,
+};
 const MAX_MESSAGE_LEN = 1500;
 const RATE_LIMIT_SECONDS = 10;
 
@@ -138,6 +145,7 @@ export default {
       return jsonResponse({ ok: true }, 200, corsHeaders);
     }
 
+    const category = sanitizeField(payload?.category, MAX_CATEGORY_LEN) || "ご感想・メッセージ";
     const name = sanitizeField(payload?.name, MAX_NAME_LEN);
     const contact = sanitizeField(payload?.contact, MAX_CONTACT_LEN);
     const message = sanitizeField(payload?.message, MAX_MESSAGE_LEN);
@@ -150,7 +158,9 @@ export default {
       );
     }
 
+    const embedColor = CATEGORY_COLORS[category] || 0xf5ebd2;
     const fields = [
+      { name: "カテゴリ", value: category, inline: true },
       { name: "お名前", value: name, inline: true },
       { name: "返信先", value: contact || "（未記入）", inline: true },
     ];
@@ -160,8 +170,8 @@ export default {
       allowed_mentions: { parse: [] },
       embeds: [
         {
-          title: "ホームページから新しいメッセージが届きました",
-          color: 0xf5ebd2,
+          title: `[${category}] 新しいメッセージが届きました`,
+          color: embedColor,
           fields,
           description: message,
           footer: { text: `Sonido/Acuerdo · ${requestId.slice(0, 8)}` },
