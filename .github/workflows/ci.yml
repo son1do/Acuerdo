@@ -1,0 +1,40 @@
+name: Site Integrity Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax-check JavaScript files
+        run: |
+          node --check main.js
+          node --check data.js
+          node --check scripts/sync-content.mjs
+          node --check scripts/optimize-images.mjs
+          node --check scripts/check-site.mjs
+
+      - name: Run site integrity checks
+        run: node scripts/check-site.mjs

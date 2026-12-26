@@ -63,9 +63,26 @@ if (fs.existsSync(dataPath)) {
   );
 }
 
-// 3. Verify core assets
+// 3. Verify core assets, manifest JSON validity, and OGP image size (#15)
 for (const asset of ["assets/icon.svg", "assets/ogp.png", "manifest.webmanifest", ".nojekyll"]) {
   check(fs.existsSync(path.join(ROOT, asset)), `Missing core asset: ${asset}`);
+}
+
+const manifestPath = path.join(ROOT, "manifest.webmanifest");
+if (fs.existsSync(manifestPath)) {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    check(Boolean(manifest.name && manifest.start_url), "manifest.webmanifest: missing name or start_url");
+    check(Array.isArray(manifest.icons) && manifest.icons.length > 0, "manifest.webmanifest: missing icons");
+  } catch (err) {
+    errors.push(`manifest.webmanifest: invalid JSON (${err.message})`);
+  }
+}
+
+const ogpPath = path.join(ROOT, "assets", "ogp.png");
+if (fs.existsSync(ogpPath)) {
+  const ogpSize = fs.statSync(ogpPath).size;
+  check(ogpSize > 1000, `assets/ogp.png looks too small (${ogpSize} bytes)`);
 }
 
 if (errors.length > 0) {
