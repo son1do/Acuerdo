@@ -1526,7 +1526,65 @@
     let vertices = [];
 
     const mouse = { x: -9999, y: -9999, inside: false, pressing: false };
+    const smoothMouse = { nx: 0, ny: 0 };
     const clickRipples = [];
+    let stars = [];
+    let meteors = [];
+    let nextMeteorAt = null;
+
+    const STAR_PALETTE = [
+      [255, 255, 255], // Pure white
+      [245, 235, 210], // Warm ivory
+      [200, 220, 255], // Blue-white (B/A-type star)
+      [255, 222, 178], // Soft amber (K-type star)
+      [182, 206, 255], // Distant cosmic blue
+    ];
+
+    function buildStars() {
+      const count = isHero
+        ? Math.min(260, Math.max(130, Math.round((width * height) / 5600)))
+        : Math.min(90, Math.max(45, Math.round((width * height) / 14000)));
+      stars = [];
+      for (let i = 0; i < count; i++) {
+        const depthRoll = Math.random();
+        const depth = depthRoll < 0.62 ? 0.35 : depthRoll < 0.9 ? 0.7 : 1.15;
+        const color = STAR_PALETTE[Math.floor(Math.random() * STAR_PALETTE.length)];
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: depth < 0.5 ? 0.55 + Math.random() * 0.55 : depth < 0.9 ? 0.9 + Math.random() * 0.65 : 1.35 + Math.random() * 0.85,
+          depth,
+          baseAlpha: depth < 0.5 ? 0.22 + Math.random() * 0.32 : depth < 0.9 ? 0.42 + Math.random() * 0.36 : 0.65 + Math.random() * 0.3,
+          twinkleSpeed: 0.7 + Math.random() * 1.9,
+          twinklePhase: Math.random() * Math.PI * 2,
+          driftX: (Math.random() - 0.5) * 0.045 * depth,
+          driftY: (Math.random() - 0.5) * 0.03 * depth,
+          sparkle: depth > 1.0 && Math.random() < 0.55,
+          color,
+        });
+      }
+    }
+
+    function spawnMeteor() {
+      const fromRight = Math.random() < 0.55;
+      const startX = fromRight
+        ? width * (0.45 + Math.random() * 0.52)
+        : width * (0.05 + Math.random() * 0.5);
+      const startY = height * (0.04 + Math.random() * 0.32);
+      const angle = fromRight
+        ? Math.PI * (0.72 + Math.random() * 0.14)
+        : Math.PI * (0.14 + Math.random() * 0.14);
+      const speed = 11 + Math.random() * 7;
+      meteors.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        length: 75 + Math.random() * 75,
+        life: 0,
+        maxLife: 34 + Math.random() * 20,
+      });
+    }
 
     function buildGrid() {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -1567,6 +1625,8 @@
           });
         }
       }
+
+      buildStars();
     }
 
     function stepPhysics(timeSec) {
@@ -1620,12 +1680,223 @@
       }
     }
 
-    function drawMesh() {
-      ctx.fillStyle = "#08080a";
+    function drawCosmos(timeSec) {
+      // Smooth normalized mouse for gentle starfield parallax
+      const targetNx = mouse.inside && width > 0 ? (mouse.x / width - 0.5) * 2 : 0;
+      const targetNy = mouse.inside && height > 0 ? (mouse.y / height - 0.5) * 2 : 0;
+      smoothMouse.nx += (targetNx - smoothMouse.nx) * 0.05;
+      smoothMouse.ny += (targetNy - smoothMouse.ny) * 0.05;
+
+      // 1. Deep space base gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+      bgGrad.addColorStop(0, "#05060b");
+      bgGrad.addColorStop(0.55, "#07080e");
+      bgGrad.addColorStop(1, "#08080a");
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Horizontal & vertical mesh lines
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.018)";
+      // 2. Subtle cosmic nebulae
+      const breath = Math.sin(timeSec * 0.25) * 0.015;
+      const nebulae = isHero
+        ? [
+            {
+              x: width * (0.24 + Math.sin(timeSec * 0.09) * 0.025) - smoothMouse.nx * 14,
+              y: height * (0.3 + Math.cos(timeSec * 0.08) * 0.02) - smoothMouse.ny * 10,
+              r: Math.max(width, height) * 0.52,
+              color: `rgba(56, 78, 152, ${(0.17 + breath).toFixed(3)})`,
+            },
+            {
+              x: width * (0.78 + Math.cos(timeSec * 0.07) * 0.025) - smoothMouse.nx * 18,
+              y: height * (0.64 + Math.sin(timeSec * 0.09) * 0.02) - smoothMouse.ny * 12,
+              r: Math.max(width, height) * 0.48,
+              color: `rgba(74, 126, 174, ${(0.11 - breath).toFixed(3)})`,
+            },
+            {
+              x: width * 0.52 - smoothMouse.nx * 10,
+              y: height * 0.46 - smoothMouse.ny * 8,
+              r: Math.max(width, height) * 0.36,
+              color: `rgba(245, 235, 210, ${(0.065 + breath * 0.6).toFixed(3)})`,
+            },
+          ]
+        : [
+            {
+              x: width * 0.25,
+              y: height * 0.25,
+              r: Math.max(width, height) * 0.48,
+              color: "rgba(56, 78, 152, 0.09)",
+            },
+            {
+              x: width * 0.78,
+              y: height * 0.72,
+              r: Math.max(width, height) * 0.45,
+              color: "rgba(74, 126, 174, 0.06)",
+            },
+          ];
+
+      for (let i = 0; i < nebulae.length; i++) {
+        const n = nebulae[i];
+        const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
+        g.addColorStop(0, n.color);
+        g.addColorStop(1, "rgba(8, 8, 10, 0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      // 3. Multi-layer twinkling starfield
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        if (!reducedMotion) {
+          s.x += s.driftX;
+          s.y += s.driftY;
+          if (s.x < -8) s.x = width + 8;
+          else if (s.x > width + 8) s.x = -8;
+          if (s.y < -8) s.y = height + 8;
+          else if (s.y > height + 8) s.y = -8;
+        }
+
+        const px = s.x - smoothMouse.nx * 16 * s.depth;
+        const py = s.y - smoothMouse.ny * 12 * s.depth;
+        const twinkle = reducedMotion
+          ? 0.85
+          : 0.58 + 0.42 * Math.sin(timeSec * s.twinkleSpeed + s.twinklePhase);
+        const alpha = Math.min(1, s.baseAlpha * twinkle);
+        const [cr, cg, cb] = s.color;
+
+        if (s.sparkle && isHero) {
+          const halo = s.r * 5.2;
+          const hg = ctx.createRadialGradient(px, py, 0, px, py, halo);
+          hg.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, ${(alpha * 0.34).toFixed(3)})`);
+          hg.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
+          ctx.fillStyle = hg;
+          ctx.beginPath();
+          ctx.arc(px, py, halo, 0, Math.PI * 2);
+          ctx.fill();
+
+          const arm = s.r * 3.8;
+          ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${(alpha * 0.42).toFixed(3)})`;
+          ctx.lineWidth = 0.65;
+          ctx.beginPath();
+          ctx.moveTo(px - arm, py);
+          ctx.lineTo(px + arm, py);
+          ctx.moveTo(px, py - arm);
+          ctx.lineTo(px, py + arm);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. Celestial orbit rings & drifting satellites (hero only)
+      if (isHero) {
+        const cx = width * 0.5 - smoothMouse.nx * 8;
+        const cy = height * 0.5 - smoothMouse.ny * 6;
+        const minDim = Math.min(width, height);
+        const orbits = [
+          {
+            rx: minDim * 0.44,
+            ry: minDim * 0.19,
+            rot: -0.24,
+            speed: 0.11,
+            phase: 0.6,
+            stroke: "rgba(245, 235, 210, 0.065)",
+            dotColor: "245, 235, 210",
+            dotRadius: 2.1,
+          },
+          {
+            rx: minDim * 0.66,
+            ry: minDim * 0.28,
+            rot: 0.18,
+            speed: -0.075,
+            phase: 3.5,
+            stroke: "rgba(182, 206, 255, 0.05)",
+            dotColor: "194, 218, 255",
+            dotRadius: 1.7,
+          },
+        ];
+
+        for (let i = 0; i < orbits.length; i++) {
+          const o = orbits[i];
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(o.rot);
+          ctx.strokeStyle = o.stroke;
+          ctx.lineWidth = 0.75;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          const angle = o.phase + (reducedMotion ? 0 : timeSec * o.speed);
+          const sx = Math.cos(angle) * o.rx;
+          const sy = Math.sin(angle) * o.ry;
+
+          const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, o.dotRadius * 5.5);
+          sg.addColorStop(0, `rgba(${o.dotColor}, 0.55)`);
+          sg.addColorStop(1, `rgba(${o.dotColor}, 0)`);
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.arc(sx, sy, o.dotRadius * 5.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(${o.dotColor}, 0.92)`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, o.dotRadius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // 5. Shooting stars (hero only)
+      if (isHero && !reducedMotion) {
+        if (nextMeteorAt === null) {
+          nextMeteorAt = timeSec + 1.8 + Math.random() * 2.0;
+        }
+        if (timeSec >= nextMeteorAt) {
+          spawnMeteor();
+          nextMeteorAt = timeSec + 3.6 + Math.random() * 4.4;
+        }
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          m.x += m.vx;
+          m.y += m.vy;
+          m.life += 1;
+          if (m.life >= m.maxLife) {
+            meteors.splice(i, 1);
+            continue;
+          }
+          const progress = m.life / m.maxLife;
+          const fade = progress < 0.2 ? progress / 0.2 : 1 - (progress - 0.2) / 0.8;
+          const speedLen = Math.hypot(m.vx, m.vy) || 1;
+          const tailX = m.x - (m.vx / speedLen) * m.length;
+          const tailY = m.y - (m.vy / speedLen) * m.length;
+
+          const mg = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+          mg.addColorStop(0, `rgba(255, 250, 240, ${(0.88 * fade).toFixed(3)})`);
+          mg.addColorStop(0.35, `rgba(200, 222, 255, ${(0.38 * fade).toFixed(3)})`);
+          mg.addColorStop(1, "rgba(200, 222, 255, 0)");
+
+          ctx.strokeStyle = mg;
+          ctx.lineWidth = 1.35;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(255, 252, 244, ${(0.95 * fade).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawMesh(timeSec = 0) {
+      drawCosmos(timeSec);
+
+      // Horizontal & vertical spacetime mesh lines
+      ctx.strokeStyle = "rgba(210, 224, 255, 0.022)";
       ctx.lineWidth = 0.5;
       ctx.beginPath();
 
@@ -1727,6 +1998,16 @@
         ctx.lineWidth = 1;
         ctx.stroke();
       }
+
+      // Seamless bottom fade into page obsidian background
+      if (isHero) {
+        const fadeH = Math.min(180, height * 0.24);
+        const bottomFade = ctx.createLinearGradient(0, height - fadeH, 0, height);
+        bottomFade.addColorStop(0, "rgba(8, 8, 10, 0)");
+        bottomFade.addColorStop(1, "#08080a");
+        ctx.fillStyle = bottomFade;
+        ctx.fillRect(0, height - fadeH, width, fadeH);
+      }
     }
 
     buildGrid();
@@ -1802,7 +2083,7 @@
     }
 
     if (reducedMotion) {
-      drawMesh();
+      drawMesh(0);
       return;
     }
 
@@ -1818,8 +2099,9 @@
       }
       if (minFrameInterval === 0 || now - lastFrameTime >= minFrameInterval) {
         lastFrameTime = now;
-        stepPhysics(now * 0.001);
-        drawMesh();
+        const timeSec = now * 0.001;
+        stepPhysics(timeSec);
+        drawMesh(timeSec);
       }
       rafId = requestAnimationFrame(loop);
     }
