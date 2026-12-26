@@ -195,9 +195,9 @@
     if (heroSubtitleEl && site.subtitle) heroSubtitleEl.textContent = site.subtitle;
     if (aboutTextEl) aboutTextEl.textContent = site.about;
 
-    const aboutMetaList = document.getElementById("about-meta-list");
-    if (aboutMetaList && Array.isArray(site.aboutDetails) && site.aboutDetails.length > 0) {
-      aboutMetaList.innerHTML = site.aboutDetails
+    function renderMetaRows(el, rows) {
+      if (!el || !Array.isArray(rows) || rows.length === 0) return;
+      el.innerHTML = rows
         .map((row) => {
           const valMarkup = row.url
             ? `<a class="about-meta-link" href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.value)} ↗</a>`
@@ -211,6 +211,10 @@
         })
         .join("");
     }
+
+    renderMetaRows(document.getElementById("about-meta-list"), site.aboutDetails);
+    renderMetaRows(document.getElementById("about-favorites-list"), site.aboutFavorites);
+    renderMetaRows(document.getElementById("about-env-list"), site.aboutEnvironment);
     if (footerCopyEl) {
       footerCopyEl.textContent = site.syncedAt
         ? `${site.copyright} · Last synced ${site.syncedAt}`

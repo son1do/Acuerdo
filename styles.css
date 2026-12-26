@@ -1942,9 +1942,27 @@ button {
   margin-top: 18px;
 }
 
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  gap: 28px;
+  align-items: start;
+}
+
 .about-page-card {
-  max-width: 720px;
   width: 100%;
+}
+
+.about-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-meta-list-plain {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 /* Contact Page 2-Column Layout + Orbital Rhythm Mini Game */
@@ -2273,7 +2291,8 @@ button {
 
 @media (max-width: 959px) {
   .workspace,
-  .contact-layout {
+  .contact-layout,
+  .about-layout {
     grid-template-columns: 1fr;
   }
 

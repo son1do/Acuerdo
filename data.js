@@ -22,6 +22,38 @@ window.SONIDO_DATA = {
         "value": "Final Fantasy XIV · VRChat · League of Legends · Splatoon3"
       }
     ],
+    "aboutFavorites": [
+      {
+        "label": "Music",
+        "value": "Rock · Electronic · Game & Film Soundtracks"
+      },
+      {
+        "label": "Films",
+        "value": "ヒューマンドラマ · SF · アニメーション · ホラー"
+      },
+      {
+        "label": "Activities",
+        "value": "便利ツール開発 · スクリーンショット撮影 · 配信"
+      }
+    ],
+    "aboutEnvironment": [
+      {
+        "label": "OS",
+        "value": "Windows 11"
+      },
+      {
+        "label": "Editor",
+        "value": "VS Code"
+      },
+      {
+        "label": "Languages",
+        "value": "TypeScript · JavaScript · Python"
+      },
+      {
+        "label": "Platforms",
+        "value": "GitHub · Cloudflare Workers · Spotify"
+      }
+    ],
     "copyright": "© 2026 Sonido/Acuerdo",
     "contactEndpoint": "https://sonido-contact-webhook.mktsonido.workers.dev",
     "syncedAt": "2026.12.26"
