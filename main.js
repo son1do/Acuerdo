@@ -285,17 +285,20 @@
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxMedia = lightbox ? lightbox.querySelector(".lightbox-media") : null;
     const lightboxGame = document.getElementById("lightbox-game");
     const lightboxDate = document.getElementById("lightbox-date");
     const lightboxTitle = document.getElementById("lightbox-title");
     const lightboxDesc = document.getElementById("lightbox-desc");
     const lightboxCounter = document.getElementById("lightbox-counter");
+    const lightboxShare = document.getElementById("lightbox-share");
     const lightboxClose = document.getElementById("lightbox-close");
     const lightboxPrev = document.getElementById("lightbox-prev");
     const lightboxNext = document.getElementById("lightbox-next");
 
     const INITIAL_VISIBLE = isPreviewMode ? 4 : 18;
     const STEP_VISIBLE = 18;
+    const STORAGE_KEY = "sonido_gallery_state_v1";
 
     let currentTab = "all";
     let currentGame = "all";
@@ -303,10 +306,90 @@
     let currentShots = [...allMedia];
     let visibleCount = INITIAL_VISIBLE;
     let activeShotIndex = -1;
+    let lastFocusedBeforeLightbox = null;
+    const preloadedUrls = new Set();
+
+    function getPhotoId(item) {
+      if (!item || !item.image) return "";
+      return item.image.split("/").pop() || "";
+    }
+
+    function syncUrlPhotoParam(photoId) {
+      if (!window.history || !window.history.replaceState) return;
+      const url = new URL(window.location.href);
+      if (photoId) {
+        url.searchParams.set("photo", photoId);
+      } else {
+        url.searchParams.delete("photo");
+      }
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+
+    function saveGalleryState() {
+      if (isPreviewMode) return;
+      try {
+        sessionStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ tab: currentTab, game: currentGame, sort: currentSort })
+        );
+      } catch {
+        // Ignore storage restrictions
+      }
+      if (window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        if (currentTab !== "all") url.searchParams.set("tab", currentTab);
+        else url.searchParams.delete("tab");
+        if (currentTab === "game" && currentGame !== "all") url.searchParams.set("game", currentGame);
+        else url.searchParams.delete("game");
+        if (currentSort !== "newest") url.searchParams.set("sort", currentSort);
+        else url.searchParams.delete("sort");
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    }
+
+    function restoreGalleryState() {
+      if (isPreviewMode) return;
+      const params = new URLSearchParams(window.location.search);
+      let saved = {};
+      try {
+        saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        saved = {};
+      }
+      const tabCandidate = params.get("tab") || saved.tab;
+      const gameCandidate = params.get("game") || saved.game;
+      const sortCandidate = params.get("sort") || saved.sort;
+
+      if (["all", "game", "photo"].includes(tabCandidate)) {
+        currentTab = tabCandidate;
+      }
+      if (["newest", "oldest"].includes(sortCandidate)) {
+        currentSort = sortCandidate;
+      }
+      if (gameCandidate) {
+        currentGame = gameCandidate;
+      }
+    }
+
+    function preloadAdjacent(index) {
+      if (currentShots.length < 2) return;
+      const neighbors = [
+        currentShots[(index + 1) % currentShots.length],
+        currentShots[(index - 1 + currentShots.length) % currentShots.length],
+      ];
+      neighbors.forEach((n) => {
+        if (n && n.image && !preloadedUrls.has(n.image)) {
+          preloadedUrls.add(n.image);
+          const pre = new Image();
+          pre.src = n.image;
+        }
+      });
+    }
 
     function updateLightbox() {
       if (!lightbox || activeShotIndex < 0 || activeShotIndex >= currentShots.length) return;
       const item = currentShots[activeShotIndex];
+      if (lightboxMedia) lightboxMedia.classList.remove("is-img-fallback");
       if (lightboxImg) {
         lightboxImg.src = item.image;
         lightboxImg.alt = item.title || `${item.game || "Gallery"} 写真`;
@@ -323,10 +406,13 @@
       if (lightboxCounter) {
         lightboxCounter.textContent = `${activeShotIndex + 1} / ${currentShots.length}`;
       }
+      syncUrlPhotoParam(getPhotoId(item));
+      preloadAdjacent(activeShotIndex);
     }
 
     function openLightbox(index) {
       if (!lightbox || currentShots.length === 0) return;
+      lastFocusedBeforeLightbox = document.activeElement;
       activeShotIndex = index;
       updateLightbox();
       lightbox.hidden = false;
@@ -339,6 +425,11 @@
       lightbox.hidden = true;
       document.body.style.overflow = "";
       activeShotIndex = -1;
+      syncUrlPhotoParam("");
+      if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === "function") {
+        lastFocusedBeforeLightbox.focus();
+      }
+      lastFocusedBeforeLightbox = null;
     }
 
     function stepLightbox(delta) {
@@ -449,6 +540,7 @@
           t.setAttribute("aria-selected", active ? "true" : "false");
         });
         syncGameFilterVisibility();
+        saveGalleryState();
         renderGallery();
       });
     });
@@ -464,6 +556,16 @@
       });
     }
 
+    restoreGalleryState();
+
+    if (galleryTabs.length > 0) {
+      galleryTabs.forEach((t) => {
+        const active = t.getAttribute("data-gallery-tab") === currentTab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    }
+
     if (galleryFilter && galleryFilterWrap) {
       const games = Array.from(new Set(screenshots.map((s) => s.game).filter(Boolean)));
       if (games.length > 1) {
@@ -471,8 +573,14 @@
           `<option value="all">すべてのゲーム (${screenshots.length})</option>`,
           ...games.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`),
         ].join("");
+        if (games.includes(currentGame)) {
+          galleryFilter.value = currentGame;
+        } else {
+          currentGame = "all";
+        }
         galleryFilter.addEventListener("change", (e) => {
           currentGame = e.target.value;
+          saveGalleryState();
           renderGallery();
         });
       }
@@ -480,8 +588,10 @@
     }
 
     if (gallerySort) {
+      gallerySort.value = currentSort;
       gallerySort.addEventListener("change", (e) => {
         currentSort = e.target.value;
+        saveGalleryState();
         renderGallery();
       });
     }
@@ -495,22 +605,106 @@
       });
     }
 
+    if (lightboxShare) {
+      lightboxShare.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          lightboxShare.classList.add("is-copied");
+          setTimeout(() => lightboxShare.classList.remove("is-copied"), 1400);
+        } catch {
+          // Clipboard API unavailable
+        }
+      });
+    }
+
+    if (lightboxImg && lightboxMedia) {
+      lightboxImg.addEventListener("error", () => {
+        lightboxMedia.classList.add("is-img-fallback");
+      });
+    }
+
     if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
     if (lightboxPrev) lightboxPrev.addEventListener("click", () => stepLightbox(-1));
     if (lightboxNext) lightboxNext.addEventListener("click", () => stepLightbox(1));
+
+    // Lightbox touch swipe + backdrop click + focus trap
     if (lightbox) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      lightbox.addEventListener(
+        "touchstart",
+        (e) => {
+          if (e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }
+        },
+        { passive: true }
+      );
+      lightbox.addEventListener(
+        "touchend",
+        (e) => {
+          if (e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+            stepLightbox(dx < 0 ? 1 : -1);
+          }
+        },
+        { passive: true }
+      );
       lightbox.addEventListener("click", (e) => {
         if (e.target === lightbox) closeLightbox();
       });
     }
+
     window.addEventListener("keydown", (e) => {
       if (!lightbox || lightbox.hidden) return;
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") stepLightbox(-1);
       if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "Tab") {
+        const focusables = Array.from(
+          lightbox.querySelectorAll('button:not([hidden]), a[href]:not([hidden])')
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
 
+    // Global image error fallback for gallery cards & film posters
+    document.addEventListener(
+      "error",
+      (e) => {
+        const img = e.target;
+        if (!img || img.tagName !== "IMG") return;
+        if (img.classList.contains("gallery-thumb") && img.parentElement) {
+          img.parentElement.classList.add("is-img-fallback");
+        } else if (img.classList.contains("film-poster")) {
+          img.style.opacity = "0.25";
+        }
+      },
+      true
+    );
+
     renderGallery();
+
+    // Auto-open lightbox if URL contains ?photo=...
+    const initialPhotoParam = new URLSearchParams(window.location.search).get("photo");
+    if (initialPhotoParam) {
+      const targetIdx = currentShots.findIndex((s) => getPhotoId(s) === initialPhotoParam);
+      if (targetIdx >= 0) {
+        openLightbox(targetIdx);
+      }
+    }
 
     // Note profile CTA
     const notePlatform = platforms.find((p) => p.id === "note");
@@ -564,6 +758,51 @@
 
     let filteredNotes = [...indexedNotes];
     let selectedId = indexedNotes.length > 0 ? indexedNotes[0]._id : -1;
+    let activeTokens = [];
+
+    function highlightText(raw, tokens) {
+      const text = String(raw || "");
+      if (!tokens || tokens.length === 0) return escapeHtml(text);
+
+      // Build normalized string with index mapping back to original characters
+      const normChars = [];
+      const origIndices = [];
+      for (let i = 0; i < text.length; i++) {
+        const n = normalizeSearchText(text[i]);
+        for (let j = 0; j < n.length; j++) {
+          normChars.push(n[j]);
+          origIndices.push(i);
+        }
+      }
+      const normStr = normChars.join("");
+      const marks = new Array(text.length).fill(false);
+
+      for (const token of tokens) {
+        if (!token) continue;
+        let pos = normStr.indexOf(token);
+        while (pos !== -1) {
+          const startOrig = origIndices[pos];
+          const endOrig = origIndices[pos + token.length - 1];
+          for (let k = startOrig; k <= endOrig; k++) marks[k] = true;
+          pos = normStr.indexOf(token, pos + 1);
+        }
+      }
+
+      let out = "";
+      let inMark = false;
+      for (let i = 0; i < text.length; i++) {
+        if (marks[i] && !inMark) {
+          out += '<mark class="search-hit">';
+          inMark = true;
+        } else if (!marks[i] && inMark) {
+          out += "</mark>";
+          inMark = false;
+        }
+        out += escapeHtml(text[i]);
+      }
+      if (inMark) out += "</mark>";
+      return out;
+    }
 
     function renderDetail(item) {
       if (!detailPanel) return;
@@ -572,9 +811,9 @@
         return;
       }
       detailPanel.hidden = false;
-      if (detailDate) detailDate.textContent = item.date;
-      if (detailTitle) detailTitle.textContent = item.title;
-      if (detailSummary) detailSummary.textContent = item.summary;
+      if (detailDate) detailDate.innerHTML = highlightText(item.date, activeTokens);
+      if (detailTitle) detailTitle.innerHTML = highlightText(item.title, activeTokens);
+      if (detailSummary) detailSummary.innerHTML = highlightText(item.summary, activeTokens);
       if (detailUrl) detailUrl.href = item.url;
     }
 
@@ -584,6 +823,7 @@
         .trim()
         .split(/\s+/)
         .filter(Boolean);
+      activeTokens = tokens;
 
       filteredNotes = tokens.length
         ? indexedNotes.filter((n) =>
@@ -617,8 +857,8 @@
                 role="option"
                 aria-selected="${isSelected ? "true" : "false"}"
               >
-                <span class="note-row-date">${escapeHtml(item.date)}</span>
-                <span class="note-row-title">${escapeHtml(item.title)}</span>
+                <span class="note-row-date">${highlightText(item.date, activeTokens)}</span>
+                <span class="note-row-title">${highlightText(item.title, activeTokens)}</span>
               </button>
             </li>
           `;

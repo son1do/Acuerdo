@@ -4,7 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sonido/Acuerdo</title>
-  <meta name="description" content="Sonido/Acuerdoのホームページ。音楽とコード、Works・Note・Letterboxd・Galleryをまとめています。" />
+  <meta name="description" content="Sonido/Acuerdo — Small artifacts of a wandering mind. Works・Note・Letterboxd・Galleryをまとめています。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sonido/Acuerdo" />
+  <meta property="og:title" content="Sonido/Acuerdo" />
+  <meta property="og:description" content="Small artifacts of a wandering mind. Works・Note・Films・Gallery." />
+  <meta property="og:image" content="./assets/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sonido/Acuerdo" />
+  <meta name="twitter:description" content="Small artifacts of a wandering mind." />
+  <meta name="twitter:image" content="./assets/ogp.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -267,12 +276,20 @@
           <span class="work-meta" id="lightbox-game"></span>
           <time class="film-date" id="lightbox-date"></time>
         </div>
-        <button type="button" class="icon-button" id="lightbox-close" aria-label="閉じる">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
-          </svg>
-        </button>
+        <div class="lightbox-top-actions">
+          <button type="button" class="icon-button" id="lightbox-share" aria-label="この写真のリンクをコピー" title="リンクをコピー">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </button>
+          <button type="button" class="icon-button" id="lightbox-close" aria-label="閉じる">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
       </div>
       <div class="lightbox-media">
         <img id="lightbox-img" class="lightbox-img" src="" alt="" />

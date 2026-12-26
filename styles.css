@@ -1116,6 +1116,46 @@ button {
   gap: 16px;
 }
 
+.lightbox-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-button.is-copied {
+  border-color: var(--accent-ivory);
+  color: var(--accent-ivory);
+}
+
+.search-hit {
+  background-color: rgba(245, 235, 210, 0.2);
+  color: var(--text-primary);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* Image Load Fallback */
+.is-img-fallback {
+  position: relative;
+}
+
+.is-img-fallback::after {
+  content: "Image unavailable";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background-color: var(--surface-control);
+}
+
+.is-img-fallback > img {
+  opacity: 0;
+}
+
 .lightbox-meta {
   display: flex;
   align-items: center;

@@ -14,7 +14,9 @@
 - **Material 3 Canonical Layouts**:
   - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane・右に固定 Supporting Pane（Links 8 種＋About）、Medium（600–959px）では Supporting Pane が 2 列グリッドへ移行、Compact（〜599px）では 1 列スタック
   - **Tabbed Content & Feed / Editorial**: トップページの **Works / Note / Films / Gallery** をタブ切り替え UI に統合（ヘッダーナビ・URL ハッシュ `#works` / `#notes` / `#films` / `#gallery` と連動）。Works と Gallery プレビュー（4 枚）を 2 列で表示し、Films（Letterboxd）はレビュー本文が読みやすいエディトリアル 1 列リストで構成。専用ギャラリーページ（`gallery.html`）では全幅 3 列グリッド（Medium 2 列 / Compact 1 列）＋並び替え・絞り込み・拡大ライトボックスを提供
-  - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペインが即座に切り替わる構造＋日本語揺れ吸収＆複数語 AND 検索
+  - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペインが即座に切り替わる構造＋日本語揺れ吸収・複数語 AND 検索・一致箇所のハイライト表示
+  - **ライトボックス & 共有 UX**: スワイプ送り・前後画像プリロード・URL パーマリンク（`?photo=...`）＆リンクコピーボタン・フォーカストラップ＆復帰・画像読み込みエラー時のフォールバック表示
+  - **OGP / Twitter Card**: 専用 OGP 画像（`assets/ogp.png`, 1200×630）と各種メタタグを設定済み
 - **ビルド不要の静的構成**: HTML / CSS / JS のみで構成され、GitHub Pages 等にそのまま公開可能
 
 ## ファイル構成
@@ -25,6 +27,7 @@
 - `data.js` — プロフィール、SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch / Letterboxd）、Works、Note 記事、Films、Gallery の設定データ
 - `main.js` — 50×30 スプリング物理メッシュ Canvas、GSAP 入場アニメーション、データ描画、List-Detail 検索、ギャラリー・ライトボックス制御
 - `assets/icon.svg` — Sound Wave × "S" モノグラムのサイトアイコン（ファビコン・ヘッダーロゴ共通）
+- `assets/ogp.png` — SNS シェア用の 1200×630 OGP 画像
 - `assets/screenshots/ff14/` — Final Fantasy XIV のスクリーンショット画像を配置するフォルダ
 - `assets/screenshots/vrchat/` — VRChat のスクリーンショット画像を配置するフォルダ
 - `assets/photos/` — リアルで撮影した写真を配置するフォルダ
