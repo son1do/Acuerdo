@@ -162,18 +162,445 @@ window.SONIDO_DATA = {
   ],
   "screenshots": [
     {
-      "title": "ffxiv 20260429 230440 545",
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.12.24",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/Gemini_Generated_Image_c6d9e9b96badf8f9.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.12.04",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20261204_023328_039.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.11.17",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20261117_070858_936.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.11.10",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20261110_204823_787.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.10.29",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20261029_004519_657.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.09.17",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20260917_233445_835.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.08.13",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20260813_001034_750.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.08.13",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20260813_001541_912.png"
+    },
+    {
+      "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.04.29",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20260429_230440_545.png"
     },
     {
-      "title": "ffxiv 20260426 180141 077",
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.04.26",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20260426_174310_101.png"
+    },
+    {
+      "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.04.26",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20260426_180141_077.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.12.31",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20251231_210209_137.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.12.20",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-12-20_00-26-28-614_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.12.20",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-12-20_00-28-39-053_OkamiClarity.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.12.19",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-12-19_22-17-28-269_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.12.19",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20251219_222002_220.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.11.26",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20251126_234608_003.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.11.20",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-11-20_00-20-28-469_OkamiClarity.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.11.15",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20251115_021648_734.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GjcFAk-bwAAYJeS.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GjcFAk4aYAAAuoU.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/Gmxr7pobwAAGC-T.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GrrWxSfX0AANbz6.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.20",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/content.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.20",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/content.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.07",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20251007_223822_475.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.05",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GxbADJ8bMAA2WVF.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.05",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GxbADJEbEAA-u4I.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.05",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GxbADJhaoAA7yNI.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.08.03",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-08-03_00-30-27-879_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.08.02",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-08-02_22-48-31-536_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-28_00-11-12-101_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-28_00-11-46-250_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-28_00-11-53-416_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-28_00-20-18-935_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-28_00-20-36-301_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-28_00-20-48-729_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.21",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-21_00-43-02-758_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.21",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-21_00-43-02-758_Wifi_Style21.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.21",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-21_00-43-15-368_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.21",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-21_00-43-26-192_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.21",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-21_00-43-36-205_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.03.24",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-03-24_00-41-59-694_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.03.23",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-03-23_23-50-45-324_Wifi_Style2.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2022.05.23",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2022-05-23_22-50-34-361_Johtos_Studio4.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2022.05.23",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2022-05-23_22-52-15-116_GlaceEorzea_a_CoolBloom-1.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2020.02.10",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ELqnAh7UwAEM-9z.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2015.09.07",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/s_ffxiv_20150907_032551.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2015.08.09",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20150809_233335.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2015.03.17",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/SnapCrab_NoName_2015-3-17_1-26-56_No-00.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2015.01.31",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/SnapCrab_NoName_2015-1-31_0-56-55_No-00.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2014.12.20",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/SnapCrab_NoName_2014-12-20_3-29-10_No-00.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2014.11.18",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20141118_044937.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2014.11.18",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20141118_045000.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2014.10.19",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/SnapCrab_NoName_2014-10-19_1-46-51_No-00.png"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2014.09.10",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20140910_014650.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2014.08.12",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20140812_234528.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2014.06.06",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20140606_014449.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2014.01.21",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20140121_025124.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2014.01.13",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20140113_161325.jpg"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2013.09.22",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/s_ffxiv_20130922_150437.jpg"
     }
   ]
 };
