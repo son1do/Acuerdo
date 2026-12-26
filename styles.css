@@ -1645,6 +1645,45 @@ button {
   line-height: 1.75;
 }
 
+.about-meta-list {
+  margin: 18px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.about-meta-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-meta-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent-ivory);
+  letter-spacing: 0.02em;
+}
+
+.about-meta-value {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  min-width: 0;
+}
+
+.about-meta-link {
+  color: var(--text-primary);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.about-meta-link:hover {
+  color: var(--accent-ivory);
+}
+
 /* #28 About Mini Wave Accent */
 .about-wave-accent {
   display: block;

@@ -8,6 +8,25 @@ window.SONIDO_DATA = {
     "name": "Sonido/Acuerdo",
     "subtitle": "Small artifacts of a wandering mind.",
     "about": "音楽を聴きながらソフトウェア開発やデザイン、VRChatや配信を楽しんでいます。日々の発信はXやBlueskyへ、コードはGitHubへ、記事はNoteへまとめています。",
+    "aboutDetails": [
+      {
+        "label": "Focus",
+        "value": "便利ツール開発 · 音楽 · 映画鑑賞"
+      },
+      {
+        "label": "Stack",
+        "value": "TypeScript · Electron · React · Python"
+      },
+      {
+        "label": "Games",
+        "value": "Final Fantasy XIV · VRChat"
+      },
+      {
+        "label": "Contact",
+        "value": "@mkt_sonido (X)",
+        "url": "https://x.com/mkt_sonido"
+      }
+    ],
     "copyright": "© 2026 Sonido/Acuerdo",
     "syncedAt": "2026.12.26"
   },

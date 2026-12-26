@@ -153,6 +153,23 @@
     }
     if (heroSubtitleEl && site.subtitle) heroSubtitleEl.textContent = site.subtitle;
     if (aboutTextEl) aboutTextEl.textContent = site.about;
+
+    const aboutMetaList = document.getElementById("about-meta-list");
+    if (aboutMetaList && Array.isArray(site.aboutDetails) && site.aboutDetails.length > 0) {
+      aboutMetaList.innerHTML = site.aboutDetails
+        .map((row) => {
+          const valMarkup = row.url
+            ? `<a class="about-meta-link" href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.value)} ↗</a>`
+            : escapeHtml(row.value);
+          return `
+            <div class="about-meta-row">
+              <dt class="about-meta-label">${escapeHtml(row.label)}</dt>
+              <dd class="about-meta-value">${valMarkup}</dd>
+            </div>
+          `;
+        })
+        .join("");
+    }
     if (footerCopyEl) {
       footerCopyEl.textContent = site.syncedAt
         ? `${site.copyright} · Last synced ${site.syncedAt}`
