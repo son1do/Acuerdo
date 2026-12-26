@@ -163,10 +163,157 @@ window.SONIDO_DATA = {
   "screenshots": [
     {
       "title": "",
+      "game": "VRChat",
+      "date": "2026.12.25",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-25_23-46-59.715_1920x1080.png"
+    },
+    {
+      "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.12.24",
       "caption": "",
       "image": "./assets/screenshots/ff14/Gemini_Generated_Image_c6d9e9b96badf8f9.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.24",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_22-15-04.964_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.24",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_22-41-20.909_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.24",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_22-42-13.940_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.24",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_22-56-16.881_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.24",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_23-00-24.179_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.24",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_23-22-00.550_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.24",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_23-33-57.664_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.23",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_01-04-19.924_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.23",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_01-10-42.231_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.23",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_01-15-55.868_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.23",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_01-22-23.477_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.23",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_02-11-50.374_2048x1440_2.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.21",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-21_01-35-23.993_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.20",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_01-26-50.388_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.20",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_14-56-21.067_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.20",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_20-29-53.628_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.20",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_20-34-54.504_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.20",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_21-01-28.390_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.20",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_21-12-27.379_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.19",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-19_23-40-52.970_1920x1080.png"
     },
     {
       "title": "",
@@ -177,10 +324,59 @@ window.SONIDO_DATA = {
     },
     {
       "title": "",
+      "game": "VRChat",
+      "date": "2026.11.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-11-27_00-31-56.347_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.11.23",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-11-23_23-36-24.987_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.11.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-11-18_02-28-00.141_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.11.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-11-18_02-34-38.412_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.11.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-11-18_02-39-37.034_1920x1080.webp"
+    },
+    {
+      "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.11.17",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20261117_070858_936.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.11.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-11-14_00-25-33.286_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.11.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-11-14_00-42-44.041_1920x1080.png"
     },
     {
       "title": "",
@@ -198,10 +394,101 @@ window.SONIDO_DATA = {
     },
     {
       "title": "",
+      "game": "VRChat",
+      "date": "2026.10.07",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-10-07_23-16-36.476_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.10.05",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-10-05_01-29-57.344_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.09.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-09-27_01-31-52.702_1080x1920.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.09.21",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-09-21_06-09-00.787_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.09.21",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-09-21_07-00-16.114_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.09.19",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-09-19_07-46-39.349_1920x1080.png"
+    },
+    {
+      "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.09.17",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20260917_233445_835.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.09.16",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-09-16_01-10-30.222_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.09.13",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/38c012e7-9069-4d8c-b40d-310951912085.jpg"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.09.13",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-09-13_05-54-38.154_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.09.12",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-09-12_04-42-34.002_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.09.05",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-09-05_00-00-41.177_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.09.04",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-09-04_23-45-14.533_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.08.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-08-14_01-19-19.835_1920x1080.png"
     },
     {
       "title": "",
@@ -219,10 +506,514 @@ window.SONIDO_DATA = {
     },
     {
       "title": "",
+      "game": "VRChat",
+      "date": "2026.08.13",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-08-13_22-50-24.152_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.08.06",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-08-06_01-27-25.898_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.07.30",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-07-30_00-18-46.607_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.07.29",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-07-29_01-10-49.097_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.07.29",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-07-29_23-41-42.528_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.07.29",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-07-29_23-49-37.613_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.07.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-07-18_03-20-55.900_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.07.07",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-07-07_21-40-19.162_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.07.07",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-07-07_21-41-18.561_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.07.07",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-07-07_21-43-29.984_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.06.11",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-06-11_01-41-25.908_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.06.09",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-06-09_00-45-56.417_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.06.08",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-06-08_01-20-20.018_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.06.08",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-06-08_01-44-24.176_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.06.04",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-06-04_01-33-04.230_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.06.02",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-06-02_01-21-33.669_1080x1920.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.06.01",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-06-01_02-36-48.073_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.06.01",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-06-01_22-37-24.043_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.06.01",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-06-01_22-51-48.040_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.28",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-28_03-16-22.854_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.28",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-28_03-33-55.260_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-00-51.301_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-05-13.325_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-06-59.216_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-08-52.129_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-09-17.336_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-09-33.280_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-19-54.967_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-24-12.907_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_02-16-13.246_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_02-32-59.726_1080x1920.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_02-33-22.272_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.25",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-25_00-41-09.226_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.25",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-25_00-53-14.501_1080x1920.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.22",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-22_00-35-40.987_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-18_23-44-38.649_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-18_23-47-07.383_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.17",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-17_16-55-21.901_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.17",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-17_17-11-24.314_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.15",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-15_01-59-39.573_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-14_02-23-39.986_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.12",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-14-12.775_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.12",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-15-07.869_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.12",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-17-41.945_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.12",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-18-31.333_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.12",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-19-30.520_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_16-59-08.921_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_17-37-33.453_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_19-30-20.635_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_20-45-53.162_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_23-27-36.948_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.09",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_01-34-48.496_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.09",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_01-42-53.846_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.09",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_02-06-02.510_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.09",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_02-29-08.306_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.09",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_02-43-14.576_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.09",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_02-52-35.382_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.08",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-08_23-25-41.702_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.07",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-07_20-52-52.047_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.07",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-07_20-57-13.142_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.06",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-06_04-02-04.453_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.05",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-05_03-31-14.167_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.05",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-05_03-40-46.439_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.05",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-05_03-51-21.420_1080x1920.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.03",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-03_03-20-55.986_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.02",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-02_02-59-40.524_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.02",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-02_03-29-51.374_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.02",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-02_04-08-30.580_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.01",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-01_00-36-38.227_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.30",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-30_03-43-52.574_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.30",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-30_22-58-09.369_1920x1080.png"
+    },
+    {
+      "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.04.29",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20260429_230440_545.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-27_01-53-30.525_1920x1080.png"
     },
     {
       "title": "",
@@ -237,6 +1028,377 @@ window.SONIDO_DATA = {
       "date": "2026.04.26",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20260426_180141_077.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.26",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-26_00-13-18.307_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.26",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-26_01-31-33.128_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.26",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-26_23-32-16.432_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.25",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-25_23-54-31.050_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.24",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-24_01-00-43.699_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.24",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-24_01-52-42.650_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.23",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_00-33-45.844_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.23",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_01-03-41.953_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.23",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_01-28-37.888_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.23",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_01-32-27.847_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.23",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_01-48-30.791_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.22",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-22_01-12-42.217_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.22",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-22_22-28-40.401_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.20",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-20_01-03-26.036_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.20",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-20_02-14-25.851_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.20",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-20_02-18-12.194_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_03-04-27.548_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_18-11-32.124_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_18-40-57.578_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-05-59.706_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-08-56.799_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-10-52.575_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-27-52.855_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.17",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-17_20-27-39.143_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.17",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-17_21-30-39.428_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.16",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-16_00-46-45.254_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.15",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-15_00-32-39.246_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.15",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-15_00-37-37.013_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_00-50-15.309_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-03-55.130_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-11-39.114_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-16-44.694_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-18-36.946_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-27-08.908_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_22-31-32.319_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_22-32-21.977_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_22-37-37.991_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.13",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-13_02-10-54.963_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.12",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-12_00-38-33.046_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.12",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-12_00-41-02.189_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_03-41-00.367_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_21-59-44.040_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_22-01-59.940_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_22-04-44.971_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_22-18-25.407_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_22-34-30.624_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_23-06-23.836_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.09",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-09_00-07-28.148_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.09",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-09_01-09-04.107_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.08",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-08_22-14-53.601_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.03.30",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-03-30_23-03-18.011_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.03.30",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-03-30_23-08-55.411_1080x1920.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.03.30",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-03-30_23-09-25.689_1920x1080.png"
     },
     {
       "title": "",
