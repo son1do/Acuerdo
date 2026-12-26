@@ -46,8 +46,12 @@ window.SONIDO_DATA = {
         "value": "TypeScript · JavaScript · Python · C++ · Kotlin · Java"
       },
       {
-        "label": "VR / Audio",
-        "value": "Updating..."
+        "label": "VR",
+        "value": "Oculus Quest3"
+      },
+      {
+        "label": "Speaker",
+        "value": "DALI ZENSOR1"
       },
       {
         "label": "Peripherals",
