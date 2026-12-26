@@ -115,8 +115,26 @@
     const detailSummary = document.getElementById("detail-summary");
     const detailUrl = document.getElementById("detail-url");
 
-    let filteredNotes = [...notes];
-    let selectedUrl = notes[0] ? notes[0].url : "";
+    function normalizeSearchText(str) {
+      return String(str || "")
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[\u30a1-\u30f6]/g, (ch) =>
+          String.fromCharCode(ch.charCodeAt(0) - 0x60)
+        )
+        .replace(/[/-]/g, ".");
+    }
+
+    const indexedNotes = notes.map((item, idx) => ({
+      ...item,
+      _id: idx,
+      _searchHaystack: normalizeSearchText(
+        `${item.title || ""} ${item.summary || ""} ${item.date || ""}`
+      ),
+    }));
+
+    let filteredNotes = [...indexedNotes];
+    let selectedId = indexedNotes.length > 0 ? indexedNotes[0]._id : -1;
 
     function renderDetail(item) {
       if (!detailPanel) return;
@@ -133,40 +151,40 @@
 
     function renderNotes(query) {
       if (!notesList) return;
-      const q = (query || "").trim().toLowerCase();
-      filteredNotes = q
-        ? notes.filter(
-            (n) =>
-              n.title.toLowerCase().includes(q) ||
-              (n.summary && n.summary.toLowerCase().includes(q)) ||
-              (n.date && n.date.toLowerCase().includes(q))
+      const tokens = normalizeSearchText(query)
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+      filteredNotes = tokens.length
+        ? indexedNotes.filter((n) =>
+            tokens.every((token) => n._searchHaystack.includes(token))
           )
-        : [...notes];
+        : [...indexedNotes];
 
       if (notesCount) {
-        notesCount.textContent = `${filteredNotes.length} / ${notes.length} 件`;
+        notesCount.textContent = `${filteredNotes.length} / ${indexedNotes.length} 件`;
       }
 
       if (notesEmpty) {
         notesEmpty.hidden = filteredNotes.length > 0;
       }
 
-      if (
-        filteredNotes.length > 0 &&
-        !filteredNotes.some((item) => item.url === selectedUrl)
-      ) {
-        selectedUrl = filteredNotes[0].url;
+      if (filteredNotes.length === 0) {
+        selectedId = -1;
+      } else if (!filteredNotes.some((item) => item._id === selectedId)) {
+        selectedId = filteredNotes[0]._id;
       }
 
       notesList.innerHTML = filteredNotes
         .map((item) => {
-          const isSelected = item.url === selectedUrl;
+          const isSelected = item._id === selectedId;
           return `
             <li>
               <button
                 type="button"
                 class="note-row-btn${isSelected ? " is-selected" : ""}"
-                data-note-url="${escapeHtml(item.url)}"
+                data-note-id="${item._id}"
                 role="option"
                 aria-selected="${isSelected ? "true" : "false"}"
               >
@@ -178,7 +196,8 @@
         })
         .join("");
 
-      const activeItem = filteredNotes.find((item) => item.url === selectedUrl) || null;
+      const activeItem =
+        filteredNotes.find((item) => item._id === selectedId) || null;
       renderDetail(activeItem);
     }
 
@@ -186,16 +205,20 @@
       notesList.addEventListener("click", (e) => {
         const btn = e.target.closest(".note-row-btn");
         if (!btn) return;
-        selectedUrl = btn.getAttribute("data-note-url") || "";
+        const parsedId = Number(btn.getAttribute("data-note-id"));
+        if (Number.isNaN(parsedId)) return;
+        selectedId = parsedId;
         renderNotes(searchInput ? searchInput.value : "");
       });
     }
 
     renderNotes("");
     if (searchInput) {
-      searchInput.addEventListener("input", (e) => {
+      const handleSearch = (e) => {
         renderNotes(e.target.value);
-      });
+      };
+      searchInput.addEventListener("input", handleSearch);
+      searchInput.addEventListener("search", handleSearch);
     }
   }
 
