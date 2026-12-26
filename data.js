@@ -16,7 +16,7 @@ window.SONIDO_DATA = {
       },
       {
         "label": "Games",
-        "value": "Final Fantasy XIV · VRChat · League of Legends · Splatoon3"
+        "value": "Final Fantasy XIV · VRChat · League of Legends · Splatoon3 · Apex Legends · Eternal Return · Valorant · OverWatch · Goose Goose Duck · Street Fighter 6 · 鉄拳8"
       },
       {
         "label": "Activities",
