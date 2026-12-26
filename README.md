@@ -1,21 +1,28 @@
 # Sonido Homepage
 
-Atmospheric Glass（Glassmorphism）デザインシステムをベースにした、Sonido の個人ホームページです。  
-X・GitHub・Note のプロフィールリンクと、Note の記事一覧をまとめて掲載できます。
+[Atmospheric Glass DESIGN.md](https://github.com/google-labs-code/design.md/blob/main/examples/atmospheric-glass/DESIGN.md) と [Material 3 Canonical Layouts](https://m3.material.io/foundations/layout/canonical-examples/overview) をベースに設計した、Sonido の個人ホームページです。  
+音楽をテーマにした動く背景の上に、X・GitHub・Note のリンクと Note 記事ブラウザを配置しています。
 
 ## 特徴
 
-- **動く背景（Atmospheric Mesh Gradient）**: Deep Blue (`#1E3A8A`)・Vivid Purple (`#7E22CE`)・Soft Pink (`#DB2777`) の光が滑らかに揺らめき、ポインター操作にも反応する Canvas 背景＋微細なグレイン質感（`prefers-reduced-motion` 対応）
-- **Glassmorphism UI**: `backdrop-filter` による 2 段階のガラスコンテナ（Standard / Elevated）と光沢ボーダー
-- **Note 記事のリアルタイム絞り込み**: タイトル・概要・日付によるキーワード検索
-- **ビルド不要の静的構成**: HTML / CSS / JS のみで構成されており、GitHub Pages や Cloudflare Pages にそのまま公開可能
+- **音楽系ダイナミック背景（Sound Wave Canvas）**:
+  - Atmospheric Glass の Primary Canvas（Deep Blue `#1E3A8A`・Vivid Purple `#7E22CE`・Soft Pink `#DB2777`）のオーロラ光
+  - 複数層の流れるサウンドウェーブリボンと下部の音響スペクトラムバー
+  - ポインター移動への共鳴と、画面クリックで広がる音響波紋（Ripple）
+  - Supporting Pane から `Aurora` / `Pulse` / `Calm` の 3 モードを切り替え可能（`prefers-reduced-motion` 対応）
+- **Atmospheric Glass デザインシステム準拠**:
+  - Level 1（動的背景＋グレイン）、Level 2（Standard Glass `blur(20px)`, `rgba(255,255,255,0.1)`, `rounded-lg`）、Level 3（Elevated Glass `blur(40px)`, `rgba(255,255,255,0.2)`, `rounded-xl`）の3層構造と 1px 光沢ボーダー
+- **Material 3 Canonical Layouts**:
+  - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane・右に固定 Supporting Pane、Medium（600–959px）では Supporting Pane が 2 列グリッドへ移行、Compact（〜599px）では 1 列にスタック
+  - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペイン（日付・タイトル・要約・記事リンク）が即座に切り替わる構造＋リアルタイム検索
+- **ビルド不要の静的構成**: HTML / CSS / JS のみで構成され、GitHub Pages 等にそのまま公開可能
 
 ## ファイル構成
 
-- `index.html` — ページ構造・フォント・SVGファビコン
-- `styles.css` — Atmospheric Glass のカラートークン・Glassmorphism スタイル・レスポンシブ設計
+- `index.html` — M3 Supporting Pane / List-Detail のページ構造・フォント・SVGファビコン
+- `styles.css` — Atmospheric Glass のトークン定義、ガラス階層、M3 ウィンドウサイズクラス（Expanded / Medium / Compact）のレスポンシブ設計
 - `data.js` — プロフィール、X / GitHub / Note の URL、Note 記事一覧の設定データ
-- `main.js` — 動的メッシュグラデーション背景の描画、データレンダリング、記事検索、ヘッダースクロール制御
+- `main.js` — 音楽系サウンドウェーブ Canvas 背景、モード切替、List-Detail 選択、リアルタイム検索
 
 ## URL・Note 記事の編集方法
 

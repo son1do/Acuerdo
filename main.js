@@ -19,14 +19,6 @@
       <path d="M8 13h8" />
       <path d="M8 17h5" />
     </svg>`,
-    arrowUpRight: `<svg class="platform-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M7 17 17 7" />
-      <path d="M7 7h10v10" />
-    </svg>`,
-    noteArrow: `<svg class="note-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M7 17 17 7" />
-      <path d="M7 7h10v10" />
-    </svg>`,
   };
 
   function escapeHtml(str) {
@@ -39,7 +31,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     Render Site Content
+     Render Site Content (Supporting Pane + List-Detail)
      -------------------------------------------------------------------------- */
   function renderSite() {
     const { site, platforms, notes } = data;
@@ -57,21 +49,20 @@
     if (aboutTextEl) aboutTextEl.textContent = site.about;
     if (footerCopyEl) footerCopyEl.textContent = site.copyright;
 
-    // Platform cards
-    const platformGrid = document.getElementById("platform-grid");
-    if (platformGrid) {
-      platformGrid.innerHTML = platforms
+    // Supporting Pane: Links
+    const platformList = document.getElementById("platform-list");
+    if (platformList) {
+      platformList.innerHTML = platforms
         .map((p) => {
           const icon = ICONS[p.id] || ICONS.note;
           return `
-            <a class="platform-card" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
-              <div class="platform-card-top">
-                <span class="platform-icon-wrap">${icon}</span>
-                ${ICONS.arrowUpRight}
-              </div>
-              <div>
-                <h2 class="platform-name">${escapeHtml(p.name)}</h2>
-                <p class="platform-handle">${escapeHtml(p.handle)}</p>
+            <a class="platform-item" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+              <span class="platform-icon-wrap">${icon}</span>
+              <div class="platform-meta">
+                <div class="platform-head">
+                  <span class="platform-name">${escapeHtml(p.name)}</span>
+                  <span class="platform-handle">${escapeHtml(p.handle)}</span>
+                </div>
                 <p class="platform-desc">${escapeHtml(p.description)}</p>
               </div>
             </a>
@@ -80,26 +71,11 @@
         .join("");
     }
 
-    // Note profile button link
+    // Note profile CTA
     const notePlatform = platforms.find((p) => p.id === "note");
     const noteProfileLink = document.getElementById("note-profile-link");
     if (noteProfileLink && notePlatform) {
       noteProfileLink.href = notePlatform.url;
-    }
-
-    // About quick links
-    const aboutLinks = document.getElementById("about-links");
-    if (aboutLinks) {
-      aboutLinks.innerHTML = platforms
-        .map(
-          (p) => `
-            <a class="about-link-item" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
-              <span class="about-link-label">${escapeHtml(p.name)}</span>
-              <span class="about-link-handle">${escapeHtml(p.handle)}</span>
-            </a>
-          `
-        )
-        .join("");
     }
 
     // Footer links
@@ -116,48 +92,91 @@
         .join("");
     }
 
-    // Notes list + live search
+    // List-Detail for Note Articles
     const notesList = document.getElementById("notes-list");
     const notesCount = document.getElementById("notes-count");
     const notesEmpty = document.getElementById("notes-empty");
     const searchInput = document.getElementById("note-search");
+    const detailPanel = document.getElementById("note-detail");
+    const detailDate = document.getElementById("detail-date");
+    const detailTitle = document.getElementById("detail-title");
+    const detailSummary = document.getElementById("detail-summary");
+    const detailUrl = document.getElementById("detail-url");
+
+    let filteredNotes = [...notes];
+    let selectedUrl = notes[0] ? notes[0].url : "";
+
+    function renderDetail(item) {
+      if (!detailPanel) return;
+      if (!item) {
+        detailPanel.hidden = true;
+        return;
+      }
+      detailPanel.hidden = false;
+      if (detailDate) detailDate.textContent = item.date;
+      if (detailTitle) detailTitle.textContent = item.title;
+      if (detailSummary) detailSummary.textContent = item.summary;
+      if (detailUrl) detailUrl.href = item.url;
+    }
 
     function renderNotes(query) {
       if (!notesList) return;
       const q = (query || "").trim().toLowerCase();
-      const filtered = q
+      filteredNotes = q
         ? notes.filter(
             (n) =>
               n.title.toLowerCase().includes(q) ||
               (n.summary && n.summary.toLowerCase().includes(q)) ||
               (n.date && n.date.toLowerCase().includes(q))
           )
-        : notes;
+        : [...notes];
 
       if (notesCount) {
-        notesCount.textContent = `${filtered.length} / ${notes.length} 件`;
+        notesCount.textContent = `${filteredNotes.length} / ${notes.length} 件`;
       }
 
       if (notesEmpty) {
-        notesEmpty.hidden = filtered.length > 0;
+        notesEmpty.hidden = filteredNotes.length > 0;
       }
 
-      notesList.innerHTML = filtered
-        .map(
-          (item) => `
-            <li class="note-item">
-              <a class="note-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
-                <time class="note-date">${escapeHtml(item.date)}</time>
-                <div class="note-content">
-                  <h3 class="note-title">${escapeHtml(item.title)}</h3>
-                  <p class="note-summary">${escapeHtml(item.summary)}</p>
-                </div>
-                ${ICONS.noteArrow}
-              </a>
+      if (
+        filteredNotes.length > 0 &&
+        !filteredNotes.some((item) => item.url === selectedUrl)
+      ) {
+        selectedUrl = filteredNotes[0].url;
+      }
+
+      notesList.innerHTML = filteredNotes
+        .map((item) => {
+          const isSelected = item.url === selectedUrl;
+          return `
+            <li>
+              <button
+                type="button"
+                class="note-row-btn${isSelected ? " is-selected" : ""}"
+                data-note-url="${escapeHtml(item.url)}"
+                role="option"
+                aria-selected="${isSelected ? "true" : "false"}"
+              >
+                <span class="note-row-date">${escapeHtml(item.date)}</span>
+                <span class="note-row-title">${escapeHtml(item.title)}</span>
+              </button>
             </li>
-          `
-        )
+          `;
+        })
         .join("");
+
+      const activeItem = filteredNotes.find((item) => item.url === selectedUrl) || null;
+      renderDetail(activeItem);
+    }
+
+    if (notesList) {
+      notesList.addEventListener("click", (e) => {
+        const btn = e.target.closest(".note-row-btn");
+        if (!btn) return;
+        selectedUrl = btn.getAttribute("data-note-url") || "";
+        renderNotes(searchInput ? searchInput.value : "");
+      });
     }
 
     renderNotes("");
@@ -176,7 +195,7 @@
     if (!header) return;
 
     const update = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 24);
+      header.classList.toggle("is-scrolled", window.scrollY > 20);
     };
 
     update();
@@ -184,78 +203,44 @@
   }
 
   /* --------------------------------------------------------------------------
-     Dynamic Atmospheric Mesh Gradient Canvas
+     Music-Inspired Atmospheric Sound Wave Canvas
+     Deep Blue (#1E3A8A), Vivid Purple (#7E22CE), Soft Pink (#DB2777)
      -------------------------------------------------------------------------- */
-  function initAmbientCanvas() {
+  function initMusicBackground() {
     const canvas = document.getElementById("ambient-canvas");
     if (!canvas) return;
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    const MODES = {
+      aurora: { label: "Aurora", speed: 1.0, waveAmp: 1.0, barAmp: 1.0 },
+      pulse: { label: "Pulse", speed: 1.55, waveAmp: 1.4, barAmp: 1.45 },
+      calm: { label: "Calm", speed: 0.45, waveAmp: 0.65, barAmp: 0.55 },
+    };
+
+    let currentMode = "aurora";
     let width = 0;
     let height = 0;
     let dpr = 1;
 
-    const pointer = {
-      x: 0.5,
-      y: 0.4,
-      targetX: 0.5,
-      targetY: 0.4,
-    };
+    const pointer = { x: 0.5, y: 0.45, targetX: 0.5, targetY: 0.45 };
+    const ripples = [];
 
-    // Orbs using DESIGN.md palette: Deep Blue (#1E3A8A), Vivid Purple (#7E22CE), Soft Pink (#DB2777)
+    // Ambient gradient orbs (Atmospheric Glass primary canvas)
     const orbs = [
-      {
-        color: [30, 58, 138],
-        alpha: 0.92,
-        baseX: 0.18,
-        baseY: 0.22,
-        radius: 0.58,
-        speedX: 0.00022,
-        speedY: 0.00018,
-        ampX: 0.14,
-        ampY: 0.12,
-        phase: 0.4,
-      },
-      {
-        color: [126, 34, 206],
-        alpha: 0.82,
-        baseX: 0.8,
-        baseY: 0.28,
-        radius: 0.54,
-        speedX: 0.00019,
-        speedY: 0.00025,
-        ampX: 0.15,
-        ampY: 0.14,
-        phase: 2.1,
-      },
-      {
-        color: [219, 39, 119],
-        alpha: 0.72,
-        baseX: 0.62,
-        baseY: 0.82,
-        radius: 0.52,
-        speedX: 0.00024,
-        speedY: 0.00016,
-        ampX: 0.16,
-        ampY: 0.12,
-        phase: 4.0,
-      },
-      {
-        color: [56, 108, 226],
-        alpha: 0.55,
-        baseX: 0.28,
-        baseY: 0.78,
-        radius: 0.46,
-        speedX: 0.00015,
-        speedY: 0.00021,
-        ampX: 0.12,
-        ampY: 0.13,
-        phase: 5.2,
-      },
+      { color: [30, 58, 138], alpha: 0.9, bx: 0.16, by: 0.22, r: 0.56, sx: 0.00022, sy: 0.00018, phase: 0.4 },
+      { color: [126, 34, 206], alpha: 0.84, bx: 0.82, by: 0.24, r: 0.54, sx: 0.00018, sy: 0.00024, phase: 2.0 },
+      { color: [219, 39, 119], alpha: 0.76, bx: 0.58, by: 0.84, r: 0.52, sx: 0.00024, sy: 0.00016, phase: 4.1 },
+    ];
+
+    // Layered harmonic sound wave ribbons
+    const ribbons = [
+      { yRatio: 0.46, amp: 52, freq: 0.0026, speed: 0.0009, phase: 0.0, stroke: "rgba(173, 201, 235, 0.34)", fill: "rgba(30, 58, 138, 0.14)", width: 2.0 },
+      { yRatio: 0.52, amp: 66, freq: 0.0021, speed: -0.00075, phase: 1.7, stroke: "rgba(255, 175, 211, 0.36)", fill: "rgba(219, 39, 119, 0.12)", width: 2.2 },
+      { yRatio: 0.58, amp: 44, freq: 0.0032, speed: 0.00115, phase: 3.1, stroke: "rgba(218, 226, 253, 0.28)", fill: "rgba(126, 34, 206, 0.12)", width: 1.6 },
+      { yRatio: 0.64, amp: 36, freq: 0.0038, speed: -0.00095, phase: 4.8, stroke: "rgba(255, 255, 255, 0.2)", fill: "rgba(173, 201, 235, 0.07)", width: 1.2 },
     ];
 
     function resize() {
@@ -268,46 +253,134 @@
     }
 
     function drawFrame(time) {
-      // Base canvas surface (#0b1326)
+      const cfg = MODES[currentMode] || MODES.aurora;
+      const t = time * cfg.speed;
+
+      // Base dark navy surface
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = "#0b1326";
       ctx.fillRect(0, 0, width, height);
 
-      // Smooth pointer interpolation
-      pointer.x += (pointer.targetX - pointer.x) * 0.04;
-      pointer.y += (pointer.targetY - pointer.y) * 0.04;
+      pointer.x += (pointer.targetX - pointer.x) * 0.05;
+      pointer.y += (pointer.targetY - pointer.y) * 0.05;
 
       const maxDim = Math.max(width, height);
+
+      // 1. Flowing Atmospheric Gradient Orbs
       ctx.globalCompositeOperation = "screen";
-
       for (const orb of orbs) {
-        const ox =
-          (orb.baseX + Math.sin(time * orb.speedX + orb.phase) * orb.ampX) * width;
-        const oy =
-          (orb.baseY + Math.cos(time * orb.speedY + orb.phase * 1.3) * orb.ampY) * height;
-        const r = orb.radius * maxDim;
-
+        const ox = (orb.bx + Math.sin(t * orb.sx + orb.phase) * 0.13) * width;
+        const oy = (orb.by + Math.cos(t * orb.sy + orb.phase * 1.2) * 0.11) * height;
+        const r = orb.r * maxDim;
         const grad = ctx.createRadialGradient(ox, oy, 0, ox, oy, r);
         const [cr, cg, cb] = orb.color;
         grad.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, ${orb.alpha})`);
-        grad.addColorStop(0.5, `rgba(${cr}, ${cg}, ${cb}, ${orb.alpha * 0.42})`);
+        grad.addColorStop(0.55, `rgba(${cr}, ${cg}, ${cb}, ${orb.alpha * 0.38})`);
         grad.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
-
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
       }
 
-      // Subtle interactive cursor glow
-      const px = pointer.x * width;
-      const py = pointer.y * height;
-      const pr = 0.34 * maxDim;
-      const pGrad = ctx.createRadialGradient(px, py, 0, px, py, pr);
-      pGrad.addColorStop(0, "rgba(173, 201, 235, 0.24)");
-      pGrad.addColorStop(0.45, "rgba(219, 39, 119, 0.12)");
-      pGrad.addColorStop(1, "rgba(11, 19, 38, 0)");
-      ctx.fillStyle = pGrad;
-      ctx.fillRect(0, 0, width, height);
+      // 2. Subtle Acoustic Spectrum Bars along the lower horizon
+      const barCount = Math.max(28, Math.min(56, Math.floor(width / 28)));
+      const barStep = width / barCount;
+      const barBaseY = height * 0.88;
+      for (let i = 0; i < barCount; i++) {
+        const nx = i / barCount;
+        const distPointer = Math.abs(nx - pointer.x);
+        const pointerBoost = Math.max(0, 1 - distPointer * 4.2) * 34;
+        const harmonic =
+          Math.sin(t * 0.0022 + i * 0.42) * 0.5 +
+          Math.cos(t * 0.0014 - i * 0.27) * 0.35 +
+          Math.sin(t * 0.0036 + i * 0.85) * 0.15;
+        const barH = (26 + Math.abs(harmonic) * 76 * cfg.barAmp + pointerBoost) * (height / 900);
+        const bx = i * barStep + barStep * 0.3;
+        const bw = Math.max(3, barStep * 0.28);
+
+        const barGrad = ctx.createLinearGradient(0, barBaseY - barH, 0, barBaseY + 24);
+        barGrad.addColorStop(0, "rgba(255, 175, 211, 0.28)");
+        barGrad.addColorStop(0.5, "rgba(173, 201, 235, 0.16)");
+        barGrad.addColorStop(1, "rgba(11, 19, 38, 0)");
+
+        ctx.fillStyle = barGrad;
+        ctx.beginPath();
+        ctx.roundRect(bx, barBaseY - barH, bw, barH + 24, bw / 2);
+        ctx.fill();
+      }
+
+      // 3. Harmonic Sound Wave Ribbons
+      const stepX = Math.max(16, Math.floor(width / 72));
+      for (const ribbon of ribbons) {
+        const baseY = height * ribbon.yRatio;
+        const pointerLift = (pointer.y - 0.5) * 42;
+
+        ctx.beginPath();
+        for (let x = 0; x <= width + stepX; x += stepX) {
+          const nx = x / Math.max(width, 1);
+          const envelope = Math.sin(nx * Math.PI);
+          const w1 = Math.sin(x * ribbon.freq + t * ribbon.speed + ribbon.phase);
+          const w2 = Math.sin(x * ribbon.freq * 1.9 - t * ribbon.speed * 1.4 + ribbon.phase * 0.7) * 0.45;
+          const distP = Math.abs(nx - pointer.x);
+          const resonance = Math.max(0, 1 - distP * 3.2) * 26 * Math.sin(t * 0.004 + x * 0.012);
+          const y = baseY + (w1 + w2) * ribbon.amp * cfg.waveAmp * (0.4 + 0.6 * envelope) + pointerLift + resonance;
+
+          if (x === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+
+        ctx.strokeStyle = ribbon.stroke;
+        ctx.lineWidth = ribbon.width;
+        ctx.stroke();
+
+        // Soft luminous fill under each wave
+        ctx.lineTo(width, height);
+        ctx.lineTo(0, height);
+        ctx.closePath();
+        ctx.fillStyle = ribbon.fill;
+        ctx.fill();
+      }
+
+      // 4. Interactive Acoustic Ripples on click
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.radius += 3.2 * cfg.speed;
+        rp.alpha *= 0.975;
+        if (rp.alpha < 0.015) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${rp.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
     }
+
+    // Segmented mode switcher in Supporting Pane
+    const modeButtons = document.querySelectorAll("[data-wave-mode]");
+    const modeLabel = document.getElementById("wave-mode-label");
+    modeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextMode = btn.getAttribute("data-wave-mode");
+        if (!nextMode || !MODES[nextMode]) return;
+        currentMode = nextMode;
+        modeButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-checked", active ? "true" : "false");
+        });
+        if (modeLabel) {
+          modeLabel.textContent = MODES[currentMode].label;
+        }
+        if (reducedMotion) {
+          drawFrame(0);
+        }
+      });
+    });
 
     resize();
     window.addEventListener("resize", resize, { passive: true });
@@ -326,6 +399,15 @@
       { passive: true }
     );
 
+    window.addEventListener(
+      "pointerdown",
+      (e) => {
+        ripples.push({ x: e.clientX, y: e.clientY, radius: 12, alpha: 0.42 });
+        if (ripples.length > 6) ripples.shift();
+      },
+      { passive: true }
+    );
+
     function loop(now) {
       drawFrame(now);
       requestAnimationFrame(loop);
@@ -336,5 +418,5 @@
 
   renderSite();
   initHeaderScroll();
-  initAmbientCanvas();
+  initMusicBackground();
 })();

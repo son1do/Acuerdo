@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sonido</title>
-  <meta name="description" content="Sonidoのホームページ。X、GitHub、Noteの記事をまとめています。" />
+  <meta name="description" content="Sonidoのホームページ。音楽とコード、X・GitHub・Noteの記事をまとめています。" />
   <link
     rel="icon"
     type="image/svg+xml"
@@ -19,113 +19,140 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Dynamic Atmospheric Background -->
+  <!-- Level 1: Music-Inspired Atmospheric Canvas + Grain -->
   <div class="ambient-stage" aria-hidden="true">
     <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
     <div class="ambient-grain"></div>
   </div>
 
-  <!-- Navigation -->
+  <!-- Top Navigation -->
   <header class="site-header" id="site-header">
-    <div class="container header-inner">
+    <div class="shell header-inner">
       <a href="#top" class="brand-wordmark" id="brand-name">Sonido</a>
       <nav class="site-nav" aria-label="メインナビゲーション">
-        <a href="#links" class="nav-link">Links</a>
         <a href="#notes" class="nav-link">Note</a>
+        <a href="#links" class="nav-link">Links</a>
         <a href="#about" class="nav-link">About</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-inner">
+  <!-- Material 3 Canonical Layout: Supporting Pane (Primary + Supporting) -->
+  <main id="top" class="shell workspace">
+    <!-- Primary Focus Pane -->
+    <div class="primary-pane">
+      <section class="hero-block">
         <h1 class="hero-title" id="hero-title">Sonido</h1>
         <p class="hero-subtitle" id="hero-subtitle">
-          コード、デザイン、日々の発見を記録するパーソナルハブ。
+          音楽のリズムとコードの設計、日々の発見をひとつの場所に。
         </p>
         <div class="hero-action">
           <a href="#notes" class="button-primary">
-            <span>Noteの記事を読む</span>
+            <span>Noteの記事を見る</span>
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
             </svg>
           </a>
         </div>
+      </section>
 
-        <!-- Social & Platform Stage -->
-        <div class="platform-stage" id="links" aria-label="主要リンク">
-          <div class="platform-grid" id="platform-grid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Note Articles -->
-    <section class="section" id="notes">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Noteの記事</h2>
-          <p class="section-lead" id="notes-lead">
-            技術メモや制作の裏側、考えたことを綴った記事の一覧です。
-          </p>
+      <!-- Material 3 Canonical Layout: List-Detail for Note Articles -->
+      <section class="glass-card-elevated notes-pane" id="notes" aria-labelledby="notes-heading">
+        <div class="notes-header">
+          <div>
+            <h2 class="section-title" id="notes-heading">Noteの記事</h2>
+            <p class="section-subtitle">気になる記事を選ぶと詳細を確認できます。</p>
+          </div>
+          <p class="metric-label notes-count" id="notes-count" aria-live="polite"></p>
         </div>
 
-        <div class="glass-card-elevated notes-panel">
-          <div class="notes-toolbar">
-            <label class="search-wrap" for="note-search">
-              <span class="sr-only">記事を検索</span>
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
-              <input
-                type="search"
-                id="note-search"
-                class="input-field"
-                placeholder="記事タイトルやキーワードで絞り込む"
-                autocomplete="off"
-              />
-            </label>
-            <p class="notes-count" id="notes-count" aria-live="polite"></p>
+        <label class="search-wrap" for="note-search">
+          <span class="sr-only">Noteの記事を検索</span>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            id="note-search"
+            class="input-field"
+            placeholder="記事タイトルやキーワードで絞り込む"
+            autocomplete="off"
+          />
+        </label>
+
+        <div class="list-detail-grid">
+          <div class="notes-list-col">
+            <ul class="notes-list" id="notes-list" role="listbox" aria-label="Note記事一覧"></ul>
+            <div class="notes-empty" id="notes-empty" hidden>
+              <p>一致する記事が見つかりませんでした。</p>
+            </div>
           </div>
 
-          <ul class="notes-list" id="notes-list"></ul>
-
-          <div class="notes-empty" id="notes-empty" hidden>
-            <p>一致する記事が見つかりませんでした。</p>
-          </div>
-
-          <div class="notes-footer">
-            <a href="#" id="note-profile-link" class="button-ghost" target="_blank" rel="noopener noreferrer">
-              <span>Noteですべての記事を見る</span>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M7 7h10v10" />
-              </svg>
-            </a>
-          </div>
+          <article class="note-detail-col" id="note-detail" aria-live="polite">
+            <p class="metric-label" id="detail-date"></p>
+            <h3 class="detail-title" id="detail-title"></h3>
+            <p class="detail-summary" id="detail-summary"></p>
+            <div class="detail-action">
+              <a href="#" id="detail-url" class="button-primary" target="_blank" rel="noopener noreferrer">
+                <span>Noteで記事を読む</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
 
-    <!-- About -->
-    <section class="section section-about" id="about">
-      <div class="container">
-        <div class="glass-card-standard about-panel">
-          <div class="about-copy">
-            <h2 class="section-title">About Sonido</h2>
-            <p class="about-text" id="about-text"></p>
-          </div>
-          <div class="about-links" id="about-links" aria-label="ソーシャルリンク一覧"></div>
+        <div class="notes-footer">
+          <a href="#" id="note-profile-link" class="button-ghost" target="_blank" rel="noopener noreferrer">
+            <span>Noteですべての記事を見る</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
+
+    <!-- Supporting Pane (Persistent on Expanded, 2-col Feed on Medium, Stacked on Compact) -->
+    <aside class="supporting-pane" aria-label="リンクとプロフィール">
+      <section class="glass-card-standard" id="links" aria-labelledby="links-heading">
+        <h2 class="pane-title" id="links-heading">Links</h2>
+        <div class="platform-list" id="platform-list"></div>
+      </section>
+
+      <section class="glass-card-standard" id="about" aria-labelledby="about-heading">
+        <h2 class="pane-title" id="about-heading">About Sonido</h2>
+        <p class="about-text" id="about-text"></p>
+
+        <div class="wave-control-group">
+          <div class="wave-control-head">
+            <span class="metric-label">Sound Wave Mode</span>
+            <span class="metric-label" id="wave-mode-label">Aurora</span>
+          </div>
+          <div class="segmented-control" role="radiogroup" aria-label="背景の音楽ウェーブモード">
+            <button type="button" class="segment-option is-active" data-wave-mode="aurora" role="radio" aria-checked="true">
+              Aurora
+            </button>
+            <button type="button" class="segment-option" data-wave-mode="pulse" role="radio" aria-checked="false">
+              Pulse
+            </button>
+            <button type="button" class="segment-option" data-wave-mode="calm" role="radio" aria-checked="false">
+              Calm
+            </button>
+          </div>
+          <p class="wave-hint">画面のクリックや移動に合わせて音波が広がります。</p>
+        </div>
+      </section>
+    </aside>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="shell footer-inner">
       <p class="footer-copy" id="footer-copy">© 2026 Sonido</p>
       <div class="footer-links" id="footer-links"></div>
     </div>
