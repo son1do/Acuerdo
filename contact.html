@@ -73,64 +73,123 @@
       </div>
     </section>
 
-    <section class="surface-elevated contact-page-card" id="contact" aria-label="お問い合わせフォーム">
-      <form class="contact-form" id="contact-form" novalidate>
-        <div class="contact-field">
-          <label class="contact-label" for="contact-name">お名前 / ハンドル <span class="contact-req">*</span></label>
-          <input
-            type="text"
-            id="contact-name"
-            name="name"
-            class="input-field contact-input"
-            maxlength="80"
-            placeholder="例: Sonido"
-            autocomplete="name"
-            required
-          />
-        </div>
-        <div class="contact-field">
-          <label class="contact-label" for="contact-reply">返信先（X / Discord / メール等・任意）</label>
-          <input
-            type="text"
-            id="contact-reply"
-            name="contact"
-            class="input-field contact-input"
-            maxlength="120"
-            placeholder="例: @your_handle"
-            autocomplete="off"
-          />
-        </div>
-        <div class="contact-field">
-          <div class="contact-label-row">
-            <label class="contact-label" for="contact-message">メッセージ <span class="contact-req">*</span></label>
-            <span class="metric-label contact-char-count" id="contact-char-count">0 / 1500</span>
+    <div class="contact-layout">
+      <section class="surface-elevated contact-page-card" id="contact" aria-label="お問い合わせフォーム">
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="contact-field">
+            <label class="contact-label" for="contact-name">お名前 / ハンドル <span class="contact-req">*</span></label>
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              class="input-field contact-input"
+              maxlength="80"
+              placeholder="例: Sonido"
+              autocomplete="name"
+              required
+            />
           </div>
-          <textarea
-            id="contact-message"
-            name="message"
-            class="input-field contact-textarea"
-            rows="6"
-            maxlength="1500"
-            placeholder="メッセージを入力してください"
-            required
-          ></textarea>
-        </div>
-        <div class="contact-honeypot" aria-hidden="true">
-          <label for="contact-website">Website</label>
-          <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
-        </div>
-        <div class="contact-form-footer">
-          <button type="submit" class="button-primary contact-submit" id="contact-submit">
-            <span>送信する</span>
+          <div class="contact-field">
+            <label class="contact-label" for="contact-reply">返信先（X / Discord / メール等・任意）</label>
+            <input
+              type="text"
+              id="contact-reply"
+              name="contact"
+              class="input-field contact-input"
+              maxlength="120"
+              placeholder="例: @your_handle"
+              autocomplete="off"
+            />
+          </div>
+          <div class="contact-field">
+            <div class="contact-label-row">
+              <label class="contact-label" for="contact-message">メッセージ <span class="contact-req">*</span></label>
+              <span class="metric-label contact-char-count" id="contact-char-count">0 / 1500</span>
+            </div>
+            <textarea
+              id="contact-message"
+              name="message"
+              class="input-field contact-textarea"
+              rows="6"
+              maxlength="1500"
+              placeholder="メッセージを入力してください"
+              required
+            ></textarea>
+          </div>
+          <div class="contact-honeypot" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="contact-form-footer">
+            <button type="submit" class="button-primary contact-submit" id="contact-submit">
+              <span>送信する</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+            </button>
+            <p class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </form>
+      </section>
+
+      <aside class="surface-elevated orbital-game-card" aria-labelledby="orbital-game-heading">
+        <div class="orbital-head">
+          <div>
+            <h2 class="pane-title orbital-title" id="orbital-game-heading">Orbital Rhythm</h2>
+            <p class="orbital-sub">光る弧に衛星が重なる瞬間にクリック / Space</p>
+          </div>
+          <button
+            type="button"
+            class="icon-button orbital-sound-btn"
+            id="orbital-sound-toggle"
+            aria-label="サウンドをミュート"
+            title="サウンド ON/OFF"
+            aria-pressed="false"
+          >
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m22 2-7 20-4-9-9-4Z" />
-              <path d="M22 2 11 13" />
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
             </svg>
           </button>
-          <p class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></p>
         </div>
-      </form>
-    </section>
+
+        <div class="orbital-stats">
+          <div class="orbital-stat">
+            <span class="orbital-stat-label">SCORE</span>
+            <strong class="orbital-stat-val" id="orbital-score">0</strong>
+          </div>
+          <div class="orbital-stat">
+            <span class="orbital-stat-label">COMBO</span>
+            <strong class="orbital-stat-val orbital-stat-accent" id="orbital-combo">0</strong>
+          </div>
+          <div class="orbital-stat">
+            <span class="orbital-stat-label">BEST</span>
+            <strong class="orbital-stat-val" id="orbital-best">0</strong>
+          </div>
+        </div>
+
+        <div class="orbital-stage">
+          <canvas
+            id="orbital-canvas"
+            class="orbital-canvas"
+            width="360"
+            height="360"
+            role="img"
+            aria-label="Orbital Rhythm ミニゲーム画面"
+          ></canvas>
+          <div class="orbital-lives" id="orbital-lives" aria-label="残りライフ"></div>
+        </div>
+
+        <div class="orbital-footer">
+          <button type="button" class="button-secondary button-compact orbital-action-btn" id="orbital-action-btn">
+            ゲームを始める
+          </button>
+          <span class="metric-label orbital-hint" id="orbital-feedback">Click / Space to start</span>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer class="site-footer">

@@ -2835,11 +2835,481 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+     Orbital Rhythm Mini Game (Contact Page)
+     -------------------------------------------------------------------------- */
+  function initOrbitalGame() {
+    const canvas = document.getElementById("orbital-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const scoreEl = document.getElementById("orbital-score");
+    const comboEl = document.getElementById("orbital-combo");
+    const bestEl = document.getElementById("orbital-best");
+    const livesEl = document.getElementById("orbital-lives");
+    const actionBtn = document.getElementById("orbital-action-btn");
+    const feedbackEl = document.getElementById("orbital-feedback");
+    const soundBtn = document.getElementById("orbital-sound-toggle");
+
+    const BEST_KEY = "sonido_orbital_best_v1";
+    const MAX_LIVES = 3;
+    const SCALE_NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 987.77, 1174.66, 1318.51];
+
+    let width = 360;
+    let height = 360;
+    let dpr = 1;
+    let state = "idle"; // "idle" | "playing" | "gameover"
+    let score = 0;
+    let combo = 0;
+    let lives = MAX_LIVES;
+    let best = 0;
+    try {
+      best = Number(localStorage.getItem(BEST_KEY) || 0) || 0;
+    } catch {
+      best = 0;
+    }
+
+    let angle = -Math.PI / 2;
+    let direction = 1;
+    let speed = 1.65; // rad/sec
+    let targetAngle = Math.PI * 0.25;
+    let targetHalf = 0.42;
+    let flashText = "";
+    let flashColor = "#f5ebd2";
+    let flashAlpha = 0;
+    let missFlash = 0;
+    let muted = false;
+    let audioCtx = null;
+
+    const trail = [];
+    const ripples = [];
+    const sparks = [];
+    const bgStars = Array.from({ length: 42 }, () => ({
+      nx: Math.random(),
+      ny: Math.random(),
+      r: 0.5 + Math.random() * 1.1,
+      a: 0.15 + Math.random() * 0.45,
+      p: Math.random() * Math.PI * 2,
+    }));
+
+    function ensureAudio() {
+      if (muted) return null;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(kind, currentCombo) {
+      const ac = ensureAudio();
+      if (!ac) return;
+      const now = ac.currentTime;
+
+      if (kind === "miss") {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(165, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.18);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.22);
+        return;
+      }
+
+      const freq = SCALE_NOTES[(Math.max(0, currentCombo - 1)) % SCALE_NOTES.length];
+      const freqs = kind === "perfect" ? [freq, freq * 1.5] : [freq];
+      freqs.forEach((f, idx) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = idx === 0 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(f, now);
+        const peak = idx === 0 ? 0.11 : 0.045;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(peak, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      });
+    }
+
+    function updateHud() {
+      if (scoreEl) scoreEl.textContent = String(score);
+      if (comboEl) comboEl.textContent = String(combo);
+      if (bestEl) bestEl.textContent = String(best);
+      if (livesEl) {
+        livesEl.innerHTML = Array.from({ length: MAX_LIVES }, (_, i) => {
+          const lost = i >= lives;
+          return `<span class="orbital-life-dot${lost ? " is-lost" : ""}" aria-hidden="true"></span>`;
+        }).join("");
+      }
+      if (actionBtn) {
+        if (state === "playing") {
+          actionBtn.textContent = "リセット";
+        } else if (state === "gameover") {
+          actionBtn.textContent = "もう一回プレイ";
+        } else {
+          actionBtn.textContent = "ゲームを始める";
+        }
+      }
+    }
+
+    function normalizeAngleDiff(a, b) {
+      let diff = (a - b) % (Math.PI * 2);
+      if (diff > Math.PI) diff -= Math.PI * 2;
+      if (diff < -Math.PI) diff += Math.PI * 2;
+      return Math.abs(diff);
+    }
+
+    function pickNextTarget() {
+      const offset = (Math.PI * 0.55 + Math.random() * Math.PI * 0.85) * direction;
+      targetAngle = (angle + offset + Math.PI * 4) % (Math.PI * 2);
+      targetHalf = Math.max(0.24, 0.42 - combo * 0.009);
+    }
+
+    function spawnHitEffects(cx, cy, radius, colorRgb, count) {
+      const sx = cx + Math.cos(angle) * radius;
+      const sy = cy + Math.sin(angle) * radius;
+      ripples.push({ x: sx, y: sy, r: 8, alpha: 0.65, color: colorRgb });
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.2 + Math.random() * 2.6;
+        sparks.push({
+          x: sx,
+          y: sy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: 1.0 + Math.random() * 1.4,
+          alpha: 0.9,
+          color: colorRgb,
+        });
+      }
+    }
+
+    function startGame() {
+      state = "playing";
+      score = 0;
+      combo = 0;
+      lives = MAX_LIVES;
+      speed = 1.65;
+      direction = 1;
+      angle = -Math.PI / 2;
+      trail.length = 0;
+      pickNextTarget();
+      flashText = "START";
+      flashColor = "#f5ebd2";
+      flashAlpha = 0.9;
+      if (feedbackEl) feedbackEl.textContent = "光る弧に合わせてクリック / Space";
+      updateHud();
+    }
+
+    function handleTrigger() {
+      if (state !== "playing") {
+        startGame();
+        return;
+      }
+
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+      const radius = Math.min(width, height) * 0.34;
+      const diff = normalizeAngleDiff(angle, targetAngle);
+
+      if (diff <= targetHalf) {
+        const isPerfect = diff <= targetHalf * 0.44;
+        combo += 1;
+        const mult = 1 + Math.min(4, Math.floor(combo / 5) * 0.5);
+        const pts = Math.round((isPerfect ? 100 : 50) * mult);
+        score += pts;
+        if (score > best) {
+          best = score;
+          try {
+            localStorage.setItem(BEST_KEY, String(best));
+          } catch {
+            // Ignore storage errors
+          }
+        }
+        direction *= -1;
+        speed = Math.min(4.2, 1.65 + combo * 0.11);
+        spawnHitEffects(
+          cx,
+          cy,
+          radius,
+          isPerfect ? "245, 235, 210" : "186, 214, 255",
+          isPerfect ? 14 : 8
+        );
+        playTone(isPerfect ? "perfect" : "good", combo);
+        flashText = isPerfect ? `PERFECT +${pts}` : `GOOD +${pts}`;
+        flashColor = isPerfect ? "#f5ebd2" : "#bad6ff";
+        flashAlpha = 1;
+        if (feedbackEl) {
+          feedbackEl.textContent = isPerfect ? "Nice timing!" : "Good!";
+        }
+        pickNextTarget();
+      } else {
+        combo = 0;
+        lives -= 1;
+        missFlash = 0.32;
+        playTone("miss", 0);
+        if (lives <= 0) {
+          state = "gameover";
+          flashText = "GAME OVER";
+          flashColor = "#f4a4a4";
+          flashAlpha = 1;
+          if (feedbackEl) feedbackEl.textContent = `Score: ${score} — Click / Space to retry`;
+        } else {
+          flashText = "MISS";
+          flashColor = "#f4a4a4";
+          flashAlpha = 1;
+          if (feedbackEl) feedbackEl.textContent = `残りライフ ${lives}`;
+        }
+      }
+
+      updateHud();
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      width = Math.max(200, Math.floor(rect.width));
+      height = Math.max(200, Math.floor(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+    updateHud();
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      handleTrigger();
+    });
+
+    if (actionBtn) {
+      actionBtn.addEventListener("click", () => {
+        startGame();
+      });
+    }
+
+    if (soundBtn) {
+      soundBtn.addEventListener("click", () => {
+        muted = !muted;
+        soundBtn.classList.toggle("is-muted", muted);
+        soundBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+        soundBtn.setAttribute("aria-label", muted ? "サウンドをオン" : "サウンドをミュート");
+        soundBtn.innerHTML = muted
+          ? `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+          : `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+      });
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code !== "Space") return;
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON" || tag === "A") {
+        return;
+      }
+      e.preventDefault();
+      handleTrigger();
+    });
+
+    let lastTime = performance.now();
+
+    function frame(now) {
+      const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+      lastTime = now;
+      const tSec = now * 0.001;
+
+      if (state === "playing") {
+        angle += speed * direction * dt;
+      } else {
+        angle += 0.55 * dt;
+      }
+
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+      const radius = Math.min(width, height) * 0.34;
+      const satX = cx + Math.cos(angle) * radius;
+      const satY = cy + Math.sin(angle) * radius;
+
+      trail.push({ x: satX, y: satY });
+      if (trail.length > 16) trail.shift();
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle background stars
+      for (let i = 0; i < bgStars.length; i++) {
+        const s = bgStars[i];
+        const a = s.a * (0.65 + 0.35 * Math.sin(tSec * 1.4 + s.p));
+        ctx.fillStyle = `rgba(220, 232, 255, ${a.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.nx * width, s.ny * height, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Miss red flash
+      if (missFlash > 0.005) {
+        ctx.fillStyle = `rgba(244, 120, 120, ${missFlash.toFixed(3)})`;
+        ctx.fillRect(0, 0, width, height);
+        missFlash *= 0.88;
+      }
+
+      // Inner decorative orbit
+      ctx.strokeStyle = "rgba(182, 206, 255, 0.08)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 0.62, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Main orbit track
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Target arc (warm ivory glow)
+      if (state === "playing" || state === "idle") {
+        ctx.save();
+        ctx.strokeStyle = "rgba(245, 235, 210, 0.25)";
+        ctx.lineWidth = 10;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, targetAngle - targetHalf, targetAngle + targetHalf);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#f5ebd2";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, targetAngle - targetHalf, targetAngle + targetHalf);
+        ctx.stroke();
+
+        // Perfect core marker
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(
+          cx,
+          cy,
+          radius,
+          targetAngle - targetHalf * 0.35,
+          targetAngle + targetHalf * 0.35
+        );
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Satellite trail
+      for (let i = 0; i < trail.length - 1; i++) {
+        const p = trail[i];
+        const ratio = (i + 1) / trail.length;
+        ctx.fillStyle = `rgba(245, 235, 210, ${(ratio * 0.35).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.5 + ratio * 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Satellite glow & core
+      const sg = ctx.createRadialGradient(satX, satY, 0, satX, satY, 18);
+      sg.addColorStop(0, "rgba(245, 235, 210, 0.7)");
+      sg.addColorStop(1, "rgba(245, 235, 210, 0)");
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(satX, satY, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(satX, satY, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hit ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 2.6;
+        rp.alpha *= 0.92;
+        if (rp.alpha < 0.02) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.strokeStyle = `rgba(${rp.color}, ${rp.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Hit sparks
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vx *= 0.94;
+        sp.vy *= 0.94;
+        sp.alpha *= 0.93;
+        if (sp.alpha < 0.02) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = `rgba(${sp.color}, ${sp.alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Center core label
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      if (state === "idle") {
+        ctx.fillStyle = "rgba(245, 235, 210, 0.88)";
+        ctx.font = '500 14px "Geist", "Noto Sans JP", sans-serif';
+        ctx.fillText("TAP OR SPACE", cx, cy - 6);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.font = '400 11px "Geist", "Noto Sans JP", sans-serif';
+        ctx.fillText("TO PLAY", cx, cy + 12);
+      } else if (state === "gameover") {
+        ctx.fillStyle = "#f4a4a4";
+        ctx.font = '600 15px "Geist", sans-serif';
+        ctx.fillText("GAME OVER", cx, cy - 10);
+        ctx.fillStyle = "#f5ebd2";
+        ctx.font = '500 13px "Geist", sans-serif';
+        ctx.fillText(`SCORE ${score}`, cx, cy + 12);
+      } else if (flashAlpha > 0.04) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, flashAlpha);
+        ctx.fillStyle = flashColor;
+        ctx.font = '600 13px "Geist", sans-serif';
+        ctx.fillText(flashText, cx, cy);
+        ctx.restore();
+        flashAlpha *= 0.94;
+      } else if (combo > 0) {
+        ctx.fillStyle = "rgba(245, 235, 210, 0.72)";
+        ctx.font = '500 18px "Playfair Display", serif';
+        ctx.fillText(`${combo}x`, cx, cy);
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
   renderSite();
   initHeaderScroll();
   initScrollReveal();
   initCardSpotlights();
   initBackToTop();
+  initOrbitalGame();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initMembrane);
   } else {

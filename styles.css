@@ -1935,10 +1935,135 @@ button {
   margin-top: 18px;
 }
 
-/* Contact Page Card (Cloudflare Worker -> Discord Webhook) */
+/* Contact Page 2-Column Layout + Orbital Rhythm Mini Game */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 28px;
+  align-items: start;
+}
+
 .contact-page-card {
-  max-width: 680px;
   width: 100%;
+}
+
+.orbital-game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.orbital-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.orbital-title {
+  margin-bottom: 4px;
+}
+
+.orbital-sub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.orbital-sound-btn.is-muted {
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+.orbital-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.orbital-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.orbital-stat-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.orbital-stat-val {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.orbital-stat-accent {
+  color: var(--accent-ivory);
+}
+
+.orbital-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 360px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: radial-gradient(circle at 50% 45%, #0d101b 0%, #07080d 72%, #050508 100%);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.orbital-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.orbital-lives {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.orbital-life-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-ivory);
+  box-shadow: 0 0 8px rgba(245, 235, 210, 0.55);
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.orbital-life-dot.is-lost {
+  opacity: 0.16;
+  box-shadow: none;
+  transform: scale(0.75);
+}
+
+.orbital-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.orbital-hint {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
 }
 
 .contact-form {
@@ -2127,8 +2252,12 @@ button {
    ========================================================================== */
 
 @media (max-width: 959px) {
-  .workspace {
+  .workspace,
+  .contact-layout {
     grid-template-columns: 1fr;
+  }
+
+  .workspace {
     padding-top: 48px;
   }
 
