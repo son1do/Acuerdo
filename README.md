@@ -12,7 +12,7 @@
 - **タイポグラフィ & ダークサーフェス**:
   - **Playfair Display**（見出し）× **Geist / Noto Sans JP**（本文・UI）の 2 系統タイポグラフィと、`#08080a` / `#101013` / `#141418` の落ち着いたダークサーフェス＋極薄ヘアライン
 - **Material 3 Canonical Layouts**:
-  - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane・右に固定 Supporting Pane（Links 8 種＋About）、Medium（600–959px）では Supporting Pane が 2 列グリッドへ移行、Compact（〜599px）では 1 列スタック
+  - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane・右に固定 Supporting Pane（Links 8 種）、Medium（〜959px）では 1 列スタックへ移行
   - **Tabbed Content & Feed / Editorial**: トップページの **Works / Note / Films / Gallery** をスライディングインジケーター付きタブ切り替え UI に統合（ヘッダーナビ・URL ハッシュと連動）。Works は GitHub の作成日・更新日・スター数・言語別内訳バー・URL クエリ同期に対応し、Films（Letterboxd）は Wikidata 連携による邦題・原題併記・視聴統計サマリー・SVG スター評価＋レビュー全文展開に対応。専用ギャラリーページ（`gallery.html`）では年別フィルタ・列数密度切替（2 / 3 / 4 列）・並び替え・差分追記の無限スクロール・ライトボックスを提供
   - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペインが即座に切り替わる構造＋日本語揺れ吸収・複数語 AND 検索・ハイライト表示・読了目安・記事リンクコピーボタン・モバイル選択時自動スクロール
   - **ライトボックス & 共有 UX**: スワイプ送り・前後先読みプリロード・前後 5 枚フィルムストリップ・スライドショー自動再生（進行バー＆`Space` キー切替対応）・URL パーマリンク（`?photo=...`）＆リンクコピーボタン・画像読み込みエラー時のワンクリック再試行・フォーカストラップ＆復帰
@@ -26,6 +26,7 @@
 - `notes.html` — Note 記事（List-Detail＋検索ハイライト）の専用ページ
 - `films.html` — Letterboxd 映画レビュー（SVG スター・全文展開・評価フィルタ・視聴日／評価／公開年ソート対応）の専用ページ
 - `gallery.html` — ゲームスクリーンショット・リアル写真専用の 3 列ワイドギャラリーページ（All / Game / Photo タブ切替・年別フィルタ・密度切替・並び替え・リセット・無限スクロール・スライドショー対応ライトボックス）
+- `about.html` — プロフィール・関心領域・使用スタックの専用ページ
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（右カラムに軌道タイミングミニゲーム「Orbital Rhythm」付き）
 - `404.html` — Membrane デザイン準拠のカスタム 404 ページ
 - `scripts/check-site.mjs` — 全 HTML ページのナビ・OGP・必須要素および `data.js` 参照先画像の実在を一括検証するチェックスクリプト
