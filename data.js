@@ -42,8 +42,8 @@ window.SONIDO_DATA = {
         "value": "Windows 11"
       },
       {
-        "label": "Editor",
-        "value": "VS Code"
+        "label": "IDE/Editor",
+        "value": "VSCode · AndroidStudio"
       },
       {
         "label": "Languages",
