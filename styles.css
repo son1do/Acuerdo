@@ -1940,11 +1940,13 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
   gap: 28px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .contact-page-card {
   width: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .orbital-game-card {
@@ -2069,13 +2071,18 @@ button {
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  flex: 1;
+  gap: 14px;
 }
 
 .contact-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.contact-field:has(.contact-textarea) {
+  flex: 1;
 }
 
 .contact-label-row {
@@ -2104,7 +2111,8 @@ button {
 .contact-textarea {
   padding: 10px 12px;
   height: auto;
-  min-height: 96px;
+  min-height: 120px;
+  flex: 1;
   border-radius: var(--radius-md);
   resize: vertical;
   line-height: 1.6;
