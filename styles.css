@@ -107,6 +107,7 @@ main,
 
 #works,
 #films,
+#gallery,
 #links,
 #notes,
 #about {
@@ -792,6 +793,251 @@ button {
 }
 
 /* ==========================================================================
+   Gallery: Game Screenshots Feed + Elevated Glass Lightbox Modal
+   ========================================================================== */
+
+.gallery-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gallery-filter-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.glass-select {
+  height: 44px;
+  padding: 0 36px 0 16px;
+  border-radius: var(--rounded-xl);
+  border: 1px solid var(--glass-border);
+  background-color: var(--glass-ghost-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23dae2fd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.glass-select:hover,
+.glass-select:focus {
+  outline: none;
+  background-color: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+}
+
+.glass-select option {
+  background-color: var(--surface-container-high);
+  color: var(--primary);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--card-gap);
+}
+
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  background-color: var(--glass-standard-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--glass-shadow), var(--glass-shine);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.gallery-card:hover {
+  background-color: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+  transform: translateY(-3px);
+}
+
+.gallery-thumb-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: rgba(6, 14, 32, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.gallery-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 320ms var(--ease-out);
+}
+
+.gallery-card:hover .gallery-thumb {
+  transform: scale(1.03);
+}
+
+.gallery-card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gallery-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gallery-title {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.35;
+}
+
+.gallery-desc {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--on-surface);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gallery-empty {
+  color: var(--on-surface);
+  font-size: var(--text-sm);
+}
+
+.gallery-empty code {
+  padding: 2px 6px;
+  border-radius: var(--rounded-sm);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--primary);
+}
+
+/* Lightbox Modal */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(6, 14, 32, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.lightbox-dialog {
+  width: min(960px, 100%);
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.lightbox-top,
+.lightbox-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lightbox-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-media {
+  width: 100%;
+  max-height: 64dvh;
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background-color: rgba(6, 14, 32, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 64dvh;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-caption {
+  min-width: 0;
+}
+
+.lightbox-title {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.lightbox-desc {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--on-surface);
+}
+
+.lightbox-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--glass-border);
+  background-color: var(--glass-ghost-bg);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.icon-button:hover {
+  background-color: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+}
+
+/* ==========================================================================
    Supporting Pane: Links & About / Sound Wave Control
    ========================================================================== */
 
@@ -1021,8 +1267,22 @@ button {
 
   .works-grid,
   .films-grid,
+  .gallery-grid,
   .supporting-pane {
     grid-template-columns: 1fr;
+  }
+
+  .lightbox-backdrop {
+    padding: 12px;
+  }
+
+  .lightbox-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lightbox-nav {
+    justify-content: space-between;
   }
 
   .glass-card-elevated {

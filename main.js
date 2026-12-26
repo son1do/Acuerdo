@@ -55,7 +55,7 @@
      Render Site Content (Supporting Pane + List-Detail)
      -------------------------------------------------------------------------- */
   function renderSite() {
-    const { site, platforms, works = [], notes = [], films = [] } = data;
+    const { site, platforms, works = [], notes = [], films = [], screenshots = [] } = data;
 
     document.title = site.name;
     const brandEl = document.getElementById("brand-name");
@@ -157,6 +157,142 @@
     if (letterboxdProfileLink && letterboxdPlatform) {
       letterboxdProfileLink.href = letterboxdPlatform.url;
     }
+
+    // Gallery Feed + Lightbox Modal
+    const galleryGrid = document.getElementById("gallery-grid");
+    const galleryEmpty = document.getElementById("gallery-empty");
+    const galleryFilterWrap = document.getElementById("gallery-filter-wrap");
+    const galleryFilter = document.getElementById("gallery-filter");
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxGame = document.getElementById("lightbox-game");
+    const lightboxDate = document.getElementById("lightbox-date");
+    const lightboxTitle = document.getElementById("lightbox-title");
+    const lightboxDesc = document.getElementById("lightbox-desc");
+    const lightboxCounter = document.getElementById("lightbox-counter");
+    const lightboxClose = document.getElementById("lightbox-close");
+    const lightboxPrev = document.getElementById("lightbox-prev");
+    const lightboxNext = document.getElementById("lightbox-next");
+
+    let currentShots = [...screenshots];
+    let activeShotIndex = -1;
+
+    function updateLightbox() {
+      if (!lightbox || activeShotIndex < 0 || activeShotIndex >= currentShots.length) return;
+      const item = currentShots[activeShotIndex];
+      if (lightboxImg) {
+        lightboxImg.src = item.image;
+        lightboxImg.alt = item.title || item.game || "スクリーンショット";
+      }
+      if (lightboxGame) lightboxGame.textContent = item.game || "";
+      if (lightboxDate) lightboxDate.textContent = item.date || "";
+      if (lightboxTitle) lightboxTitle.textContent = item.title || "";
+      if (lightboxDesc) lightboxDesc.textContent = item.caption || "";
+      if (lightboxCounter) {
+        lightboxCounter.textContent = `${activeShotIndex + 1} / ${currentShots.length}`;
+      }
+    }
+
+    function openLightbox(index) {
+      if (!lightbox || currentShots.length === 0) return;
+      activeShotIndex = index;
+      updateLightbox();
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (lightboxClose) lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.hidden = true;
+      document.body.style.overflow = "";
+      activeShotIndex = -1;
+    }
+
+    function stepLightbox(delta) {
+      if (currentShots.length === 0) return;
+      activeShotIndex = (activeShotIndex + delta + currentShots.length) % currentShots.length;
+      updateLightbox();
+    }
+
+    function renderGallery(gameFilter) {
+      if (!galleryGrid) return;
+      currentShots =
+        gameFilter && gameFilter !== "all"
+          ? screenshots.filter((s) => s.game === gameFilter)
+          : [...screenshots];
+
+      if (galleryEmpty) {
+        galleryEmpty.hidden = currentShots.length > 0;
+      }
+
+      galleryGrid.innerHTML = currentShots
+        .map(
+          (shot, idx) => `
+            <button type="button" class="gallery-card" data-shot-index="${idx}">
+              <div class="gallery-thumb-wrap">
+                <img
+                  class="gallery-thumb"
+                  src="${escapeHtml(shot.image)}"
+                  alt="${escapeHtml(shot.title || shot.game || "スクリーンショット")}"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="gallery-card-body">
+                <div class="gallery-card-top">
+                  <span class="work-meta">${escapeHtml(shot.game || "")}</span>
+                  <time class="film-date">${escapeHtml(shot.date || "")}</time>
+                </div>
+                <h3 class="gallery-title">${escapeHtml(shot.title || "")}</h3>
+                ${shot.caption ? `<p class="gallery-desc">${escapeHtml(shot.caption)}</p>` : ""}
+              </div>
+            </button>
+          `
+        )
+        .join("");
+    }
+
+    if (galleryFilter && galleryFilterWrap) {
+      const games = Array.from(new Set(screenshots.map((s) => s.game).filter(Boolean)));
+      if (games.length > 1) {
+        galleryFilterWrap.hidden = false;
+        galleryFilter.innerHTML = [
+          `<option value="all">すべてのゲーム (${screenshots.length})</option>`,
+          ...games.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`),
+        ].join("");
+        galleryFilter.addEventListener("change", (e) => {
+          renderGallery(e.target.value);
+        });
+      }
+    }
+
+    if (galleryGrid) {
+      galleryGrid.addEventListener("click", (e) => {
+        const card = e.target.closest(".gallery-card");
+        if (!card) return;
+        const idx = Number(card.getAttribute("data-shot-index"));
+        if (!Number.isNaN(idx)) openLightbox(idx);
+      });
+    }
+
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    if (lightboxPrev) lightboxPrev.addEventListener("click", () => stepLightbox(-1));
+    if (lightboxNext) lightboxNext.addEventListener("click", () => stepLightbox(1));
+    if (lightbox) {
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+    }
+    window.addEventListener("keydown", (e) => {
+      if (!lightbox || lightbox.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    renderGallery("all");
 
     // Note profile CTA
     const notePlatform = platforms.find((p) => p.id === "note");

@@ -373,6 +373,7 @@ async function main() {
     works: nextWorks,
     notes: nextNotes,
     films: nextFilms,
+    screenshots: current.screenshots || [],
   };
 
   const nextContent = serializeDataJs(updated);

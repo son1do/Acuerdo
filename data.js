@@ -159,5 +159,21 @@ window.SONIDO_DATA = {
       "review": "等身大のバイオハザード バイオハザードの主人公といえば、格闘◯銃撃戦◯頭脳◯のイメージがあるが、これは運び屋の一般人 実際にゾンビに遭遇したとしたらこうなるよな～ を映画で良く表現してくれている 事前情報どおりジャンプスケアは多めで、映画館でみてよかったな～と思える作品 終盤まで結末が分からない、没入感高く楽しませてくれる映画",
       "url": "https://letterboxd.com/sonido3/film/resident-evil-2026/"
     }
+  ],
+  "screenshots": [
+    {
+      "title": "VRChat ワールド撮影（サンプル）",
+      "game": "VRChat",
+      "date": "2026.12.26",
+      "caption": "assets/screenshots/ にスクショを入れて data.js の image パスを書き換えると差し替えられます。",
+      "image": "./assets/screenshots/sample-vrc.svg"
+    },
+    {
+      "title": "ゲームプレイ記録（サンプル）",
+      "game": "Game",
+      "date": "2026.12.26",
+      "caption": "好きなゲーム名・撮影日・コメントと一緒に追加でき、クリックで拡大表示できます。",
+      "image": "./assets/screenshots/sample-game.svg"
+    }
   ]
 };
