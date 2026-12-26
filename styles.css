@@ -2308,12 +2308,19 @@ button {
 }
 
 .yt-track-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 0 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   max-height: 460px;
   overflow-y: auto;
-  padding-right: 4px;
+  overflow-x: hidden;
+}
+
+.yt-track-item {
+  min-width: 0;
 }
 
 .yt-track-link {
