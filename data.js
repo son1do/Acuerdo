@@ -626,16 +626,17 @@ window.SONIDO_DATA = {
   ],
   "allWorks": [
     {
-      "title": "SonidoHomepage",
+      "title": "Acuerdo",
       "category": "JavaScript",
       "language": "JavaScript",
       "stack": "JavaScript",
-      "description": "Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido の個人ホームページです。",
+      "description": "Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。",
       "stars": 0,
       "createdAt": "2026.12.26",
       "updatedAt": "2026.12.27",
       "pinned": false,
-      "url": "https://github.com/son1do/SonidoHomepage"
+      "url": "https://github.com/son1do/Acuerdo",
+      "homepage": "https://son1do.github.io/Acuerdo/"
     },
     {
       "title": "MultiTimeline",

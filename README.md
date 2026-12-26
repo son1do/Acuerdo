@@ -103,4 +103,4 @@ VS Code 内の組み込みブラウザで自動起動する場合は、初回の
 
 1. このリポジトリを GitHub の `main` ブランチへプッシュします。
 2. リポジトリの **Settings > Pages** を開き、**Source** に `GitHub Actions` を選択します。
-3. `.github/workflows/deploy-pages.yml` が自動で走り、`https://son1do.github.io/SonidoHomepage/` に公開されます（毎日の自動同期完了後も自動で再デプロイされます）。
+3. `.github/workflows/deploy-pages.yml` が自動で走り、`https://son1do.github.io/Acuerdo/` に公開されます（毎日の自動同期完了後も自動で再デプロイされます）。

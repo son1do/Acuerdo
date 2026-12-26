@@ -10,7 +10,7 @@ const NOTE_ID = process.env.NOTE_ID || "sonido3";
 const LETTERBOXD_USER = process.env.LETTERBOXD_USER || "Sonido3";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 
-const USER_AGENT = "SonidoHomepage-Sync/1.0";
+const USER_AGENT = "Acuerdo-Sync/1.0";
 const FETCH_TIMEOUT_MS = 15000;
 
 function fetchWithTimeout(url, options = {}) {
@@ -366,7 +366,7 @@ async function fetchWikidataJapaneseTitles(tmdbMovieIds, tmdbTvIds) {
           `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`,
           {
             headers: {
-              "User-Agent": `${USER_AGENT} (https://github.com/${GITHUB_USER}/SonidoHomepage)`,
+              "User-Agent": `${USER_AGENT} (https://github.com/${GITHUB_USER}/Acuerdo)`,
               Accept: "application/sparql-results+json",
             },
           }
@@ -1024,7 +1024,7 @@ function dotDateToRfc822(dotDate) {
 }
 
 function generateRssFeed(data) {
-  const siteUrl = "https://son1do.github.io/SonidoHomepage/";
+  const siteUrl = "https://son1do.github.io/Acuerdo/";
   const entries = [];
 
   (data.allWorks || data.works || []).forEach((w) => {
