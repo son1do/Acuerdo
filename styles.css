@@ -246,6 +246,7 @@ button {
 }
 
 .nav-link {
+  position: relative;
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--text-muted);
@@ -256,6 +257,46 @@ button {
 .nav-link:hover,
 .nav-link.is-current {
   color: var(--text-primary);
+}
+
+/* #19 Active Nav Underline Glow */
+.nav-link.is-current::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 235, 210, 0.92),
+    transparent
+  );
+  box-shadow: 0 0 8px rgba(245, 235, 210, 0.45);
+}
+
+/* #22 Scroll Progress Hairline */
+.scroll-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 235, 210, 0.35),
+    rgba(245, 235, 210, 0.92)
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.site-header.is-scrolled .scroll-progress-bar {
+  opacity: 1;
 }
 
 /* ==========================================================================
@@ -694,6 +735,41 @@ button {
 .work-card:hover::before,
 .platform-item:hover::before {
   opacity: 1;
+}
+
+/* #20 Membrane Glass Edge Top Shimmer */
+.work-card::after,
+.platform-list-grid .platform-item::after,
+.about-page-card::after,
+.about-side-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 235, 210, 0.52),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.work-card:hover::after,
+.platform-list-grid .platform-item:hover::after,
+.about-page-card:hover::after,
+.about-side-card:hover::after {
+  opacity: 1;
+}
+
+.about-page-card,
+.about-side-card {
+  position: relative;
+  overflow: hidden;
 }
 
 .work-card > *,
@@ -1219,9 +1295,31 @@ button {
 }
 
 .film-poster-link {
+  position: relative;
   display: block;
   border-radius: var(--radius-sm);
   overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 220ms var(--ease-out);
+}
+
+/* #23 Films Poster Specular Glare */
+.film-poster-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 90px at var(--px, 50%) var(--py, 30%),
+    rgba(255, 250, 240, 0.22),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.film-poster-link:hover::after {
+  opacity: 1;
 }
 
 .film-title-link {
@@ -1376,6 +1474,44 @@ button {
   transform: scale(1.03);
 }
 
+/* #24 Gallery Card Hover Meta Badge */
+.gallery-hover-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
+  background-color: rgba(8, 8, 10, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 235, 210, 0.24);
+  color: var(--accent-ivory);
+  font-size: 0.7rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.gallery-hover-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+.gallery-card:hover .gallery-hover-badge,
+.gallery-card:focus-visible .gallery-hover-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .gallery-card-body {
   padding: 12px 14px;
   display: flex;
@@ -1425,13 +1561,25 @@ button {
   color: var(--accent-ivory);
 }
 
-/* Dedicated Gallery Page */
+/* Dedicated Gallery Page (+ #27 Subtle Page Reveal) */
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .gallery-page-main {
   padding-top: 104px;
   padding-bottom: 72px;
   display: flex;
   flex-direction: column;
   gap: 28px;
+  animation: pageReveal 280ms var(--ease-out) both;
 }
 
 .gallery-page-hero {
@@ -1569,7 +1717,7 @@ button {
   color: var(--text-primary);
 }
 
-/* #26 Smooth Lightbox Open/Close Transition + #17 Zoom */
+/* #26 Smooth Lightbox Open/Close Transition + #21 Ambient Color Glow */
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
@@ -1578,7 +1726,11 @@ button {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background-color: rgba(8, 8, 10, 0.86);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(var(--ambient-rgb, 245, 235, 210), 0.14) 0%,
+    rgba(8, 8, 10, 0.92) 70%
+  );
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   opacity: 0;
@@ -2020,7 +2172,7 @@ button {
 
 .about-meta-row {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-columns: 118px minmax(0, 1fr);
   gap: 12px;
   align-items: baseline;
   padding: 10px 0;
@@ -2028,10 +2180,21 @@ button {
 }
 
 .about-meta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--accent-ivory);
   letter-spacing: 0.02em;
+}
+
+/* #25 About Environment Monochrome Gear Icon */
+.about-meta-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.78;
 }
 
 .about-meta-value {

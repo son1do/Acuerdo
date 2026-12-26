@@ -205,6 +205,19 @@
     if (heroSubtitleEl && site.subtitle) heroSubtitleEl.textContent = site.subtitle;
     if (aboutTextEl) aboutTextEl.textContent = site.about;
 
+    const GEAR_ICONS = {
+      "IDE/Editor": `<svg class="about-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+      Languages: `<svg class="about-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3"/><path d="M13 15h4"/></svg>`,
+      VR: `<svg class="about-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="3"/><path d="M9.5 17l2.5-3 2.5 3"/></svg>`,
+      "Audio I/F": `<svg class="about-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>`,
+      Speaker: `<svg class="about-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="6.5" r="1"/></svg>`,
+      Headphone: `<svg class="about-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
+      Earphone: `<svg class="about-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><path d="M8 12v8"/><circle cx="16" cy="9" r="3"/><path d="M16 12v8"/></svg>`,
+      Microphone: `<svg class="about-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>`,
+      Peripherals: `<svg class="about-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>`,
+      "PC Specs": `<svg class="about-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>`,
+    };
+
     function renderMetaRows(el, rows) {
       if (!el) return;
       const visibleRows = Array.isArray(rows)
@@ -224,9 +237,10 @@
           const valMarkup = row.url
             ? `<a class="about-meta-link" href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.value)} ↗</a>`
             : escapeHtml(row.value);
+          const iconSvg = GEAR_ICONS[row.label] || "";
           return `
             <div class="about-meta-row">
-              <dt class="about-meta-label">${escapeHtml(row.label)}</dt>
+              <dt class="about-meta-label">${iconSvg}<span>${escapeHtml(row.label)}</span></dt>
               <dd class="about-meta-value">${valMarkup}</dd>
             </div>
           `;
@@ -944,6 +958,36 @@
         btn.setAttribute("aria-expanded", expanded ? "true" : "false");
         btn.textContent = expanded ? "折りたたむ" : "全文を読む";
       });
+
+      // #23 Films Poster 3D Micro-Tilt & Specular Glare
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        filmsGrid.addEventListener(
+          "pointermove",
+          (e) => {
+            const link = e.target.closest(".film-poster-link");
+            if (!link) return;
+            const rect = link.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / Math.max(rect.width, 1);
+            const ny = (e.clientY - rect.top) / Math.max(rect.height, 1);
+            const rotY = (nx - 0.5) * 8;
+            const rotX = (0.5 - ny) * 8;
+            link.style.transform = `perspective(420px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+            link.style.setProperty("--px", `${(nx * 100).toFixed(1)}%`);
+            link.style.setProperty("--py", `${(ny * 100).toFixed(1)}%`);
+          },
+          { passive: true }
+        );
+        filmsGrid.addEventListener(
+          "pointerout",
+          (e) => {
+            const link = e.target.closest(".film-poster-link");
+            if (!link) return;
+            if (e.relatedTarget && link.contains(e.relatedTarget)) return;
+            link.style.transform = "";
+          },
+          { passive: true }
+        );
+      }
     }
 
     if (filmsRatingFilter) {
@@ -1302,9 +1346,14 @@
     }
 
     function renderGalleryCardHtml(shot, idx) {
+      const yearLabel = (shot.date || "").slice(0, 4);
+      const badgeHtml = yearLabel
+        ? `<span class="gallery-hover-badge" aria-hidden="true">${escapeHtml(yearLabel)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>`
+        : "";
       return `
             <button type="button" class="gallery-card" data-shot-index="${idx}">
               <div class="gallery-thumb-wrap">
+                ${badgeHtml}
                 <img
                   class="gallery-thumb"
                   src="${escapeHtml(shot.thumb || shot.image)}"
@@ -1566,6 +1615,45 @@
       });
     }
 
+    // #21 Lightbox Ambient Color Extraction
+    const ambientCanvas = document.createElement("canvas");
+    ambientCanvas.width = 16;
+    ambientCanvas.height = 16;
+    const ambientCtx = ambientCanvas.getContext("2d", { willReadFrequently: true });
+
+    function updateLightboxAmbientColor(imgEl) {
+      if (!lightbox || !ambientCtx || !imgEl || !imgEl.naturalWidth) return;
+      try {
+        ambientCtx.drawImage(imgEl, 0, 0, 16, 16);
+        const pixels = ambientCtx.getImageData(0, 0, 16, 16).data;
+        let rSum = 0;
+        let gSum = 0;
+        let bSum = 0;
+        let weightSum = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          const r = pixels[i];
+          const g = pixels[i + 1];
+          const b = pixels[i + 2];
+          const max = Math.max(r, g, b);
+          const min = Math.min(r, g, b);
+          const sat = max > 0 ? (max - min) / max : 0;
+          const weight = 0.25 + sat * 1.4;
+          rSum += r * weight;
+          gSum += g * weight;
+          bSum += b * weight;
+          weightSum += weight;
+        }
+        if (weightSum > 0) {
+          const r = Math.min(245, Math.max(48, Math.round(rSum / weightSum)));
+          const g = Math.min(235, Math.max(48, Math.round(gSum / weightSum)));
+          const b = Math.min(245, Math.max(58, Math.round(bSum / weightSum)));
+          lightbox.style.setProperty("--ambient-rgb", `${r}, ${g}, ${b}`);
+        }
+      } catch {
+        lightbox.style.setProperty("--ambient-rgb", "245, 235, 210");
+      }
+    }
+
     if (lightboxImg && lightboxMedia) {
       lightboxImg.addEventListener("error", () => {
         lightboxMedia.classList.add("is-img-fallback");
@@ -1574,6 +1662,7 @@
       lightboxImg.addEventListener("load", () => {
         lightboxMedia.classList.remove("is-img-fallback");
         if (lightboxRetry) lightboxRetry.hidden = true;
+        updateLightboxAmbientColor(lightboxImg);
       });
     }
 
@@ -2147,18 +2236,34 @@
   }
 
   /* --------------------------------------------------------------------------
-     Scrolled Header Separation
+     Scrolled Header Separation & #22 Scroll Progress Hairline
      -------------------------------------------------------------------------- */
   function initHeaderScroll() {
     const header = document.getElementById("site-header");
     if (!header) return;
 
+    let progressBar = header.querySelector(".scroll-progress-bar");
+    if (!progressBar) {
+      progressBar = document.createElement("span");
+      progressBar.className = "scroll-progress-bar";
+      progressBar.setAttribute("aria-hidden", "true");
+      header.appendChild(progressBar);
+    }
+
     const update = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 24);
+      const y = window.scrollY;
+      header.classList.toggle("is-scrolled", y > 24);
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const ratio = Math.min(1, Math.max(0, y / maxScroll));
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     };
 
     update();
     window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
   }
 
   /* --------------------------------------------------------------------------
@@ -3486,13 +3591,34 @@
 
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle background stars
+      // Subtle background stars (+ #26 combo-reactive pulse)
+      const auraStrength = state === "playing" && combo >= 5 ? Math.min(1, (combo - 4) / 10) : 0;
+      const starPulseRate = 1.4 + auraStrength * 3.0;
       for (let i = 0; i < bgStars.length; i++) {
         const s = bgStars[i];
-        const a = s.a * (0.65 + 0.35 * Math.sin(tSec * 1.4 + s.p));
-        ctx.fillStyle = `rgba(220, 232, 255, ${a.toFixed(3)})`;
+        const a = Math.min(
+          0.95,
+          (s.a + auraStrength * 0.14) * (0.65 + 0.35 * Math.sin(tSec * starPulseRate + s.p))
+        );
+        ctx.fillStyle = auraStrength > 0.35
+          ? `rgba(245, 235, 210, ${a.toFixed(3)})`
+          : `rgba(220, 232, 255, ${a.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(s.nx * width, s.ny * height, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // #26 Combo Aura Glow
+      if (auraStrength > 0.01) {
+        const pulse = 0.85 + 0.15 * Math.sin(tSec * 4.5);
+        const auraR = radius * (1.28 + auraStrength * 0.18);
+        const ag = ctx.createRadialGradient(cx, cy, radius * 0.25, cx, cy, auraR);
+        ag.addColorStop(0, `rgba(245, 235, 210, ${(0.09 * auraStrength * pulse).toFixed(3)})`);
+        ag.addColorStop(0.65, `rgba(182, 206, 255, ${(0.045 * auraStrength * pulse).toFixed(3)})`);
+        ag.addColorStop(1, "rgba(8, 8, 10, 0)");
+        ctx.fillStyle = ag;
+        ctx.beginPath();
+        ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -3504,14 +3630,18 @@
       }
 
       // Inner decorative orbit
-      ctx.strokeStyle = "rgba(182, 206, 255, 0.08)";
+      ctx.strokeStyle = auraStrength > 0.01
+        ? `rgba(245, 235, 210, ${(0.08 + auraStrength * 0.12).toFixed(3)})`
+        : "rgba(182, 206, 255, 0.08)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(cx, cy, radius * 0.62, 0, Math.PI * 2);
       ctx.stroke();
 
       // Main orbit track
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+      ctx.strokeStyle = auraStrength > 0.01
+        ? `rgba(245, 235, 210, ${(0.16 + auraStrength * 0.22).toFixed(3)})`
+        : "rgba(255, 255, 255, 0.14)";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
