@@ -1,7 +1,7 @@
 # Sonido Homepage
 
 [Atmospheric Glass DESIGN.md](https://github.com/google-labs-code/design.md/blob/main/examples/atmospheric-glass/DESIGN.md) と [Material 3 Canonical Layouts](https://m3.material.io/foundations/layout/canonical-examples/overview) をベースに設計した、Sonido の個人ホームページです。  
-音楽をテーマにした動く背景の上に、X・GitHub・Note のリンクと Note 記事ブラウザを配置しています。
+音楽をテーマにした動く背景の上に、X・GitHub・Note・Bluesky・YouTube・Twitch のリンクと Note 記事ブラウザを配置しています。
 
 ## 特徴
 
@@ -21,14 +21,14 @@
 
 - `index.html` — M3 Supporting Pane / List-Detail のページ構造・フォント・SVGファビコン
 - `styles.css` — Atmospheric Glass のトークン定義、ガラス階層、M3 ウィンドウサイズクラス（Expanded / Medium / Compact）のレスポンシブ設計
-- `data.js` — プロフィール、X / GitHub / Note の URL、Note 記事一覧の設定データ
+- `data.js` — プロフィール、各種 SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch）、Note 記事一覧の設定データ
 - `main.js` — 音楽系サウンドウェーブ Canvas 背景、モード切替、List-Detail 選択、リアルタイム検索
 
 ## URL・Note 記事の編集方法
 
 `data.js` 内の `window.SONIDO_DATA` を書き換えるだけで内容を更新できます。
 
-1. `platforms` 配列の各項目（`x`, `github`, `note`）の `handle`・`description`・`url` を自分のアカウント情報に変更してください。
+1. `platforms` 配列の各項目（`x`, `github`, `note`, `bluesky`, `youtube`, `twitch`）の `handle`・`description`・`url` を編集してください。
 2. `notes` 配列に Note の記事（`title`, `date`, `summary`, `url`）を追加・編集してください。
 3. 必要に応じて `site` の `subtitle` や `about` の文章を書き換えてください。
 

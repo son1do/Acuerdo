@@ -601,14 +601,14 @@ button {
 .platform-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .platform-item {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 12px;
+  gap: 12px;
+  padding: 10px 12px;
   border-radius: var(--rounded-md);
   border: 1px solid transparent;
   background-color: transparent;

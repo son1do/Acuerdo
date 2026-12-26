@@ -19,6 +19,18 @@
       <path d="M8 13h8" />
       <path d="M8 17h5" />
     </svg>`,
+    bluesky: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 11.5C9.5 6.8 5.2 4 3.5 5.2c-1.5 1-.8 5.8.6 7.5 1.3 1.5 3.4 1.8 5.1 1.4-2.3.5-3.9 2.2-2.8 4.1 1 1.7 3.7 1.2 5.6-2.2 1.9 3.4 4.6 3.9 5.6 2.2 1.1-1.9-.5-3.6-2.8-4.1 1.7.4 3.8.1 5.1-1.4 1.4-1.7 2.1-6.5.6-7.5-1.7-1.2-6 1.6-8.5 6.3Z" />
+    </svg>`,
+    youtube: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="14" rx="4" />
+      <polygon points="10 9 15 12 10 15 10 9" />
+    </svg>`,
+    twitch: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 3h17v11l-4 4h-4l-3 3v-3H6l-2-2V3Z" />
+      <path d="M11 7v4" />
+      <path d="M16 7v4" />
+    </svg>`,
   };
 
   function escapeHtml(str) {
