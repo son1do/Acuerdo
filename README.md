@@ -39,6 +39,7 @@
 - `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
 - `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS、ローカル画像をスキャンして `data.js` を自動更新する同期スクリプト
 - `.github/workflows/sync-content.yml` — 毎日 JST 06:00・画像追加プッシュ時・手動実行で WebP 最適化＆サムネイル生成と `data.js` 同期を自動実行・コミットする GitHub Actions ワークフロー
+- `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に GitHub Pages へ自動デプロイするワークフロー
 
 ## GitHub Pin・Note 記事・Letterboxd・画像の自動同期
 
@@ -70,8 +71,8 @@ py -m http.server 8000
 
 起動後、`http://localhost:8000` にアクセスして表示を確認できます。
 
-## 公開方法（GitHub Pages の例）
+## 公開方法（GitHub Pages）
 
-1. このリポジトリを GitHub にプッシュします。
-2. リポジトリの **Settings > Pages** を開きます。
-3. **Source** に `Deploy from a branch`、ブランチに `main`（フォルダ `/ (root)`）を選択して保存します。
+1. このリポジトリを GitHub の `main` ブランチへプッシュします。
+2. リポジトリの **Settings > Pages** を開き、**Source** に `GitHub Actions` を選択します。
+3. `.github/workflows/deploy-pages.yml` が自動で走り、`https://son1do.github.io/SonidoHomepage/` に公開されます（毎日の自動同期完了後も自動で再デプロイされます）。
