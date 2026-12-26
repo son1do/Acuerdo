@@ -171,203 +171,19 @@ window.SONIDO_DATA = {
   "screenshots": [
     {
       "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/content.webp",
-      "thumb": "./assets/thumbs/ff14/content.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/ELqnAh7UwAEM-9z.webp",
-      "thumb": "./assets/thumbs/ff14/ELqnAh7UwAEM-9z.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/Gemini_Generated_Image_c6d9e9b96badf8f9.webp",
-      "thumb": "./assets/thumbs/ff14/Gemini_Generated_Image_c6d9e9b96badf8f9.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/GjcFAk-bwAAYJeS.webp",
-      "thumb": "./assets/thumbs/ff14/GjcFAk-bwAAYJeS.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/GjcFAk4aYAAAuoU.webp",
-      "thumb": "./assets/thumbs/ff14/GjcFAk4aYAAAuoU.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/Gmxr7pobwAAGC-T.webp",
-      "thumb": "./assets/thumbs/ff14/Gmxr7pobwAAGC-T.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/GrrWxSfX0AANbz6.webp",
-      "thumb": "./assets/thumbs/ff14/GrrWxSfX0AANbz6.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/GxbADJ8bMAA2WVF.webp",
-      "thumb": "./assets/thumbs/ff14/GxbADJ8bMAA2WVF.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/GxbADJEbEAA-u4I.webp",
-      "thumb": "./assets/thumbs/ff14/GxbADJEbEAA-u4I.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/GxbADJhaoAA7yNI.webp",
-      "thumb": "./assets/thumbs/ff14/GxbADJhaoAA7yNI.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/SnapCrab_NoName_2015-1-31_0-56-55_No-00.webp",
-      "thumb": "./assets/thumbs/ff14/SnapCrab_NoName_2015-1-31_0-56-55_No-00.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/SnapCrab_NoName_2015-3-17_1-26-56_No-00.webp",
-      "thumb": "./assets/thumbs/ff14/SnapCrab_NoName_2015-3-17_1-26-56_No-00.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/38c012e7-9069-4d8c-b40d-310951912085.webp",
-      "thumb": "./assets/thumbs/vrchat/38c012e7-9069-4d8c-b40d-310951912085.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/bokusei_starryblues.webp",
-      "thumb": "./assets/thumbs/vrchat/bokusei_starryblues.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/Mao_GLIT.webp",
-      "thumb": "./assets/thumbs/vrchat/Mao_GLIT.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/mao_military.webp",
-      "thumb": "./assets/thumbs/vrchat/mao_military.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/Mao_nox_cade.webp",
-      "thumb": "./assets/thumbs/vrchat/Mao_nox_cade.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/mao_school_uniform_summer.webp",
-      "thumb": "./assets/thumbs/vrchat/mao_school_uniform_summer.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/Mururu_Blancir.webp",
-      "thumb": "./assets/thumbs/vrchat/Mururu_Blancir.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/Nyamoa_sleep.webp",
-      "thumb": "./assets/thumbs/vrchat/Nyamoa_sleep.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/Nyamoa_yuttariLooseClap.webp",
-      "thumb": "./assets/thumbs/vrchat/Nyamoa_yuttariLooseClap.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/Shinano_Aristocratic_Uniform.webp",
-      "thumb": "./assets/thumbs/vrchat/Shinano_Aristocratic_Uniform.webp"
-    },
-    {
-      "title": "",
       "game": "VRChat",
       "date": "2026.12.25",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-25_23-46-59.715_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-25_23-46-59.715_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.12.24",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/Gemini_Generated_Image_c6d9e9b96badf8f9.webp",
+      "thumb": "./assets/thumbs/ff14/Gemini_Generated_Image_c6d9e9b96badf8f9.webp"
     },
     {
       "title": "",
@@ -680,6 +496,14 @@ window.SONIDO_DATA = {
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-09-16_01-10-30.222_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-09-16_01-10-30.222_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.09.13",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/38c012e7-9069-4d8c-b40d-310951912085.webp",
+      "thumb": "./assets/thumbs/vrchat/38c012e7-9069-4d8c-b40d-310951912085.webp"
     },
     {
       "title": "",
@@ -1446,6 +1270,14 @@ window.SONIDO_DATA = {
       "game": "VRChat",
       "date": "2026.04.20",
       "caption": "",
+      "image": "./assets/screenshots/vrchat/Mururu_Blancir.webp",
+      "thumb": "./assets/thumbs/vrchat/Mururu_Blancir.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.20",
+      "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-20_01-03-26.036_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-20_01-03-26.036_1920x1080.webp"
     },
@@ -1464,6 +1296,14 @@ window.SONIDO_DATA = {
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-20_02-18-12.194_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-20_02-18-12.194_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/Mao_GLIT.webp",
+      "thumb": "./assets/thumbs/vrchat/Mao_GLIT.webp"
     },
     {
       "title": "",
@@ -1520,6 +1360,14 @@ window.SONIDO_DATA = {
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-27-52.855_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_22-27-52.855_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.17",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/mao_school_uniform_summer.webp",
+      "thumb": "./assets/thumbs/vrchat/mao_school_uniform_summer.webp"
     },
     {
       "title": "",
@@ -1638,6 +1486,22 @@ window.SONIDO_DATA = {
       "game": "VRChat",
       "date": "2026.04.13",
       "caption": "",
+      "image": "./assets/screenshots/vrchat/Nyamoa_sleep.webp",
+      "thumb": "./assets/thumbs/vrchat/Nyamoa_sleep.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.13",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/Shinano_Aristocratic_Uniform.webp",
+      "thumb": "./assets/thumbs/vrchat/Shinano_Aristocratic_Uniform.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.13",
+      "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-13_02-10-54.963_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-13_02-10-54.963_1920x1080.webp"
     },
@@ -1656,6 +1520,30 @@ window.SONIDO_DATA = {
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-12_00-41-02.189_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-12_00-41-02.189_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.11",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/Mao_nox_cade.webp",
+      "thumb": "./assets/thumbs/vrchat/Mao_nox_cade.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.11",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/Nyamoa_yuttariLooseClap.webp",
+      "thumb": "./assets/thumbs/vrchat/Nyamoa_yuttariLooseClap.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/bokusei_starryblues.webp",
+      "thumb": "./assets/thumbs/vrchat/bokusei_starryblues.webp"
     },
     {
       "title": "",
@@ -1736,6 +1624,14 @@ window.SONIDO_DATA = {
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-08_22-14-53.601_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-08_22-14-53.601_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.07",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/mao_military.webp",
+      "thumb": "./assets/thumbs/vrchat/mao_military.webp"
     },
     {
       "title": "",
@@ -1828,10 +1724,90 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GjcFAk-bwAAYJeS.webp",
+      "thumb": "./assets/thumbs/ff14/GjcFAk-bwAAYJeS.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GjcFAk4aYAAAuoU.webp",
+      "thumb": "./assets/thumbs/ff14/GjcFAk4aYAAAuoU.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/Gmxr7pobwAAGC-T.webp",
+      "thumb": "./assets/thumbs/ff14/Gmxr7pobwAAGC-T.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GrrWxSfX0AANbz6.webp",
+      "thumb": "./assets/thumbs/ff14/GrrWxSfX0AANbz6.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.20",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/content.webp",
+      "thumb": "./assets/thumbs/ff14/content.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
       "date": "2025.10.07",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20251007_223822_475.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20251007_223822_475.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.05",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GxbADJ8bMAA2WVF.webp",
+      "thumb": "./assets/thumbs/ff14/GxbADJ8bMAA2WVF.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.05",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GxbADJEbEAA-u4I.webp",
+      "thumb": "./assets/thumbs/ff14/GxbADJEbEAA-u4I.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.05",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GxbADJhaoAA7yNI.webp",
+      "thumb": "./assets/thumbs/ff14/GxbADJhaoAA7yNI.webp"
     },
     {
       "title": "",
@@ -1972,6 +1948,14 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "Final Fantasy XIV",
+      "date": "2020.02.10",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ELqnAh7UwAEM-9z.webp",
+      "thumb": "./assets/thumbs/ff14/ELqnAh7UwAEM-9z.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
       "date": "2015.09.07",
       "caption": "",
       "image": "./assets/screenshots/ff14/s_ffxiv_20150907_032551.webp",
@@ -1984,6 +1968,22 @@ window.SONIDO_DATA = {
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20150809_233335.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20150809_233335.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2015.03.17",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/SnapCrab_NoName_2015-3-17_1-26-56_No-00.webp",
+      "thumb": "./assets/thumbs/ff14/SnapCrab_NoName_2015-3-17_1-26-56_No-00.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2015.01.31",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/SnapCrab_NoName_2015-1-31_0-56-55_No-00.webp",
+      "thumb": "./assets/thumbs/ff14/SnapCrab_NoName_2015-1-31_0-56-55_No-00.webp"
     },
     {
       "title": "",

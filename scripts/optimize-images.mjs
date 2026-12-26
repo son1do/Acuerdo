@@ -58,7 +58,8 @@ function main() {
       const targetWebpPath = path.join(group.src, `${baseName}.webp`);
       const thumbPath = path.join(group.thumb, `${baseName}.webp`);
 
-      const origSize = fs.statSync(srcPath).size;
+      const origStat = fs.statSync(srcPath);
+      const origSize = origStat.size;
       bytesBefore += origSize;
 
       let activeFullPath = srcPath;
@@ -69,6 +70,7 @@ function main() {
         runFfmpeg(srcPath, tmpPath, 1920, 82);
         if (fs.existsSync(tmpPath) && fs.statSync(tmpPath).size > 0) {
           fs.renameSync(tmpPath, targetWebpPath);
+          fs.utimesSync(targetWebpPath, origStat.atime, origStat.mtime);
           fs.unlinkSync(srcPath);
           activeFullPath = targetWebpPath;
           convertedCount++;

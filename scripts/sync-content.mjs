@@ -329,9 +329,15 @@ const SCREENSHOT_GROUPS = [
 const IMAGE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"]);
 
 function extractDateFromFilename(filename, mtime) {
-  const m = filename.match(/(20\d{2})[-_.]?(\d{2})[-_.]?(\d{2})/);
-  if (m) {
-    return `${m[1]}.${m[2]}.${m[3]}`;
+  const sepMatch = filename.match(/(20\d{2})[-_.](\d{1,2})[-_.](\d{1,2})/);
+  if (sepMatch) {
+    const mm = sepMatch[2].padStart(2, "0");
+    const dd = sepMatch[3].padStart(2, "0");
+    return `${sepMatch[1]}.${mm}.${dd}`;
+  }
+  const compactMatch = filename.match(/(20\d{2})(\d{2})(\d{2})/);
+  if (compactMatch) {
+    return `${compactMatch[1]}.${compactMatch[2]}.${compactMatch[3]}`;
   }
   const jst = new Date(mtime.getTime() + 9 * 60 * 60 * 1000);
   const yyyy = jst.getUTCFullYear();
@@ -340,9 +346,16 @@ function extractDateFromFilename(filename, mtime) {
   return `${yyyy}.${mm}.${dd}`;
 }
 
+function stripExtPath(relPath) {
+  return String(relPath || "").replace(/\.[^/.]+$/, "");
+}
+
 function scanLocalScreenshots(existingScreenshots) {
   const baseDir = path.join(ROOT_DIR, "assets", "screenshots");
   const existingByImage = new Map(existingScreenshots.map((s) => [s.image, s]));
+  const existingByBase = new Map(
+    existingScreenshots.map((s) => [stripExtPath(s.image), s])
+  );
   const discovered = [];
 
   for (const group of SCREENSHOT_GROUPS) {
@@ -361,7 +374,8 @@ function scanLocalScreenshots(existingScreenshots) {
       const thumbRelPath = fs.existsSync(thumbDiskPath)
         ? `./assets/thumbs/${group.dir}/${thumbFile}`
         : "";
-      const existing = existingByImage.get(relPath);
+      const existing =
+        existingByImage.get(relPath) || existingByBase.get(stripExtPath(relPath));
       const stat = fs.statSync(path.join(dirPath, entry.name));
 
       const item = existing
