@@ -1935,19 +1935,10 @@ button {
   margin-top: 18px;
 }
 
-/* Contact Form Card (Cloudflare Worker -> Discord Webhook) */
-.contact-head {
-  margin-bottom: 14px;
-}
-
-.contact-head .pane-title {
-  margin-bottom: 6px;
-}
-
-.contact-lead {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  line-height: 1.55;
+/* Contact Page Card (Cloudflare Worker -> Discord Webhook) */
+.contact-page-card {
+  max-width: 680px;
+  width: 100%;
 }
 
 .contact-form {
@@ -2156,10 +2147,6 @@ button {
     align-items: start;
     gap: var(--card-gap);
   }
-
-  .contact-card {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 720px) {
@@ -2216,11 +2203,12 @@ button {
   .site-nav {
     width: 100%;
     justify-content: space-between;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 4px 10px;
   }
 
   .nav-link {
-    font-size: 0.8125rem;
+    font-size: 0.78rem;
   }
 
   .membrane-title {

@@ -26,6 +26,7 @@
 - `notes.html` — Note 記事（List-Detail＋検索ハイライト）の専用ページ
 - `films.html` — Letterboxd 映画レビュー（SVG スター・全文展開・評価フィルタ・視聴日／評価／公開年ソート対応）の専用ページ
 - `gallery.html` — ゲームスクリーンショット・リアル写真専用の 3 列ワイドギャラリーページ（All / Game / Photo タブ切替・年別フィルタ・密度切替・並び替え・リセット・無限スクロール・スライドショー対応ライトボックス）
+- `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ
 - `404.html` — Membrane デザイン準拠のカスタム 404 ページ
 - `scripts/check-site.mjs` — 全 HTML ページのナビ・OGP・必須要素および `data.js` 参照先画像の実在を一括検証するチェックスクリプト
 - `styles.css` — Membrane カラー・タイポグラフィ・M3 レスポンシブブレイクポイントのスタイル
@@ -73,7 +74,7 @@ Discord Webhook URL をブラウザ側へ露出させないため、`worker/` �
    ```powershell
    npx wrangler deploy
    ```
-3. 発行された Worker URL（例: `https://sonido-contact-webhook.<subdomain>.workers.dev`）を `data.js` の `site.contactEndpoint` に設定してプッシュすると、トップページの Contact フォームから Discord へ直接届くようになります。
+3. 発行された Worker URL（例: `https://sonido-contact-webhook.<subdomain>.workers.dev`）を `data.js` の `site.contactEndpoint` に設定してプッシュすると、専用ページ（`contact.html`）から Discord へ直接届くようになります。
 
 1. `platforms` / `site` は `data.js` を編集してください。
 2. 画像を追加したい場合は、ゲームスクショは `assets/screenshots/ff14/`・`assets/screenshots/vrchat/`・`assets/screenshots/bns/` へ、リアル写真は `assets/photos/` へ入れ、以下を実行すると WebP 最適化・サムネイル生成・`data.js` 反映まで一括で完了します。
