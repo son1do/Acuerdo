@@ -779,10 +779,31 @@ button {
 .work-stats {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   font-size: 0.8125rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.work-dates {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.work-date-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.work-date-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  opacity: 0.72;
 }
 
 .work-star {

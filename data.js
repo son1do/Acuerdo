@@ -95,6 +95,7 @@ window.SONIDO_DATA = {
       "stack": "TypeScript · Gemini API",
       "description": "Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。",
       "stars": 0,
+      "createdAt": "2026.11.27",
       "updatedAt": "2026.12.24",
       "url": "https://github.com/son1do/AIAssistant"
     },
@@ -104,6 +105,7 @@ window.SONIDO_DATA = {
       "stack": "TypeScript · Electron · React",
       "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
       "stars": 0,
+      "createdAt": "2026.12.12",
       "updatedAt": "2026.12.25",
       "url": "https://github.com/son1do/SpotifyPlayer"
     },
@@ -113,6 +115,7 @@ window.SONIDO_DATA = {
       "stack": "TypeScript · Multi-SNS",
       "description": "X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。",
       "stars": 0,
+      "createdAt": "2026.12.13",
       "updatedAt": "2026.12.26",
       "url": "https://github.com/son1do/MultiTimeline"
     },
@@ -122,6 +125,7 @@ window.SONIDO_DATA = {
       "stack": "Python",
       "description": "- 範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。",
       "stars": 0,
+      "createdAt": "2026.12.16",
       "updatedAt": "2026.12.25",
       "url": "https://github.com/son1do/Snipex"
     }
@@ -134,6 +138,7 @@ window.SONIDO_DATA = {
       "stack": "JavaScript",
       "description": "Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido の個人ホームページです。",
       "stars": 0,
+      "createdAt": "2026.12.26",
       "updatedAt": "2026.12.26",
       "pinned": false,
       "url": "https://github.com/son1do/SonidoHomepage"
@@ -145,6 +150,7 @@ window.SONIDO_DATA = {
       "stack": "TypeScript · Multi-SNS",
       "description": "X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。",
       "stars": 0,
+      "createdAt": "2026.12.13",
       "updatedAt": "2026.12.26",
       "pinned": true,
       "url": "https://github.com/son1do/MultiTimeline"
@@ -156,6 +162,7 @@ window.SONIDO_DATA = {
       "stack": "Python",
       "description": "- 範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。",
       "stars": 0,
+      "createdAt": "2026.12.16",
       "updatedAt": "2026.12.25",
       "pinned": true,
       "url": "https://github.com/son1do/Snipex"
@@ -167,6 +174,7 @@ window.SONIDO_DATA = {
       "stack": "TypeScript · Electron · React",
       "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
       "stars": 0,
+      "createdAt": "2026.12.12",
       "updatedAt": "2026.12.25",
       "pinned": true,
       "url": "https://github.com/son1do/SpotifyPlayer"
@@ -178,6 +186,7 @@ window.SONIDO_DATA = {
       "stack": "TypeScript · Gemini API",
       "description": "Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。",
       "stars": 0,
+      "createdAt": "2026.11.27",
       "updatedAt": "2026.12.24",
       "pinned": true,
       "url": "https://github.com/son1do/AIAssistant"
@@ -189,6 +198,7 @@ window.SONIDO_DATA = {
       "stack": "Repository",
       "description": "StreamHub の公開リポジトリです。",
       "stars": 0,
+      "createdAt": "2026.12.18",
       "updatedAt": "2026.12.18",
       "pinned": false,
       "url": "https://github.com/son1do/StreamHub"
@@ -200,6 +210,7 @@ window.SONIDO_DATA = {
       "stack": "TypeScript",
       "description": "FF14の零式・絶などのレイド攻略図（散開図・ギミック処理図・タイムライン解説）をブラウザ上で作成し、URLを共有して複数人でリアルタイム共同編集できるWebツールです。",
       "stars": 0,
+      "createdAt": "2026.12.01",
       "updatedAt": "2026.12.02",
       "pinned": false,
       "url": "https://github.com/son1do/FF14RaidTools"
@@ -211,6 +222,7 @@ window.SONIDO_DATA = {
       "stack": "JavaScript",
       "description": "マーダーミステリー（マダミス）の議論フェーズや密談フェーズの進行をサポートする Discord Bot です。",
       "stars": 0,
+      "createdAt": "2026.11.21",
       "updatedAt": "2026.11.30",
       "pinned": false,
       "url": "https://github.com/son1do/MurderMysteryDiscordBot"
@@ -222,6 +234,7 @@ window.SONIDO_DATA = {
       "stack": "JavaScript",
       "description": "FF14の8人固定メンバー（MT / ST / H1 / H2 / D1〜D4）で活動日程を調整するためのWebアプリです。",
       "stars": 0,
+      "createdAt": "2026.11.24",
       "updatedAt": "2026.11.24",
       "pinned": false,
       "url": "https://github.com/son1do/FF14RaidSchedule"
@@ -233,6 +246,7 @@ window.SONIDO_DATA = {
       "stack": "C#",
       "description": "unity",
       "stars": 0,
+      "createdAt": "2024.09.02",
       "updatedAt": "2024.09.02",
       "pinned": false,
       "url": "https://github.com/son1do/breakout"

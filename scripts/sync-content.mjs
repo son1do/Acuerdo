@@ -170,7 +170,7 @@ async function fetchRepoSummary(repoName) {
     { headers }
   );
   if (!res.ok) {
-    return { description: "", language: "", topics: [], stars: 0, updatedAt: "", homepage: "" };
+    return { description: "", language: "", topics: [], stars: 0, createdAt: "", updatedAt: "", homepage: "" };
   }
   const repo = await res.json();
   let description = sanitizeRepoDescription(repo.description || "");
@@ -183,6 +183,7 @@ async function fetchRepoSummary(repoName) {
     language: repo.language || "",
     topics: Array.isArray(repo.topics) ? repo.topics : [],
     stars: typeof repo.stargazers_count === "number" ? repo.stargazers_count : 0,
+    createdAt: repo.created_at ? formatDateJst(repo.created_at) : "",
     updatedAt: repo.pushed_at ? formatDateJst(repo.pushed_at) : "",
     homepage: normalizeHomepageUrl(repo.homepage),
   };
@@ -218,6 +219,7 @@ async function fetchAllPublicRepos(existingAllWorks, pinnedWorks) {
       const pinned = pinnedByUrl.get(url);
       const existing = existingByUrl.get(url);
       const language = repo.language || "";
+      const createdAt = repo.created_at ? formatDateJst(repo.created_at) : "";
       const updatedAt = repo.pushed_at ? formatDateJst(repo.pushed_at) : "";
       const stars = typeof repo.stargazers_count === "number" ? repo.stargazers_count : 0;
       const homepage = normalizeHomepageUrl(repo.homepage) || (pinned && pinned.homepage) || "";
@@ -246,6 +248,7 @@ async function fetchAllPublicRepos(existingAllWorks, pinnedWorks) {
         stack: (pinned && pinned.stack) || language || "Repository",
         description,
         stars,
+        createdAt,
         updatedAt,
         pinned: Boolean(pinned),
         url,
@@ -308,6 +311,7 @@ async function fetchPinnedWorks(existingWorks) {
           meta.description ||
           `${repoName} のリポジトリです。`,
         stars: meta.stars,
+        createdAt: meta.createdAt || existing.createdAt || "",
         updatedAt: meta.updatedAt || existing.updatedAt || "",
         url,
       };
@@ -326,6 +330,7 @@ async function fetchPinnedWorks(existingWorks) {
       stack: language,
       description,
       stars: meta.stars,
+      createdAt: meta.createdAt || "",
       updatedAt: meta.updatedAt || "",
       url,
     };

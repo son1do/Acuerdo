@@ -13,7 +13,7 @@
   - **Playfair Display**（見出し）× **Geist / Noto Sans JP**（本文・UI）の 2 系統タイポグラフィと、`#08080a` / `#101013` / `#141418` の落ち着いたダークサーフェス＋極薄ヘアライン
 - **Material 3 Canonical Layouts**:
   - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane・右に固定 Supporting Pane（Links 8 種＋About）、Medium（600–959px）では Supporting Pane が 2 列グリッドへ移行、Compact（〜599px）では 1 列スタック
-  - **Tabbed Content & Feed / Editorial**: トップページの **Works / Note / Films / Gallery** をスライディングインジケーター付きタブ切り替え UI に統合（ヘッダーナビ・URL ハッシュと連動）。Works は GitHub の更新日・スター数・言語別内訳バー・URL クエリ同期に対応し、Films（Letterboxd）は視聴統計サマリー・SVG スター評価＋レビュー全文展開に対応。専用ギャラリーページ（`gallery.html`）では年別フィルタ・列数密度切替（2 / 3 / 4 列）・並び替え・差分追記の無限スクロール・ライトボックスを提供
+  - **Tabbed Content & Feed / Editorial**: トップページの **Works / Note / Films / Gallery** をスライディングインジケーター付きタブ切り替え UI に統合（ヘッダーナビ・URL ハッシュと連動）。Works は GitHub の作成日・更新日・スター数・言語別内訳バー・URL クエリ同期に対応し、Films（Letterboxd）は視聴統計サマリー・SVG スター評価＋レビュー全文展開に対応。専用ギャラリーページ（`gallery.html`）では年別フィルタ・列数密度切替（2 / 3 / 4 列）・並び替え・差分追記の無限スクロール・ライトボックスを提供
   - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペインが即座に切り替わる構造＋日本語揺れ吸収・複数語 AND 検索・ハイライト表示・読了目安・記事リンクコピーボタン・モバイル選択時自動スクロール
   - **ライトボックス & 共有 UX**: スワイプ送り・前後先読みプリロード・前後 5 枚フィルムストリップ・スライドショー自動再生（進行バー＆`Space` キー切替対応）・URL パーマリンク（`?photo=...`）＆リンクコピーボタン・画像読み込みエラー時のワンクリック再試行・フォーカストラップ＆復帰
   - **OGP / PWA**: 専用 OGP 画像（`assets/ogp.png`, 1200×630）、各種メタタグ、`manifest.webmanifest`（ホーム画面追加対応）を設定済み

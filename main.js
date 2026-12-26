@@ -414,8 +414,19 @@
           if (typeof w.stars === "number" && w.stars > 0) {
             statsParts.push(`<span class="work-star">★ ${w.stars}</span>`);
           }
+          const dateParts = [];
+          if (w.createdAt) {
+            dateParts.push(
+              `<span class="work-date-item"><span class="work-date-label">作成</span>${escapeHtml(w.createdAt)}</span>`
+            );
+          }
           if (w.updatedAt) {
-            statsParts.push(`<span>${escapeHtml(w.updatedAt)}</span>`);
+            dateParts.push(
+              `<span class="work-date-item"><span class="work-date-label">更新</span>${escapeHtml(w.updatedAt)}</span>`
+            );
+          }
+          if (dateParts.length > 0) {
+            statsParts.push(`<span class="work-dates">${dateParts.join("")}</span>`);
           }
           const statsHtml = statsParts.length
             ? `<div class="work-stats">${statsParts.join("")}</div>`
