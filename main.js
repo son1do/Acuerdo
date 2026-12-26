@@ -3479,17 +3479,22 @@
 
     canvas.addEventListener("pointerdown", (e) => {
       e.preventDefault();
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
       handleTrigger();
     });
 
     if (actionBtn) {
       actionBtn.addEventListener("click", () => {
+        actionBtn.blur();
         startGame();
       });
     }
 
     modeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
+        btn.blur();
         const nextMode = btn.getAttribute("data-orbital-mode");
         if (!nextMode || !DIFFICULTIES[nextMode] || nextMode === difficulty) return;
         difficulty = nextMode;
@@ -3514,6 +3519,7 @@
 
     if (soundBtn) {
       soundBtn.addEventListener("click", () => {
+        soundBtn.blur();
         muted = !muted;
         soundBtn.classList.toggle("is-muted", muted);
         soundBtn.setAttribute("aria-pressed", muted ? "true" : "false");
@@ -3525,11 +3531,19 @@
     }
 
     window.addEventListener("keydown", (e) => {
-      const isSpace = e.code === "Space";
+      if (e.repeat) return;
+      const isSpace = e.code === "Space" || e.key === " ";
       const isEnterRetry = e.code === "Enter" && state !== "playing";
       if (!isSpace && !isEnterRetry) return;
-      const tag = document.activeElement ? document.activeElement.tagName : "";
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON" || tag === "A") {
+      const activeEl = document.activeElement;
+      const tag = activeEl ? activeEl.tagName : "";
+      if (
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT" ||
+        (activeEl && activeEl.isContentEditable) ||
+        (activeEl && activeEl.closest && activeEl.closest("#contact-form"))
+      ) {
         return;
       }
       e.preventDefault();
