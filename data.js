@@ -47,7 +47,7 @@ window.SONIDO_DATA = {
       },
       {
         "label": "Languages",
-        "value": "TypeScript · JavaScript · Python"
+        "value": "TypeScript · JavaScript · Python · C++ · Kotlin · Java"
       },
       {
         "label": "Platforms",
