@@ -21,6 +21,10 @@ window.SONIDO_DATA = {
       {
         "label": "Activities",
         "value": "Programming · Game · Movies"
+      },
+      {
+        "label": "Food",
+        "value": "担々麺"
       }
     ],
     "aboutEnvironment": [
