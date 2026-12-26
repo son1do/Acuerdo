@@ -76,6 +76,9 @@
     }
 
     requestAnimationFrame(update);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(update).catch(() => {});
+    }
     window.addEventListener("resize", update, { passive: true });
     return update;
   }
@@ -679,7 +682,15 @@
 
     function getPhotoId(item) {
       if (!item || !item.image) return "";
-      return item.image.split("/").pop() || "";
+      return item.image.replace(/^\.\/assets\//, "").replace(/^\.\//, "");
+    }
+
+    function matchesPhotoParam(item, param) {
+      if (!item || !item.image || !param) return false;
+      const fullId = getPhotoId(item);
+      if (fullId === param) return true;
+      const legacyBase = item.image.split("/").pop() || "";
+      return legacyBase === param;
     }
 
     function syncUrlPhotoParam(photoId) {
@@ -1116,14 +1127,43 @@
       });
     }
 
+    function copyTextWithFallback(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+      }
+      return legacyCopy(text);
+    }
+
+    function legacyCopy(text) {
+      return new Promise((resolve, reject) => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        ta.style.pointerEvents = "none";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error("Copy failed"));
+      });
+    }
+
     if (lightboxShare) {
       lightboxShare.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(window.location.href);
+          await copyTextWithFallback(window.location.href);
           lightboxShare.classList.add("is-copied");
           setTimeout(() => lightboxShare.classList.remove("is-copied"), 1400);
         } catch {
-          // Clipboard API unavailable
+          // Clipboard copy unavailable
         }
       });
     }
@@ -1216,6 +1256,7 @@
           const dx = e.changedTouches[0].clientX - touchStartX;
           const dy = e.changedTouches[0].clientY - touchStartY;
           if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+            stopSlideshow();
             stepLightbox(dx < 0 ? 1 : -1);
           }
         },
@@ -1227,10 +1268,16 @@
     }
 
     window.addEventListener("keydown", (e) => {
-      if (!lightbox || lightbox.hidden) return;
+      if (!lightbox || lightbox.hidden || !lightbox.classList.contains("is-open")) return;
       if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") stepLightbox(-1);
-      if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "ArrowLeft") {
+        stopSlideshow();
+        stepLightbox(-1);
+      }
+      if (e.key === "ArrowRight") {
+        stopSlideshow();
+        stepLightbox(1);
+      }
       if (e.key === "Tab") {
         const focusables = Array.from(
           lightbox.querySelectorAll('button:not([hidden]), a[href]:not([hidden])')
@@ -1265,10 +1312,31 @@
 
     renderGallery();
 
-    // Auto-open lightbox if URL contains ?photo=... (auto-expand visibleCount if beyond initial page)
+    // Auto-open lightbox if URL contains ?photo=... (reset stale filter if needed, auto-expand visibleCount)
     const initialPhotoParam = new URLSearchParams(window.location.search).get("photo");
     if (initialPhotoParam) {
-      const targetIdx = currentShots.findIndex((s) => getPhotoId(s) === initialPhotoParam);
+      let targetIdx = currentShots.findIndex((s) => matchesPhotoParam(s, initialPhotoParam));
+      if (
+        targetIdx < 0 &&
+        !isPreviewMode &&
+        allMedia.some((s) => matchesPhotoParam(s, initialPhotoParam))
+      ) {
+        currentTab = "all";
+        currentGame = "all";
+        currentYear = "all";
+        galleryTabs.forEach((t) => {
+          const active = t.getAttribute("data-gallery-tab") === "all";
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        updateGalleryIndicator();
+        if (galleryFilter) galleryFilter.value = "all";
+        if (galleryYear) galleryYear.value = "all";
+        syncGameFilterVisibility();
+        saveGalleryState();
+        renderGallery();
+        targetIdx = currentShots.findIndex((s) => matchesPhotoParam(s, initialPhotoParam));
+      }
       if (targetIdx >= 0) {
         if (!isPreviewMode && targetIdx >= visibleCount) {
           visibleCount = Math.min(currentShots.length, targetIdx + 1);
@@ -1541,6 +1609,7 @@
     ];
 
     function buildStars() {
+      if (stars.length > 0) return;
       const count = isHero
         ? Math.min(260, Math.max(130, Math.round((width * height) / 5600)))
         : Math.min(90, Math.max(45, Math.round((width * height) / 14000)));
@@ -1550,15 +1619,15 @@
         const depth = depthRoll < 0.62 ? 0.35 : depthRoll < 0.9 ? 0.7 : 1.15;
         const color = STAR_PALETTE[Math.floor(Math.random() * STAR_PALETTE.length)];
         stars.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
+          nx: Math.random(),
+          ny: Math.random(),
           r: depth < 0.5 ? 0.55 + Math.random() * 0.55 : depth < 0.9 ? 0.9 + Math.random() * 0.65 : 1.35 + Math.random() * 0.85,
           depth,
           baseAlpha: depth < 0.5 ? 0.22 + Math.random() * 0.32 : depth < 0.9 ? 0.42 + Math.random() * 0.36 : 0.65 + Math.random() * 0.3,
           twinkleSpeed: 0.7 + Math.random() * 1.9,
           twinklePhase: Math.random() * Math.PI * 2,
-          driftX: (Math.random() - 0.5) * 0.045 * depth,
-          driftY: (Math.random() - 0.5) * 0.03 * depth,
+          driftNx: (Math.random() - 0.5) * 0.000032 * depth,
+          driftNy: (Math.random() - 0.5) * 0.000032 * depth,
           sparkle: depth > 1.0 && Math.random() < 0.55,
           color,
         });
@@ -1746,16 +1815,16 @@
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         if (!reducedMotion) {
-          s.x += s.driftX;
-          s.y += s.driftY;
-          if (s.x < -8) s.x = width + 8;
-          else if (s.x > width + 8) s.x = -8;
-          if (s.y < -8) s.y = height + 8;
-          else if (s.y > height + 8) s.y = -8;
+          s.nx += s.driftNx;
+          s.ny += s.driftNy;
+          if (s.nx < -0.01) s.nx = 1.01;
+          else if (s.nx > 1.01) s.nx = -0.01;
+          if (s.ny < -0.01) s.ny = 1.01;
+          else if (s.ny > 1.01) s.ny = -0.01;
         }
 
-        const px = s.x - smoothMouse.nx * 16 * s.depth;
-        const py = s.y - smoothMouse.ny * 12 * s.depth;
+        const px = s.nx * width - smoothMouse.nx * 16 * s.depth;
+        const py = s.ny * height - smoothMouse.ny * 12 * s.depth;
         const twinkle = reducedMotion
           ? 0.85
           : 0.58 + 0.42 * Math.sin(timeSec * s.twinkleSpeed + s.twinklePhase);
@@ -2011,7 +2080,19 @@
     }
 
     buildGrid();
-    window.addEventListener("resize", buildGrid, { passive: true });
+    let resizeTimer = null;
+    window.addEventListener(
+      "resize",
+      () => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          resizeTimer = null;
+          buildGrid();
+          if (reducedMotion) drawMesh(0);
+        }, 120);
+      },
+      { passive: true }
+    );
 
     if (isHero) {
       const heroContent = heroSection.querySelector(".membrane-content");
