@@ -19,7 +19,7 @@ window.SONIDO_DATA = {
       },
       {
         "label": "Games",
-        "value": "Final Fantasy XIV · VRChat"
+        "value": "Final Fantasy XIV · VRChat · League of Legends · Splatoon3"
       }
     ],
     "copyright": "© 2026 Sonido/Acuerdo",
