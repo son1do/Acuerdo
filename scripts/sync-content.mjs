@@ -400,7 +400,7 @@ async function fetchLetterboxdFilms() {
       url: decodeHtmlEntities(linkMatch ? linkMatch[1] : "").trim(),
     });
 
-    if (films.length >= 6) break;
+    if (films.length >= 50) break;
   }
 
   return films;

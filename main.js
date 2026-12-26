@@ -465,7 +465,9 @@
       githubProfileLink.href = githubPlatform.url;
     }
 
-    // Films Editorial List (#12 inline expand + #29 SVG stars + #7 rating filter & sort)
+    // Films Editorial List (#12 inline expand + #29 SVG stars + #7 rating filter & sort + #15 preview/all split)
+    const filmsSection = document.getElementById("films");
+    const filmsMode = filmsSection ? filmsSection.getAttribute("data-films-mode") || "all" : "all";
     const filmsGrid = document.getElementById("films-grid");
     const filmsCount = document.getElementById("films-count");
     const filmsEmpty = document.getElementById("films-empty");
@@ -489,6 +491,10 @@
         list.sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
       } else {
         list.sort((a, b) => (b.watchedDate || "").localeCompare(a.watchedDate || ""));
+      }
+
+      if (filmsMode === "preview") {
+        list = list.slice(0, 4);
       }
 
       if (filmsCount) {
