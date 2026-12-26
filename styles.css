@@ -1816,6 +1816,25 @@ button {
   gap: 4px;
 }
 
+.platform-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.platform-list-grid .platform-item {
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background-color: var(--surface-elevated);
+}
+
+.platform-list-grid .platform-item:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--border-warm);
+  transform: translateY(-2px);
+}
+
 .platform-item {
   position: relative;
   overflow: hidden;
@@ -2400,7 +2419,8 @@ button {
   .films-grid,
   .gallery-grid,
   .gallery-grid-wide,
-  .supporting-pane {
+  .supporting-pane,
+  .platform-list-grid {
     grid-template-columns: 1fr;
   }
 

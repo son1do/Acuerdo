@@ -26,6 +26,7 @@
 - `notes.html` — Note 記事（List-Detail＋検索ハイライト）の専用ページ
 - `films.html` — Letterboxd 映画レビュー（SVG スター・全文展開・評価フィルタ・視聴日／評価／公開年ソート対応）の専用ページ
 - `gallery.html` — ゲームスクリーンショット・リアル写真専用の 3 列ワイドギャラリーページ（All / Game / Photo タブ切替・年別フィルタ・密度切替・並び替え・リセット・無限スクロール・スライドショー対応ライトボックス）
+- `links.html` — SNS・GitHub・Note・YouTube・Twitch・Letterboxd の全アカウントを 2 列カードでまとめた専用リンクページ
 - `about.html` — プロフィール・Favorites・Environment をまとめた 2 カラム専用ページ
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（右カラムに軌道タイミングミニゲーム「Orbital Rhythm」付き）
 - `404.html` — Membrane デザイン準拠のカスタム 404 ページ
