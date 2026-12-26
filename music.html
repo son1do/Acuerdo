@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music | Sonido/Acuerdo</title>
+  <meta name="description" content="Sonido/Acuerdo がよく聴いているお気に入りの Spotify プレイリスト一覧です。" />
+  <link rel="canonical" href="https://son1do.github.io/SonidoHomepage/music.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://son1do.github.io/SonidoHomepage/music.html" />
+  <meta property="og:site_name" content="Sonido/Acuerdo" />
+  <meta property="og:title" content="Music | Sonido/Acuerdo" />
+  <meta property="og:description" content="Sonido/Acuerdo のお気に入り Spotify プレイリスト一覧です。" />
+  <meta property="og:image" content="https://son1do.github.io/SonidoHomepage/assets/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Music | Sonido/Acuerdo" />
+  <meta name="twitter:description" content="Sonido/Acuerdo のお気に入り Spotify プレイリスト一覧です。" />
+  <meta name="twitter:image" content="https://son1do.github.io/SonidoHomepage/assets/ogp.png" />
+  <meta name="theme-color" content="#08080a" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+</head>
+<body data-page-title="Music">
+  <!-- Subtle Membrane Ambient Mesh -->
+  <div class="membrane-page-bg" aria-hidden="true">
+    <canvas id="membrane-canvas" class="membrane-canvas"></canvas>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="shell header-inner">
+      <a href="./index.html" class="brand-wordmark">
+        <img src="./assets/icon.svg" alt="" class="brand-icon" width="28" height="28" />
+        <span id="brand-name">Sonido/Acuerdo</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="./works.html" class="nav-link">Works</a>
+        <a href="./notes.html" class="nav-link">Note</a>
+        <a href="./films.html" class="nav-link">Films</a>
+        <a href="./music.html" class="nav-link is-current" aria-current="page">Music</a>
+        <a href="./gallery.html" class="nav-link">Gallery</a>
+        <a href="./links.html" class="nav-link">Links</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <a href="./contact.html" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="shell gallery-page-main">
+    <section class="gallery-page-hero">
+      <div class="gallery-page-head">
+        <div>
+          <h1 class="gallery-page-title">Music</h1>
+          <p class="section-subtitle">
+            よく聴いているお気に入りの Spotify プレイリストをまとめています。
+          </p>
+        </div>
+        <div class="page-head-actions">
+          <a href="./index.html" class="button-secondary button-compact">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>ホームに戻る</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-playlists-section" id="music" aria-label="Spotify プレイリスト一覧">
+      <div class="about-playlists-grid" id="music-playlists-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p class="footer-copy" id="footer-copy">© 2026 Sonido/Acuerdo</p>
+      <div class="footer-links" id="footer-links"></div>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

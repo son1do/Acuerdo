@@ -254,10 +254,9 @@
     renderMetaRows(document.getElementById("about-favorites-list"), site.aboutFavorites);
     renderMetaRows(document.getElementById("about-env-list"), site.aboutEnvironment);
 
-    // Spotify Playlists Embed Section (About Page)
-    const playlistsSection = document.getElementById("playlists");
-    const playlistsGrid = document.getElementById("about-playlists-grid");
-    if (playlistsSection && playlistsGrid && Array.isArray(site.spotifyPlaylists) && site.spotifyPlaylists.length > 0) {
+    // Spotify Playlists Embed Section (Music Page & Home Music Tab)
+    const playlistsGrid = document.getElementById("music-playlists-grid");
+    if (playlistsGrid && Array.isArray(site.spotifyPlaylists) && site.spotifyPlaylists.length > 0) {
       const embedsHtml = site.spotifyPlaylists
         .map((pl) => {
           const match = String(pl.url || "").match(/open\.spotify\.com\/(playlist|album|track)\/([a-zA-Z0-9]+)/);
@@ -285,7 +284,6 @@
 
       if (embedsHtml) {
         playlistsGrid.innerHTML = embedsHtml;
-        playlistsSection.hidden = false;
       }
     }
     if (footerCopyEl) {
@@ -438,16 +436,18 @@
     const tabCountWorks = document.getElementById("tab-count-works");
     const tabCountNotes = document.getElementById("tab-count-notes");
     const tabCountFilms = document.getElementById("tab-count-films");
+    const tabCountMusic = document.getElementById("tab-count-music");
     const tabCountGallery = document.getElementById("tab-count-gallery");
     const tabCountLinks = document.getElementById("tab-count-links");
     if (tabCountWorks) tabCountWorks.textContent = String(works.length);
     if (tabCountNotes) tabCountNotes.textContent = String(notes.length);
     if (tabCountFilms) tabCountFilms.textContent = String(films.length);
+    if (tabCountMusic) tabCountMusic.textContent = String((site.spotifyPlaylists || []).length);
     if (tabCountGallery) tabCountGallery.textContent = String(screenshots.length + photos.length + art.length);
     if (tabCountLinks) tabCountLinks.textContent = String(platforms.length);
 
-    // Content Tabs (Works / Note / Films / Gallery / Links) + Hash Sync + Sliding Indicator (#21, #22)
-    const TAB_KEYS = ["works", "notes", "films", "gallery", "links"];
+    // Content Tabs (Works / Note / Films / Music / Gallery / Links) + Hash Sync + Sliding Indicator (#21, #22)
+    const TAB_KEYS = ["works", "notes", "films", "music", "gallery", "links"];
     const contentTabBar = document.querySelector(".content-tab-bar");
     const contentTabs = Array.from(document.querySelectorAll("[data-content-tab]"));
     const contentPanels = Array.from(document.querySelectorAll("[data-content-panel]"));
@@ -494,9 +494,9 @@
         });
       });
 
-      // Intercept #works / #notes / #films / #gallery / #links anchor clicks on the page
+      // Intercept #works / #notes / #films / #music / #gallery / #links anchor clicks on the page
       document
-        .querySelectorAll('a[href="#works"], a[href="#notes"], a[href="#films"], a[href="#gallery"], a[href="#links"]')
+        .querySelectorAll('a[href="#works"], a[href="#notes"], a[href="#films"], a[href="#music"], a[href="#gallery"], a[href="#links"]')
         .forEach((link) => {
           link.addEventListener("click", (e) => {
             const key = link.getAttribute("href").slice(1);

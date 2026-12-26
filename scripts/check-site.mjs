@@ -3,9 +3,9 @@ import path from "node:path";
 import vm from "node:vm";
 
 const ROOT = process.cwd();
-const PAGES = ["index.html", "works.html", "notes.html", "films.html", "gallery.html", "links.html", "about.html", "contact.html"];
+const PAGES = ["index.html", "works.html", "notes.html", "films.html", "music.html", "gallery.html", "links.html", "about.html", "contact.html"];
 const ALL_HTML = [...PAGES, "404.html"];
-const REQUIRED_NAV = ["./works.html", "./notes.html", "./films.html", "./gallery.html", "./links.html", "./about.html", "./contact.html"];
+const REQUIRED_NAV = ["./works.html", "./notes.html", "./films.html", "./music.html", "./gallery.html", "./links.html", "./about.html", "./contact.html"];
 
 const errors = [];
 

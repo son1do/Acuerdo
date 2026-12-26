@@ -41,6 +41,7 @@
         <a href="./works.html" class="nav-link">Works</a>
         <a href="./notes.html" class="nav-link">Note</a>
         <a href="./films.html" class="nav-link">Films</a>
+        <a href="./music.html" class="nav-link">Music</a>
         <a href="./gallery.html" class="nav-link">Gallery</a>
         <a href="./links.html" class="nav-link">Links</a>
         <a href="./about.html" class="nav-link">About</a>
@@ -108,6 +109,18 @@
           >
             <span>Films</span>
             <span class="content-tab-count" id="tab-count-films"></span>
+          </button>
+          <button
+            type="button"
+            class="content-tab"
+            id="tab-music"
+            data-content-tab="music"
+            role="tab"
+            aria-selected="false"
+            aria-controls="music"
+          >
+            <span>Music</span>
+            <span class="content-tab-count" id="tab-count-music"></span>
           </button>
           <button
             type="button"
@@ -264,6 +277,31 @@
             </div>
           </div>
           <div class="films-grid" id="films-grid"></div>
+        </section>
+
+        <!-- Music Playlists Panel -->
+        <section
+          class="about-playlists-section"
+          id="music"
+          role="tabpanel"
+          aria-labelledby="tab-music"
+          data-content-panel="music"
+          hidden
+        >
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-title" id="music-heading">Music</h2>
+              <p class="section-subtitle">よく聴いているお気に入りの Spotify プレイリストです。</p>
+            </div>
+            <a href="./music.html" class="button-secondary button-compact">
+              <span>Music 専用ページへ</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+          <div class="about-playlists-grid" id="music-playlists-grid"></div>
         </section>
 
         <!-- Material 3 Canonical Layout: Feed Preview for Game Screenshots & Photos -->
