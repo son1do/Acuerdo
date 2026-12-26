@@ -105,6 +105,74 @@
         .join("");
     }
 
+    const tabCountWorks = document.getElementById("tab-count-works");
+    const tabCountNotes = document.getElementById("tab-count-notes");
+    const tabCountFilms = document.getElementById("tab-count-films");
+    if (tabCountWorks) tabCountWorks.textContent = String(works.length);
+    if (tabCountNotes) tabCountNotes.textContent = String(notes.length);
+    if (tabCountFilms) tabCountFilms.textContent = String(films.length);
+
+    // Content Tabs (Works / Note / Films) + Hash Sync
+    const contentTabs = Array.from(document.querySelectorAll("[data-content-tab]"));
+    const contentPanels = Array.from(document.querySelectorAll("[data-content-panel]"));
+
+    if (contentTabs.length > 0 && contentPanels.length > 0) {
+      function activateContentTab(tabKey, shouldScroll) {
+        if (!["works", "notes", "films"].includes(tabKey)) return;
+        contentTabs.forEach((btn) => {
+          const active = btn.getAttribute("data-content-tab") === tabKey;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        contentPanels.forEach((panel) => {
+          const active = panel.getAttribute("data-content-panel") === tabKey;
+          panel.hidden = !active;
+          if (active) panel.classList.remove("is-pending");
+        });
+        if (shouldScroll) {
+          const tabsRoot = document.getElementById("content-tabs");
+          if (tabsRoot) {
+            tabsRoot.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }
+
+      contentTabs.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-content-tab");
+          activateContentTab(key, false);
+        });
+        btn.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          const delta = e.key === "ArrowRight" ? 1 : -1;
+          const nextBtn = contentTabs[(idx + delta + contentTabs.length) % contentTabs.length];
+          nextBtn.focus();
+          activateContentTab(nextBtn.getAttribute("data-content-tab"), false);
+        });
+      });
+
+      // Intercept #works / #notes / #films anchor clicks on the page
+      document.querySelectorAll('a[href="#works"], a[href="#notes"], a[href="#films"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const key = link.getAttribute("href").slice(1);
+          e.preventDefault();
+          history.replaceState(null, "", `#${key}`);
+          activateContentTab(key, true);
+        });
+      });
+
+      // Sync initial hash or hashchange (e.g., returning from gallery.html#films)
+      const syncFromHash = (scroll) => {
+        const key = window.location.hash.replace(/^#/, "");
+        if (["works", "notes", "films"].includes(key)) {
+          activateContentTab(key, scroll);
+        }
+      };
+      syncFromHash(false);
+      window.addEventListener("hashchange", () => syncFromHash(true));
+    }
+
     // Works Feed Grid
     const worksGrid = document.getElementById("works-grid");
     if (worksGrid) {
@@ -868,7 +936,7 @@
     }
 
     const targets = document.querySelectorAll(
-      ".works-section, .notes-pane, .films-section, .gallery-section, .supporting-pane > section"
+      ".content-tabs-section, .gallery-section, .supporting-pane > section"
     );
     if (targets.length === 0) return;
 
