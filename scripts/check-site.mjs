@@ -43,6 +43,13 @@ if (fs.existsSync(dataPath)) {
   vm.runInNewContext(fs.readFileSync(dataPath, "utf8"), sandbox);
   const data = sandbox.window.SONIDO_DATA;
   check(Boolean(data && data.site && data.site.name), "data.js: missing site.name");
+  if (data && data.site && data.site.contactEndpoint) {
+    const ep = String(data.site.contactEndpoint);
+    check(
+      ep === ep.trim() && /^https:\/\/[^\s]+$/i.test(ep),
+      `data.js: invalid site.contactEndpoint ("${ep}")`
+    );
+  }
   check(Array.isArray(data.platforms) && data.platforms.length > 0, "data.js: missing platforms");
   check(Array.isArray(data.works) && data.works.length > 0, "data.js: missing works");
   check(Array.isArray(data.allWorks) && data.allWorks.length > 0, "data.js: missing allWorks");

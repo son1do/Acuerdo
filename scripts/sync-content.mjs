@@ -356,30 +356,34 @@ async function fetchWikidataJapaneseTitles(tmdbMovieIds, tmdbTvIds) {
   async function queryByProp(ids, prop, targetMap) {
     const unique = Array.from(new Set(ids.filter(Boolean)));
     if (unique.length === 0) return;
-    const vals = unique.map((id) => `"${String(id).replace(/"/g, "")}"`).join(" ");
-    const sparql = `SELECT ?tmdb ?jaLabel WHERE { VALUES ?tmdb { ${vals} } ?item wdt:${prop} ?tmdb . ?item rdfs:label ?jaLabel . FILTER(LANG(?jaLabel) = "ja") }`;
-    try {
-      const res = await fetchWithTimeout(
-        `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`,
-        {
-          headers: {
-            "User-Agent": `${USER_AGENT} (https://github.com/${GITHUB_USER}/SonidoHomepage)`,
-            Accept: "application/sparql-results+json",
-          },
+    const CHUNK_SIZE = 20;
+    for (let i = 0; i < unique.length; i += CHUNK_SIZE) {
+      const chunk = unique.slice(i, i + CHUNK_SIZE);
+      const vals = chunk.map((id) => `"${String(id).replace(/"/g, "")}"`).join(" ");
+      const sparql = `SELECT ?tmdb ?jaLabel WHERE { VALUES ?tmdb { ${vals} } ?item wdt:${prop} ?tmdb . ?item rdfs:label ?jaLabel . FILTER(LANG(?jaLabel) = "ja") }`;
+      try {
+        const res = await fetchWithTimeout(
+          `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`,
+          {
+            headers: {
+              "User-Agent": `${USER_AGENT} (https://github.com/${GITHUB_USER}/SonidoHomepage)`,
+              Accept: "application/sparql-results+json",
+            },
+          }
+        );
+        if (!res.ok) continue;
+        const json = await res.json();
+        const bindings = (json && json.results && json.results.bindings) || [];
+        for (const row of bindings) {
+          const id = row.tmdb && row.tmdb.value;
+          const ja = row.jaLabel && row.jaLabel.value;
+          if (id && ja && !targetMap.has(id)) {
+            targetMap.set(id, ja.trim());
+          }
         }
-      );
-      if (!res.ok) return;
-      const json = await res.json();
-      const bindings = (json && json.results && json.results.bindings) || [];
-      for (const row of bindings) {
-        const id = row.tmdb && row.tmdb.value;
-        const ja = row.jaLabel && row.jaLabel.value;
-        if (id && ja && !targetMap.has(id)) {
-          targetMap.set(id, ja.trim());
-        }
+      } catch {
+        // Gracefully fall back if Wikidata is temporarily unreachable
       }
-    } catch {
-      // Gracefully fall back if Wikidata is temporarily unreachable
     }
   }
 
