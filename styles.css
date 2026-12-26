@@ -568,9 +568,9 @@ button {
 /* #21 Sliding Tab Indicator */
 .tab-indicator {
   position: absolute;
-  top: 4px;
+  top: 0;
   left: 0;
-  height: calc(100% - 8px);
+  height: 38px;
   border-radius: var(--radius-full);
   background-color: var(--text-primary);
   pointer-events: none;
@@ -578,6 +578,7 @@ button {
   transition:
     transform 260ms var(--ease-out),
     width 260ms var(--ease-out),
+    height 260ms var(--ease-out),
     opacity 160ms var(--ease-out);
 }
 
@@ -1340,11 +1341,6 @@ button {
   border: 1px solid var(--border);
 }
 
-.gallery-tabs .tab-indicator {
-  top: 3px;
-  height: calc(100% - 6px);
-}
-
 .gallery-tab {
   position: relative;
   z-index: 1;
@@ -1870,6 +1866,7 @@ button {
     position: static;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: var(--card-gap);
   }
 }
@@ -1973,8 +1970,56 @@ button {
     width: 100%;
   }
 
+  .gallery-toolbar {
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .gallery-toolbar-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
+  }
+
+  .gallery-toolbar-controls > .metric-label {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-toolbar-controls .gallery-filter-wrap,
+  .gallery-toolbar-controls .surface-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .gallery-toolbar-controls .gallery-reset-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
   .lightbox-backdrop {
     padding: 12px;
+  }
+
+  .lightbox-top {
+    gap: 10px;
+  }
+
+  .lightbox-meta {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .lightbox-top-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .lightbox-top .icon-button {
+    width: 34px;
+    height: 34px;
   }
 
   .lightbox-bottom {

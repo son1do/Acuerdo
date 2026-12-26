@@ -67,16 +67,12 @@
     function update() {
       const active = container.querySelector(`${selector}.is-active`);
       if (!active) return;
-      const isMultiRow = active.offsetTop > 8;
-      if (isMultiRow) {
-        container.classList.remove("has-indicator");
-        indicator.style.opacity = "0";
-        return;
-      }
       container.classList.add("has-indicator");
       indicator.style.opacity = "1";
       indicator.style.width = `${active.offsetWidth}px`;
-      indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+      indicator.style.height = `${active.offsetHeight}px`;
+      indicator.style.borderRadius = getComputedStyle(active).borderRadius;
+      indicator.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
     }
 
     requestAnimationFrame(update);
