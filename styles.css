@@ -1968,6 +1968,12 @@ button {
   gap: 4px;
 }
 
+.links-tab-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .platform-list-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2714,6 +2720,10 @@ button {
     justify-content: center;
     padding: 0 12px;
     border-radius: var(--radius-md);
+  }
+
+  .content-tab:last-of-type:nth-of-type(odd) {
+    grid-column: 1 / -1;
   }
 
   .works-grid,

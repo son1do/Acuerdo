@@ -121,6 +121,18 @@
             <span>Gallery</span>
             <span class="content-tab-count" id="tab-count-gallery"></span>
           </button>
+          <button
+            type="button"
+            class="content-tab"
+            id="tab-links"
+            data-content-tab="links"
+            role="tab"
+            aria-selected="false"
+            aria-controls="links"
+          >
+            <span>Links</span>
+            <span class="content-tab-count" id="tab-count-links"></span>
+          </button>
         </div>
 
         <!-- Material 3 Canonical Layout: Feed for Works / Projects -->
@@ -282,16 +294,36 @@
             <p>スクリーンショットはまだ登録されていません。<code>assets/screenshots/ff14/</code> または <code>assets/screenshots/vrchat/</code> に画像を追加してください。</p>
           </div>
         </section>
+
+        <!-- Platform Links Panel -->
+        <section
+          class="links-tab-section"
+          id="links"
+          role="tabpanel"
+          aria-labelledby="tab-links"
+          data-content-panel="links"
+          hidden
+        >
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-title" id="links-heading">Links</h2>
+              <p class="section-subtitle">SNS・コード・記事・配信・映画ログなど、各プラットフォームへのアカウント一覧です。</p>
+            </div>
+            <a href="./links.html" class="button-secondary button-compact">
+              <span>Links 専用ページへ</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+          <div class="platform-list platform-list-grid" id="platform-list"></div>
+        </section>
       </section>
     </div>
 
     <!-- Supporting Pane -->
-    <aside class="supporting-pane" aria-label="リンクと最近の更新">
-      <section class="surface-card" id="links" aria-labelledby="links-heading">
-        <h2 class="pane-title" id="links-heading">Links</h2>
-        <div class="platform-list" id="platform-list"></div>
-      </section>
-
+    <aside class="supporting-pane" aria-label="最近の更新">
       <section class="surface-card" id="recent-activity" aria-labelledby="recent-activity-heading">
         <h2 class="pane-title" id="recent-activity-heading">Recent Activity</h2>
         <ul class="activity-list" id="recent-activity-list"></ul>

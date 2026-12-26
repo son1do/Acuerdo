@@ -402,13 +402,15 @@
     const tabCountNotes = document.getElementById("tab-count-notes");
     const tabCountFilms = document.getElementById("tab-count-films");
     const tabCountGallery = document.getElementById("tab-count-gallery");
+    const tabCountLinks = document.getElementById("tab-count-links");
     if (tabCountWorks) tabCountWorks.textContent = String(works.length);
     if (tabCountNotes) tabCountNotes.textContent = String(notes.length);
     if (tabCountFilms) tabCountFilms.textContent = String(films.length);
     if (tabCountGallery) tabCountGallery.textContent = String(screenshots.length + photos.length);
+    if (tabCountLinks) tabCountLinks.textContent = String(platforms.length);
 
-    // Content Tabs (Works / Note / Films / Gallery) + Hash Sync + Sliding Indicator (#21, #22)
-    const TAB_KEYS = ["works", "notes", "films", "gallery"];
+    // Content Tabs (Works / Note / Films / Gallery / Links) + Hash Sync + Sliding Indicator (#21, #22)
+    const TAB_KEYS = ["works", "notes", "films", "gallery", "links"];
     const contentTabBar = document.querySelector(".content-tab-bar");
     const contentTabs = Array.from(document.querySelectorAll("[data-content-tab]"));
     const contentPanels = Array.from(document.querySelectorAll("[data-content-panel]"));
@@ -455,9 +457,9 @@
         });
       });
 
-      // Intercept #works / #notes / #films / #gallery anchor clicks on the page
+      // Intercept #works / #notes / #films / #gallery / #links anchor clicks on the page
       document
-        .querySelectorAll('a[href="#works"], a[href="#notes"], a[href="#films"], a[href="#gallery"]')
+        .querySelectorAll('a[href="#works"], a[href="#notes"], a[href="#films"], a[href="#gallery"], a[href="#links"]')
         .forEach((link) => {
           link.addEventListener("click", (e) => {
             const key = link.getAttribute("href").slice(1);
