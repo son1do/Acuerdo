@@ -196,7 +196,13 @@
     if (aboutTextEl) aboutTextEl.textContent = site.about;
 
     function renderMetaRows(el, rows) {
-      if (!el || !Array.isArray(rows) || rows.length === 0) return;
+      if (!el) return;
+      if (!Array.isArray(rows) || rows.length === 0) {
+        el.innerHTML = "";
+        el.hidden = true;
+        return;
+      }
+      el.hidden = false;
       el.innerHTML = rows
         .map((row) => {
           const valMarkup = row.url
