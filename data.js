@@ -41,8 +41,24 @@ window.SONIDO_DATA = {
         "value": "Oculus Quest3"
       },
       {
+        "label": "Audio I/F",
+        "value": "RME Fireface UCX II"
+      },
+      {
         "label": "Speaker",
         "value": "DALI ZENSOR1"
+      },
+      {
+        "label": "Headphone",
+        "value": "SONY MDR-MV1"
+      },
+      {
+        "label": "Earphone",
+        "value": "Sennheiser IE900"
+      },
+      {
+        "label": "Microphone",
+        "value": "SHURE SM7dB · AKG C214 · Sennheiser MKE600"
       },
       {
         "label": "Peripherals",
