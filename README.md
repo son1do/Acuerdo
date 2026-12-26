@@ -44,6 +44,7 @@
 - `.github/workflows/ci.yml` — プッシュ／PR 時に JS 構文チェックと `scripts/check-site.mjs` を自動実行する CI ワークフロー
 - `.github/workflows/sync-content.yml` — 毎日 JST 06:00・画像追加プッシュ時・手動実行で WebP 最適化＆サムネイル生成と `data.js` 同期を自動実行・コミットする GitHub Actions ワークフロー
 - `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に GitHub Pages へ自動デプロイするワークフロー
+- `worker/src/index.js` / `worker/wrangler.jsonc` — Contact フォームの送信を Discord Webhook へ安全に中継する Cloudflare Worker（シークレット隠蔽・CORS 制限・ハニーポット付き）
 
 ## GitHub Pin・Note 記事・Letterboxd・画像の自動同期
 
@@ -57,6 +58,22 @@ node scripts/sync-content.mjs
 ```
 
 ## コンテンツの編集・スクリーンショット追加方法
+
+### Contact フォーム（Discord Webhook 連携）のセットアップ
+
+Discord Webhook URL をブラウザ側へ露出させないため、`worker/` の Cloudflare Worker を経由して送信します。
+
+1. `worker/` ディレクトリで Cloudflare へログインし、シークレットに Discord Webhook URL を登録します。
+   ```powershell
+   cd worker
+   npx wrangler login
+   npx wrangler secret put DISCORD_WEBHOOK_URL
+   ```
+2. Worker をデプロイします。
+   ```powershell
+   npx wrangler deploy
+   ```
+3. 発行された Worker URL（例: `https://sonido-contact-webhook.<subdomain>.workers.dev`）を `data.js` の `site.contactEndpoint` に設定してプッシュすると、トップページの Contact フォームから Discord へ直接届くようになります。
 
 1. `platforms` / `site` は `data.js` を編集してください。
 2. 画像を追加したい場合は、ゲームスクショは `assets/screenshots/ff14/`・`assets/screenshots/vrchat/`・`assets/screenshots/bns/` へ、リアル写真は `assets/photos/` へ入れ、以下を実行すると WebP 最適化・サムネイル生成・`data.js` 反映まで一括で完了します。

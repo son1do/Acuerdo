@@ -28,6 +28,7 @@ window.SONIDO_DATA = {
       }
     ],
     "copyright": "© 2026 Sonido/Acuerdo",
+    "contactEndpoint": "",
     "syncedAt": "2026.12.26"
   },
   "platforms": [

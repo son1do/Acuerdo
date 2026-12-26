@@ -1830,6 +1830,95 @@
       searchInput.addEventListener("input", handleSearch);
       searchInput.addEventListener("search", handleSearch);
     }
+
+    // Contact Form -> Cloudflare Worker -> Discord Webhook
+    const contactForm = document.getElementById("contact-form");
+    const contactName = document.getElementById("contact-name");
+    const contactReply = document.getElementById("contact-reply");
+    const contactMessage = document.getElementById("contact-message");
+    const contactWebsite = document.getElementById("contact-website");
+    const contactCharCount = document.getElementById("contact-char-count");
+    const contactSubmit = document.getElementById("contact-submit");
+    const contactStatus = document.getElementById("contact-status");
+
+    if (contactForm && contactName && contactMessage && contactSubmit && contactStatus) {
+      let lastSentAt = 0;
+
+      const setContactStatus = (text, tone) => {
+        contactStatus.textContent = text;
+        contactStatus.classList.remove("is-success", "is-error");
+        if (tone) contactStatus.classList.add(tone);
+        contactStatus.hidden = !text;
+      };
+
+      const updateCharCount = () => {
+        if (!contactCharCount) return;
+        contactCharCount.textContent = `${contactMessage.value.length} / 1500`;
+      };
+      updateCharCount();
+      contactMessage.addEventListener("input", updateCharCount);
+
+      contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = contactName.value.trim();
+        const contact = contactReply ? contactReply.value.trim() : "";
+        const message = contactMessage.value.trim();
+        const website = contactWebsite ? contactWebsite.value : "";
+
+        if (!name || !message) {
+          setContactStatus("お名前とメッセージを入力してください。", "is-error");
+          if (!name) contactName.focus();
+          else contactMessage.focus();
+          return;
+        }
+
+        const endpoint = String(site.contactEndpoint || "").trim();
+        if (!endpoint) {
+          setContactStatus(
+            "送信先 Worker URL が未設定です。worker/ をデプロイ後、data.js の site.contactEndpoint に設定してください。",
+            "is-error"
+          );
+          return;
+        }
+
+        const now = Date.now();
+        if (now - lastSentAt < 15000) {
+          setContactStatus("連続送信を防ぐため、少し時間をおいてから再度お試しください。", "is-error");
+          return;
+        }
+
+        const btnSpan = contactSubmit.querySelector("span");
+        contactSubmit.disabled = true;
+        if (btnSpan) btnSpan.textContent = "送信中...";
+        setContactStatus("", "");
+
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, contact, message, website }),
+          });
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok || !body.ok) {
+            throw new Error(body.error || "送信に失敗しました。時間をおいて再度お試しください。");
+          }
+          lastSentAt = Date.now();
+          contactForm.reset();
+          updateCharCount();
+          setContactStatus("送信しました。ご連絡ありがとうございます。", "is-success");
+        } catch (err) {
+          setContactStatus(
+            err instanceof Error && err.message
+              ? err.message
+              : "送信に失敗しました。時間をおいて再度お試しください。",
+            "is-error"
+          );
+        } finally {
+          contactSubmit.disabled = false;
+          if (btnSpan) btnSpan.textContent = "送信する";
+        }
+      });
+    }
   }
 
   /* --------------------------------------------------------------------------

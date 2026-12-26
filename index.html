@@ -310,6 +310,69 @@
           </defs>
         </svg>
       </section>
+
+      <section class="surface-card contact-card" id="contact" aria-labelledby="contact-heading">
+        <div class="contact-head">
+          <h2 class="pane-title" id="contact-heading">Contact</h2>
+          <p class="contact-lead">ご感想・ご連絡などはこちらから Discord 宛てに届きます。</p>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="contact-field">
+            <label class="contact-label" for="contact-name">お名前 / ハンドル <span class="contact-req">*</span></label>
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              class="input-field contact-input"
+              maxlength="80"
+              placeholder="例: Sonido"
+              autocomplete="name"
+              required
+            />
+          </div>
+          <div class="contact-field">
+            <label class="contact-label" for="contact-reply">返信先（X / Discord / メール等・任意）</label>
+            <input
+              type="text"
+              id="contact-reply"
+              name="contact"
+              class="input-field contact-input"
+              maxlength="120"
+              placeholder="例: @your_handle"
+              autocomplete="off"
+            />
+          </div>
+          <div class="contact-field">
+            <div class="contact-label-row">
+              <label class="contact-label" for="contact-message">メッセージ <span class="contact-req">*</span></label>
+              <span class="metric-label contact-char-count" id="contact-char-count">0 / 1500</span>
+            </div>
+            <textarea
+              id="contact-message"
+              name="message"
+              class="input-field contact-textarea"
+              rows="4"
+              maxlength="1500"
+              placeholder="メッセージを入力してください"
+              required
+            ></textarea>
+          </div>
+          <div class="contact-honeypot" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="contact-form-footer">
+            <button type="submit" class="button-primary contact-submit" id="contact-submit">
+              <span>送信する</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+            </button>
+            <p class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </form>
+      </section>
     </aside>
   </main>
 

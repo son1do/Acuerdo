@@ -1935,6 +1935,107 @@ button {
   margin-top: 18px;
 }
 
+/* Contact Form Card (Cloudflare Worker -> Discord Webhook) */
+.contact-head {
+  margin-bottom: 14px;
+}
+
+.contact-head .pane-title {
+  margin-bottom: 6px;
+}
+
+.contact-lead {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.contact-label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.contact-req {
+  color: var(--accent-ivory);
+}
+
+.contact-input {
+  padding: 0 12px;
+  height: 38px;
+  border-radius: var(--radius-md);
+}
+
+.contact-textarea {
+  padding: 10px 12px;
+  height: auto;
+  min-height: 96px;
+  border-radius: var(--radius-md);
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.contact-char-count {
+  font-size: 0.72rem;
+}
+
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.contact-submit {
+  width: 100%;
+}
+
+.contact-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-status {
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.contact-status.is-success {
+  color: var(--accent-ivory);
+}
+
+.contact-status.is-error {
+  color: #f4a4a4;
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */
@@ -2054,6 +2155,10 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: var(--card-gap);
+  }
+
+  .contact-card {
+    grid-column: 1 / -1;
   }
 }
 
