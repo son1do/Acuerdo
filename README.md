@@ -28,7 +28,9 @@
 - `assets/screenshots/ff14/` — Final Fantasy XIV のスクリーンショット画像を配置するフォルダ
 - `assets/screenshots/vrchat/` — VRChat のスクリーンショット画像を配置するフォルダ
 - `assets/photos/` — リアルで撮影した写真を配置するフォルダ
-- `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS、ローカルスクリーンショットをスキャンして `data.js` を自動更新する同期スクリプト
+- `assets/thumbs/` — ギャラリー一覧表示用の軽量サムネイル（幅 640px WebP）を格納するフォルダ
+- `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
+- `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS、ローカル画像をスキャンして `data.js` を自動更新する同期スクリプト
 - `.github/workflows/sync-content.yml` — 毎日 JST 06:00 および手動実行（`workflow_dispatch`）で `data.js` を自動同期・コミットする GitHub Actions ワークフロー
 
 ## GitHub Pin・Note 記事・Letterboxd の自動同期
@@ -45,7 +47,12 @@ node scripts/sync-content.mjs
 ## コンテンツの編集・スクリーンショット追加方法
 
 1. `platforms` / `site` は `data.js` を編集してください。
-2. 画像を追加したい場合は、ゲームスクショは `assets/screenshots/ff14/`・`assets/screenshots/vrchat/` へ、リアル写真は `assets/photos/` へ入れ、`node scripts/sync-content.mjs` を実行するか GitHub にプッシュするだけで自動反映されます。
+2. 画像を追加したい場合は、ゲームスクショは `assets/screenshots/ff14/`・`assets/screenshots/vrchat/` へ、リアル写真は `assets/photos/` へ入れ、以下を実行すると WebP 最適化・サムネイル生成・`data.js` 反映まで一括で完了します。
+
+```powershell
+node scripts/optimize-images.mjs
+node scripts/sync-content.mjs
+```
 
 ## ローカルでの確認方法
 

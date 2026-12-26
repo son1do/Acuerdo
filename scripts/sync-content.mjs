@@ -11,6 +11,14 @@ const LETTERBOXD_USER = process.env.LETTERBOXD_USER || "Sonido3";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 
 const USER_AGENT = "SonidoHomepage-Sync/1.0";
+const FETCH_TIMEOUT_MS = 15000;
+
+function fetchWithTimeout(url, options = {}) {
+  return fetch(url, {
+    ...options,
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
+}
 
 function loadCurrentData() {
   const source = fs.readFileSync(DATA_PATH, "utf8");
@@ -66,7 +74,7 @@ function summarizeText(rawText, fallbackTitle) {
 
 async function fetchNoteArticles(existingNotes) {
   const rssUrl = `https://note.com/${NOTE_ID}/rss`;
-  const res = await fetch(rssUrl, {
+  const res = await fetchWithTimeout(rssUrl, {
     headers: { "User-Agent": USER_AGENT },
   });
   if (!res.ok) {
@@ -113,7 +121,7 @@ async function fetchRepoSummary(repoName) {
     headers.Authorization = `Bearer ${GITHUB_TOKEN}`;
   }
 
-  const res = await fetch(
+  const res = await fetchWithTimeout(
     `https://api.github.com/repos/${GITHUB_USER}/${repoName}`,
     { headers }
   );
@@ -125,7 +133,7 @@ async function fetchRepoSummary(repoName) {
 
   if (!description && repo.default_branch) {
     try {
-      const rmRes = await fetch(
+      const rmRes = await fetchWithTimeout(
         `https://raw.githubusercontent.com/${GITHUB_USER}/${repoName}/${repo.default_branch}/README.md`,
         { headers: { "User-Agent": USER_AGENT } }
       );
@@ -163,7 +171,7 @@ async function fetchRepoSummary(repoName) {
 
 async function fetchPinnedWorks(existingWorks) {
   const profileUrl = `https://github.com/${GITHUB_USER}`;
-  const res = await fetch(profileUrl, {
+  const res = await fetchWithTimeout(profileUrl, {
     headers: { "User-Agent": "Mozilla/5.0" },
   });
   if (!res.ok) {
@@ -240,7 +248,7 @@ function formatStarRating(numericRating) {
 
 async function fetchLetterboxdFilms() {
   const rssUrl = `https://letterboxd.com/${LETTERBOXD_USER}/rss/`;
-  const res = await fetch(rssUrl, {
+  const res = await fetchWithTimeout(rssUrl, {
     headers: { "User-Agent": "Mozilla/5.0" },
   });
   if (!res.ok) {
@@ -341,26 +349,31 @@ function scanLocalScreenshots(existingScreenshots) {
       if (!IMAGE_EXTENSIONS.has(ext)) continue;
 
       const relPath = `./assets/screenshots/${group.dir}/${entry.name}`;
+      const thumbFile = `${path.parse(entry.name).name}.webp`;
+      const thumbDiskPath = path.join(ROOT_DIR, "assets", "thumbs", group.dir, thumbFile);
+      const thumbRelPath = fs.existsSync(thumbDiskPath)
+        ? `./assets/thumbs/${group.dir}/${thumbFile}`
+        : "";
       const existing = existingByImage.get(relPath);
       const stat = fs.statSync(path.join(dirPath, entry.name));
 
-      if (existing) {
-        discovered.push({
-          title: existing.title || "",
-          game: existing.game || group.game,
-          date: existing.date || extractDateFromFilename(entry.name, stat.mtime),
-          caption: existing.caption || "",
-          image: relPath,
-        });
-      } else {
-        discovered.push({
-          title: "",
-          game: group.game,
-          date: extractDateFromFilename(entry.name, stat.mtime),
-          caption: "",
-          image: relPath,
-        });
-      }
+      const item = existing
+        ? {
+            title: existing.title || "",
+            game: existing.game || group.game,
+            date: existing.date || extractDateFromFilename(entry.name, stat.mtime),
+            caption: existing.caption || "",
+            image: relPath,
+          }
+        : {
+            title: "",
+            game: group.game,
+            date: extractDateFromFilename(entry.name, stat.mtime),
+            caption: "",
+            image: relPath,
+          };
+      if (thumbRelPath) item.thumb = thumbRelPath;
+      discovered.push(item);
     }
   }
 
@@ -386,26 +399,31 @@ function scanLocalPhotos(existingPhotos) {
     if (!IMAGE_EXTENSIONS.has(ext)) continue;
 
     const relPath = `./assets/photos/${entry.name}`;
+    const thumbFile = `${path.parse(entry.name).name}.webp`;
+    const thumbDiskPath = path.join(ROOT_DIR, "assets", "thumbs", "photos", thumbFile);
+    const thumbRelPath = fs.existsSync(thumbDiskPath)
+      ? `./assets/thumbs/photos/${thumbFile}`
+      : "";
     const existing = existingByImage.get(relPath);
     const stat = fs.statSync(path.join(dirPath, entry.name));
 
-    if (existing) {
-      discovered.push({
-        title: existing.title || "",
-        game: existing.game || "Photo",
-        date: existing.date || extractDateFromFilename(entry.name, stat.mtime),
-        caption: existing.caption || "",
-        image: relPath,
-      });
-    } else {
-      discovered.push({
-        title: "",
-        game: "Photo",
-        date: extractDateFromFilename(entry.name, stat.mtime),
-        caption: "",
-        image: relPath,
-      });
-    }
+    const item = existing
+      ? {
+          title: existing.title || "",
+          game: existing.game || "Photo",
+          date: existing.date || extractDateFromFilename(entry.name, stat.mtime),
+          caption: existing.caption || "",
+          image: relPath,
+        }
+      : {
+          title: "",
+          game: "Photo",
+          date: extractDateFromFilename(entry.name, stat.mtime),
+          caption: "",
+          image: relPath,
+        };
+    if (thumbRelPath) item.thumb = thumbRelPath;
+    discovered.push(item);
   }
 
   discovered.sort((a, b) => (b.date || "").localeCompare(a.date || ""));

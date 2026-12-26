@@ -76,6 +76,7 @@
     const brandEl = document.getElementById("brand-name");
     const heroTitleEl = document.getElementById("hero-title");
     const heroTitleDimEl = document.getElementById("hero-title-dim");
+    const heroSubtitleEl = document.getElementById("hero-subtitle");
     const aboutTextEl = document.getElementById("about-text");
     const footerCopyEl = document.getElementById("footer-copy");
 
@@ -87,6 +88,7 @@
     } else if (heroTitleEl) {
       heroTitleEl.textContent = site.name;
     }
+    if (heroSubtitleEl && site.subtitle) heroSubtitleEl.textContent = site.subtitle;
     if (aboutTextEl) aboutTextEl.textContent = site.about;
     if (footerCopyEl) footerCopyEl.textContent = site.copyright;
 
@@ -178,10 +180,18 @@
       const syncFromHash = (scroll) => {
         const key = window.location.hash.replace(/^#/, "");
         if (TAB_KEYS.includes(key)) {
-          activateContentTab(key, scroll);
+          activateContentTab(key, false);
+          if (scroll) {
+            requestAnimationFrame(() => {
+              const tabsRoot = document.getElementById("content-tabs");
+              if (tabsRoot) {
+                tabsRoot.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            });
+          }
         }
       };
-      syncFromHash(false);
+      syncFromHash(true);
       window.addEventListener("hashchange", () => syncFromHash(true));
     }
 
@@ -352,8 +362,7 @@
       }
 
       if (galleryCount) {
-        const unitLabel = currentTab === "photo" ? "枚の写真" : "件のメディア";
-        galleryCount.textContent = `${currentShots.length} ${unitLabel}`;
+        galleryCount.textContent = `${currentShots.length} 枚`;
       }
 
       galleryGrid.innerHTML = slice
@@ -363,7 +372,7 @@
               <div class="gallery-thumb-wrap">
                 <img
                   class="gallery-thumb"
-                  src="${escapeHtml(shot.image)}"
+                  src="${escapeHtml(shot.thumb || shot.image)}"
                   alt="${escapeHtml(shot.title || `${shot.game || "Gallery"} 画像`)}"
                   loading="lazy"
                   decoding="async"
@@ -400,7 +409,7 @@
     function syncGameFilterVisibility() {
       if (!galleryFilter || !galleryFilterWrap) return;
       const games = Array.from(new Set(screenshots.map((s) => s.game).filter(Boolean)));
-      const shouldShow = currentTab !== "photo" && games.length > 1;
+      const shouldShow = currentTab === "game" && games.length > 1;
       galleryFilterWrap.hidden = !shouldShow;
       if (!shouldShow) {
         currentGame = "all";
@@ -414,7 +423,7 @@
           ? [...allMedia]
           : allMedia.filter((item) => item._kind === currentTab);
 
-      if (currentTab !== "photo" && currentGame && currentGame !== "all") {
+      if (currentTab === "game" && currentGame && currentGame !== "all") {
         filtered = filtered.filter((s) => s.game === currentGame);
       }
 
@@ -927,13 +936,56 @@
       return;
     }
 
+    let rafId = null;
+    let isCanvasVisible = true;
+
     function loop(now) {
+      if (!isCanvasVisible || document.hidden) {
+        rafId = null;
+        return;
+      }
       stepPhysics(now * 0.001);
       drawMesh();
-      requestAnimationFrame(loop);
+      rafId = requestAnimationFrame(loop);
     }
 
-    requestAnimationFrame(loop);
+    function startLoop() {
+      if (rafId === null && isCanvasVisible && !document.hidden) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    function stopLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    if (isHero && typeof IntersectionObserver !== "undefined") {
+      const visibilityObserver = new IntersectionObserver(
+        (entries) => {
+          isCanvasVisible = Boolean(entries[0] && entries[0].isIntersecting);
+          if (isCanvasVisible) {
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        },
+        { threshold: 0.01 }
+      );
+      visibilityObserver.observe(heroSection);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    });
+
+    startLoop();
   }
 
   /* --------------------------------------------------------------------------

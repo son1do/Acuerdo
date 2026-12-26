@@ -1,0 +1,112 @@
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT_DIR = process.cwd();
+const GROUPS = [
+  { src: path.join(ROOT_DIR, "assets", "screenshots", "ff14"), thumb: path.join(ROOT_DIR, "assets", "thumbs", "ff14") },
+  { src: path.join(ROOT_DIR, "assets", "screenshots", "vrchat"), thumb: path.join(ROOT_DIR, "assets", "thumbs", "vrchat") },
+  { src: path.join(ROOT_DIR, "assets", "photos"), thumb: path.join(ROOT_DIR, "assets", "thumbs", "photos") },
+];
+
+const SOURCE_EXTS = new Set([".png", ".jpg", ".jpeg", ".webp"]);
+
+function runFfmpeg(inputPath, outputPath, maxWidth, quality) {
+  const scaleFilter = `scale='min(${maxWidth},iw)':-2`;
+  execFileSync(
+    "ffmpeg",
+    [
+      "-y",
+      "-loglevel",
+      "error",
+      "-i",
+      inputPath,
+      "-vf",
+      scaleFilter,
+      "-c:v",
+      "libwebp",
+      "-quality",
+      String(quality),
+      "-compression_level",
+      "4",
+      outputPath,
+    ],
+    { stdio: "pipe" }
+  );
+}
+
+function main() {
+  let convertedCount = 0;
+  let thumbCount = 0;
+  let bytesBefore = 0;
+  let bytesAfter = 0;
+
+  for (const group of GROUPS) {
+    if (!fs.existsSync(group.src)) continue;
+    fs.mkdirSync(group.thumb, { recursive: true });
+
+    const entries = fs.readdirSync(group.src, { withFileTypes: true });
+    const validThumbNames = new Set();
+
+    for (const entry of entries) {
+      if (!entry.isFile()) continue;
+      const ext = path.extname(entry.name).toLowerCase();
+      if (!SOURCE_EXTS.has(ext)) continue;
+
+      const baseName = path.parse(entry.name).name;
+      const srcPath = path.join(group.src, entry.name);
+      const targetWebpPath = path.join(group.src, `${baseName}.webp`);
+      const thumbPath = path.join(group.thumb, `${baseName}.webp`);
+
+      const origSize = fs.statSync(srcPath).size;
+      bytesBefore += origSize;
+
+      let activeFullPath = srcPath;
+
+      // Convert non-WebP sources (PNG/JPG) to high-quality WebP (max 1920px wide)
+      if (ext !== ".webp") {
+        const tmpPath = `${targetWebpPath}.tmp.webp`;
+        runFfmpeg(srcPath, tmpPath, 1920, 82);
+        if (fs.existsSync(tmpPath) && fs.statSync(tmpPath).size > 0) {
+          fs.renameSync(tmpPath, targetWebpPath);
+          fs.unlinkSync(srcPath);
+          activeFullPath = targetWebpPath;
+          convertedCount++;
+        } else if (fs.existsSync(tmpPath)) {
+          fs.unlinkSync(tmpPath);
+        }
+      }
+
+      bytesAfter += fs.statSync(activeFullPath).size;
+
+      // Generate lightweight 640px thumbnail WebP if missing
+      validThumbNames.add(`${baseName}.webp`);
+      if (!fs.existsSync(thumbPath)) {
+        const tmpThumb = `${thumbPath}.tmp.webp`;
+        runFfmpeg(activeFullPath, tmpThumb, 640, 76);
+        if (fs.existsSync(tmpThumb) && fs.statSync(tmpThumb).size > 0) {
+          fs.renameSync(tmpThumb, thumbPath);
+          thumbCount++;
+        } else if (fs.existsSync(tmpThumb)) {
+          fs.unlinkSync(tmpThumb);
+        }
+      }
+    }
+
+    // Remove orphaned thumbnails
+    const existingThumbs = fs.readdirSync(group.thumb, { withFileTypes: true });
+    for (const t of existingThumbs) {
+      if (t.isFile() && t.name.endsWith(".webp") && !validThumbNames.has(t.name)) {
+        fs.unlinkSync(path.join(group.thumb, t.name));
+      }
+    }
+  }
+
+  const mbBefore = (bytesBefore / (1024 * 1024)).toFixed(1);
+  const mbAfter = (bytesAfter / (1024 * 1024)).toFixed(1);
+  console.log(
+    `Optimized ${convertedCount} full images (${mbBefore} MB -> ${mbAfter} MB) and generated ${thumbCount} thumbnails.`
+  );
+}
+
+main();
