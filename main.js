@@ -52,6 +52,64 @@
   }
 
   /* --------------------------------------------------------------------------
+     #21 Sliding Tab Indicator Helper
+     -------------------------------------------------------------------------- */
+  function attachTabIndicator(container, selector) {
+    if (!container) return () => {};
+    let indicator = container.querySelector(".tab-indicator");
+    if (!indicator) {
+      indicator = document.createElement("span");
+      indicator.className = "tab-indicator";
+      indicator.setAttribute("aria-hidden", "true");
+      container.prepend(indicator);
+    }
+
+    function update() {
+      const active = container.querySelector(`${selector}.is-active`);
+      if (!active) return;
+      const isMultiRow = active.offsetTop > 8;
+      if (isMultiRow) {
+        container.classList.remove("has-indicator");
+        indicator.style.opacity = "0";
+        return;
+      }
+      container.classList.add("has-indicator");
+      indicator.style.opacity = "1";
+      indicator.style.width = `${active.offsetWidth}px`;
+      indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+    }
+
+    requestAnimationFrame(update);
+    window.addEventListener("resize", update, { passive: true });
+    return update;
+  }
+
+  /* --------------------------------------------------------------------------
+     #29 Precision SVG Star Rating Helper
+     -------------------------------------------------------------------------- */
+  function renderStarIcons(ratingValue) {
+    const num = Number(ratingValue);
+    if (!Number.isFinite(num) || num <= 0) return "";
+    const full = Math.floor(num);
+    const hasHalf = num - full >= 0.5;
+    const total = 5;
+    const starPath =
+      "M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z";
+    let html = "";
+    for (let i = 0; i < total; i++) {
+      if (i < full) {
+        html += `<svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${starPath}"/></svg>`;
+      } else if (i === full && hasHalf) {
+        const cid = `halfStarClip${i}`;
+        html += `<svg class="star-svg" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${cid}"><rect x="0" y="0" width="12" height="24"/></clipPath></defs><path d="${starPath}" fill="rgba(255,255,255,0.16)"/><path d="${starPath}" fill="currentColor" clip-path="url(#${cid})"/></svg>`;
+      } else {
+        html += `<svg class="star-svg star-svg-empty" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${starPath}"/></svg>`;
+      }
+    }
+    return html;
+  }
+
+  /* --------------------------------------------------------------------------
      Render Site Content
      -------------------------------------------------------------------------- */
   function renderSite() {
@@ -123,10 +181,12 @@
     if (tabCountFilms) tabCountFilms.textContent = String(films.length);
     if (tabCountGallery) tabCountGallery.textContent = String(screenshots.length + photos.length);
 
-    // Content Tabs (Works / Note / Films / Gallery) + Hash Sync
+    // Content Tabs (Works / Note / Films / Gallery) + Hash Sync + Sliding Indicator (#21, #22)
     const TAB_KEYS = ["works", "notes", "films", "gallery"];
+    const contentTabBar = document.querySelector(".content-tab-bar");
     const contentTabs = Array.from(document.querySelectorAll("[data-content-tab]"));
     const contentPanels = Array.from(document.querySelectorAll("[data-content-panel]"));
+    const updateContentIndicator = attachTabIndicator(contentTabBar, ".content-tab");
 
     if (contentTabs.length > 0 && contentPanels.length > 0) {
       function activateContentTab(tabKey, shouldScroll) {
@@ -139,8 +199,13 @@
         contentPanels.forEach((panel) => {
           const active = panel.getAttribute("data-content-panel") === tabKey;
           panel.hidden = !active;
-          if (active) panel.classList.remove("is-pending");
+          if (active) {
+            panel.classList.remove("is-pending", "is-entering");
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+          }
         });
+        updateContentIndicator();
         if (shouldScroll) {
           const tabsRoot = document.getElementById("content-tabs");
           if (tabsRoot) {
@@ -195,12 +260,22 @@
       window.addEventListener("hashchange", () => syncFromHash(true));
     }
 
-    // Works Feed Grid
+    // Works Feed Grid (#15 live stars & updatedAt)
     const worksGrid = document.getElementById("works-grid");
     if (worksGrid) {
       worksGrid.innerHTML = works
-        .map(
-          (w) => `
+        .map((w) => {
+          const statsParts = [];
+          if (typeof w.stars === "number" && w.stars > 0) {
+            statsParts.push(`<span class="work-star">★ ${w.stars}</span>`);
+          }
+          if (w.updatedAt) {
+            statsParts.push(`<span>${escapeHtml(w.updatedAt)}</span>`);
+          }
+          const statsHtml = statsParts.length
+            ? `<div class="work-stats">${statsParts.join("")}</div>`
+            : "";
+          return `
             <a class="work-card" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">
               <div>
                 <div class="work-card-top">
@@ -210,10 +285,13 @@
                 <h3 class="work-title">${escapeHtml(w.title)}</h3>
                 <p class="work-desc">${escapeHtml(w.description)}</p>
               </div>
-              <p class="work-stack">${escapeHtml(w.stack)}</p>
+              <div class="work-footer">
+                <p class="work-stack">${escapeHtml(w.stack)}</p>
+                ${statsHtml}
+              </div>
             </a>
-          `
-        )
+          `;
+        })
         .join("");
     }
 
@@ -223,36 +301,63 @@
       githubProfileLink.href = githubPlatform.url;
     }
 
-    // Films Feed Grid (Letterboxd)
+    // Films Editorial List (#12 inline expand + #29 SVG stars)
     const filmsGrid = document.getElementById("films-grid");
     if (filmsGrid) {
       filmsGrid.innerHTML = films
-        .map((f) => {
+        .map((f, idx) => {
           const yearMarkup = f.year
             ? `<span class="film-year">${escapeHtml(f.year)}</span>`
             : "";
           const reviewText = f.review || "Letterboxd で視聴ログを記録しました。";
+          const isLong = reviewText.length > 120;
+          const starsMarkup = f.rating
+            ? renderStarIcons(f.rating)
+            : escapeHtml(f.ratingText || "");
           return `
-            <a class="film-card" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">
-              <img
-                class="film-poster"
-                src="${escapeHtml(f.poster)}"
-                alt="${escapeHtml(f.title)} ポスター"
-                loading="lazy"
-                decoding="async"
-              />
+            <article class="film-card">
+              <a class="film-poster-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">
+                <img
+                  class="film-poster"
+                  src="${escapeHtml(f.poster)}"
+                  alt="${escapeHtml(f.title)} ポスター"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
               <div class="film-body">
                 <div class="film-top">
-                  <span class="film-rating" aria-label="評価 ${escapeHtml(f.ratingText || "")}">${escapeHtml(f.ratingText || "")}</span>
+                  <span class="film-rating" aria-label="評価 ${escapeHtml(f.rating || f.ratingText || "")}">${starsMarkup}</span>
                   <time class="film-date">${escapeHtml(f.watchedDate || "")}</time>
                 </div>
-                <h3 class="film-title">${escapeHtml(f.title)}${yearMarkup}</h3>
-                <p class="film-review">${escapeHtml(reviewText)}</p>
+                <h3 class="film-title">
+                  <a class="film-title-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.title)}${yearMarkup}</a>
+                </h3>
+                <p class="film-review" id="film-review-${idx}">${escapeHtml(reviewText)}</p>
+                <div class="film-actions">
+                  ${
+                    isLong
+                      ? `<button type="button" class="film-toggle" data-film-toggle="${idx}" aria-expanded="false">全文を読む</button>`
+                      : ""
+                  }
+                  <a class="film-ext-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">Letterboxd で見る ↗</a>
+                </div>
               </div>
-            </a>
+            </article>
           `;
         })
         .join("");
+
+      filmsGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-film-toggle]");
+        if (!btn) return;
+        const idx = btn.getAttribute("data-film-toggle");
+        const reviewEl = document.getElementById(`film-review-${idx}`);
+        if (!reviewEl) return;
+        const expanded = reviewEl.classList.toggle("is-expanded");
+        btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+        btn.textContent = expanded ? "折りたたむ" : "全文を読む";
+      });
     }
 
     const letterboxdPlatform = platforms.find((p) => p.id === "letterboxd");
@@ -270,8 +375,13 @@
     const galleryCount = document.getElementById("gallery-count");
     const galleryFilterWrap = document.getElementById("gallery-filter-wrap");
     const galleryFilter = document.getElementById("gallery-filter");
+    const galleryYearWrap = document.getElementById("gallery-year-wrap");
+    const galleryYear = document.getElementById("gallery-year");
     const gallerySort = document.getElementById("gallery-sort");
+    const galleryDensity = document.getElementById("gallery-density");
+    const galleryTabBar = document.querySelector(".gallery-tabs");
     const galleryTabs = document.querySelectorAll("[data-gallery-tab]");
+    const updateGalleryIndicator = attachTabIndicator(galleryTabBar, ".gallery-tab");
     const galleryPageLinkLabel = document.getElementById("gallery-page-link-label");
 
     const allMedia = [
@@ -302,11 +412,14 @@
 
     let currentTab = "all";
     let currentGame = "all";
+    let currentYear = "all";
     let currentSort = "newest";
+    let currentDensity = "3";
     let currentShots = [...allMedia];
     let visibleCount = INITIAL_VISIBLE;
     let activeShotIndex = -1;
     let lastFocusedBeforeLightbox = null;
+    let lightboxCloseTimer = null;
     const preloadedUrls = new Set();
 
     function getPhotoId(item) {
@@ -330,7 +443,13 @@
       try {
         sessionStorage.setItem(
           STORAGE_KEY,
-          JSON.stringify({ tab: currentTab, game: currentGame, sort: currentSort })
+          JSON.stringify({
+            tab: currentTab,
+            game: currentGame,
+            year: currentYear,
+            sort: currentSort,
+            density: currentDensity,
+          })
         );
       } catch {
         // Ignore storage restrictions
@@ -341,6 +460,8 @@
         else url.searchParams.delete("tab");
         if (currentTab === "game" && currentGame !== "all") url.searchParams.set("game", currentGame);
         else url.searchParams.delete("game");
+        if (currentYear !== "all") url.searchParams.set("year", currentYear);
+        else url.searchParams.delete("year");
         if (currentSort !== "newest") url.searchParams.set("sort", currentSort);
         else url.searchParams.delete("sort");
         window.history.replaceState(null, "", url.pathname + url.search + url.hash);
@@ -358,7 +479,9 @@
       }
       const tabCandidate = params.get("tab") || saved.tab;
       const gameCandidate = params.get("game") || saved.game;
+      const yearCandidate = params.get("year") || saved.year;
       const sortCandidate = params.get("sort") || saved.sort;
+      const densityCandidate = saved.density;
 
       if (["all", "game", "photo"].includes(tabCandidate)) {
         currentTab = tabCandidate;
@@ -368,6 +491,12 @@
       }
       if (gameCandidate) {
         currentGame = gameCandidate;
+      }
+      if (yearCandidate) {
+        currentYear = yearCandidate;
+      }
+      if (["2", "3", "4"].includes(String(densityCandidate))) {
+        currentDensity = String(densityCandidate);
       }
     }
 
@@ -386,9 +515,16 @@
       });
     }
 
+    function resetLightboxZoom() {
+      if (!lightboxImg) return;
+      lightboxImg.classList.remove("is-zoomed");
+      lightboxImg.style.transformOrigin = "50% 50%";
+    }
+
     function updateLightbox() {
       if (!lightbox || activeShotIndex < 0 || activeShotIndex >= currentShots.length) return;
       const item = currentShots[activeShotIndex];
+      resetLightboxZoom();
       if (lightboxMedia) lightboxMedia.classList.remove("is-img-fallback");
       if (lightboxImg) {
         lightboxImg.src = item.image;
@@ -412,24 +548,37 @@
 
     function openLightbox(index) {
       if (!lightbox || currentShots.length === 0) return;
+      if (lightboxCloseTimer) {
+        clearTimeout(lightboxCloseTimer);
+        lightboxCloseTimer = null;
+      }
       lastFocusedBeforeLightbox = document.activeElement;
       activeShotIndex = index;
       updateLightbox();
       lightbox.hidden = false;
+      requestAnimationFrame(() => {
+        lightbox.classList.add("is-open");
+      });
       document.body.style.overflow = "hidden";
       if (lightboxClose) lightboxClose.focus();
     }
 
     function closeLightbox() {
-      if (!lightbox) return;
-      lightbox.hidden = true;
+      if (!lightbox || lightbox.hidden) return;
+      resetLightboxZoom();
+      lightbox.classList.remove("is-open");
       document.body.style.overflow = "";
       activeShotIndex = -1;
       syncUrlPhotoParam("");
-      if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === "function") {
-        lastFocusedBeforeLightbox.focus();
-      }
+      const prevEl = lastFocusedBeforeLightbox;
       lastFocusedBeforeLightbox = null;
+      lightboxCloseTimer = setTimeout(() => {
+        lightbox.hidden = true;
+        lightboxCloseTimer = null;
+        if (prevEl && typeof prevEl.focus === "function") {
+          prevEl.focus();
+        }
+      }, 210);
     }
 
     function stepLightbox(delta) {
@@ -482,6 +631,19 @@
         )
         .join("");
 
+      // #25 Mark loaded thumbnails to fade in and stop shimmer
+      galleryGrid.querySelectorAll(".gallery-thumb").forEach((img) => {
+        const markLoaded = () => {
+          img.classList.add("is-loaded");
+          if (img.parentElement) img.parentElement.classList.add("is-loaded");
+        };
+        if (img.complete && img.naturalWidth > 0) {
+          markLoaded();
+        } else {
+          img.addEventListener("load", markLoaded, { once: true });
+        }
+      });
+
       if (galleryActions && galleryMoreBtn) {
         if (isPreviewMode || currentShots.length <= INITIAL_VISIBLE) {
           galleryActions.hidden = true;
@@ -518,6 +680,10 @@
         filtered = filtered.filter((s) => s.game === currentGame);
       }
 
+      if (currentYear && currentYear !== "all") {
+        filtered = filtered.filter((s) => (s.date || "").startsWith(currentYear));
+      }
+
       filtered.sort((a, b) =>
         currentSort === "oldest"
           ? (a.date || "").localeCompare(b.date || "")
@@ -539,6 +705,7 @@
           t.classList.toggle("is-active", active);
           t.setAttribute("aria-selected", active ? "true" : "false");
         });
+        updateGalleryIndicator();
         syncGameFilterVisibility();
         saveGalleryState();
         renderGallery();
@@ -563,6 +730,47 @@
         const active = t.getAttribute("data-gallery-tab") === currentTab;
         t.classList.toggle("is-active", active);
         t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      updateGalleryIndicator();
+    }
+
+    // #13 Year Filter
+    if (galleryYear && galleryYearWrap) {
+      const years = Array.from(
+        new Set(
+          allMedia
+            .map((m) => (m.date || "").slice(0, 4))
+            .filter((y) => /^20\d{2}$/.test(y))
+        )
+      ).sort((a, b) => b.localeCompare(a));
+
+      if (years.length > 1) {
+        galleryYearWrap.hidden = false;
+        galleryYear.innerHTML = [
+          `<option value="all">すべての年</option>`,
+          ...years.map((y) => `<option value="${y}">${y} 年</option>`),
+        ].join("");
+        if (years.includes(currentYear)) {
+          galleryYear.value = currentYear;
+        } else {
+          currentYear = "all";
+        }
+        galleryYear.addEventListener("change", (e) => {
+          currentYear = e.target.value;
+          saveGalleryState();
+          renderGallery();
+        });
+      }
+    }
+
+    // #18 Gallery Grid Density
+    if (galleryDensity && galleryGrid) {
+      galleryDensity.value = currentDensity;
+      galleryGrid.style.setProperty("--gallery-cols", currentDensity);
+      galleryDensity.addEventListener("change", (e) => {
+        currentDensity = e.target.value;
+        galleryGrid.style.setProperty("--gallery-cols", currentDensity);
+        saveGalleryState();
       });
     }
 
@@ -620,6 +828,25 @@
     if (lightboxImg && lightboxMedia) {
       lightboxImg.addEventListener("error", () => {
         lightboxMedia.classList.add("is-img-fallback");
+      });
+      // #17 Click-to-zoom 2x with pointer-follow origin
+      lightboxImg.addEventListener("click", (e) => {
+        const zoomed = lightboxImg.classList.toggle("is-zoomed");
+        if (zoomed) {
+          const rect = lightboxImg.getBoundingClientRect();
+          const px = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
+          const py = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
+          lightboxImg.style.transformOrigin = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
+        } else {
+          lightboxImg.style.transformOrigin = "50% 50%";
+        }
+      });
+      lightboxImg.addEventListener("mousemove", (e) => {
+        if (!lightboxImg.classList.contains("is-zoomed")) return;
+        const rect = lightboxImg.getBoundingClientRect();
+        const px = Math.max(0, Math.min(100, ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100));
+        const py = Math.max(0, Math.min(100, ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100));
+        lightboxImg.style.transformOrigin = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
       });
     }
 
@@ -931,6 +1158,7 @@
     let vertices = [];
 
     const mouse = { x: -9999, y: -9999, inside: false, pressing: false };
+    const clickRipples = [];
 
     function buildGrid() {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -1115,6 +1343,22 @@
         ctx.arc(sx, sy, size, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      // #27 Click Impulse Ripple Rings
+      for (let i = clickRipples.length - 1; i >= 0; i--) {
+        const rp = clickRipples[i];
+        rp.radius += 5.5;
+        rp.alpha *= 0.945;
+        if (rp.alpha < 0.01 || rp.radius > 340) {
+          clickRipples.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(245, 235, 210, ${rp.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
     }
 
     buildGrid();
@@ -1137,8 +1381,16 @@
         mouse.x = -9999;
         mouse.y = -9999;
       });
-      heroSection.addEventListener("mousedown", () => {
+      heroSection.addEventListener("mousedown", (e) => {
         mouse.pressing = true;
+        const rect = heroSection.getBoundingClientRect();
+        clickRipples.push({
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top,
+          radius: 14,
+          alpha: 0.34,
+        });
+        if (clickRipples.length > 5) clickRipples.shift();
       });
       window.addEventListener("mouseup", () => {
         mouse.pressing = false;
@@ -1266,9 +1518,28 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+     #23 Warm Ivory Cursor Spotlight on Cards
+     -------------------------------------------------------------------------- */
+  function initCardSpotlights() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        const card = e.target.closest(".work-card, .platform-item");
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      },
+      { passive: true }
+    );
+  }
+
   renderSite();
   initHeaderScroll();
   initScrollReveal();
+  initCardSpotlights();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initMembrane);
   } else {

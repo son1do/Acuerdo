@@ -308,6 +308,45 @@ button {
   pointer-events: auto;
 }
 
+/* #24 Hero Scroll Hairline */
+.hero-scroll-hairline {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 44px;
+  background-color: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-scroll-hairline::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(245, 235, 210, 0.85),
+    transparent
+  );
+  animation: scrollHairlineFlow 2.6s var(--ease-out) infinite;
+}
+
+@keyframes scrollHairlineFlow {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
 /* ==========================================================================
    Buttons (Membrane Primary & Secondary Pills)
    ========================================================================== */
@@ -459,6 +498,7 @@ button {
 }
 
 .content-tab-bar {
+  position: relative;
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
@@ -469,7 +509,25 @@ button {
   border: 1px solid var(--border);
 }
 
+/* #21 Sliding Tab Indicator */
+.tab-indicator {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: var(--radius-full);
+  background-color: var(--text-primary);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 260ms var(--ease-out),
+    width 260ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+}
+
 .content-tab {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -496,6 +554,26 @@ button {
   color: var(--bg);
 }
 
+.content-tab-bar.has-indicator .content-tab.is-active {
+  background-color: transparent;
+}
+
+/* #22 Panel Reveal Transition */
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-content-panel].is-entering {
+  animation: panelReveal 220ms var(--ease-out);
+}
+
 .content-tab-count {
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
@@ -519,6 +597,8 @@ button {
 }
 
 .work-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -532,6 +612,34 @@ button {
     background-color var(--duration-base) var(--ease-out),
     border-color var(--duration-base) var(--ease-out),
     transform var(--duration-base) var(--ease-out);
+}
+
+/* #23 Warm Ivory Cursor Spotlight */
+.work-card::before,
+.platform-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(245, 235, 210, 0.085),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.work-card:hover::before,
+.platform-item:hover::before {
+  opacity: 1;
+}
+
+.work-card > *,
+.platform-item > * {
+  position: relative;
+  z-index: 1;
 }
 
 .work-card:hover {
@@ -586,6 +694,27 @@ button {
 .work-stack {
   font-size: var(--text-sm);
   color: var(--text-muted);
+}
+
+.work-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.work-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.work-star {
+  color: var(--accent-ivory);
 }
 
 /* ==========================================================================
@@ -808,10 +937,21 @@ button {
 }
 
 .film-rating {
-  font-size: var(--text-sm);
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   color: var(--accent-ivory);
-  letter-spacing: 0.06em;
+}
+
+/* #29 Precision SVG Star Icons */
+.star-svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.star-svg-empty {
+  color: rgba(255, 255, 255, 0.16);
 }
 
 .film-date {
@@ -837,6 +977,21 @@ button {
   margin-left: 6px;
 }
 
+.film-poster-link {
+  display: block;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.film-title-link {
+  color: inherit;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.film-title-link:hover {
+  color: var(--accent-ivory);
+}
+
 .film-review {
   font-size: var(--text-body);
   color: var(--text-secondary);
@@ -846,6 +1001,44 @@ button {
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.film-review.is-expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.film-actions {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.film-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-ivory);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.film-toggle:hover {
+  opacity: 0.78;
+}
+
+.film-ext-link {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.film-ext-link:hover {
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -865,7 +1058,7 @@ button {
 }
 
 .gallery-grid-wide {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--gallery-cols, 3), minmax(0, 1fr));
 }
 
 .gallery-card {
@@ -890,12 +1083,36 @@ button {
   transform: translateY(-2px);
 }
 
+/* #25 Skeleton Shimmer + Fade-In */
 .gallery-thumb-wrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background-color: var(--bg);
+  background: linear-gradient(
+    110deg,
+    var(--surface) 25%,
+    var(--surface-hover) 45%,
+    var(--surface) 65%
+  );
+  background-size: 220% 100%;
+  animation: thumbShimmer 1.6s linear infinite;
   border-bottom: 1px solid var(--border);
+}
+
+.gallery-thumb-wrap.is-loaded,
+.gallery-thumb-wrap.is-img-fallback {
+  animation: none;
+  background: var(--bg);
+}
+
+@keyframes thumbShimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
 }
 
 .gallery-thumb {
@@ -904,7 +1121,14 @@ button {
   object-fit: cover;
   object-position: center 25%;
   display: block;
-  transition: transform 320ms var(--ease-out);
+  opacity: 0;
+  transition:
+    transform 320ms var(--ease-out),
+    opacity 320ms var(--ease-out);
+}
+
+.gallery-thumb.is-loaded {
+  opacity: 1;
 }
 
 .gallery-card:hover .gallery-thumb {
@@ -1009,6 +1233,7 @@ button {
 }
 
 .gallery-tabs {
+  position: relative;
   display: inline-flex;
   align-items: center;
   padding: 3px;
@@ -1017,7 +1242,14 @@ button {
   border: 1px solid var(--border);
 }
 
+.gallery-tabs .tab-indicator {
+  top: 3px;
+  height: calc(100% - 6px);
+}
+
 .gallery-tab {
+  position: relative;
+  z-index: 1;
   height: 32px;
   padding: 0 16px;
   border: 0;
@@ -1039,6 +1271,10 @@ button {
 .gallery-tab.is-active {
   background-color: var(--text-primary);
   color: var(--bg);
+}
+
+.gallery-tabs.has-indicator .gallery-tab.is-active {
+  background-color: transparent;
 }
 
 .gallery-toolbar-controls {
@@ -1085,7 +1321,7 @@ button {
   color: var(--text-primary);
 }
 
-/* Lightbox Modal */
+/* #26 Smooth Lightbox Open/Close Transition + #17 Zoom */
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
@@ -1097,6 +1333,12 @@ button {
   background-color: rgba(8, 8, 10, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.lightbox-backdrop.is-open {
+  opacity: 1;
 }
 
 .lightbox-dialog {
@@ -1106,6 +1348,12 @@ button {
   flex-direction: column;
   gap: 16px;
   padding: 20px;
+  transform: scale(0.97) translateY(8px);
+  transition: transform 240ms var(--ease-out);
+}
+
+.lightbox-backdrop.is-open .lightbox-dialog {
+  transform: scale(1) translateY(0);
 }
 
 .lightbox-top,
@@ -1179,6 +1427,14 @@ button {
   max-height: 64dvh;
   object-fit: contain;
   display: block;
+  cursor: zoom-in;
+  transform-origin: 50% 50%;
+  transition: transform 240ms var(--ease-out);
+}
+
+.lightbox-img.is-zoomed {
+  cursor: zoom-out;
+  transform: scale(2);
 }
 
 .lightbox-caption {
@@ -1236,6 +1492,8 @@ button {
 }
 
 .platform-item {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -1312,6 +1570,14 @@ button {
   line-height: 1.75;
 }
 
+/* #28 About Mini Wave Accent */
+.about-wave-accent {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin-top: 18px;
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */
@@ -1360,6 +1626,10 @@ button {
   .workspace {
     grid-template-columns: 1fr;
     padding-top: 48px;
+  }
+
+  .gallery-density-wrap {
+    display: none;
   }
 
   .gallery-grid-wide {

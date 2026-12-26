@@ -13,10 +13,10 @@
   - **Playfair Display**（見出し）× **Geist / Noto Sans JP**（本文・UI）の 2 系統タイポグラフィと、`#08080a` / `#101013` / `#141418` の落ち着いたダークサーフェス＋極薄ヘアライン
 - **Material 3 Canonical Layouts**:
   - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane・右に固定 Supporting Pane（Links 8 種＋About）、Medium（600–959px）では Supporting Pane が 2 列グリッドへ移行、Compact（〜599px）では 1 列スタック
-  - **Tabbed Content & Feed / Editorial**: トップページの **Works / Note / Films / Gallery** をタブ切り替え UI に統合（ヘッダーナビ・URL ハッシュ `#works` / `#notes` / `#films` / `#gallery` と連動）。Works と Gallery プレビュー（4 枚）を 2 列で表示し、Films（Letterboxd）はレビュー本文が読みやすいエディトリアル 1 列リストで構成。専用ギャラリーページ（`gallery.html`）では全幅 3 列グリッド（Medium 2 列 / Compact 1 列）＋並び替え・絞り込み・拡大ライトボックスを提供
+  - **Tabbed Content & Feed / Editorial**: トップページの **Works / Note / Films / Gallery** をスライディングインジケーター付きタブ切り替え UI に統合（ヘッダーナビ・URL ハッシュと連動）。Works は GitHub の更新日・スター数を自動同期し、Films（Letterboxd）は SVG スター評価＋レビュー全文のインライン展開に対応。専用ギャラリーページ（`gallery.html`）では年別フィルタ・列数密度切替（2 / 3 / 4 列）・並び替え・スケルトン読み込み・拡大ズーム対応ライトボックスを提供
   - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペインが即座に切り替わる構造＋日本語揺れ吸収・複数語 AND 検索・一致箇所のハイライト表示
-  - **ライトボックス & 共有 UX**: スワイプ送り・前後画像プリロード・URL パーマリンク（`?photo=...`）＆リンクコピーボタン・フォーカストラップ＆復帰・画像読み込みエラー時のフォールバック表示
-  - **OGP / Twitter Card**: 専用 OGP 画像（`assets/ogp.png`, 1200×630）と各種メタタグを設定済み
+  - **ライトボックス & 共有 UX**: クリック 2 倍ズーム・スワイプ送り・前後画像プリロード・URL パーマリンク（`?photo=...`）＆リンクコピーボタン・フォーカストラップ＆復帰・画像読み込みエラー時のフォールバック表示
+  - **OGP / PWA**: 専用 OGP 画像（`assets/ogp.png`, 1200×630）、各種メタタグ、`manifest.webmanifest`（ホーム画面追加対応）を設定済み
 - **ビルド不要の静的構成**: HTML / CSS / JS のみで構成され、GitHub Pages 等にそのまま公開可能
 
 ## ファイル構成
@@ -26,6 +26,7 @@
 - `styles.css` — Membrane カラー・タイポグラフィ・M3 レスポンシブブレイクポイントのスタイル
 - `data.js` — プロフィール、SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch / Letterboxd）、Works、Note 記事、Films、Gallery の設定データ
 - `main.js` — 50×30 スプリング物理メッシュ Canvas、GSAP 入場アニメーション、データ描画、List-Detail 検索、ギャラリー・ライトボックス制御
+- `manifest.webmanifest` — PWA / ホーム画面追加用の Web App Manifest
 - `assets/icon.svg` — Sound Wave × "S" モノグラムのサイトアイコン（ファビコン・ヘッダーロゴ共通）
 - `assets/ogp.png` — SNS シェア用の 1200×630 OGP 画像
 - `assets/screenshots/ff14/` — Final Fantasy XIV のスクリーンショット画像を配置するフォルダ
