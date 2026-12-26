@@ -529,7 +529,7 @@ window.SONIDO_DATA = {
       "id": "x",
       "name": "X",
       "handle": "@mkt_sonido",
-      "description": "メインアカウント。日々の気づきや開発・音楽について。",
+      "description": "メインアカウント。日々の記録",
       "url": "https://x.com/mkt_sonido"
     },
     {
@@ -557,7 +557,7 @@ window.SONIDO_DATA = {
       "id": "bluesky",
       "name": "Bluesky",
       "handle": "@sonido3.bsky.social",
-      "description": "日々のつぶやきやちょっとした発見を投稿しています。",
+      "description": "日々のつぶやきやちょっとした発見を投稿しています。避難用",
       "url": "https://bsky.app/profile/sonido3.bsky.social"
     },
     {
@@ -585,7 +585,7 @@ window.SONIDO_DATA = {
       "id": "vrchat",
       "name": "VRChat",
       "handle": "Sonido",
-      "description": "VRChat のプロフィールページ。活動の記録やフレンド申請はこちらから。",
+      "description": "VRChat のプロフィールページ。フレンド申請はこちらから。",
       "url": "https://vrchat.com/home/user/usr_403b9d58-71ee-4e90-9886-27171046a39a"
     }
   ],
