@@ -420,22 +420,87 @@ const SCREENSHOT_GROUPS = [
 ];
 const IMAGE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"]);
 
-function extractDateFromFilename(filename, mtime) {
+function isValidCalendarDate(year, month, day) {
+  const maxYear = new Date().getUTCFullYear() + 1;
+  if (year < 2000 || year > maxYear || month < 1 || month > 12 || day < 1 || day > 31) {
+    return false;
+  }
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  return (
+    dt.getUTCFullYear() === year &&
+    dt.getUTCMonth() === month - 1 &&
+    dt.getUTCDate() === day
+  );
+}
+
+function parseDateFromFilename(filename) {
   const sepMatch = filename.match(/(20\d{2})[-_.](\d{1,2})[-_.](\d{1,2})/);
   if (sepMatch) {
-    const mm = sepMatch[2].padStart(2, "0");
-    const dd = sepMatch[3].padStart(2, "0");
-    return `${sepMatch[1]}.${mm}.${dd}`;
+    const y = Number(sepMatch[1]);
+    const m = Number(sepMatch[2]);
+    const d = Number(sepMatch[3]);
+    if (isValidCalendarDate(y, m, d)) {
+      return `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")}`;
+    }
   }
-  const compactMatch = filename.match(/(20\d{2})(\d{2})(\d{2})/);
-  if (compactMatch) {
-    return `${compactMatch[1]}.${compactMatch[2]}.${compactMatch[3]}`;
+  const compact8Match = filename.match(/(?:^|[^0-9])(20\d{2})(\d{2})(\d{2})(?:$|[^0-9])/);
+  if (compact8Match) {
+    const y = Number(compact8Match[1]);
+    const m = Number(compact8Match[2]);
+    const d = Number(compact8Match[3]);
+    if (isValidCalendarDate(y, m, d)) {
+      return `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")}`;
+    }
   }
+  // Support 6-digit YYMMDD screenshot names (e.g. Blade & Soul: スクリーンショット_140509_001.webp)
+  const compact6Match = filename.match(/(?:^|[^0-9])(\d{2})(\d{2})(\d{2})(?:$|[^0-9])/);
+  if (compact6Match) {
+    const y = 2000 + Number(compact6Match[1]);
+    const m = Number(compact6Match[2]);
+    const d = Number(compact6Match[3]);
+    if (isValidCalendarDate(y, m, d)) {
+      return `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")}`;
+    }
+  }
+  return null;
+}
+
+function parseDateFromExif(filePath) {
+  try {
+    const fd = fs.openSync(filePath, "r");
+    const buf = Buffer.alloc(65536);
+    const bytesRead = fs.readSync(fd, buf, 0, buf.length, 0);
+    fs.closeSync(fd);
+    const ascii = buf.subarray(0, bytesRead).toString("latin1");
+    const match = ascii.match(/(20\d{2}):(\d{2}):(\d{2}) \d{2}:\d{2}:\d{2}/);
+    if (!match) return null;
+    const y = Number(match[1]);
+    const m = Number(match[2]);
+    const d = Number(match[3]);
+    if (isValidCalendarDate(y, m, d)) {
+      return `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")}`;
+    }
+  } catch {
+    // Ignore unreadable metadata
+  }
+  return null;
+}
+
+function formatMtimeJst(mtime) {
   const jst = new Date(mtime.getTime() + 9 * 60 * 60 * 1000);
   const yyyy = jst.getUTCFullYear();
   const mm = String(jst.getUTCMonth() + 1).padStart(2, "0");
   const dd = String(jst.getUTCDate()).padStart(2, "0");
   return `${yyyy}.${mm}.${dd}`;
+}
+
+function resolveMediaDate(filename, filePath, existingDate, mtime) {
+  const fromName = parseDateFromFilename(filename);
+  if (fromName) return fromName;
+  const fromExif = parseDateFromExif(filePath);
+  if (fromExif) return fromExif;
+  if (existingDate) return existingDate;
+  return formatMtimeJst(mtime);
 }
 
 function stripExtPath(relPath) {
@@ -468,20 +533,27 @@ function scanLocalScreenshots(existingScreenshots) {
         : "";
       const existing =
         existingByImage.get(relPath) || existingByBase.get(stripExtPath(relPath));
-      const stat = fs.statSync(path.join(dirPath, entry.name));
+      const fullDiskPath = path.join(dirPath, entry.name);
+      const stat = fs.statSync(fullDiskPath);
+      const resolvedDate = resolveMediaDate(
+        entry.name,
+        fullDiskPath,
+        existing ? existing.date : "",
+        stat.mtime
+      );
 
       const item = existing
         ? {
             title: existing.title || "",
             game: existing.game || group.game,
-            date: existing.date || extractDateFromFilename(entry.name, stat.mtime),
+            date: resolvedDate,
             caption: existing.caption || "",
             image: relPath,
           }
         : {
             title: "",
             game: group.game,
-            date: extractDateFromFilename(entry.name, stat.mtime),
+            date: resolvedDate,
             caption: "",
             image: relPath,
           };
@@ -503,6 +575,9 @@ function scanLocalPhotos(existingPhotos) {
   if (!fs.existsSync(dirPath)) return existingPhotos;
 
   const existingByImage = new Map(existingPhotos.map((p) => [p.image, p]));
+  const existingByBase = new Map(
+    existingPhotos.map((p) => [stripExtPath(p.image), p])
+  );
   const discovered = [];
 
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
@@ -517,21 +592,29 @@ function scanLocalPhotos(existingPhotos) {
     const thumbRelPath = fs.existsSync(thumbDiskPath)
       ? `./assets/thumbs/photos/${thumbFile}`
       : "";
-    const existing = existingByImage.get(relPath);
-    const stat = fs.statSync(path.join(dirPath, entry.name));
+    const existing =
+      existingByImage.get(relPath) || existingByBase.get(stripExtPath(relPath));
+    const fullDiskPath = path.join(dirPath, entry.name);
+    const stat = fs.statSync(fullDiskPath);
+    const resolvedDate = resolveMediaDate(
+      entry.name,
+      fullDiskPath,
+      existing ? existing.date : "",
+      stat.mtime
+    );
 
     const item = existing
       ? {
           title: existing.title || "",
           game: existing.game || "Photo",
-          date: existing.date || extractDateFromFilename(entry.name, stat.mtime),
+          date: resolvedDate,
           caption: existing.caption || "",
           image: relPath,
         }
       : {
           title: "",
           game: "Photo",
-          date: extractDateFromFilename(entry.name, stat.mtime),
+          date: resolvedDate,
           caption: "",
           image: relPath,
         };

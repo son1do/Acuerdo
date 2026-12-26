@@ -47,12 +47,47 @@ if (fs.existsSync(dataPath)) {
   check(Array.isArray(data.works) && data.works.length > 0, "data.js: missing works");
   check(Array.isArray(data.allWorks) && data.allWorks.length > 0, "data.js: missing allWorks");
 
+  function isValidDate(y, m, d) {
+    const maxY = new Date().getUTCFullYear() + 1;
+    if (y < 2000 || y > maxY || m < 1 || m > 12 || d < 1 || d > 31) return false;
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+
+  function expectedDateFromFilename(filename) {
+    let m = filename.match(/(20\d{2})[-_.](\d{1,2})[-_.](\d{1,2})/);
+    if (m && isValidDate(+m[1], +m[2], +m[3])) {
+      return `${m[1]}.${m[2].padStart(2, "0")}.${m[3].padStart(2, "0")}`;
+    }
+    m = filename.match(/(?:^|[^0-9])(20\d{2})(\d{2})(\d{2})(?:$|[^0-9])/);
+    if (m && isValidDate(+m[1], +m[2], +m[3])) {
+      return `${m[1]}.${m[2]}.${m[3]}`;
+    }
+    m = filename.match(/(?:^|[^0-9])(\d{2})(\d{2})(\d{2})(?:$|[^0-9])/);
+    if (m && isValidDate(2000 + +m[1], +m[2], +m[3])) {
+      return `${2000 + +m[1]}.${m[2]}.${m[3]}`;
+    }
+    return null;
+  }
+
   const seenImages = new Set();
   const media = [...(data.screenshots || []), ...(data.photos || [])];
   for (const item of media) {
     if (item.image) {
       check(!seenImages.has(item.image), `Duplicate media path in data.js: ${item.image}`);
       seenImages.add(item.image);
+      const dm = String(item.date || "").match(/^(\d{4})\.(\d{2})\.(\d{2})$/);
+      check(
+        Boolean(dm && isValidDate(+dm[1], +dm[2], +dm[3])),
+        `Invalid media date format for ${item.image}: "${item.date}"`
+      );
+      const expected = expectedDateFromFilename(path.basename(item.image));
+      if (expected) {
+        check(
+          item.date === expected,
+          `Media date mismatch for ${item.image}: got "${item.date}", expected "${expected}"`
+        );
+      }
     }
     if (item.image && item.image.startsWith("./")) {
       const p = path.join(ROOT, item.image.slice(2));

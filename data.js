@@ -227,39 +227,6 @@ window.SONIDO_DATA = {
       "url": "https://github.com/son1do/FF14RaidSchedule"
     },
     {
-      "title": "CoreKeeperServerUtils",
-      "category": "PowerShell",
-      "language": "PowerShell",
-      "stack": "PowerShell",
-      "description": "CoreKeeperServerUtils の公開リポジトリです。",
-      "stars": 0,
-      "updatedAt": "2026.09.08",
-      "pinned": false,
-      "url": "https://github.com/son1do/CoreKeeperServerUtils"
-    },
-    {
-      "title": "ActivityDatesNotify_forDiscord",
-      "category": "JavaScript",
-      "language": "JavaScript",
-      "stack": "JavaScript",
-      "description": "template",
-      "stars": 0,
-      "updatedAt": "2026.08.01",
-      "pinned": false,
-      "url": "https://github.com/son1do/ActivityDatesNotify_forDiscord"
-    },
-    {
-      "title": "my_util_tool",
-      "category": "Batchfile",
-      "language": "Batchfile",
-      "stack": "Batchfile",
-      "description": "utility tool repository for me",
-      "stars": 0,
-      "updatedAt": "2024.10.08",
-      "pinned": false,
-      "url": "https://github.com/son1do/my_util_tool"
-    },
-    {
       "title": "breakout",
       "category": "C#",
       "language": "C#",
@@ -334,54 +301,6 @@ window.SONIDO_DATA = {
     }
   ],
   "screenshots": [
-    {
-      "title": "",
-      "game": "Blade & Soul",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/bns/s_スクリーンショット_140707_012.webp",
-      "thumb": "./assets/thumbs/bns/s_スクリーンショット_140707_012.webp"
-    },
-    {
-      "title": "",
-      "game": "Blade & Soul",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/bns/スクリーンショット_140509_001.webp",
-      "thumb": "./assets/thumbs/bns/スクリーンショット_140509_001.webp"
-    },
-    {
-      "title": "",
-      "game": "Blade & Soul",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/bns/スクリーンショット_140521_000.webp",
-      "thumb": "./assets/thumbs/bns/スクリーンショット_140521_000.webp"
-    },
-    {
-      "title": "",
-      "game": "Blade & Soul",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/bns/スクリーンショット_140627_000.webp",
-      "thumb": "./assets/thumbs/bns/スクリーンショット_140627_000.webp"
-    },
-    {
-      "title": "",
-      "game": "Blade & Soul",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/bns/スクリーンショット_140705_001.webp",
-      "thumb": "./assets/thumbs/bns/スクリーンショット_140705_001.webp"
-    },
-    {
-      "title": "",
-      "game": "Blade & Soul",
-      "date": "2026.12.26",
-      "caption": "",
-      "image": "./assets/screenshots/bns/スクリーンショット_150302_000.webp",
-      "thumb": "./assets/thumbs/bns/スクリーンショット_150302_000.webp"
-    },
     {
       "title": "",
       "game": "VRChat",
@@ -1939,16 +1858,16 @@ window.SONIDO_DATA = {
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
     },
     {
       "title": "",
@@ -2136,6 +2055,14 @@ window.SONIDO_DATA = {
     },
     {
       "title": "",
+      "game": "Blade & Soul",
+      "date": "2015.03.02",
+      "caption": "",
+      "image": "./assets/screenshots/bns/スクリーンショット_150302_000.webp",
+      "thumb": "./assets/thumbs/bns/スクリーンショット_150302_000.webp"
+    },
+    {
+      "title": "",
       "game": "Final Fantasy XIV",
       "date": "2015.01.31",
       "caption": "",
@@ -2192,11 +2119,51 @@ window.SONIDO_DATA = {
     },
     {
       "title": "",
+      "game": "Blade & Soul",
+      "date": "2014.07.07",
+      "caption": "",
+      "image": "./assets/screenshots/bns/s_スクリーンショット_140707_012.webp",
+      "thumb": "./assets/thumbs/bns/s_スクリーンショット_140707_012.webp"
+    },
+    {
+      "title": "",
+      "game": "Blade & Soul",
+      "date": "2014.07.05",
+      "caption": "",
+      "image": "./assets/screenshots/bns/スクリーンショット_140705_001.webp",
+      "thumb": "./assets/thumbs/bns/スクリーンショット_140705_001.webp"
+    },
+    {
+      "title": "",
+      "game": "Blade & Soul",
+      "date": "2014.06.27",
+      "caption": "",
+      "image": "./assets/screenshots/bns/スクリーンショット_140627_000.webp",
+      "thumb": "./assets/thumbs/bns/スクリーンショット_140627_000.webp"
+    },
+    {
+      "title": "",
       "game": "Final Fantasy XIV",
       "date": "2014.06.06",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20140606_014449.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20140606_014449.webp"
+    },
+    {
+      "title": "",
+      "game": "Blade & Soul",
+      "date": "2014.05.21",
+      "caption": "",
+      "image": "./assets/screenshots/bns/スクリーンショット_140521_000.webp",
+      "thumb": "./assets/thumbs/bns/スクリーンショット_140521_000.webp"
+    },
+    {
+      "title": "",
+      "game": "Blade & Soul",
+      "date": "2014.05.09",
+      "caption": "",
+      "image": "./assets/screenshots/bns/スクリーンショット_140509_001.webp",
+      "thumb": "./assets/thumbs/bns/スクリーンショット_140509_001.webp"
     },
     {
       "title": "",

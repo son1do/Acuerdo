@@ -12,6 +12,24 @@ const GROUPS = [
 
 const SOURCE_EXTS = new Set([".png", ".jpg", ".jpeg", ".webp"]);
 
+function extractExifTimestamp(filePath) {
+  try {
+    const fd = fs.openSync(filePath, "r");
+    const buf = Buffer.alloc(65536);
+    const bytesRead = fs.readSync(fd, buf, 0, buf.length, 0);
+    fs.closeSync(fd);
+    const ascii = buf.subarray(0, bytesRead).toString("latin1");
+    const m = ascii.match(/(20\d{2}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})/);
+    if (!m) return null;
+    const dt = new Date(
+      Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5], +m[6])
+    );
+    return Number.isNaN(dt.getTime()) ? null : dt;
+  } catch {
+    return null;
+  }
+}
+
 function runFfmpeg(inputPath, outputPath, maxWidth, quality) {
   const scaleFilter = `scale='min(${maxWidth},iw)':-2`;
   execFileSync(
@@ -67,11 +85,13 @@ function main() {
 
       // Convert non-WebP sources (PNG/JPG) to high-quality WebP (max 1920px wide)
       if (ext !== ".webp") {
+        const exifTime = extractExifTimestamp(srcPath);
+        const preservedMtime = exifTime || origStat.mtime;
         const tmpPath = `${targetWebpPath}.tmp.webp`;
         runFfmpeg(srcPath, tmpPath, 1920, 82);
         if (fs.existsSync(tmpPath) && fs.statSync(tmpPath).size > 0) {
           fs.renameSync(tmpPath, targetWebpPath);
-          fs.utimesSync(targetWebpPath, origStat.atime, origStat.mtime);
+          fs.utimesSync(targetWebpPath, origStat.atime, preservedMtime);
           fs.unlinkSync(srcPath);
           activeFullPath = targetWebpPath;
           convertedCount++;
