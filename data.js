@@ -126,7 +126,7 @@ window.SONIDO_DATA = {
       "ratingText": "★★★",
       "watchedDate": "2026.12.01",
       "poster": "https://a.ltrbxd.com/resized/film-poster/8/2/6/0/3/4/826034-witch-on-the-holy-night-0-600-0-900-crop.jpg?v=2ec20c390c",
-      "review": "",
+      "review": "1980年代の坂道と洋館を舞台に、二人の魔女とひとりの少年が紡ぐ青春魔法ファンタジー。 原作未プレイながら、主題歌がやなぎなぎさん復帰のsupercellとのことで映画館にて視聴。 ノスタルジックな雰囲気で進行する前半パートと、遊園地パートの魔術線のバランスが丁度良くて、劇中歌の星が瞬くこんな夜に（原作主題歌とのこと）が流れるシーンが印象的だった。 ufotableの作画が美しすぎる...",
       "url": "https://letterboxd.com/sonido3/film/witch-on-the-holy-night/"
     },
     {
@@ -1125,6 +1125,13 @@ window.SONIDO_DATA = {
       "game": "VRChat",
       "date": "2026.04.20",
       "caption": "",
+      "image": "./assets/screenshots/vrchat/Mururu_Blancir.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.20",
+      "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-20_01-03-26.036_1920x1080.png"
     },
     {
@@ -1140,6 +1147,13 @@ window.SONIDO_DATA = {
       "date": "2026.04.20",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-20_02-18-12.194_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/Mao_GLIT.png"
     },
     {
       "title": "",
@@ -1189,6 +1203,13 @@ window.SONIDO_DATA = {
       "date": "2026.04.18",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-27-52.855_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.17",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/mao_school_uniform_summer.png"
     },
     {
       "title": "",
@@ -1293,6 +1314,20 @@ window.SONIDO_DATA = {
       "game": "VRChat",
       "date": "2026.04.13",
       "caption": "",
+      "image": "./assets/screenshots/vrchat/Nyamoa_sleep.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.13",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/Shinano_Aristocratic_Uniform.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.13",
+      "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-13_02-10-54.963_1920x1080.png"
     },
     {
@@ -1308,6 +1343,27 @@ window.SONIDO_DATA = {
       "date": "2026.04.12",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-12_00-41-02.189_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.11",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/Mao_nox_cade.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.11",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/Nyamoa_yuttariLooseClap.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/bokusei_starryblues.png"
     },
     {
       "title": "",
@@ -1378,6 +1434,13 @@ window.SONIDO_DATA = {
       "date": "2026.04.08",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-08_22-14-53.601_1920x1080.png"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.07",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/mao_military.png"
     },
     {
       "title": "",
