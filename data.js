@@ -16,10 +16,6 @@ window.SONIDO_DATA = {
       {
         "label": "Stack",
         "value": "TypeScript · Electron · React · Python"
-      },
-      {
-        "label": "Games",
-        "value": "Final Fantasy XIV · VRChat · League of Legends · Splatoon3"
       }
     ],
     "aboutFavorites": [
@@ -30,6 +26,10 @@ window.SONIDO_DATA = {
       {
         "label": "Films",
         "value": "ヒューマンドラマ · SF · アニメーション · ホラー"
+      },
+      {
+        "label": "Games",
+        "value": "Final Fantasy XIV · VRChat · League of Legends · Splatoon3"
       },
       {
         "label": "Activities",
