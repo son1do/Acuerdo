@@ -24,7 +24,7 @@ window.SONIDO_DATA = {
       },
       {
         "label": "Food",
-        "value": "担々麺"
+        "value": "担々麺 · 伝串 · 豚骨ラーメン"
       }
     ],
     "aboutEnvironment": [
