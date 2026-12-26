@@ -166,6 +166,8 @@ async function fetchRepoSummary(repoName) {
     description,
     language: repo.language || "",
     topics: Array.isArray(repo.topics) ? repo.topics : [],
+    stars: typeof repo.stargazers_count === "number" ? repo.stargazers_count : 0,
+    updatedAt: repo.pushed_at ? formatDateJst(repo.pushed_at) : "",
   };
 }
 
@@ -206,22 +208,25 @@ async function fetchPinnedWorks(existingWorks) {
     const existing = existingByUrl.get(url);
     const scrapedLang = langMatch ? stripTags(langMatch[1]) : "";
     const scrapedDesc = descMatch ? stripTags(descMatch[1]) : "";
+    const meta = await fetchRepoSummary(repoName);
 
     if (existing) {
       works.push({
         title: repoName,
-        category: existing.category || "GitHub",
-        stack: existing.stack || scrapedLang || "GitHub",
+        category: existing.category || meta.topics[0] || "GitHub",
+        stack: existing.stack || scrapedLang || meta.language || "GitHub",
         description:
           existing.description ||
           scrapedDesc ||
+          meta.description ||
           `${repoName} のリポジトリです。`,
+        stars: meta.stars,
+        updatedAt: meta.updatedAt || existing.updatedAt || "",
         url,
       });
       continue;
     }
 
-    const meta = await fetchRepoSummary(repoName);
     const description =
       scrapedDesc || meta.description || `${repoName} のリポジトリです。`;
     const language = scrapedLang || meta.language || "Repository";
@@ -231,6 +236,8 @@ async function fetchPinnedWorks(existingWorks) {
       category: meta.topics[0] || "Project",
       stack: language,
       description,
+      stars: meta.stars,
+      updatedAt: meta.updatedAt || "",
       url,
     });
   }

@@ -74,6 +74,8 @@ window.SONIDO_DATA = {
       "category": "Discord Bot · AI",
       "stack": "TypeScript · Gemini API",
       "description": "Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。",
+      "stars": 0,
+      "updatedAt": "2026.12.24",
       "url": "https://github.com/son1do/AIAssistant"
     },
     {
@@ -81,6 +83,8 @@ window.SONIDO_DATA = {
       "category": "Desktop App · Music",
       "stack": "TypeScript · Electron · React",
       "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
+      "stars": 0,
+      "updatedAt": "2026.12.25",
       "url": "https://github.com/son1do/SpotifyPlayer"
     },
     {
@@ -88,6 +92,8 @@ window.SONIDO_DATA = {
       "category": "Desktop App · SNS",
       "stack": "TypeScript · Multi-SNS",
       "description": "X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。",
+      "stars": 0,
+      "updatedAt": "2026.12.26",
       "url": "https://github.com/son1do/MultiTimeline"
     },
     {
@@ -95,6 +101,8 @@ window.SONIDO_DATA = {
       "category": "Project",
       "stack": "Python",
       "description": "- 範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。",
+      "stars": 0,
+      "updatedAt": "2026.12.25",
       "url": "https://github.com/son1do/Snipex"
     }
   ],

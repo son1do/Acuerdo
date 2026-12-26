@@ -1,0 +1,17 @@
+{
+  "name": "Sonido/Acuerdo",
+  "short_name": "Sonido",
+  "description": "Small artifacts of a wandering mind. Works, Note, Films, and Gallery.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
