@@ -176,6 +176,7 @@
       films = [],
       screenshots = [],
       photos = [],
+      art = [],
     } = data;
 
     const gallerySection = document.getElementById("gallery");
@@ -406,7 +407,7 @@
     if (tabCountWorks) tabCountWorks.textContent = String(works.length);
     if (tabCountNotes) tabCountNotes.textContent = String(notes.length);
     if (tabCountFilms) tabCountFilms.textContent = String(films.length);
-    if (tabCountGallery) tabCountGallery.textContent = String(screenshots.length + photos.length);
+    if (tabCountGallery) tabCountGallery.textContent = String(screenshots.length + photos.length + art.length);
     if (tabCountLinks) tabCountLinks.textContent = String(platforms.length);
 
     // Content Tabs (Works / Note / Films / Gallery / Links) + Hash Sync + Sliding Indicator (#21, #22)
@@ -1036,6 +1037,11 @@
     const allMedia = [
       ...screenshots.map((s) => ({ ...s, _kind: "game" })),
       ...photos.map((p) => ({ ...p, game: p.game || "Photo", _kind: "photo" })),
+      ...art.map((a) => ({
+        ...a,
+        game: a.artist ? `Art · ${a.artist}` : a.game || "Art",
+        _kind: "art",
+      })),
     ];
 
     if (galleryPageLinkLabel && allMedia.length > 0) {
@@ -1197,7 +1203,7 @@
       const sortCandidate = params.get("sort") || saved.sort;
       const densityCandidate = saved.density;
 
-      if (["all", "game", "photo"].includes(tabCandidate)) {
+      if (["all", "game", "photo", "art"].includes(tabCandidate)) {
         currentTab = tabCandidate;
       }
       if (["newest", "oldest"].includes(sortCandidate)) {
@@ -1399,9 +1405,9 @@
         galleryEmpty.hidden = currentShots.length > 0;
         if (galleryEmptyText && currentShots.length === 0) {
           galleryEmptyText.innerHTML =
-            currentTab === "photo"
+            currentTab === "photo" || currentTab === "art"
               ? "None"
-              : "画像がまだ登録されていません。<code>assets/screenshots/</code> または <code>assets/photos/</code> に画像を追加して同期してください。";
+              : "画像がまだ登録されていません。<code>assets/screenshots/</code>・<code>assets/photos/</code>・<code>assets/art/</code> に画像を追加して同期してください。";
         }
       }
 

@@ -2247,5 +2247,6 @@ window.SONIDO_DATA = {
       "thumb": "./assets/thumbs/ff14/s_ffxiv_20130922_150437.webp"
     }
   ],
-  "photos": []
+  "photos": [],
+  "art": []
 };

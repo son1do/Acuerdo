@@ -719,6 +719,65 @@ function scanLocalPhotos(existingPhotos) {
   return discovered;
 }
 
+function scanLocalArt(existingArt) {
+  const dirPath = path.join(ROOT_DIR, "assets", "art");
+  if (!fs.existsSync(dirPath)) return existingArt;
+
+  const existingByImage = new Map(existingArt.map((a) => [a.image, a]));
+  const existingByBase = new Map(
+    existingArt.map((a) => [stripExtPath(a.image), a])
+  );
+  const discovered = [];
+
+  const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    const ext = path.extname(entry.name).toLowerCase();
+    if (!IMAGE_EXTENSIONS.has(ext)) continue;
+
+    const relPath = `./assets/art/${entry.name}`;
+    const thumbFile = `${path.parse(entry.name).name}.webp`;
+    const thumbDiskPath = path.join(ROOT_DIR, "assets", "thumbs", "art", thumbFile);
+    const thumbRelPath = fs.existsSync(thumbDiskPath)
+      ? `./assets/thumbs/art/${thumbFile}`
+      : "";
+    const existing =
+      existingByImage.get(relPath) || existingByBase.get(stripExtPath(relPath));
+    const fullDiskPath = path.join(dirPath, entry.name);
+    const stat = fs.statSync(fullDiskPath);
+    const resolvedDate = resolveMediaDate(
+      entry.name,
+      fullDiskPath,
+      existing ? existing.date : "",
+      stat.mtime
+    );
+
+    const item = existing
+      ? {
+          title: existing.title || "",
+          game: existing.game || "Art",
+          artist: existing.artist || "",
+          date: resolvedDate,
+          caption: existing.caption || "",
+          image: relPath,
+        }
+      : {
+          title: "",
+          game: "Art",
+          artist: "",
+          date: resolvedDate,
+          caption: "",
+          image: relPath,
+        };
+    if (!item.artist) delete item.artist;
+    if (thumbRelPath) item.thumb = thumbRelPath;
+    discovered.push(item);
+  }
+
+  discovered.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  return discovered;
+}
+
 function serializeDataJs(data) {
   return `/**
  * Sonido ホームページ設定ファイル
@@ -792,6 +851,7 @@ async function main() {
 
   const nextScreenshots = scanLocalScreenshots(current.screenshots || []);
   const nextPhotos = scanLocalPhotos(current.photos || []);
+  const nextArt = scanLocalArt(current.art || []);
 
   const payloadWithoutSyncedAt = {
     site: { ...current.site },
@@ -802,6 +862,7 @@ async function main() {
     films: nextFilms,
     screenshots: nextScreenshots,
     photos: nextPhotos,
+    art: nextArt,
   };
   delete payloadWithoutSyncedAt.site.syncedAt;
 
@@ -830,6 +891,7 @@ async function main() {
     films: nextFilms,
     screenshots: nextScreenshots,
     photos: nextPhotos,
+    art: nextArt,
   };
 
 function escapeXml(str) {

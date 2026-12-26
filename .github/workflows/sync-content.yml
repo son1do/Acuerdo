@@ -10,6 +10,7 @@ on:
     paths:
       - "assets/screenshots/**"
       - "assets/photos/**"
+      - "assets/art/**"
   workflow_dispatch:
 
 permissions:

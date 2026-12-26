@@ -78,7 +78,7 @@ if (fs.existsSync(dataPath)) {
   }
 
   const seenImages = new Set();
-  const media = [...(data.screenshots || []), ...(data.photos || [])];
+  const media = [...(data.screenshots || []), ...(data.photos || []), ...(data.art || [])];
   for (const item of media) {
     if (item.image) {
       check(!seenImages.has(item.image), `Duplicate media path in data.js: ${item.image}`);

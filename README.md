@@ -25,7 +25,7 @@
 - `works.html` — GitHub の全公開リポジトリ一覧ページ（キーワード検索・言語フィルタ・更新日／Pin 優先／名前順ソート・更新日／スター数／Live URL 表示対応）
 - `notes.html` — Note 記事（List-Detail＋検索ハイライト）の専用ページ
 - `films.html` — Letterboxd 映画レビュー（邦題・原題併記・キーワード検索・SVG スター・全文展開・評価フィルタ・視聴日／評価／公開年ソート対応）の専用ページ
-- `gallery.html` — ゲームスクリーンショット・リアル写真専用の 3 列ワイドギャラリーページ（All / Game / Photo タブ切替・年別フィルタ・密度切替・並び替え・リセット・無限スクロール・スライドショー対応ライトボックス）
+- `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用の 3 列ワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・並び替え・リセット・無限スクロール・スライドショー対応ライトボックス）
 - `links.html` — SNS・GitHub・Note・YouTube・Twitch・Letterboxd の全アカウントを 2 列カード（ハンドルワンクリックコピー付き）でまとめた専用リンクページ
 - `about.html` — プロフィール・Favorites・Environment をまとめた 2 カラム専用ページ
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（カテゴリ別 Embed 色分け・下書き自動保存・右カラムに難易度切替＆ランク付き「Orbital Rhythm」ミニゲーム）
@@ -42,6 +42,7 @@
 - `assets/screenshots/vrchat/` — VRChat のスクリーンショット画像を配置するフォルダ
 - `assets/screenshots/bns/` — Blade & Soul のスクリーンショット画像を配置するフォルダ
 - `assets/photos/` — リアルで撮影した写真を配置するフォルダ
+- `assets/art/` — 描いてもらったイラスト・ファンアートを配置するフォルダ
 - `assets/thumbs/` — ギャラリー一覧表示用の軽量サムネイル（幅 640px WebP）を格納するフォルダ
 - `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
 - `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS、ローカル画像をスキャンして `data.js` を自動更新する同期スクリプト
