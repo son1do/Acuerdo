@@ -85,14 +85,17 @@
   }
 
   /* --------------------------------------------------------------------------
-     #29 Precision SVG Star Rating Helper
+     #29 Precision SVG Star Rating Helper (unique clipPath IDs per call)
      -------------------------------------------------------------------------- */
+  let starClipSeq = 0;
+
   function renderStarIcons(ratingValue) {
     const num = Number(ratingValue);
     if (!Number.isFinite(num) || num <= 0) return "";
     const full = Math.floor(num);
     const hasHalf = num - full >= 0.5;
     const total = 5;
+    const uid = ++starClipSeq;
     const starPath =
       "M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z";
     let html = "";
@@ -100,7 +103,7 @@
       if (i < full) {
         html += `<svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${starPath}"/></svg>`;
       } else if (i === full && hasHalf) {
-        const cid = `halfStarClip${i}`;
+        const cid = `halfStarClip-${uid}-${i}`;
         html += `<svg class="star-svg" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${cid}"><rect x="0" y="0" width="12" height="24"/></clipPath></defs><path d="${starPath}" fill="rgba(255,255,255,0.16)"/><path d="${starPath}" fill="currentColor" clip-path="url(#${cid})"/></svg>`;
       } else {
         html += `<svg class="star-svg star-svg-empty" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${starPath}"/></svg>`;
@@ -936,12 +939,22 @@
 
     renderGallery();
 
-    // Auto-open lightbox if URL contains ?photo=...
+    // Auto-open lightbox if URL contains ?photo=... (auto-expand visibleCount if beyond initial page)
     const initialPhotoParam = new URLSearchParams(window.location.search).get("photo");
     if (initialPhotoParam) {
       const targetIdx = currentShots.findIndex((s) => getPhotoId(s) === initialPhotoParam);
       if (targetIdx >= 0) {
+        if (!isPreviewMode && targetIdx >= visibleCount) {
+          visibleCount = Math.min(currentShots.length, targetIdx + 1);
+          paintGalleryCards();
+        }
+        const targetCard = galleryGrid
+          ? galleryGrid.querySelector(`[data-shot-index="${targetIdx}"]`)
+          : null;
         openLightbox(targetIdx);
+        if (targetCard) {
+          lastFocusedBeforeLightbox = targetCard;
+        }
       }
     }
 
@@ -1442,14 +1455,19 @@
 
     let rafId = null;
     let isCanvasVisible = true;
+    let lastFrameTime = 0;
+    const minFrameInterval = isHero ? 0 : 33; // ~30fps on ambient subpages
 
     function loop(now) {
       if (!isCanvasVisible || document.hidden) {
         rafId = null;
         return;
       }
-      stepPhysics(now * 0.001);
-      drawMesh();
+      if (minFrameInterval === 0 || now - lastFrameTime >= minFrameInterval) {
+        lastFrameTime = now;
+        stepPhysics(now * 0.001);
+        drawMesh();
+      }
       rafId = requestAnimationFrame(loop);
     }
 
@@ -1531,21 +1549,23 @@
   }
 
   /* --------------------------------------------------------------------------
-     #23 Warm Ivory Cursor Spotlight on Cards
+     #23 Warm Ivory Cursor Spotlight on Cards (scoped to card containers)
      -------------------------------------------------------------------------- */
   function initCardSpotlights() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    document.addEventListener(
-      "pointermove",
-      (e) => {
-        const card = e.target.closest(".work-card, .platform-item");
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-      },
-      { passive: true }
-    );
+    document.querySelectorAll(".works-grid, .platform-list").forEach((container) => {
+      container.addEventListener(
+        "pointermove",
+        (e) => {
+          const card = e.target.closest(".work-card, .platform-item");
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        },
+        { passive: true }
+      );
+    });
   }
 
   renderSite();
