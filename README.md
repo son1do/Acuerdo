@@ -24,8 +24,8 @@
 - `index.html` — Membrane 100vh ヒーロー＋M3 Supporting Pane / 4 タブ統合のトップページ
 - `works.html` — GitHub の全公開リポジトリ一覧ページ（キーワード検索・言語フィルタ・更新日／Pin 優先／名前順ソート・更新日／スター数／Live URL 表示対応）
 - `notes.html` — Note 記事（List-Detail＋検索ハイライト）の専用ページ
-- `films.html` — Letterboxd 映画レビュー（SVG スター＋全文展開）の専用ページ
-- `gallery.html` — ゲームスクリーンショット・リアル写真専用の 3 列ワイドギャラリーページ（All / Game / Photo タブ切替・年別フィルタ・密度切替・並び替え・ライトボックス対応）
+- `films.html` — Letterboxd 映画レビュー（SVG スター・全文展開・評価フィルタ・視聴日／評価／公開年ソート対応）の専用ページ
+- `gallery.html` — ゲームスクリーンショット・リアル写真専用の 3 列ワイドギャラリーページ（All / Game / Photo タブ切替・年別フィルタ・密度切替・並び替え・リセット・無限スクロール・スライドショー対応ライトボックス）
 - `404.html` — Membrane デザイン準拠のカスタム 404 ページ
 - `scripts/check-site.mjs` — 全 HTML ページのナビ・OGP・必須要素および `data.js` 参照先画像の実在を一括検証するチェックスクリプト
 - `styles.css` — Membrane カラー・タイポグラフィ・M3 レスポンシブブレイクポイントのスタイル
@@ -40,6 +40,7 @@
 - `assets/thumbs/` — ギャラリー一覧表示用の軽量サムネイル（幅 640px WebP）を格納するフォルダ
 - `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
 - `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS、ローカル画像をスキャンして `data.js` を自動更新する同期スクリプト
+- `.github/workflows/ci.yml` — プッシュ／PR 時に JS 構文チェックと `scripts/check-site.mjs` を自動実行する CI ワークフロー
 - `.github/workflows/sync-content.yml` — 毎日 JST 06:00・画像追加プッシュ時・手動実行で WebP 最適化＆サムネイル生成と `data.js` 同期を自動実行・コミットする GitHub Actions ワークフロー
 - `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に GitHub Pages へ自動デプロイするワークフロー
 

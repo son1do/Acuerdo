@@ -339,7 +339,7 @@ button {
   pointer-events: auto;
 }
 
-/* #24 & #2 Clickable Hero Scroll Hairline */
+/* #24 & #2 Clickable Hero Scroll Hairline (#13 overflow hidden) */
 .hero-scroll-hairline {
   position: absolute;
   bottom: 20px;
@@ -349,6 +349,7 @@ button {
   height: 48px;
   display: flex;
   justify-content: center;
+  overflow: hidden;
   cursor: pointer;
   z-index: 3;
 }
@@ -731,8 +732,20 @@ button {
 }
 
 .work-stack {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: var(--text-sm);
   color: var(--text-muted);
+}
+
+/* #11 Language Color Dot */
+.lang-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  opacity: 0.85;
 }
 
 .work-footer {
@@ -1439,7 +1452,8 @@ button {
   gap: 8px;
 }
 
-.icon-button.is-copied {
+.icon-button.is-copied,
+.icon-button.is-playing {
   border-color: var(--accent-ivory);
   color: var(--accent-ivory);
 }
@@ -1792,6 +1806,23 @@ button {
     width: 24px;
     height: 24px;
     border-radius: 6px;
+  }
+
+  .site-header.is-scrolled {
+    padding: 8px 0;
+  }
+
+  .site-header.is-scrolled .header-inner {
+    row-gap: 4px;
+  }
+
+  .site-header.is-scrolled .brand-wordmark {
+    font-size: 1rem;
+  }
+
+  .site-header.is-scrolled .brand-icon {
+    width: 20px;
+    height: 20px;
   }
 
   .site-nav {

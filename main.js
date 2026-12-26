@@ -274,12 +274,32 @@
     const worksMode = worksSection ? worksSection.getAttribute("data-works-mode") || "pinned" : "pinned";
     const worksSource = worksMode === "all" && allWorks.length > 0 ? allWorks : works;
     const worksGrid = document.getElementById("works-grid");
+    const worksEmpty = document.getElementById("works-empty");
     const worksCount = document.getElementById("works-count");
     const worksLangWrap = document.getElementById("works-lang-wrap");
     const worksLangFilter = document.getElementById("works-lang-filter");
     const worksSearch = document.getElementById("works-search");
     const worksSort = document.getElementById("works-sort");
     const worksPageLinkLabel = document.getElementById("works-page-link-label");
+
+    const LANG_COLORS = {
+      TypeScript: "#3178c6",
+      JavaScript: "#f1e05a",
+      Python: "#3572a5",
+      PowerShell: "#5391fe",
+      "C#": "#4ec968",
+      Batchfile: "#c1f12e",
+      HTML: "#e34c26",
+      CSS: "#663399",
+    };
+
+    function getLangDot(work) {
+      const lang = work.language || (work.stack || "").split("·")[0].trim();
+      const color = LANG_COLORS[lang];
+      return color
+        ? `<span class="lang-dot" style="background-color:${color}" aria-hidden="true"></span>`
+        : "";
+    }
 
     if (worksPageLinkLabel && allWorks.length > 0) {
       worksPageLinkLabel.textContent = `すべてのリポジトリを見る (${allWorks.length})`;
@@ -321,6 +341,10 @@
         worksCount.textContent = `${list.length} リポジトリ`;
       }
 
+      if (worksEmpty) {
+        worksEmpty.hidden = list.length > 0;
+      }
+
       worksGrid.innerHTML = list
         .map((w) => {
           const statsParts = [];
@@ -340,6 +364,7 @@
             : "";
           const categoryLabel =
             worksMode === "all" && w.pinned ? `Pinned · ${w.category}` : w.category;
+          const langDot = getLangDot(w);
 
           if (w.homepage) {
             return `
@@ -355,7 +380,7 @@
                   <p class="work-desc">${escapeHtml(w.description)}</p>
                 </div>
                 <div class="work-footer">
-                  <p class="work-stack">${escapeHtml(w.stack)}</p>
+                  <p class="work-stack">${langDot}<span>${escapeHtml(w.stack)}</span></p>
                   ${statsHtml}
                 </div>
               </article>
@@ -373,7 +398,7 @@
                 <p class="work-desc">${escapeHtml(w.description)}</p>
               </div>
               <div class="work-footer">
-                <p class="work-stack">${escapeHtml(w.stack)}</p>
+                <p class="work-stack">${langDot}<span>${escapeHtml(w.stack)}</span></p>
                 ${statsHtml}
               </div>
             </a>
@@ -423,10 +448,40 @@
       githubProfileLink.href = githubPlatform.url;
     }
 
-    // Films Editorial List (#12 inline expand + #29 SVG stars)
+    // Films Editorial List (#12 inline expand + #29 SVG stars + #7 rating filter & sort)
     const filmsGrid = document.getElementById("films-grid");
-    if (filmsGrid) {
-      filmsGrid.innerHTML = films
+    const filmsCount = document.getElementById("films-count");
+    const filmsEmpty = document.getElementById("films-empty");
+    const filmsRatingFilter = document.getElementById("films-rating-filter");
+    const filmsSort = document.getElementById("films-sort");
+
+    let currentFilmMinRating = 0;
+    let currentFilmSort = "watched";
+
+    function renderFilms() {
+      if (!filmsGrid) return;
+      let list = films.filter((f) => Number(f.rating || 0) >= currentFilmMinRating);
+
+      if (currentFilmSort === "rating") {
+        list.sort(
+          (a, b) =>
+            Number(b.rating || 0) - Number(a.rating || 0) ||
+            (b.watchedDate || "").localeCompare(a.watchedDate || "")
+        );
+      } else if (currentFilmSort === "year") {
+        list.sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
+      } else {
+        list.sort((a, b) => (b.watchedDate || "").localeCompare(a.watchedDate || ""));
+      }
+
+      if (filmsCount) {
+        filmsCount.textContent = `${list.length} 本`;
+      }
+      if (filmsEmpty) {
+        filmsEmpty.hidden = list.length > 0;
+      }
+
+      filmsGrid.innerHTML = list
         .map((f, idx) => {
           const yearMarkup = f.year
             ? `<span class="film-year">${escapeHtml(f.year)}</span>`
@@ -469,6 +524,10 @@
           `;
         })
         .join("");
+    }
+
+    if (filmsGrid) {
+      renderFilms();
 
       filmsGrid.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-film-toggle]");
@@ -479,6 +538,20 @@
         const expanded = reviewEl.classList.toggle("is-expanded");
         btn.setAttribute("aria-expanded", expanded ? "true" : "false");
         btn.textContent = expanded ? "折りたたむ" : "全文を読む";
+      });
+    }
+
+    if (filmsRatingFilter) {
+      filmsRatingFilter.addEventListener("change", (e) => {
+        currentFilmMinRating = Number(e.target.value) || 0;
+        renderFilms();
+      });
+    }
+
+    if (filmsSort) {
+      filmsSort.addEventListener("change", (e) => {
+        currentFilmSort = e.target.value;
+        renderFilms();
       });
     }
 
@@ -501,6 +574,7 @@
     const galleryYear = document.getElementById("gallery-year");
     const gallerySort = document.getElementById("gallery-sort");
     const galleryDensity = document.getElementById("gallery-density");
+    const galleryReset = document.getElementById("gallery-reset");
     const galleryTabBar = document.querySelector(".gallery-tabs");
     const galleryTabs = document.querySelectorAll("[data-gallery-tab]");
     const updateGalleryIndicator = attachTabIndicator(galleryTabBar, ".gallery-tab");
@@ -523,6 +597,7 @@
     const lightboxTitle = document.getElementById("lightbox-title");
     const lightboxDesc = document.getElementById("lightbox-desc");
     const lightboxCounter = document.getElementById("lightbox-counter");
+    const lightboxPlay = document.getElementById("lightbox-play");
     const lightboxOpen = document.getElementById("lightbox-open");
     const lightboxShare = document.getElementById("lightbox-share");
     const lightboxClose = document.getElementById("lightbox-close");
@@ -543,7 +618,44 @@
     let activeShotIndex = -1;
     let lastFocusedBeforeLightbox = null;
     let lightboxCloseTimer = null;
+    let slideshowTimer = null;
     const preloadedUrls = new Set();
+
+    function stopSlideshow() {
+      if (slideshowTimer !== null) {
+        clearInterval(slideshowTimer);
+        slideshowTimer = null;
+      }
+      if (lightboxPlay) {
+        lightboxPlay.classList.remove("is-playing");
+        lightboxPlay.setAttribute("aria-pressed", "false");
+        lightboxPlay.setAttribute("aria-label", "スライドショー再生");
+        lightboxPlay.title = "スライドショー再生";
+        lightboxPlay.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5" /></svg>`;
+      }
+    }
+
+    function toggleSlideshow() {
+      if (slideshowTimer !== null) {
+        stopSlideshow();
+        return;
+      }
+      if (currentShots.length < 2) return;
+      if (lightboxPlay) {
+        lightboxPlay.classList.add("is-playing");
+        lightboxPlay.setAttribute("aria-pressed", "true");
+        lightboxPlay.setAttribute("aria-label", "スライドショー一時停止");
+        lightboxPlay.title = "スライドショー一時停止";
+        lightboxPlay.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+      }
+      slideshowTimer = setInterval(() => {
+        if (!lightbox || lightbox.hidden || document.hidden) {
+          stopSlideshow();
+          return;
+        }
+        stepLightbox(1);
+      }, 4000);
+    }
 
     function getPhotoId(item) {
       if (!item || !item.image) return "";
@@ -684,6 +796,7 @@
 
     function closeLightbox() {
       if (!lightbox || lightbox.hidden) return;
+      stopSlideshow();
       lightbox.classList.remove("is-open");
       document.body.style.overflow = "";
       activeShotIndex = -1;
@@ -810,6 +923,14 @@
 
       currentShots = filtered;
       visibleCount = INITIAL_VISIBLE;
+      if (galleryReset) {
+        const isFiltered =
+          currentTab !== "all" ||
+          currentGame !== "all" ||
+          currentYear !== "all" ||
+          currentSort !== "newest";
+        galleryReset.hidden = !isFiltered;
+      }
       paintGalleryCards();
     }
 
@@ -949,9 +1070,55 @@
       });
     }
 
+    if (galleryReset) {
+      galleryReset.addEventListener("click", () => {
+        currentTab = "all";
+        currentGame = "all";
+        currentYear = "all";
+        currentSort = "newest";
+        galleryTabs.forEach((t) => {
+          const active = t.getAttribute("data-gallery-tab") === "all";
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        updateGalleryIndicator();
+        if (galleryFilter) galleryFilter.value = "all";
+        if (galleryYear) galleryYear.value = "all";
+        if (gallerySort) gallerySort.value = "newest";
+        syncGameFilterVisibility();
+        saveGalleryState();
+        renderGallery();
+      });
+    }
+
+    // #4 Infinite Scroll on Dedicated Gallery Page
+    if (!isPreviewMode && galleryActions && typeof IntersectionObserver !== "undefined") {
+      const infiniteObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries[0] && entries[0].isIntersecting && visibleCount < currentShots.length) {
+            visibleCount = Math.min(visibleCount + STEP_VISIBLE, currentShots.length);
+            paintGalleryCards();
+          }
+        },
+        { rootMargin: "240px 0px" }
+      );
+      infiniteObserver.observe(galleryActions);
+    }
+
+    if (lightboxPlay) lightboxPlay.addEventListener("click", toggleSlideshow);
     if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-    if (lightboxPrev) lightboxPrev.addEventListener("click", () => stepLightbox(-1));
-    if (lightboxNext) lightboxNext.addEventListener("click", () => stepLightbox(1));
+    if (lightboxPrev) {
+      lightboxPrev.addEventListener("click", () => {
+        stopSlideshow();
+        stepLightbox(-1);
+      });
+    }
+    if (lightboxNext) {
+      lightboxNext.addEventListener("click", () => {
+        stopSlideshow();
+        stepLightbox(1);
+      });
+    }
 
     // Lightbox touch swipe + backdrop click + focus trap
     if (lightbox) {
@@ -1214,6 +1381,23 @@
         if (Number.isNaN(parsedId)) return;
         selectedId = parsedId;
         renderNotes(searchInput ? searchInput.value : "");
+      });
+
+      // #12 Keyboard Up/Down navigation for Note list
+      notesList.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        if (filteredNotes.length === 0) return;
+        e.preventDefault();
+        const curIdx = filteredNotes.findIndex((item) => item._id === selectedId);
+        const delta = e.key === "ArrowDown" ? 1 : -1;
+        const nextIdx =
+          curIdx < 0
+            ? 0
+            : (curIdx + delta + filteredNotes.length) % filteredNotes.length;
+        selectedId = filteredNotes[nextIdx]._id;
+        renderNotes(searchInput ? searchInput.value : "");
+        const nextBtn = notesList.querySelector(`[data-note-id="${selectedId}"]`);
+        if (nextBtn) nextBtn.focus();
       });
     }
 

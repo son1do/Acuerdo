@@ -77,10 +77,34 @@
           </a>
         </div>
       </div>
+      <div class="surface-card gallery-toolbar">
+        <p class="metric-label" id="films-count" aria-live="polite"></p>
+        <div class="gallery-toolbar-controls">
+          <label class="gallery-filter-wrap" for="films-rating-filter">
+            <span class="sr-only">評価で絞り込み</span>
+            <select id="films-rating-filter" class="surface-select">
+              <option value="0">すべての評価</option>
+              <option value="4">★★★★ 以上</option>
+              <option value="3">★★★ 以上</option>
+            </select>
+          </label>
+          <label class="gallery-filter-wrap" for="films-sort">
+            <span class="sr-only">並び替え</span>
+            <select id="films-sort" class="surface-select">
+              <option value="watched">視聴日順</option>
+              <option value="rating">評価順</option>
+              <option value="year">公開年順</option>
+            </select>
+          </label>
+        </div>
+      </div>
     </section>
 
     <section class="films-section" id="films" aria-label="映画レビュー一覧">
       <div class="films-grid" id="films-grid"></div>
+      <div class="surface-card gallery-empty" id="films-empty" hidden>
+        <p>条件に一致する映画がありませんでした。</p>
+      </div>
     </section>
   </main>
 
