@@ -580,6 +580,13 @@ window.SONIDO_DATA = {
       "handle": "@Sonido3",
       "description": "観た映画のレビューや評価を記録しています。",
       "url": "https://letterboxd.com/Sonido3/"
+    },
+    {
+      "id": "vrchat",
+      "name": "VRChat",
+      "handle": "Sonido",
+      "description": "VRChat のプロフィールページ。活動の記録やフレンド申請はこちらから。",
+      "url": "https://vrchat.com/home/user/usr_403b9d58-71ee-4e90-9886-27171046a39a"
     }
   ],
   "works": [

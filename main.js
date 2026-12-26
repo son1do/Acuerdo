@@ -36,6 +36,12 @@
       <circle cx="12" cy="12" r="3.5" />
       <circle cx="17.5" cy="12" r="3.5" />
     </svg>`,
+    vrchat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2.5" y="6.5" width="19" height="10" rx="3" />
+      <path d="M9.5 16.5l2.5-3 2.5 3" />
+      <circle cx="8" cy="11.5" r="1.2" />
+      <circle cx="16" cy="11.5" r="1.2" />
+    </svg>`,
     arrowUpRight: `<svg class="work-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M7 17 17 7" />
       <path d="M7 7h10v10" />
