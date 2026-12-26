@@ -31,6 +31,10 @@
       <path d="M11 7v4" />
       <path d="M16 7v4" />
     </svg>`,
+    arrowUpRight: `<svg class="work-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 17 17 7" />
+      <path d="M7 7h10v10" />
+    </svg>`,
   };
 
   function escapeHtml(str) {
@@ -46,7 +50,7 @@
      Render Site Content (Supporting Pane + List-Detail)
      -------------------------------------------------------------------------- */
   function renderSite() {
-    const { site, platforms, notes } = data;
+    const { site, platforms, works = [], notes } = data;
 
     document.title = site.name;
     const brandEl = document.getElementById("brand-name");
@@ -81,6 +85,34 @@
           `;
         })
         .join("");
+    }
+
+    // Works Feed Grid
+    const worksGrid = document.getElementById("works-grid");
+    if (worksGrid) {
+      worksGrid.innerHTML = works
+        .map(
+          (w) => `
+            <a class="work-card" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="work-card-top">
+                  <span class="work-meta">${escapeHtml(w.category)}</span>
+                  ${ICONS.arrowUpRight}
+                </div>
+                <h3 class="work-title">${escapeHtml(w.title)}</h3>
+                <p class="work-desc">${escapeHtml(w.description)}</p>
+              </div>
+              <p class="work-stack">${escapeHtml(w.stack)}</p>
+            </a>
+          `
+        )
+        .join("");
+    }
+
+    const githubPlatform = platforms.find((p) => p.id === "github");
+    const githubProfileLink = document.getElementById("github-profile-link");
+    if (githubProfileLink && githubPlatform) {
+      githubProfileLink.href = githubPlatform.url;
     }
 
     // Note profile CTA

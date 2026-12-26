@@ -67,6 +67,45 @@ window.SONIDO_DATA = {
   ],
 
   /**
+   * Works（制作物ピックアップ）
+   * 公開したアプリやリポジトリを自由に追加・書き換えできます。
+   */
+  works: [
+    {
+      title: "Sonido Homepage",
+      category: "Web",
+      stack: "HTML · CSS · Canvas",
+      description:
+        "Atmospheric Glassと音波アニメーションを組み合わせた個人ホームページ。",
+      url: "https://github.com/son1do/SonidoHomepage",
+    },
+    {
+      title: "Audio Ambient Visualizer",
+      category: "Music",
+      stack: "JavaScript · Web Audio",
+      description:
+        "音のリズムや周波数に合わせて背景の波形が揺らぐ実験プロジェクト。",
+      url: "https://github.com/son1do",
+    },
+    {
+      title: "VRC Helper Tools",
+      category: "VRChat",
+      stack: "Python · Utility",
+      description:
+        "VRChatでの活動や記録整理を少しだけ楽にするための個人用ツール集。",
+      url: "https://github.com/son1do",
+    },
+    {
+      title: "Dev Workflow Scripts",
+      category: "Automation",
+      stack: "Node.js · CLI",
+      description:
+        "日々の開発環境セットアップや定型作業を自動化する軽量スクリプト。",
+      url: "https://github.com/son1do",
+    },
+  ],
+
+  /**
    * Noteの記事一覧
    * 記事URLが決まったら配列の各オブジェクトを書き換えてください。
    */

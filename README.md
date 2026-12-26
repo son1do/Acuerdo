@@ -14,6 +14,7 @@
   - Level 1（動的背景＋グレイン）、Level 2（Standard Glass `blur(20px)`, `rgba(255,255,255,0.1)`, `rounded-lg`）、Level 3（Elevated Glass `blur(40px)`, `rgba(255,255,255,0.2)`, `rounded-xl`）の3層構造と 1px 光沢ボーダー
 - **Material 3 Canonical Layouts**:
   - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane・右に固定 Supporting Pane、Medium（600–959px）では Supporting Pane が 2 列グリッドへ移行、Compact（〜599px）では 1 列にスタック
+  - **Feed**: Works（制作物ピックアップ）を Expanded / Medium では 2 列グリッド、Compact では 1 列で表示
   - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペイン（日付・タイトル・要約・記事リンク）が即座に切り替わる構造＋リアルタイム検索
 - **ビルド不要の静的構成**: HTML / CSS / JS のみで構成され、GitHub Pages 等にそのまま公開可能
 
@@ -21,7 +22,7 @@
 
 - `index.html` — M3 Supporting Pane / List-Detail のページ構造・フォント・SVGファビコン
 - `styles.css` — Atmospheric Glass のトークン定義、ガラス階層、M3 ウィンドウサイズクラス（Expanded / Medium / Compact）のレスポンシブ設計
-- `data.js` — プロフィール、各種 SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch）、Note 記事一覧の設定データ
+- `data.js` — プロフィール、各種 SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch）、Works（制作物）、Note 記事一覧の設定データ
 - `main.js` — 音楽系サウンドウェーブ Canvas 背景、モード切替、List-Detail 選択、リアルタイム検索
 
 ## URL・Note 記事の編集方法
@@ -29,8 +30,9 @@
 `data.js` 内の `window.SONIDO_DATA` を書き換えるだけで内容を更新できます。
 
 1. `platforms` 配列の各項目（`x`, `github`, `note`, `bluesky`, `youtube`, `twitch`）の `handle`・`description`・`url` を編集してください。
-2. `notes` 配列に Note の記事（`title`, `date`, `summary`, `url`）を追加・編集してください。
-3. 必要に応じて `site` の `subtitle` や `about` の文章を書き換えてください。
+2. `works` 配列に制作物や GitHub リポジトリ（`title`, `category`, `stack`, `description`, `url`）を追加・編集してください。
+3. `notes` 配列に Note の記事（`title`, `date`, `summary`, `url`）を追加・編集してください。
+4. 必要に応じて `site` の `subtitle` や `about` の文章を書き換えてください。
 
 ## ローカルでの確認方法
 

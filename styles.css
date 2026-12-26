@@ -105,6 +105,7 @@ main,
   z-index: 1;
 }
 
+#works,
 #links,
 #notes,
 #about {
@@ -455,6 +456,105 @@ button {
   color: var(--on-surface-variant);
   font-variant-numeric: tabular-nums;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+   Works: Material 3 Feed Grid (Level 2 Standard Glass)
+   ========================================================================== */
+
+.works-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.works-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--card-gap);
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 164px;
+  padding: var(--glass-padding);
+  background-color: var(--glass-standard-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--glass-shadow), var(--glass-shine);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.work-card:hover {
+  background-color: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+  transform: translateY(-3px);
+}
+
+.work-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.work-meta {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.work-arrow {
+  width: 18px;
+  height: 18px;
+  color: var(--on-surface);
+  opacity: 0.78;
+  flex-shrink: 0;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.work-card:hover .work-arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+.work-title {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.4;
+}
+
+.work-desc {
+  margin-top: 6px;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--on-surface);
+  line-height: 1.55;
+}
+
+.work-stack {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--on-surface-variant);
 }
 
 /* ==========================================================================
@@ -816,6 +916,7 @@ button {
     --container-padding: 16px;
   }
 
+  .works-grid,
   .supporting-pane {
     grid-template-columns: 1fr;
   }
