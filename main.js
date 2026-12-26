@@ -515,16 +515,9 @@
       });
     }
 
-    function resetLightboxZoom() {
-      if (!lightboxImg) return;
-      lightboxImg.classList.remove("is-zoomed");
-      lightboxImg.style.transformOrigin = "50% 50%";
-    }
-
     function updateLightbox() {
       if (!lightbox || activeShotIndex < 0 || activeShotIndex >= currentShots.length) return;
       const item = currentShots[activeShotIndex];
-      resetLightboxZoom();
       if (lightboxMedia) lightboxMedia.classList.remove("is-img-fallback");
       if (lightboxImg) {
         lightboxImg.src = item.image;
@@ -565,7 +558,6 @@
 
     function closeLightbox() {
       if (!lightbox || lightbox.hidden) return;
-      resetLightboxZoom();
       lightbox.classList.remove("is-open");
       document.body.style.overflow = "";
       activeShotIndex = -1;
@@ -828,25 +820,6 @@
     if (lightboxImg && lightboxMedia) {
       lightboxImg.addEventListener("error", () => {
         lightboxMedia.classList.add("is-img-fallback");
-      });
-      // #17 Click-to-zoom 2x with pointer-follow origin
-      lightboxImg.addEventListener("click", (e) => {
-        const zoomed = lightboxImg.classList.toggle("is-zoomed");
-        if (zoomed) {
-          const rect = lightboxImg.getBoundingClientRect();
-          const px = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
-          const py = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
-          lightboxImg.style.transformOrigin = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
-        } else {
-          lightboxImg.style.transformOrigin = "50% 50%";
-        }
-      });
-      lightboxImg.addEventListener("mousemove", (e) => {
-        if (!lightboxImg.classList.contains("is-zoomed")) return;
-        const rect = lightboxImg.getBoundingClientRect();
-        const px = Math.max(0, Math.min(100, ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100));
-        const py = Math.max(0, Math.min(100, ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100));
-        lightboxImg.style.transformOrigin = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
       });
     }
 

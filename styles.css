@@ -1427,14 +1427,6 @@ button {
   max-height: 64dvh;
   object-fit: contain;
   display: block;
-  cursor: zoom-in;
-  transform-origin: 50% 50%;
-  transition: transform 240ms var(--ease-out);
-}
-
-.lightbox-img.is-zoomed {
-  cursor: zoom-out;
-  transform: scale(2);
 }
 
 .lightbox-caption {
