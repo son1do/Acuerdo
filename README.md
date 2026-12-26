@@ -24,6 +24,7 @@
 - `styles.css` — Membrane カラー・タイポグラフィ・M3 レスポンシブブレイクポイントのスタイル
 - `data.js` — プロフィール、SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch / Letterboxd）、Works、Note 記事、Films、Gallery の設定データ
 - `main.js` — 50×30 スプリング物理メッシュ Canvas、GSAP 入場アニメーション、データ描画、List-Detail 検索、ギャラリー・ライトボックス制御
+- `assets/icon.svg` — Sound Wave × "S" モノグラムのサイトアイコン（ファビコン・ヘッダーロゴ共通）
 - `assets/screenshots/ff14/` — Final Fantasy XIV のスクリーンショット画像を配置するフォルダ
 - `assets/screenshots/vrchat/` — VRChat のスクリーンショット画像を配置するフォルダ
 - `assets/photos/` — リアルで撮影した写真を配置するフォルダ
