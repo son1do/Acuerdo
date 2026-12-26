@@ -336,6 +336,54 @@ window.SONIDO_DATA = {
   "screenshots": [
     {
       "title": "",
+      "game": "Blade & Soul",
+      "date": "2026.12.26",
+      "caption": "",
+      "image": "./assets/screenshots/bns/s_スクリーンショット_140707_012.webp",
+      "thumb": "./assets/thumbs/bns/s_スクリーンショット_140707_012.webp"
+    },
+    {
+      "title": "",
+      "game": "Blade & Soul",
+      "date": "2026.12.26",
+      "caption": "",
+      "image": "./assets/screenshots/bns/スクリーンショット_140509_001.webp",
+      "thumb": "./assets/thumbs/bns/スクリーンショット_140509_001.webp"
+    },
+    {
+      "title": "",
+      "game": "Blade & Soul",
+      "date": "2026.12.26",
+      "caption": "",
+      "image": "./assets/screenshots/bns/スクリーンショット_140521_000.webp",
+      "thumb": "./assets/thumbs/bns/スクリーンショット_140521_000.webp"
+    },
+    {
+      "title": "",
+      "game": "Blade & Soul",
+      "date": "2026.12.26",
+      "caption": "",
+      "image": "./assets/screenshots/bns/スクリーンショット_140627_000.webp",
+      "thumb": "./assets/thumbs/bns/スクリーンショット_140627_000.webp"
+    },
+    {
+      "title": "",
+      "game": "Blade & Soul",
+      "date": "2026.12.26",
+      "caption": "",
+      "image": "./assets/screenshots/bns/スクリーンショット_140705_001.webp",
+      "thumb": "./assets/thumbs/bns/スクリーンショット_140705_001.webp"
+    },
+    {
+      "title": "",
+      "game": "Blade & Soul",
+      "date": "2026.12.26",
+      "caption": "",
+      "image": "./assets/screenshots/bns/スクリーンショット_150302_000.webp",
+      "thumb": "./assets/thumbs/bns/スクリーンショット_150302_000.webp"
+    },
+    {
+      "title": "",
       "game": "VRChat",
       "date": "2026.12.25",
       "caption": "",
@@ -1891,16 +1939,16 @@ window.SONIDO_DATA = {
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
     },
     {
       "title": "",
