@@ -349,7 +349,49 @@ function formatStarRating(numericRating) {
   return "★".repeat(full) + half;
 }
 
-async function fetchLetterboxdFilms() {
+async function fetchWikidataJapaneseTitles(tmdbMovieIds, tmdbTvIds) {
+  const movieMap = new Map();
+  const tvMap = new Map();
+
+  async function queryByProp(ids, prop, targetMap) {
+    const unique = Array.from(new Set(ids.filter(Boolean)));
+    if (unique.length === 0) return;
+    const vals = unique.map((id) => `"${String(id).replace(/"/g, "")}"`).join(" ");
+    const sparql = `SELECT ?tmdb ?jaLabel WHERE { VALUES ?tmdb { ${vals} } ?item wdt:${prop} ?tmdb . ?item rdfs:label ?jaLabel . FILTER(LANG(?jaLabel) = "ja") }`;
+    try {
+      const res = await fetchWithTimeout(
+        `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`,
+        {
+          headers: {
+            "User-Agent": `${USER_AGENT} (https://github.com/${GITHUB_USER}/SonidoHomepage)`,
+            Accept: "application/sparql-results+json",
+          },
+        }
+      );
+      if (!res.ok) return;
+      const json = await res.json();
+      const bindings = (json && json.results && json.results.bindings) || [];
+      for (const row of bindings) {
+        const id = row.tmdb && row.tmdb.value;
+        const ja = row.jaLabel && row.jaLabel.value;
+        if (id && ja && !targetMap.has(id)) {
+          targetMap.set(id, ja.trim());
+        }
+      }
+    } catch {
+      // Gracefully fall back if Wikidata is temporarily unreachable
+    }
+  }
+
+  await Promise.all([
+    queryByProp(tmdbMovieIds, "P4947", movieMap),
+    queryByProp(tmdbTvIds, "P4983", tvMap),
+  ]);
+
+  return { movieMap, tvMap };
+}
+
+async function fetchLetterboxdFilms(existingFilms = []) {
   const rssUrl = `https://letterboxd.com/${LETTERBOXD_USER}/rss/`;
   const res = await fetchWithTimeout(rssUrl, {
     headers: { "User-Agent": "Mozilla/5.0" },
@@ -358,8 +400,9 @@ async function fetchLetterboxdFilms() {
     throw new Error(`Letterboxd RSS request failed: HTTP ${res.status}`);
   }
   const xml = await res.text();
+  const existingByUrl = new Map(existingFilms.map((f) => [f.url, f]));
   const itemRegex = /<item>([\s\S]*?)<\/item>/g;
-  const films = [];
+  const rawItems = [];
   let match;
 
   while ((match = itemRegex.exec(xml)) !== null) {
@@ -378,6 +421,12 @@ async function fetchLetterboxdFilms() {
     );
     const watchedMatch = block.match(
       /<letterboxd:watchedDate>([\s\S]*?)<\/letterboxd:watchedDate>/
+    );
+    const tmdbMovieMatch = block.match(
+      /<tmdb:movieId>([\s\S]*?)<\/tmdb:movieId>/
+    );
+    const tmdbTvMatch = block.match(
+      /<tmdb:tvId>([\s\S]*?)<\/tmdb:tvId>/
     );
     const linkMatch = block.match(/<link>([\s\S]*?)<\/link>/);
     const descMatch = block.match(/<description>([\s\S]*?)<\/description>/);
@@ -400,22 +449,57 @@ async function fetchLetterboxdFilms() {
     const rawDate = watchedMatch ? watchedMatch[1].trim() : "";
     const watchedDate = rawDate ? rawDate.replace(/-/g, ".") : "";
     const rating = ratingMatch ? ratingMatch[1].trim() : "";
+    const url = decodeHtmlEntities(linkMatch ? linkMatch[1] : "").trim();
+    const existing = existingByUrl.get(url);
 
-    films.push({
+    rawItems.push({
       title,
+      existingTitleJa: existing && existing.titleJa ? existing.titleJa : "",
+      tmdbMovieId: tmdbMovieMatch ? tmdbMovieMatch[1].trim() : "",
+      tmdbTvId: tmdbTvMatch ? tmdbTvMatch[1].trim() : "",
       year: yearMatch ? yearMatch[1].trim() : "",
       rating,
       ratingText: formatStarRating(rating),
       watchedDate,
       poster,
       review,
-      url: decodeHtmlEntities(linkMatch ? linkMatch[1] : "").trim(),
+      url,
     });
 
-    if (films.length >= 50) break;
+    if (rawItems.length >= 50) break;
   }
 
-  return films;
+  const missingMovieIds = rawItems
+    .filter((item) => !item.existingTitleJa && item.tmdbMovieId)
+    .map((item) => item.tmdbMovieId);
+  const missingTvIds = rawItems
+    .filter((item) => !item.existingTitleJa && item.tmdbTvId)
+    .map((item) => item.tmdbTvId);
+
+  const { movieMap, tvMap } = await fetchWikidataJapaneseTitles(
+    missingMovieIds,
+    missingTvIds
+  );
+
+  return rawItems.map((item) => {
+    const titleJa =
+      item.existingTitleJa ||
+      (item.tmdbMovieId ? movieMap.get(item.tmdbMovieId) || "" : "") ||
+      (item.tmdbTvId ? tvMap.get(item.tmdbTvId) || "" : "");
+
+    const film = { title: item.title };
+    if (titleJa && titleJa !== item.title) {
+      film.titleJa = titleJa;
+    }
+    film.year = item.year;
+    film.rating = item.rating;
+    film.ratingText = item.ratingText;
+    film.watchedDate = item.watchedDate;
+    film.poster = item.poster;
+    film.review = item.review;
+    film.url = item.url;
+    return film;
+  });
 }
 
 const SCREENSHOT_GROUPS = [
@@ -686,7 +770,7 @@ async function main() {
   }
 
   try {
-    const fetchedFilms = await fetchLetterboxdFilms();
+    const fetchedFilms = await fetchLetterboxdFilms(nextFilms);
     if (fetchedFilms.length > 0) {
       nextFilms = fetchedFilms;
       console.log(`Synced ${fetchedFilms.length} Letterboxd films.`);

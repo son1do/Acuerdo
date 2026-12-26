@@ -271,6 +271,7 @@ window.SONIDO_DATA = {
   "films": [
     {
       "title": "Witch on the Holy Night",
+      "titleJa": "魔法使いの夜",
       "year": "2026",
       "rating": "3.0",
       "ratingText": "★★★",
@@ -281,6 +282,7 @@ window.SONIDO_DATA = {
     },
     {
       "title": "Ratatouille",
+      "titleJa": "レミーのおいしいレストラン",
       "year": "2007",
       "rating": "4.0",
       "ratingText": "★★★★",
@@ -291,6 +293,7 @@ window.SONIDO_DATA = {
     },
     {
       "title": "Until the T-Shirt Dries",
+      "titleJa": "Tシャツが乾くまで",
       "year": "2026",
       "rating": "4.0",
       "ratingText": "★★★★",
@@ -301,6 +304,7 @@ window.SONIDO_DATA = {
     },
     {
       "title": "Resident Evil",
+      "titleJa": "バイオハザード",
       "year": "2026",
       "rating": "4.0",
       "ratingText": "★★★★",

@@ -651,8 +651,12 @@
 
       filmsGrid.innerHTML = list
         .map((f, idx) => {
-          const yearMarkup = f.year
+          const primaryTitle = f.titleJa || f.title;
+          const yearMarkup = !f.titleJa && f.year
             ? `<span class="film-year">${escapeHtml(f.year)}</span>`
+            : "";
+          const originalSubtitle = f.titleJa
+            ? `<p class="film-original-title">${escapeHtml(f.title)}${f.year ? ` · ${escapeHtml(f.year)}` : ""}</p>`
             : "";
           const reviewText = f.review || "Letterboxd で視聴ログを記録しました。";
           const isLong = reviewText.length > 120;
@@ -665,7 +669,7 @@
                 <img
                   class="film-poster"
                   src="${escapeHtml(f.poster)}"
-                  alt="${escapeHtml(f.title)} ポスター"
+                  alt="${escapeHtml(primaryTitle)} ポスター"
                   loading="lazy"
                   decoding="async"
                 />
@@ -676,8 +680,9 @@
                   <time class="film-date">${escapeHtml(f.watchedDate || "")}</time>
                 </div>
                 <h3 class="film-title">
-                  <a class="film-title-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.title)}${yearMarkup}</a>
+                  <a class="film-title-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(primaryTitle)}${yearMarkup}</a>
                 </h3>
+                ${originalSubtitle}
                 <p class="film-review" id="film-review-${idx}">${escapeHtml(reviewText)}</p>
                 <div class="film-actions">
                   ${

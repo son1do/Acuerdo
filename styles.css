@@ -1211,6 +1211,13 @@ button {
   margin-left: 6px;
 }
 
+.film-original-title {
+  margin-top: -2px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
 .film-poster-link {
   display: block;
   border-radius: var(--radius-sm);
