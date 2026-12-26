@@ -8,7 +8,8 @@ window.SONIDO_DATA = {
     "name": "Sonido/Acuerdo",
     "subtitle": "Small artifacts of a wandering mind.",
     "about": "音楽を聴きながらソフトウェア開発やデザイン、VRChatや配信を楽しんでいます。日々の発信はXやBlueskyへ、コードはGitHubへ、記事はNoteへまとめています。",
-    "copyright": "© 2026 Sonido/Acuerdo"
+    "copyright": "© 2026 Sonido/Acuerdo",
+    "syncedAt": "2026.12.26"
   },
   "platforms": [
     {
@@ -1511,6 +1512,14 @@ window.SONIDO_DATA = {
       "game": "VRChat",
       "date": "2026.04.17",
       "caption": "",
+      "image": "./assets/screenshots/vrchat/mao_school_uniform_summer.webp",
+      "thumb": "./assets/thumbs/vrchat/mao_school_uniform_summer.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.17",
+      "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-17_20-27-39.143_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-17_20-27-39.143_1920x1080.webp"
     },
@@ -1521,14 +1530,6 @@ window.SONIDO_DATA = {
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-17_21-30-39.428_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-17_21-30-39.428_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.17",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/mao_school_uniform_summer.webp",
-      "thumb": "./assets/thumbs/vrchat/mao_school_uniform_summer.webp"
     },
     {
       "title": "",
@@ -1687,6 +1688,14 @@ window.SONIDO_DATA = {
       "game": "VRChat",
       "date": "2026.04.10",
       "caption": "",
+      "image": "./assets/screenshots/vrchat/bokusei_starryblues.webp",
+      "thumb": "./assets/thumbs/vrchat/bokusei_starryblues.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_03-41-00.367_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_03-41-00.367_1920x1080.webp"
     },
@@ -1737,14 +1746,6 @@ window.SONIDO_DATA = {
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_23-06-23.836_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_23-06-23.836_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.10",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/bokusei_starryblues.webp",
-      "thumb": "./assets/thumbs/vrchat/bokusei_starryblues.webp"
     },
     {
       "title": "",
@@ -1903,16 +1904,16 @@ window.SONIDO_DATA = {
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
     },
     {
       "title": "",

@@ -143,6 +143,13 @@ async function fetchReadmeLead(repoName, defaultBranch) {
   }
 }
 
+function normalizeHomepageUrl(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (/^https?:\/\//i.test(s)) return s;
+  return "";
+}
+
 async function fetchRepoSummary(repoName) {
   const headers = {
     "User-Agent": USER_AGENT,
@@ -157,7 +164,7 @@ async function fetchRepoSummary(repoName) {
     { headers }
   );
   if (!res.ok) {
-    return { description: "", language: "", topics: [], stars: 0, updatedAt: "" };
+    return { description: "", language: "", topics: [], stars: 0, updatedAt: "", homepage: "" };
   }
   const repo = await res.json();
   let description = (repo.description || "").trim();
@@ -171,6 +178,7 @@ async function fetchRepoSummary(repoName) {
     topics: Array.isArray(repo.topics) ? repo.topics : [],
     stars: typeof repo.stargazers_count === "number" ? repo.stargazers_count : 0,
     updatedAt: repo.pushed_at ? formatDateJst(repo.pushed_at) : "",
+    homepage: normalizeHomepageUrl(repo.homepage),
   };
 }
 
@@ -195,45 +203,50 @@ async function fetchAllPublicRepos(existingAllWorks, pinnedWorks) {
 
   const pinnedByUrl = new Map(pinnedWorks.map((w) => [w.url, w]));
   const existingByUrl = new Map(existingAllWorks.map((w) => [w.url, w]));
-  const result = [];
+  const visibleRepos = repos.filter((repo) => !repo.fork && !repo.private);
 
-  for (const repo of repos) {
-    if (repo.fork || repo.private) continue;
-    const url = repo.html_url;
-    const pinned = pinnedByUrl.get(url);
-    const existing = existingByUrl.get(url);
-    const language = repo.language || "";
-    const updatedAt = repo.pushed_at ? formatDateJst(repo.pushed_at) : "";
-    const stars = typeof repo.stargazers_count === "number" ? repo.stargazers_count : 0;
+  // #15 Fetch missing README leads in parallel
+  const result = await Promise.all(
+    visibleRepos.map(async (repo) => {
+      const url = repo.html_url;
+      const pinned = pinnedByUrl.get(url);
+      const existing = existingByUrl.get(url);
+      const language = repo.language || "";
+      const updatedAt = repo.pushed_at ? formatDateJst(repo.pushed_at) : "";
+      const stars = typeof repo.stargazers_count === "number" ? repo.stargazers_count : 0;
+      const homepage = normalizeHomepageUrl(repo.homepage) || (pinned && pinned.homepage) || "";
 
-    let description =
-      (pinned && pinned.description) ||
-      (existing && existing.description) ||
-      (repo.description || "").trim();
+      let description =
+        (pinned && pinned.description) ||
+        (existing && existing.description) ||
+        (repo.description || "").trim();
 
-    if (!description) {
-      description = await fetchReadmeLead(repo.name, repo.default_branch);
-    }
-    if (!description) {
-      description = `${repo.name} の公開リポジトリです。`;
-    }
+      if (!description) {
+        description = await fetchReadmeLead(repo.name, repo.default_branch);
+      }
+      if (!description) {
+        description = `${repo.name} の公開リポジトリです。`;
+      }
 
-    result.push({
-      title: repo.name,
-      category:
-        (pinned && pinned.category) ||
-        (existing && existing.category) ||
-        (Array.isArray(repo.topics) && repo.topics[0]) ||
-        (language || "Repository"),
-      language: language || "Other",
-      stack: (pinned && pinned.stack) || language || "Repository",
-      description,
-      stars,
-      updatedAt,
-      pinned: Boolean(pinned),
-      url,
-    });
-  }
+      const item = {
+        title: repo.name,
+        category:
+          (pinned && pinned.category) ||
+          (existing && existing.category) ||
+          (Array.isArray(repo.topics) && repo.topics[0]) ||
+          (language || "Repository"),
+        language: language || "Other",
+        stack: (pinned && pinned.stack) || language || "Repository",
+        description,
+        stars,
+        updatedAt,
+        pinned: Boolean(pinned),
+        url,
+      };
+      if (homepage) item.homepage = homepage;
+      return item;
+    })
+  );
 
   return result;
 }
@@ -278,7 +291,7 @@ async function fetchPinnedWorks(existingWorks) {
     const meta = await fetchRepoSummary(repoName);
 
     if (existing) {
-      works.push({
+      const item = {
         title: repoName,
         category: existing.category || meta.topics[0] || "GitHub",
         stack: existing.stack || scrapedLang || meta.language || "GitHub",
@@ -290,7 +303,9 @@ async function fetchPinnedWorks(existingWorks) {
         stars: meta.stars,
         updatedAt: meta.updatedAt || existing.updatedAt || "",
         url,
-      });
+      };
+      if (meta.homepage) item.homepage = meta.homepage;
+      works.push(item);
       continue;
     }
 
@@ -298,7 +313,7 @@ async function fetchPinnedWorks(existingWorks) {
       scrapedDesc || meta.description || `${repoName} のリポジトリです。`;
     const language = scrapedLang || meta.language || "Repository";
 
-    works.push({
+    const item = {
       title: repoName,
       category: meta.topics[0] || "Project",
       stack: language,
@@ -306,7 +321,9 @@ async function fetchPinnedWorks(existingWorks) {
       stars: meta.stars,
       updatedAt: meta.updatedAt || "",
       url,
-    });
+    };
+    if (meta.homepage) item.homepage = meta.homepage;
+    works.push(item);
   }
 
   return works;
@@ -592,8 +609,36 @@ async function main() {
   const nextScreenshots = scanLocalScreenshots(current.screenshots || []);
   const nextPhotos = scanLocalPhotos(current.photos || []);
 
+  const payloadWithoutSyncedAt = {
+    site: { ...current.site },
+    platforms: current.platforms,
+    works: nextWorks,
+    allWorks: nextAllWorks,
+    notes: nextNotes,
+    films: nextFilms,
+    screenshots: nextScreenshots,
+    photos: nextPhotos,
+  };
+  delete payloadWithoutSyncedAt.site.syncedAt;
+
+  const currentWithoutSyncedAt = {
+    ...current,
+    site: { ...current.site },
+  };
+  delete currentWithoutSyncedAt.site.syncedAt;
+
+  const hasContentChange =
+    JSON.stringify(payloadWithoutSyncedAt) !== JSON.stringify(currentWithoutSyncedAt);
+
+  const syncedAt = hasContentChange
+    ? formatDateJst(new Date().toISOString())
+    : current.site.syncedAt || formatDateJst(new Date().toISOString());
+
   const updated = {
-    site: current.site,
+    site: {
+      ...current.site,
+      syncedAt,
+    },
     platforms: current.platforms,
     works: nextWorks,
     allWorks: nextAllWorks,
