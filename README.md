@@ -69,11 +69,11 @@ node scripts/sync-content.mjs
 ## ローカルでの確認方法
 
 ```powershell
-# Python が入っている場合
-py -m http.server 8000
+node scripts/dev-server.mjs
 ```
 
-起動後、`http://localhost:8000` にアクセスして表示を確認できます。
+起動後、ブラウザで `http://127.0.0.1:8080/index.html` を開きます。  
+VS Code 内の組み込みブラウザで開く場合は、`Ctrl+Shift+P` → **`Simple Browser: Show`** を実行し、`http://127.0.0.1:8080/index.html` を入力してください（`.vscode/tasks.json` の `Start Preview Server (8080)` タスクからも起動できます）。
 
 ## 公開方法（GitHub Pages）
 

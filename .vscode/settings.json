@@ -1,0 +1,8 @@
+{
+  "remote.portsAttributes": {
+    "8080": {
+      "label": "Sonido/Acuerdo Preview",
+      "onAutoForward": "openPreview"
+    }
+  }
+}
