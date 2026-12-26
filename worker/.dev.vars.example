@@ -1,0 +1,2 @@
+# Local development secret for `npx wrangler dev` (copy to .dev.vars and never commit .dev.vars)
+DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/YOUR_WEBHOOK_ID/YOUR_WEBHOOK_TOKEN
