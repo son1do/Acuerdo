@@ -20,11 +20,6 @@ window.SONIDO_DATA = {
       {
         "label": "Games",
         "value": "Final Fantasy XIV · VRChat"
-      },
-      {
-        "label": "Contact",
-        "value": "@mkt_sonido (X)",
-        "url": "https://x.com/mkt_sonido"
       }
     ],
     "copyright": "© 2026 Sonido/Acuerdo",
