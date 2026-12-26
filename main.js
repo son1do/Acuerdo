@@ -1164,7 +1164,7 @@
         if (galleryEmptyText && currentShots.length === 0) {
           galleryEmptyText.innerHTML =
             currentTab === "photo"
-              ? "リアルの写真はまだ登録されていません。<code>assets/photos/</code> に画像を入れて <code>node scripts/sync-content.mjs</code>（または GitHub へプッシュ）を実行するとここに表示されます。"
+              ? "None"
               : "画像がまだ登録されていません。<code>assets/screenshots/</code> または <code>assets/photos/</code> に画像を追加して同期してください。";
         }
       }
