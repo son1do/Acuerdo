@@ -242,7 +242,7 @@ window.SONIDO_DATA = {
       "category": "JavaScript",
       "language": "JavaScript",
       "stack": "JavaScript",
-      "description": "template<br>",
+      "description": "template",
       "stars": 0,
       "updatedAt": "2026.08.01",
       "pinned": false,

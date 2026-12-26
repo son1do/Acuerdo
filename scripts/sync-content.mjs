@@ -112,6 +112,15 @@ async function fetchNoteArticles(existingNotes) {
   return articles;
 }
 
+function sanitizeRepoDescription(raw) {
+  return decodeHtmlEntities(String(raw || ""))
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*_`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 async function fetchReadmeLead(repoName, defaultBranch) {
   if (!defaultBranch) return "";
   try {
@@ -134,10 +143,7 @@ async function fetchReadmeLead(repoName, defaultBranch) {
           !l.startsWith("```")
       );
     if (!firstParagraph) return "";
-    return firstParagraph
-      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-      .replace(/[*_`]/g, "")
-      .trim();
+    return sanitizeRepoDescription(firstParagraph);
   } catch {
     return "";
   }
@@ -167,7 +173,7 @@ async function fetchRepoSummary(repoName) {
     return { description: "", language: "", topics: [], stars: 0, updatedAt: "", homepage: "" };
   }
   const repo = await res.json();
-  let description = (repo.description || "").trim();
+  let description = sanitizeRepoDescription(repo.description || "");
   if (!description) {
     description = await fetchReadmeLead(repoName, repo.default_branch);
   }
@@ -216,10 +222,11 @@ async function fetchAllPublicRepos(existingAllWorks, pinnedWorks) {
       const stars = typeof repo.stargazers_count === "number" ? repo.stargazers_count : 0;
       const homepage = normalizeHomepageUrl(repo.homepage) || (pinned && pinned.homepage) || "";
 
-      let description =
+      let description = sanitizeRepoDescription(
         (pinned && pinned.description) ||
-        (existing && existing.description) ||
-        (repo.description || "").trim();
+          (existing && existing.description) ||
+          (repo.description || "")
+      );
 
       if (!description) {
         description = await fetchReadmeLead(repo.name, repo.default_branch);
