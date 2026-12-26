@@ -37,6 +37,7 @@
 - `data.js` — プロフィール、SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch / Letterboxd）、Works、Note 記事、Films、Gallery の設定データ
 - `main.js` — 50×30 スプリング物理メッシュ Canvas、GSAP 入場アニメーション、データ描画、List-Detail 検索、ギャラリー・ライトボックス制御
 - `manifest.webmanifest` — PWA / ホーム画面追加用の Web App Manifest
+- `sw.js` — Network-First 方式の軽量オフラインフォールバック用 Service Worker
 - `assets/icon.svg` — Sound Wave × "S" モノグラムのサイトアイコン（ファビコン・ヘッダーロゴ共通）
 - `assets/ogp.png` — SNS シェア用の 1200×630 OGP 画像
 - `assets/screenshots/ff14/` — Final Fantasy XIV のスクリーンショット画像を配置するフォルダ

@@ -125,8 +125,8 @@ if (fs.existsSync(dataPath)) {
   );
 }
 
-// 3. Verify core assets, manifest JSON validity, RSS feed, and OGP image size (#15, #17)
-for (const asset of ["assets/icon.svg", "assets/ogp.png", "manifest.webmanifest", ".nojekyll", "feed.xml"]) {
+// 3. Verify core assets, manifest JSON validity, RSS feed, SW, and OGP image size (#15, #16, #17)
+for (const asset of ["assets/icon.svg", "assets/ogp.png", "manifest.webmanifest", ".nojekyll", "feed.xml", "sw.js"]) {
   check(fs.existsSync(path.join(ROOT, asset)), `Missing core asset: ${asset}`);
 }
 
