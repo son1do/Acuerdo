@@ -16,10 +16,10 @@
   --border-strong: rgba(255, 255, 255, 0.2);
   --border-warm: rgba(245, 235, 210, 0.28);
 
-  /* Foreground & Warm Ivory Accent */
+  /* Foreground & Warm Ivory Accent (WCAG AA compliant on #08080a / #101013) */
   --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.68);
-  --text-muted: rgba(255, 255, 255, 0.45);
+  --text-secondary: rgba(255, 255, 255, 0.76);
+  --text-muted: rgba(255, 255, 255, 0.6);
   --accent-ivory: #f5ebd2;
   --accent-cool: #82828c;
 
@@ -281,7 +281,7 @@ button {
 }
 
 .membrane-title-dim {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.48);
   transition: color 500ms var(--ease-out);
 }
 
@@ -291,10 +291,10 @@ button {
 
 .membrane-subtitle {
   margin-top: 20px;
-  max-width: 24rem;
+  max-width: 28rem;
   font-size: var(--text-sm);
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.42);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.64);
 }
 
 .membrane-actions {
@@ -690,7 +690,7 @@ button {
 }
 
 /* ==========================================================================
-   Films: Letterboxd Review Feed
+   Films: Editorial Letterboxd Review List
    ========================================================================== */
 
 .films-section {
@@ -700,34 +700,36 @@ button {
 }
 
 .films-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--card-gap);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
 }
 
 .film-card {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
-  padding: 16px;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  transition:
-    background-color var(--duration-base) var(--ease-out),
-    border-color var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-out);
+  padding: 20px;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  transition: background-color var(--duration-base) var(--ease-out);
+}
+
+.film-card + .film-card {
+  border-top: 1px solid var(--border);
 }
 
 .film-card:hover {
   background-color: var(--surface-elevated);
-  border-color: var(--border-warm);
-  transform: translateY(-2px);
 }
 
 .film-poster {
-  width: 76px;
+  width: 84px;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   border-radius: var(--radius-sm);
@@ -740,21 +742,21 @@ button {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .film-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
 }
 
 .film-rating {
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--accent-ivory);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 .film-date {
@@ -764,24 +766,29 @@ button {
 }
 
 .film-title {
-  font-size: var(--text-body);
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+  font-weight: 500;
   color: var(--text-primary);
-  line-height: 1.35;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .film-year {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
   font-weight: 400;
   color: var(--text-muted);
-  margin-left: 4px;
+  margin-left: 6px;
 }
 
 .film-review {
-  font-size: var(--text-sm);
+  font-size: var(--text-body);
   color: var(--text-secondary);
-  line-height: 1.55;
+  line-height: 1.7;
+  max-width: 64ch;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -840,6 +847,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 25%;
   display: block;
   transition: transform 320ms var(--ease-out);
 }
@@ -1288,8 +1296,27 @@ button {
     --container-padding: 16px;
   }
 
+  .header-inner {
+    gap: 10px;
+  }
+
+  .brand-wordmark {
+    gap: 6px;
+    font-size: 1.125rem;
+  }
+
+  .brand-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+
   .site-nav {
-    gap: 14px;
+    gap: 10px;
+  }
+
+  .nav-link {
+    font-size: 0.78rem;
   }
 
   .works-grid,
@@ -1327,6 +1354,20 @@ button {
   }
 }
 
+/* Scroll Reveal */
+.section-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 480ms var(--ease-out),
+    transform 480ms var(--ease-out);
+}
+
+.section-reveal.is-pending {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
 /* ==========================================================================
    Reduced Motion
    ========================================================================== */
@@ -1334,6 +1375,11 @@ button {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .section-reveal.is-pending {
+    opacity: 1;
+    transform: none;
   }
 
   *,

@@ -856,8 +856,47 @@
     requestAnimationFrame(loop);
   }
 
+  /* --------------------------------------------------------------------------
+     Subtle Scroll Reveal for Below-the-Fold Sections
+     -------------------------------------------------------------------------- */
+  function initScrollReveal() {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return;
+    }
+
+    const targets = document.querySelectorAll(
+      ".works-section, .notes-pane, .films-section, .gallery-section, .supporting-pane > section"
+    );
+    if (targets.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove("is-pending");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      el.classList.add("section-reveal");
+      if (rect.top > window.innerHeight * 0.92) {
+        el.classList.add("is-pending");
+        observer.observe(el);
+      }
+    });
+  }
+
   renderSite();
   initHeaderScroll();
+  initScrollReveal();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initMembrane);
   } else {

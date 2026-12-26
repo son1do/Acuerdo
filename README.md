@@ -13,7 +13,7 @@
   - **Playfair Display**（見出し）× **Geist / Noto Sans JP**（本文・UI）の 2 系統タイポグラフィと、`#08080a` / `#101013` / `#141418` の落ち着いたダークサーフェス＋極薄ヘアライン
 - **Material 3 Canonical Layouts**:
   - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane・右に固定 Supporting Pane（Links 8 種＋About）、Medium（600–959px）では Supporting Pane が 2 列グリッドへ移行、Compact（〜599px）では 1 列スタック
-  - **Feed**: Works、Films（Letterboxd）、Gallery プレビュー（4 枚）を 2 列で表示し、専用ギャラリーページ（`gallery.html`）では全幅 3 列グリッド（Medium 2 列 / Compact 1 列）＋並び替え・絞り込み・拡大ライトボックスを提供
+  - **Feed / Editorial**: Works と Gallery プレビュー（4 枚）を 2 列で表示し、Films（Letterboxd）はレビュー本文が読みやすいエディトリアル 1 列リストで構成。専用ギャラリーページ（`gallery.html`）では全幅 3 列グリッド（Medium 2 列 / Compact 1 列）＋並び替え・絞り込み・拡大ライトボックスを提供
   - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペインが即座に切り替わる構造＋日本語揺れ吸収＆複数語 AND 検索
 - **ビルド不要の静的構成**: HTML / CSS / JS のみで構成され、GitHub Pages 等にそのまま公開可能
 
