@@ -832,8 +832,101 @@ async function main() {
     photos: nextPhotos,
   };
 
+function escapeXml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function dotDateToRfc822(dotDate) {
+  const m = String(dotDate || "").match(/^(\d{4})\.(\d{2})\.(\d{2})$/);
+  if (!m) return new Date().toUTCString();
+  return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 3, 0, 0)).toUTCString();
+}
+
+function generateRssFeed(data) {
+  const siteUrl = "https://son1do.github.io/SonidoHomepage/";
+  const entries = [];
+
+  (data.allWorks || data.works || []).forEach((w) => {
+    if (!w.updatedAt || !w.url) return;
+    entries.push({
+      date: w.updatedAt,
+      title: `[Work] ${w.title}`,
+      link: w.url,
+      description: w.description || `${w.title} (${w.language || w.stack || "Repository"})`,
+      guid: `work:${w.url}:${w.updatedAt}`,
+    });
+  });
+
+  (data.notes || []).forEach((n) => {
+    if (!n.date || !n.url) return;
+    entries.push({
+      date: n.date,
+      title: `[Note] ${n.title}`,
+      link: n.url,
+      description: n.summary || n.title,
+      guid: `note:${n.url}`,
+    });
+  });
+
+  (data.films || []).forEach((f) => {
+    if (!f.watchedDate || !f.url) return;
+    const label = f.titleJa ? `${f.titleJa} (${f.title})` : f.title;
+    entries.push({
+      date: f.watchedDate,
+      title: `[Film] ${label} ${f.ratingText || ""}`.trim(),
+      link: f.url,
+      description: f.review || `${label} の視聴ログ`,
+      guid: `film:${f.url}`,
+    });
+  });
+
+  entries.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const top = entries.slice(0, 25);
+
+  const itemsXml = top
+    .map(
+      (item) => `    <item>
+      <title>${escapeXml(item.title)}</title>
+      <link>${escapeXml(item.link)}</link>
+      <guid isPermaLink="false">${escapeXml(item.guid)}</guid>
+      <pubDate>${escapeXml(dotDateToRfc822(item.date))}</pubDate>
+      <description>${escapeXml(item.description)}</description>
+    </item>`
+    )
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>${escapeXml(data.site.name)}</title>
+    <link>${siteUrl}</link>
+    <description>${escapeXml(data.site.subtitle || "Small artifacts of a wandering mind.")}</description>
+    <language>ja</language>
+${itemsXml}
+  </channel>
+</rss>
+`;
+}
+
+function writeFeedIfChanged(data) {
+  const feedPath = path.join(ROOT_DIR, "feed.xml");
+  const nextFeed = generateRssFeed(data);
+  const prevFeed = fs.existsSync(feedPath) ? fs.readFileSync(feedPath, "utf8") : "";
+  if (nextFeed !== prevFeed) {
+    fs.writeFileSync(feedPath, nextFeed, "utf8");
+    console.log("Updated feed.xml successfully.");
+  }
+}
+
   const nextContent = serializeDataJs(updated);
   const prevContent = fs.readFileSync(DATA_PATH, "utf8");
+
+  writeFeedIfChanged(updated);
 
   if (nextContent === prevContent) {
     console.log("No changes detected in data.js.");

@@ -67,7 +67,7 @@ window.SONIDO_DATA = {
     ],
     "copyright": "© 2026 Sonido/Acuerdo",
     "contactEndpoint": "https://sonido-contact-webhook.mktsonido.workers.dev",
-    "syncedAt": "2026.12.26"
+    "syncedAt": "2026.12.27"
   },
   "platforms": [
     {
@@ -178,7 +178,7 @@ window.SONIDO_DATA = {
       "description": "Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido の個人ホームページです。",
       "stars": 0,
       "createdAt": "2026.12.26",
-      "updatedAt": "2026.12.26",
+      "updatedAt": "2026.12.27",
       "pinned": false,
       "url": "https://github.com/son1do/SonidoHomepage"
     },

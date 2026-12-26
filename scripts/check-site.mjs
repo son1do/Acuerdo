@@ -125,9 +125,15 @@ if (fs.existsSync(dataPath)) {
   );
 }
 
-// 3. Verify core assets, manifest JSON validity, and OGP image size (#15)
-for (const asset of ["assets/icon.svg", "assets/ogp.png", "manifest.webmanifest", ".nojekyll"]) {
+// 3. Verify core assets, manifest JSON validity, RSS feed, and OGP image size (#15, #17)
+for (const asset of ["assets/icon.svg", "assets/ogp.png", "manifest.webmanifest", ".nojekyll", "feed.xml"]) {
   check(fs.existsSync(path.join(ROOT, asset)), `Missing core asset: ${asset}`);
+}
+
+const feedPath = path.join(ROOT, "feed.xml");
+if (fs.existsSync(feedPath)) {
+  const feedXml = fs.readFileSync(feedPath, "utf8");
+  check(feedXml.includes("<rss ") && feedXml.includes("<item>"), "feed.xml: invalid RSS structure");
 }
 
 const manifestPath = path.join(ROOT, "manifest.webmanifest");

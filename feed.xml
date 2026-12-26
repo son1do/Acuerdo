@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Sonido/Acuerdo</title>
+    <link>https://son1do.github.io/SonidoHomepage/</link>
+    <description>Small artifacts of a wandering mind.</description>
+    <language>ja</language>
+    <item>
+      <title>[Work] SonidoHomepage</title>
+      <link>https://github.com/son1do/SonidoHomepage</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/SonidoHomepage:2026.12.27</guid>
+      <pubDate>Sun, 27 Dec 2026 03:00:00 GMT</pubDate>
+      <description>Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido の個人ホームページです。</description>
+    </item>
+    <item>
+      <title>[Work] MultiTimeline</title>
+      <link>https://github.com/son1do/MultiTimeline</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/MultiTimeline:2026.12.26</guid>
+      <pubDate>Sat, 26 Dec 2026 03:00:00 GMT</pubDate>
+      <description>X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。</description>
+    </item>
+    <item>
+      <title>[Work] Snipex</title>
+      <link>https://github.com/son1do/Snipex</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/Snipex:2026.12.25</guid>
+      <pubDate>Fri, 25 Dec 2026 03:00:00 GMT</pubDate>
+      <description>- 範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。</description>
+    </item>
+    <item>
+      <title>[Work] SpotifyPlayer</title>
+      <link>https://github.com/son1do/SpotifyPlayer</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/SpotifyPlayer:2026.12.25</guid>
+      <pubDate>Fri, 25 Dec 2026 03:00:00 GMT</pubDate>
+      <description>Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。</description>
+    </item>
+    <item>
+      <title>[Work] AIAssistant</title>
+      <link>https://github.com/son1do/AIAssistant</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/AIAssistant:2026.12.24</guid>
+      <pubDate>Thu, 24 Dec 2026 03:00:00 GMT</pubDate>
+      <description>Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。</description>
+    </item>
+    <item>
+      <title>[Work] StreamHub</title>
+      <link>https://github.com/son1do/StreamHub</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/StreamHub:2026.12.18</guid>
+      <pubDate>Fri, 18 Dec 2026 03:00:00 GMT</pubDate>
+      <description>StreamHub の公開リポジトリです。</description>
+    </item>
+    <item>
+      <title>[Note] スクショも、写真加工も、AI背景透過も、画面録画も。Windows作業を1本で完結させるアプリ「Snipex」を作りました</title>
+      <link>https://note.com/sonido3/n/nb5d813a46903</link>
+      <guid isPermaLink="false">note:https://note.com/sonido3/n/nb5d813a46903</guid>
+      <pubDate>Fri, 18 Dec 2026 03:00:00 GMT</pubDate>
+      <description>Windowsでのスクリーンショット撮影、画像編集、AI背景透過、容量圧縮、画面録画までを1本で完結させる自作アプリ「Snipex」の紹介記事です。</description>
+    </item>
+    <item>
+      <title>[Note] TweetDeck 難民が欲しかった機能を全部詰め込んだ。複数 SNS × 複数アカウント対応ビューア「MultiTimeline」</title>
+      <link>https://note.com/sonido3/n/nd3beb126c835</link>
+      <guid isPermaLink="false">note:https://note.com/sonido3/n/nd3beb126c835</guid>
+      <pubDate>Tue, 15 Dec 2026 03:00:00 GMT</pubDate>
+      <description>あのマルチカラム体験を今のSNS時代に復活させる、複数SNS・複数アカウント対応ビューア「MultiTimeline」の紹介記事です。</description>
+    </item>
+    <item>
+      <title>[Note] Spotifyを聴きながら作業・ゲームする人のために、極小＆リッチな常駐ミニプレイヤーを自作した話</title>
+      <link>https://note.com/sonido3/n/n7b52522676cd</link>
+      <guid isPermaLink="false">note:https://note.com/sonido3/n/n7b52522676cd</guid>
+      <pubDate>Sun, 13 Dec 2026 03:00:00 GMT</pubDate>
+      <description>Spotifyを聴きながら作業やゲームをする人に向けて、コンパクトさとリッチなUIを両立した常駐ミニプレイヤーを自作した記録です。</description>
+    </item>
+    <item>
+      <title>[Work] FF14RaidTools</title>
+      <link>https://github.com/son1do/FF14RaidTools</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/FF14RaidTools:2026.12.02</guid>
+      <pubDate>Wed, 02 Dec 2026 03:00:00 GMT</pubDate>
+      <description>FF14の零式・絶などのレイド攻略図（散開図・ギミック処理図・タイムライン解説）をブラウザ上で作成し、URLを共有して複数人でリアルタイム共同編集できるWebツールです。</description>
+    </item>
+    <item>
+      <title>[Film] 魔法使いの夜 (Witch on the Holy Night) ★★★</title>
+      <link>https://letterboxd.com/sonido3/film/witch-on-the-holy-night/</link>
+      <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/witch-on-the-holy-night/</guid>
+      <pubDate>Tue, 01 Dec 2026 03:00:00 GMT</pubDate>
+      <description>1980年代の坂道と洋館を舞台に、二人の魔女とひとりの少年が紡ぐ青春魔法ファンタジー。 原作未プレイながら、主題歌がやなぎなぎさん復帰のsupercellとのことで映画館にて視聴。 ノスタルジックな雰囲気で進行する前半パートと、遊園地パートの魔術線のバランスが丁度良くて、劇中歌の星が瞬くこんな夜に（原作主題歌とのこと）が流れるシーンが印象的だった。 ufotableの作画が美しすぎる...</description>
+    </item>
+    <item>
+      <title>[Work] MurderMysteryDiscordBot</title>
+      <link>https://github.com/son1do/MurderMysteryDiscordBot</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/MurderMysteryDiscordBot:2026.11.30</guid>
+      <pubDate>Mon, 30 Nov 2026 03:00:00 GMT</pubDate>
+      <description>マーダーミステリー（マダミス）の議論フェーズや密談フェーズの進行をサポートする Discord Bot です。</description>
+    </item>
+    <item>
+      <title>[Work] FF14RaidSchedule</title>
+      <link>https://github.com/son1do/FF14RaidSchedule</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/FF14RaidSchedule:2026.11.24</guid>
+      <pubDate>Tue, 24 Nov 2026 03:00:00 GMT</pubDate>
+      <description>FF14の8人固定メンバー（MT / ST / H1 / H2 / D1〜D4）で活動日程を調整するためのWebアプリです。</description>
+    </item>
+    <item>
+      <title>[Film] レミーのおいしいレストラン (Ratatouille) ★★★★</title>
+      <link>https://letterboxd.com/sonido3/film/ratatouille/</link>
+      <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/ratatouille/</guid>
+      <pubDate>Mon, 09 Nov 2026 03:00:00 GMT</pubDate>
+      <description>料理の才能を秘めたネズミと、料理の才能ゼロの青年が料理界に革命を齎す 約２０年前の映画とは思えない映像のクオリティ...Pixerすごい ネズミがシェフを目指すという突飛な設定でありながらストーリー展開に納得感があり、レミーとリングイニが友情を深めていくところや料理シーンが素晴らしかった 「誰もが優れた芸術家になれるわけではないが、芸術家はどこからでも生まれ得る」料理評論家イーゴのセリフが心に深く響く温かい物語 ディズニーはいいぞ</description>
+    </item>
+    <item>
+      <title>[Film] Tシャツが乾くまで (Until the T-Shirt Dries) ★★★★</title>
+      <link>https://letterboxd.com/sonido3/film/until-the-t-shirt-dries/</link>
+      <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/until-the-t-shirt-dries/</guid>
+      <pubDate>Sat, 07 Nov 2026 03:00:00 GMT</pubDate>
+      <description>身近な人に抱く わかりあえなさ を描くヒューマンドラマ 登場人物がそれぞれ抱える秘密、コインランドリーそしてバスの中で何があったのか、少しずつ解き明かされる Silentの監督と同じとのことでドラマ全体の雰囲気が似ていて、余韻を感じるような演出がされている 失踪癖については、身近にも同じように突然消えていった友人がいたので、本人の心理状態とか説明されていて、見てよかったと思った。 家族ってなんなんだろな、人付き合いって難しいな、他人の理解できない部分も受け入れてあげようと思った</description>
+    </item>
+    <item>
+      <title>[Film] バイオハザード (Resident Evil) ★★★★</title>
+      <link>https://letterboxd.com/sonido3/film/resident-evil-2026/</link>
+      <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/resident-evil-2026/</guid>
+      <pubDate>Sat, 07 Nov 2026 03:00:00 GMT</pubDate>
+      <description>等身大のバイオハザード バイオハザードの主人公といえば、格闘◯銃撃戦◯頭脳◯のイメージがあるが、これは運び屋の一般人 実際にゾンビに遭遇したとしたらこうなるよな～ を映画で良く表現してくれている 事前情報どおりジャンプスケアは多めで、映画館でみてよかったな～と思える作品 終盤まで結末が分からない、没入感高く楽しませてくれる映画</description>
+    </item>
+    <item>
+      <title>[Work] breakout</title>
+      <link>https://github.com/son1do/breakout</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/breakout:2024.09.02</guid>
+      <pubDate>Mon, 02 Sep 2024 03:00:00 GMT</pubDate>
+      <description>unity</description>
+    </item>
+  </channel>
+</rss>
