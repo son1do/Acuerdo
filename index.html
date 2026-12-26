@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonido</title>
+  <meta name="description" content="Sonidoのホームページ。X、GitHub、Noteの記事をまとめています。" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='50%25' stop-color='%237E22CE'/%3E%3Cstop offset='100%25' stop-color='%23DB2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,sans-serif' font-size='34' font-weight='700'%3ES%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Dynamic Atmospheric Background -->
+  <div class="ambient-stage" aria-hidden="true">
+    <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark" id="brand-name">Sonido</a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="#links" class="nav-link">Links</a>
+        <a href="#notes" class="nav-link">Note</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1 class="hero-title" id="hero-title">Sonido</h1>
+        <p class="hero-subtitle" id="hero-subtitle">
+          コード、デザイン、日々の発見を記録するパーソナルハブ。
+        </p>
+        <div class="hero-action">
+          <a href="#notes" class="button-primary">
+            <span>Noteの記事を読む</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Social & Platform Stage -->
+        <div class="platform-stage" id="links" aria-label="主要リンク">
+          <div class="platform-grid" id="platform-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Note Articles -->
+    <section class="section" id="notes">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Noteの記事</h2>
+          <p class="section-lead" id="notes-lead">
+            技術メモや制作の裏側、考えたことを綴った記事の一覧です。
+          </p>
+        </div>
+
+        <div class="glass-card-elevated notes-panel">
+          <div class="notes-toolbar">
+            <label class="search-wrap" for="note-search">
+              <span class="sr-only">記事を検索</span>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                id="note-search"
+                class="input-field"
+                placeholder="記事タイトルやキーワードで絞り込む"
+                autocomplete="off"
+              />
+            </label>
+            <p class="notes-count" id="notes-count" aria-live="polite"></p>
+          </div>
+
+          <ul class="notes-list" id="notes-list"></ul>
+
+          <div class="notes-empty" id="notes-empty" hidden>
+            <p>一致する記事が見つかりませんでした。</p>
+          </div>
+
+          <div class="notes-footer">
+            <a href="#" id="note-profile-link" class="button-ghost" target="_blank" rel="noopener noreferrer">
+              <span>Noteですべての記事を見る</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section-about" id="about">
+      <div class="container">
+        <div class="glass-card-standard about-panel">
+          <div class="about-copy">
+            <h2 class="section-title">About Sonido</h2>
+            <p class="about-text" id="about-text"></p>
+          </div>
+          <div class="about-links" id="about-links" aria-label="ソーシャルリンク一覧"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" id="footer-copy">© 2026 Sonido</p>
+      <div class="footer-links" id="footer-links"></div>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
