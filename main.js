@@ -80,6 +80,16 @@
     return legacyCopyText(text);
   }
 
+  function normalizeSearchText(str) {
+    return String(str || "")
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[\u30a1-\u30f6]/g, (ch) =>
+        String.fromCharCode(ch.charCodeAt(0) - 0x60)
+      )
+      .replace(/[/-]/g, ".");
+  }
+
   function syncQueryParams(updates) {
     if (!window.history || !window.history.replaceState) return;
     const url = new URL(window.location.href);
@@ -634,13 +644,28 @@
     const filmsEmpty = document.getElementById("films-empty");
     const filmsRatingFilter = document.getElementById("films-rating-filter");
     const filmsSort = document.getElementById("films-sort");
+    const filmsSearch = document.getElementById("films-search");
 
     let currentFilmMinRating = 0;
     let currentFilmSort = "watched";
+    let currentFilmQuery = "";
 
     function renderFilms() {
       if (!filmsGrid) return;
-      let list = films.filter((f) => Number(f.rating || 0) >= currentFilmMinRating);
+      const queryTokens = normalizeSearchText(currentFilmQuery)
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      let list = films.filter((f) => {
+        if (Number(f.rating || 0) < currentFilmMinRating) return false;
+        if (queryTokens.length > 0) {
+          const hay = normalizeSearchText(
+            `${f.titleJa || ""} ${f.title || ""} ${f.review || ""} ${f.year || ""}`
+          );
+          if (!queryTokens.every((tok) => hay.includes(tok))) return false;
+        }
+        return true;
+      });
 
       if (currentFilmSort === "rating") {
         list.sort(
@@ -752,6 +777,7 @@
     function syncFilmsQuery() {
       if (filmsMode !== "all") return;
       syncQueryParams({
+        q: currentFilmQuery || null,
         rating: currentFilmMinRating > 0 ? currentFilmMinRating : null,
         sort: currentFilmSort !== "watched" ? currentFilmSort : null,
       });
@@ -759,8 +785,13 @@
 
     if (filmsMode === "all") {
       const fp = new URLSearchParams(window.location.search);
+      const qParam = (fp.get("q") || "").trim();
       const ratingParam = Number(fp.get("rating") || 0);
       const sortParam = fp.get("sort");
+      if (qParam && filmsSearch) {
+        currentFilmQuery = qParam;
+        filmsSearch.value = qParam;
+      }
       if ([3, 4].includes(ratingParam) && filmsRatingFilter) {
         currentFilmMinRating = ratingParam;
         filmsRatingFilter.value = String(ratingParam);
@@ -769,6 +800,16 @@
         currentFilmSort = sortParam;
         filmsSort.value = sortParam;
       }
+    }
+
+    if (filmsSearch) {
+      const handleFilmsSearch = (e) => {
+        currentFilmQuery = e.target.value.trim();
+        syncFilmsQuery();
+        renderFilms();
+      };
+      filmsSearch.addEventListener("input", handleFilmsSearch);
+      filmsSearch.addEventListener("search", handleFilmsSearch);
     }
 
     if (filmsGrid) {
@@ -1646,16 +1687,6 @@
     const isDedicatedNotesPage = pageTitle === "Note";
     let activeNoteUrl = "";
 
-    function normalizeSearchText(str) {
-      return String(str || "")
-        .normalize("NFKC")
-        .toLowerCase()
-        .replace(/[\u30a1-\u30f6]/g, (ch) =>
-          String.fromCharCode(ch.charCodeAt(0) - 0x60)
-        )
-        .replace(/[/-]/g, ".");
-    }
-
     const indexedNotes = notes.map((item, idx) => ({
       ...item,
       _id: idx,
@@ -1867,6 +1898,7 @@
     const contactStatus = document.getElementById("contact-status");
 
     if (contactForm && contactName && contactMessage && contactSubmit && contactStatus) {
+      const CONTACT_DRAFT_KEY = "sonido_contact_draft_v1";
       let lastSentAt = 0;
 
       const setContactStatus = (text, tone) => {
@@ -1876,12 +1908,49 @@
         contactStatus.hidden = !text;
       };
 
+      const saveContactDraft = () => {
+        try {
+          const draft = {
+            name: contactName.value,
+            contact: contactReply ? contactReply.value : "",
+            message: contactMessage.value,
+          };
+          if (!draft.name && !draft.contact && !draft.message) {
+            sessionStorage.removeItem(CONTACT_DRAFT_KEY);
+          } else {
+            sessionStorage.setItem(CONTACT_DRAFT_KEY, JSON.stringify(draft));
+          }
+        } catch {
+          // Ignore storage restrictions
+        }
+      };
+
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(CONTACT_DRAFT_KEY) || "null");
+        if (saved && typeof saved === "object") {
+          if (typeof saved.name === "string" && !contactName.value) contactName.value = saved.name;
+          if (contactReply && typeof saved.contact === "string" && !contactReply.value) {
+            contactReply.value = saved.contact;
+          }
+          if (typeof saved.message === "string" && !contactMessage.value) {
+            contactMessage.value = saved.message;
+          }
+        }
+      } catch {
+        // Ignore storage restrictions
+      }
+
       const updateCharCount = () => {
         if (!contactCharCount) return;
         contactCharCount.textContent = `${contactMessage.value.length} / 1500`;
       };
       updateCharCount();
-      contactMessage.addEventListener("input", updateCharCount);
+      contactName.addEventListener("input", saveContactDraft);
+      if (contactReply) contactReply.addEventListener("input", saveContactDraft);
+      contactMessage.addEventListener("input", () => {
+        updateCharCount();
+        saveContactDraft();
+      });
 
       contactForm.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -1929,6 +1998,11 @@
           }
           lastSentAt = Date.now();
           contactForm.reset();
+          try {
+            sessionStorage.removeItem(CONTACT_DRAFT_KEY);
+          } catch {
+            // Ignore storage restrictions
+          }
           updateCharCount();
           setContactStatus("送信しました。ご連絡ありがとうございます。", "is-success");
         } catch (err) {
