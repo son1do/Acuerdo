@@ -67,41 +67,40 @@ window.SONIDO_DATA = {
   ],
 
   /**
-   * Works（制作物ピックアップ）
-   * 公開したアプリやリポジトリを自由に追加・書き換えできます。
+   * Works（https://github.com/son1do の Pinned リポジトリ）
    */
   works: [
     {
-      title: "Sonido Homepage",
-      category: "Web",
-      stack: "HTML · CSS · Canvas",
+      title: "MurderMysteryDiscordBot",
+      category: "Discord Bot",
+      stack: "JavaScript · discord.js",
       description:
-        "Atmospheric Glassと音波アニメーションを組み合わせた個人ホームページ。",
-      url: "https://github.com/son1do/SonidoHomepage",
+        "マーダーミステリーの議論フェーズや密談フェーズの進行をサポートする Discord Bot。",
+      url: "https://github.com/son1do/MurderMysteryDiscordBot",
     },
     {
-      title: "Audio Ambient Visualizer",
-      category: "Music",
-      stack: "JavaScript · Web Audio",
+      title: "AIAssistant",
+      category: "Discord Bot · AI",
+      stack: "TypeScript · Gemini API",
       description:
-        "音のリズムや周波数に合わせて背景の波形が揺らぐ実験プロジェクト。",
-      url: "https://github.com/son1do",
+        "Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。",
+      url: "https://github.com/son1do/AIAssistant",
     },
     {
-      title: "VRC Helper Tools",
-      category: "VRChat",
-      stack: "Python · Utility",
+      title: "SpotifyPlayer",
+      category: "Desktop App · Music",
+      stack: "TypeScript · Electron · React",
       description:
-        "VRChatでの活動や記録整理を少しだけ楽にするための個人用ツール集。",
-      url: "https://github.com/son1do",
+        "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
+      url: "https://github.com/son1do/SpotifyPlayer",
     },
     {
-      title: "Dev Workflow Scripts",
-      category: "Automation",
-      stack: "Node.js · CLI",
+      title: "MultiTimeline",
+      category: "Desktop App · SNS",
+      stack: "TypeScript · Multi-SNS",
       description:
-        "日々の開発環境セットアップや定型作業を自動化する軽量スクリプト。",
-      url: "https://github.com/son1do",
+        "X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。",
+      url: "https://github.com/son1do/MultiTimeline",
     },
   ],
 
