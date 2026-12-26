@@ -372,6 +372,46 @@ function scanLocalScreenshots(existingScreenshots) {
   return discovered;
 }
 
+function scanLocalPhotos(existingPhotos) {
+  const dirPath = path.join(ROOT_DIR, "assets", "photos");
+  if (!fs.existsSync(dirPath)) return existingPhotos;
+
+  const existingByImage = new Map(existingPhotos.map((p) => [p.image, p]));
+  const discovered = [];
+
+  const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    const ext = path.extname(entry.name).toLowerCase();
+    if (!IMAGE_EXTENSIONS.has(ext)) continue;
+
+    const relPath = `./assets/photos/${entry.name}`;
+    const existing = existingByImage.get(relPath);
+    const stat = fs.statSync(path.join(dirPath, entry.name));
+
+    if (existing) {
+      discovered.push({
+        title: existing.title || "",
+        game: existing.game || "Photo",
+        date: existing.date || extractDateFromFilename(entry.name, stat.mtime),
+        caption: existing.caption || "",
+        image: relPath,
+      });
+    } else {
+      discovered.push({
+        title: "",
+        game: "Photo",
+        date: extractDateFromFilename(entry.name, stat.mtime),
+        caption: "",
+        image: relPath,
+      });
+    }
+  }
+
+  discovered.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  return discovered;
+}
+
 function serializeDataJs(data) {
   return `/**
  * Sonido ホームページ設定ファイル
@@ -433,6 +473,7 @@ async function main() {
   }
 
   const nextScreenshots = scanLocalScreenshots(current.screenshots || []);
+  const nextPhotos = scanLocalPhotos(current.photos || []);
 
   const updated = {
     site: current.site,
@@ -441,6 +482,7 @@ async function main() {
     notes: nextNotes,
     films: nextFilms,
     screenshots: nextScreenshots,
+    photos: nextPhotos,
   };
 
   const nextContent = serializeDataJs(updated);

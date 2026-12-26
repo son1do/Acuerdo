@@ -602,5 +602,6 @@ window.SONIDO_DATA = {
       "caption": "",
       "image": "./assets/screenshots/ff14/s_ffxiv_20130922_150437.jpg"
     }
-  ]
+  ],
+  "photos": []
 };

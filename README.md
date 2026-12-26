@@ -20,12 +20,13 @@
 ## ファイル構成
 
 - `index.html` — Membrane 100vh ヒーロー＋M3 Supporting Pane / List-Detail のトップページ
-- `gallery.html` — ゲームスクリーンショット専用の 3 列ワイドギャラリーページ（並び替え・ゲーム別絞り込み・ライトボックス対応）
+- `gallery.html` — ゲームスクリーンショット・リアル写真専用の 3 列ワイドギャラリーページ（All / Game / Photo タブ切替・並び替え・ライトボックス対応）
 - `styles.css` — Membrane カラー・タイポグラフィ・M3 レスポンシブブレイクポイントのスタイル
 - `data.js` — プロフィール、SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch / Letterboxd）、Works、Note 記事、Films、Gallery の設定データ
 - `main.js` — 50×30 スプリング物理メッシュ Canvas、GSAP 入場アニメーション、データ描画、List-Detail 検索、ギャラリー・ライトボックス制御
 - `assets/screenshots/ff14/` — Final Fantasy XIV のスクリーンショット画像を配置するフォルダ
 - `assets/screenshots/vrchat/` — VRChat のスクリーンショット画像を配置するフォルダ
+- `assets/photos/` — リアルで撮影した写真を配置するフォルダ
 - `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS、ローカルスクリーンショットをスキャンして `data.js` を自動更新する同期スクリプト
 - `.github/workflows/sync-content.yml` — 毎日 JST 06:00 および手動実行（`workflow_dispatch`）で `data.js` を自動同期・コミットする GitHub Actions ワークフロー
 
@@ -43,7 +44,7 @@ node scripts/sync-content.mjs
 ## コンテンツの編集・スクリーンショット追加方法
 
 1. `platforms` / `site` は `data.js` を編集してください。
-2. スクリーンショットを追加したい場合は、`assets/screenshots/ff14/`（Final Fantasy XIV）または `assets/screenshots/vrchat/`（VRChat）に画像を入れ、`node scripts/sync-content.mjs` を実行するか GitHub にプッシュするだけで自動反映されます。
+2. 画像を追加したい場合は、ゲームスクショは `assets/screenshots/ff14/`・`assets/screenshots/vrchat/` へ、リアル写真は `assets/photos/` へ入れ、`node scripts/sync-content.mjs` を実行するか GitHub にプッシュするだけで自動反映されます。
 
 ## ローカルでの確認方法
 

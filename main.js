@@ -62,6 +62,7 @@
       notes = [],
       films = [],
       screenshots = [],
+      photos = [],
     } = data;
 
     const gallerySection = document.getElementById("gallery");
@@ -170,19 +171,26 @@
       letterboxdProfileLink.href = letterboxdPlatform.url;
     }
 
-    // Gallery Feed + Lightbox Modal
+    // Gallery Feed + Lightbox Modal (Game Screenshots + Real Photos)
     const galleryGrid = document.getElementById("gallery-grid");
     const galleryActions = document.getElementById("gallery-actions");
     const galleryMoreBtn = document.getElementById("gallery-more-btn");
     const galleryEmpty = document.getElementById("gallery-empty");
+    const galleryEmptyText = document.getElementById("gallery-empty-text");
     const galleryCount = document.getElementById("gallery-count");
     const galleryFilterWrap = document.getElementById("gallery-filter-wrap");
     const galleryFilter = document.getElementById("gallery-filter");
     const gallerySort = document.getElementById("gallery-sort");
+    const galleryTabs = document.querySelectorAll("[data-gallery-tab]");
     const galleryPageLinkLabel = document.getElementById("gallery-page-link-label");
 
-    if (galleryPageLinkLabel && screenshots.length > 0) {
-      galleryPageLinkLabel.textContent = `すべてのギャラリーを見る (${screenshots.length})`;
+    const allMedia = [
+      ...screenshots.map((s) => ({ ...s, _kind: "game" })),
+      ...photos.map((p) => ({ ...p, game: p.game || "Photo", _kind: "photo" })),
+    ];
+
+    if (galleryPageLinkLabel && allMedia.length > 0) {
+      galleryPageLinkLabel.textContent = `すべてのギャラリーを見る (${allMedia.length})`;
     }
 
     const lightbox = document.getElementById("lightbox");
@@ -199,9 +207,10 @@
     const INITIAL_VISIBLE = isPreviewMode ? 4 : 18;
     const STEP_VISIBLE = 18;
 
+    let currentTab = "all";
     let currentGame = "all";
     let currentSort = "newest";
-    let currentShots = [...screenshots];
+    let currentShots = [...allMedia];
     let visibleCount = INITIAL_VISIBLE;
     let activeShotIndex = -1;
 
@@ -210,12 +219,12 @@
       const item = currentShots[activeShotIndex];
       if (lightboxImg) {
         lightboxImg.src = item.image;
-        lightboxImg.alt = item.title || `${item.game || "Game"} スクリーンショット`;
+        lightboxImg.alt = item.title || `${item.game || "Gallery"} 写真`;
       }
       if (lightboxGame) lightboxGame.textContent = item.game || "";
       if (lightboxDate) lightboxDate.textContent = item.date || "";
       if (lightboxTitle) {
-        lightboxTitle.textContent = item.title || `${item.game || "Screenshot"}`;
+        lightboxTitle.textContent = item.title || `${item.game || "Gallery"}`;
       }
       if (lightboxDesc) {
         lightboxDesc.textContent = item.caption || "";
@@ -254,10 +263,17 @@
 
       if (galleryEmpty) {
         galleryEmpty.hidden = currentShots.length > 0;
+        if (galleryEmptyText && currentShots.length === 0) {
+          galleryEmptyText.innerHTML =
+            currentTab === "photo"
+              ? "リアルの写真はまだ登録されていません。<code>assets/photos/</code> に画像を入れて <code>node scripts/sync-content.mjs</code>（または GitHub へプッシュ）を実行するとここに表示されます。"
+              : "画像がまだ登録されていません。<code>assets/screenshots/</code> または <code>assets/photos/</code> に画像を追加して同期してください。";
+        }
       }
 
       if (galleryCount) {
-        galleryCount.textContent = `${currentShots.length} 枚のスクリーンショット`;
+        const unitLabel = currentTab === "photo" ? "枚の写真" : "件のメディア";
+        galleryCount.textContent = `${currentShots.length} ${unitLabel}`;
       }
 
       galleryGrid.innerHTML = slice
@@ -268,7 +284,7 @@
                 <img
                   class="gallery-thumb"
                   src="${escapeHtml(shot.image)}"
-                  alt="${escapeHtml(shot.title || `${shot.game || "Game"} スクリーンショット`)}"
+                  alt="${escapeHtml(shot.title || `${shot.game || "Gallery"} 画像`)}"
                   loading="lazy"
                   decoding="async"
                 />
@@ -301,11 +317,26 @@
       }
     }
 
+    function syncGameFilterVisibility() {
+      if (!galleryFilter || !galleryFilterWrap) return;
+      const games = Array.from(new Set(screenshots.map((s) => s.game).filter(Boolean)));
+      const shouldShow = currentTab !== "photo" && games.length > 1;
+      galleryFilterWrap.hidden = !shouldShow;
+      if (!shouldShow) {
+        currentGame = "all";
+        galleryFilter.value = "all";
+      }
+    }
+
     function renderGallery() {
-      const filtered =
-        currentGame && currentGame !== "all"
-          ? screenshots.filter((s) => s.game === currentGame)
-          : [...screenshots];
+      let filtered =
+        currentTab === "all"
+          ? [...allMedia]
+          : allMedia.filter((item) => item._kind === currentTab);
+
+      if (currentTab !== "photo" && currentGame && currentGame !== "all") {
+        filtered = filtered.filter((s) => s.game === currentGame);
+      }
 
       filtered.sort((a, b) =>
         currentSort === "oldest"
@@ -317,6 +348,21 @@
       visibleCount = INITIAL_VISIBLE;
       paintGalleryCards();
     }
+
+    galleryTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const nextTab = tab.getAttribute("data-gallery-tab");
+        if (!nextTab) return;
+        currentTab = nextTab;
+        galleryTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        syncGameFilterVisibility();
+        renderGallery();
+      });
+    });
 
     if (galleryMoreBtn) {
       galleryMoreBtn.addEventListener("click", () => {
@@ -332,7 +378,6 @@
     if (galleryFilter && galleryFilterWrap) {
       const games = Array.from(new Set(screenshots.map((s) => s.game).filter(Boolean)));
       if (games.length > 1) {
-        galleryFilterWrap.hidden = false;
         galleryFilter.innerHTML = [
           `<option value="all">すべてのゲーム (${screenshots.length})</option>`,
           ...games.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`),
@@ -342,6 +387,7 @@
           renderGallery();
         });
       }
+      syncGameFilterVisibility();
     }
 
     if (gallerySort) {

@@ -927,6 +927,46 @@ button {
   padding: 14px 20px;
 }
 
+.gallery-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gallery-tabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-control);
+  border: 1px solid var(--border);
+}
+
+.gallery-tab {
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.gallery-tab:hover {
+  color: var(--text-primary);
+}
+
+.gallery-tab.is-active {
+  background-color: var(--text-primary);
+  color: var(--bg);
+}
+
 .gallery-toolbar-controls {
   display: flex;
   align-items: center;
