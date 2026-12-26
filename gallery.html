@@ -8,21 +8,21 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='50%25' stop-color='%237E22CE'/%3E%3Cstop offset='100%25' stop-color='%23DB2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,sans-serif' font-size='34' font-weight='700'%3ES%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2308080a' stroke='rgba(245,235,210,0.35)' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5ebd2' font-family='Georgia,serif' font-size='34' font-weight='500'%3ES%3C/text%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
 </head>
 <body>
-  <!-- Level 1: Music-Inspired Atmospheric Canvas + Grain -->
-  <div class="ambient-stage" aria-hidden="true">
-    <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
-    <div class="ambient-grain"></div>
+  <!-- Subtle Membrane Ambient Mesh for Gallery Page -->
+  <div class="membrane-page-bg" aria-hidden="true">
+    <canvas id="membrane-canvas" class="membrane-canvas"></canvas>
   </div>
 
   <!-- Top Navigation -->
@@ -44,28 +44,28 @@
       <div class="gallery-page-head">
         <div>
           <h1 class="gallery-page-title">Gallery</h1>
-          <p class="hero-subtitle">
+          <p class="section-subtitle">
             Final Fantasy XIV や VRChat で撮影したスクリーンショットのアーカイブです。クリックで拡大表示できます。
           </p>
         </div>
-        <a href="./index.html" class="button-ghost">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <a href="./index.html" class="button-secondary button-compact">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6" />
           </svg>
           <span>ホームに戻る</span>
         </a>
       </div>
 
-      <div class="glass-card-standard gallery-toolbar">
+      <div class="surface-card gallery-toolbar">
         <p class="metric-label" id="gallery-count" aria-live="polite"></p>
         <div class="gallery-toolbar-controls">
           <label class="gallery-filter-wrap" id="gallery-filter-wrap" for="gallery-filter" hidden>
             <span class="sr-only">ゲームタイトルで絞り込み</span>
-            <select id="gallery-filter" class="glass-select"></select>
+            <select id="gallery-filter" class="surface-select"></select>
           </label>
           <label class="gallery-filter-wrap" for="gallery-sort">
             <span class="sr-only">並び替え</span>
-            <select id="gallery-sort" class="glass-select">
+            <select id="gallery-sort" class="surface-select">
               <option value="newest">新しい順</option>
               <option value="oldest">古い順</option>
             </select>
@@ -77,9 +77,9 @@
     <section class="gallery-section" id="gallery" data-gallery-mode="page" aria-label="スクリーンショット一覧">
       <div class="gallery-grid gallery-grid-wide" id="gallery-grid"></div>
       <div class="gallery-actions" id="gallery-actions" hidden>
-        <button type="button" class="button-ghost" id="gallery-more-btn"></button>
+        <button type="button" class="button-secondary button-compact" id="gallery-more-btn"></button>
       </div>
-      <div class="glass-card-standard gallery-empty" id="gallery-empty" hidden>
+      <div class="surface-card gallery-empty" id="gallery-empty" hidden>
         <p>スクリーンショットはまだ登録されていません。<code>assets/screenshots/ff14/</code> または <code>assets/screenshots/vrchat/</code> に画像を追加して同期してください。</p>
       </div>
     </section>
@@ -92,16 +92,16 @@
     </div>
   </footer>
 
-  <!-- Level 3 Elevated Glass Lightbox Modal -->
+  <!-- Lightbox Modal -->
   <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
-    <div class="glass-card-elevated lightbox-dialog">
+    <div class="surface-elevated lightbox-dialog">
       <div class="lightbox-top">
         <div class="lightbox-meta">
           <span class="work-meta" id="lightbox-game"></span>
           <time class="film-date" id="lightbox-date"></time>
         </div>
         <button type="button" class="icon-button" id="lightbox-close" aria-label="閉じる">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18" />
             <path d="m6 6 12 12" />
           </svg>
@@ -117,13 +117,13 @@
         </div>
         <div class="lightbox-nav">
           <button type="button" class="icon-button" id="lightbox-prev" aria-label="前のスクリーンショット">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m15 18-6-6 6-6" />
             </svg>
           </button>
           <span class="metric-label" id="lightbox-counter"></span>
           <button type="button" class="icon-button" id="lightbox-next" aria-label="次のスクリーンショット">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m9 18 6-6-6-6" />
             </svg>
           </button>

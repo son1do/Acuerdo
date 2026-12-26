@@ -5,38 +5,38 @@
   if (!data) return;
 
   const ICONS = {
-    x: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    x: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M4 4l16 16" />
       <path d="M20 4 4 20" />
     </svg>`,
-    github: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    github: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
       <path d="M9 18c-4.51 2-5-2-7-2" />
     </svg>`,
-    note: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    note: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
       <path d="M14 2v6h6" />
       <path d="M8 13h8" />
       <path d="M8 17h5" />
     </svg>`,
-    bluesky: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    bluesky: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 11.5C9.5 6.8 5.2 4 3.5 5.2c-1.5 1-.8 5.8.6 7.5 1.3 1.5 3.4 1.8 5.1 1.4-2.3.5-3.9 2.2-2.8 4.1 1 1.7 3.7 1.2 5.6-2.2 1.9 3.4 4.6 3.9 5.6 2.2 1.1-1.9-.5-3.6-2.8-4.1 1.7.4 3.8.1 5.1-1.4 1.4-1.7 2.1-6.5.6-7.5-1.7-1.2-6 1.6-8.5 6.3Z" />
     </svg>`,
-    youtube: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    youtube: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="2" y="5" width="20" height="14" rx="4" />
       <polygon points="10 9 15 12 10 15 10 9" />
     </svg>`,
-    twitch: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    twitch: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M4 3h17v11l-4 4h-4l-3 3v-3H6l-2-2V3Z" />
       <path d="M11 7v4" />
       <path d="M16 7v4" />
     </svg>`,
-    letterboxd: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    letterboxd: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="6.5" cy="12" r="3.5" />
       <circle cx="12" cy="12" r="3.5" />
       <circle cx="17.5" cy="12" r="3.5" />
     </svg>`,
-    arrowUpRight: `<svg class="work-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    arrowUpRight: `<svg class="work-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M7 17 17 7" />
       <path d="M7 7h10v10" />
     </svg>`,
@@ -52,24 +52,33 @@
   }
 
   /* --------------------------------------------------------------------------
-     Render Site Content (Supporting Pane + List-Detail)
+     Render Site Content
      -------------------------------------------------------------------------- */
   function renderSite() {
-    const { site, platforms, works = [], notes = [], films = [], screenshots = [] } = data;
+    const {
+      site,
+      platforms = [],
+      works = [],
+      notes = [],
+      films = [],
+      screenshots = [],
+    } = data;
 
-    document.title =
-      document.getElementById("gallery")?.getAttribute("data-gallery-mode") === "page"
-        ? `Gallery | ${site.name}`
-        : site.name;
+    const gallerySection = document.getElementById("gallery");
+    const galleryMode = gallerySection
+      ? gallerySection.getAttribute("data-gallery-mode") || "page"
+      : "page";
+    const isPreviewMode = galleryMode === "preview";
+
+    document.title = galleryMode === "page" ? `Gallery | ${site.name}` : site.name;
+
     const brandEl = document.getElementById("brand-name");
     const heroTitleEl = document.getElementById("hero-title");
-    const heroSubtitleEl = document.getElementById("hero-subtitle");
     const aboutTextEl = document.getElementById("about-text");
     const footerCopyEl = document.getElementById("footer-copy");
 
     if (brandEl) brandEl.textContent = site.name;
     if (heroTitleEl) heroTitleEl.textContent = site.name;
-    if (heroSubtitleEl) heroSubtitleEl.textContent = site.subtitle;
     if (aboutTextEl) aboutTextEl.textContent = site.about;
     if (footerCopyEl) footerCopyEl.textContent = site.copyright;
 
@@ -161,11 +170,7 @@
       letterboxdProfileLink.href = letterboxdPlatform.url;
     }
 
-    // Gallery Feed + Lightbox Modal (supports both Home preview & Dedicated Gallery page)
-    const gallerySection = document.getElementById("gallery");
-    const galleryMode = gallerySection ? gallerySection.getAttribute("data-gallery-mode") || "page" : "page";
-    const isPreviewMode = galleryMode === "preview";
-
+    // Gallery Feed + Lightbox Modal
     const galleryGrid = document.getElementById("gallery-grid");
     const galleryActions = document.getElementById("gallery-actions");
     const galleryMoreBtn = document.getElementById("gallery-more-btn");
@@ -519,7 +524,7 @@
     if (!header) return;
 
     const update = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 20);
+      header.classList.toggle("is-scrolled", window.scrollY > 24);
     };
 
     update();
@@ -527,213 +532,278 @@
   }
 
   /* --------------------------------------------------------------------------
-     Music-Inspired Atmospheric Sound Wave Canvas
-     Deep Blue (#1E3A8A), Vivid Purple (#7E22CE), Soft Pink (#DB2777)
+     Membrane 50x30 Spring-Physics Mesh Canvas & GSAP Entrance
      -------------------------------------------------------------------------- */
-  function initMusicBackground() {
-    const canvas = document.getElementById("ambient-canvas");
+  function initMembrane() {
+    const canvas = document.getElementById("membrane-canvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const heroSection = canvas.closest(".membrane-hero");
+    const isHero = Boolean(heroSection);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const MODES = {
-      aurora: { label: "Aurora", speed: 1.0, waveAmp: 1.0, barAmp: 1.0 },
-      pulse: { label: "Pulse", speed: 1.55, waveAmp: 1.4, barAmp: 1.45 },
-      calm: { label: "Calm", speed: 0.45, waveAmp: 0.65, barAmp: 0.55 },
-    };
+    const COLS = 50;
+    const ROWS = 30;
+    const SPRING = 0.025;
+    const DAMPING = 0.93;
+    const SPREAD = 0.18;
 
-    let currentMode = "aurora";
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let vertices = [];
 
-    const pointer = { x: 0.5, y: 0.45, targetX: 0.5, targetY: 0.45 };
-    const ripples = [];
+    const mouse = { x: -9999, y: -9999, inside: false, pressing: false };
 
-    // Ambient gradient orbs (Atmospheric Glass primary canvas)
-    const orbs = [
-      { color: [30, 58, 138], alpha: 0.9, bx: 0.16, by: 0.22, r: 0.56, sx: 0.00022, sy: 0.00018, phase: 0.4 },
-      { color: [126, 34, 206], alpha: 0.84, bx: 0.82, by: 0.24, r: 0.54, sx: 0.00018, sy: 0.00024, phase: 2.0 },
-      { color: [219, 39, 119], alpha: 0.76, bx: 0.58, by: 0.84, r: 0.52, sx: 0.00024, sy: 0.00016, phase: 4.1 },
-    ];
+    function buildGrid() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    // Layered harmonic sound wave ribbons
-    const ribbons = [
-      { yRatio: 0.46, amp: 52, freq: 0.0026, speed: 0.0009, phase: 0.0, stroke: "rgba(173, 201, 235, 0.34)", fill: "rgba(30, 58, 138, 0.14)", width: 2.0 },
-      { yRatio: 0.52, amp: 66, freq: 0.0021, speed: -0.00075, phase: 1.7, stroke: "rgba(255, 175, 211, 0.36)", fill: "rgba(219, 39, 119, 0.12)", width: 2.2 },
-      { yRatio: 0.58, amp: 44, freq: 0.0032, speed: 0.00115, phase: 3.1, stroke: "rgba(218, 226, 253, 0.28)", fill: "rgba(126, 34, 206, 0.12)", width: 1.6 },
-      { yRatio: 0.64, amp: 36, freq: 0.0038, speed: -0.00095, phase: 4.8, stroke: "rgba(255, 255, 255, 0.2)", fill: "rgba(173, 201, 235, 0.07)", width: 1.2 },
-    ];
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      width = window.innerWidth;
-      height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+      const maxDist = Math.hypot(cx, cy) || 1;
+
+      vertices = [];
+      for (let row = 0; row < ROWS; row++) {
+        for (let col = 0; col < COLS; col++) {
+          const restX = (col / (COLS - 1)) * width;
+          const restY = (row / (ROWS - 1)) * height;
+          const distFromCenter = Math.hypot(restX - cx, restY - cy);
+          const centerFactor = Math.pow(
+            1 - Math.min(1, (distFromCenter / maxDist) * 1.4),
+            1.5
+          );
+          vertices.push({
+            col,
+            row,
+            x: restX,
+            y: restY,
+            restX,
+            restY,
+            vx: 0,
+            vy: 0,
+            offsetZ: 0,
+            velZ: 0,
+            centerFactor,
+          });
+        }
+      }
     }
 
-    function drawFrame(time) {
-      const cfg = MODES[currentMode] || MODES.aurora;
-      const t = time * cfg.speed;
+    function stepPhysics(timeSec) {
+      const radius = mouse.pressing ? 200 : 130;
+      const strength = mouse.pressing ? 30 : 15;
 
-      // Base dark navy surface
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#0b1326";
-      ctx.fillRect(0, 0, width, height);
+      // 1. Breathing + Cursor Force + Spring + Damping
+      for (let i = 0; i < vertices.length; i++) {
+        const v = vertices[i];
+        const breathe = Math.sin(timeSec * 0.6 + v.col * 0.15 + v.row * 0.12) * 2;
+        v.velZ += (breathe - v.offsetZ) * 0.002;
 
-      pointer.x += (pointer.targetX - pointer.x) * 0.05;
-      pointer.y += (pointer.targetY - pointer.y) * 0.05;
-
-      const maxDim = Math.max(width, height);
-
-      // 1. Flowing Atmospheric Gradient Orbs
-      ctx.globalCompositeOperation = "screen";
-      for (const orb of orbs) {
-        const ox = (orb.bx + Math.sin(t * orb.sx + orb.phase) * 0.13) * width;
-        const oy = (orb.by + Math.cos(t * orb.sy + orb.phase * 1.2) * 0.11) * height;
-        const r = orb.r * maxDim;
-        const grad = ctx.createRadialGradient(ox, oy, 0, ox, oy, r);
-        const [cr, cg, cb] = orb.color;
-        grad.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, ${orb.alpha})`);
-        grad.addColorStop(0.55, `rgba(${cr}, ${cg}, ${cb}, ${orb.alpha * 0.38})`);
-        grad.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
-      }
-
-      // 2. Subtle Acoustic Spectrum Bars along the lower horizon
-      const barCount = Math.max(28, Math.min(56, Math.floor(width / 28)));
-      const barStep = width / barCount;
-      const barBaseY = height * 0.88;
-      for (let i = 0; i < barCount; i++) {
-        const nx = i / barCount;
-        const distPointer = Math.abs(nx - pointer.x);
-        const pointerBoost = Math.max(0, 1 - distPointer * 4.2) * 34;
-        const harmonic =
-          Math.sin(t * 0.0022 + i * 0.42) * 0.5 +
-          Math.cos(t * 0.0014 - i * 0.27) * 0.35 +
-          Math.sin(t * 0.0036 + i * 0.85) * 0.15;
-        const barH = (26 + Math.abs(harmonic) * 76 * cfg.barAmp + pointerBoost) * (height / 900);
-        const bx = i * barStep + barStep * 0.3;
-        const bw = Math.max(3, barStep * 0.28);
-
-        const barGrad = ctx.createLinearGradient(0, barBaseY - barH, 0, barBaseY + 24);
-        barGrad.addColorStop(0, "rgba(255, 175, 211, 0.28)");
-        barGrad.addColorStop(0.5, "rgba(173, 201, 235, 0.16)");
-        barGrad.addColorStop(1, "rgba(11, 19, 38, 0)");
-
-        ctx.fillStyle = barGrad;
-        ctx.beginPath();
-        ctx.roundRect(bx, barBaseY - barH, bw, barH + 24, bw / 2);
-        ctx.fill();
-      }
-
-      // 3. Harmonic Sound Wave Ribbons
-      const stepX = Math.max(16, Math.floor(width / 72));
-      for (const ribbon of ribbons) {
-        const baseY = height * ribbon.yRatio;
-        const pointerLift = (pointer.y - 0.5) * 42;
-
-        ctx.beginPath();
-        for (let x = 0; x <= width + stepX; x += stepX) {
-          const nx = x / Math.max(width, 1);
-          const envelope = Math.sin(nx * Math.PI);
-          const w1 = Math.sin(x * ribbon.freq + t * ribbon.speed + ribbon.phase);
-          const w2 = Math.sin(x * ribbon.freq * 1.9 - t * ribbon.speed * 1.4 + ribbon.phase * 0.7) * 0.45;
-          const distP = Math.abs(nx - pointer.x);
-          const resonance = Math.max(0, 1 - distP * 3.2) * 26 * Math.sin(t * 0.004 + x * 0.012);
-          const y = baseY + (w1 + w2) * ribbon.amp * cfg.waveAmp * (0.4 + 0.6 * envelope) + pointerLift + resonance;
-
-          if (x === 0) {
-            ctx.moveTo(x, y);
-          } else {
-            ctx.lineTo(x, y);
+        if (mouse.inside) {
+          const dx = v.x - mouse.x;
+          const dy = v.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0.001 && dist < radius) {
+            const falloff = 1 - dist / radius;
+            const force = falloff * falloff * strength;
+            v.vx += (dx / dist) * force * 0.12;
+            v.vy += (dy / dist) * force * 0.12;
+            v.velZ += force * 0.4;
           }
         }
 
-        ctx.strokeStyle = ribbon.stroke;
-        ctx.lineWidth = ribbon.width;
-        ctx.stroke();
+        v.vx += (v.restX - v.x) * SPRING;
+        v.vy += (v.restY - v.y) * SPRING;
+        v.velZ -= v.offsetZ * SPRING * 1.5;
 
-        // Soft luminous fill under each wave
-        ctx.lineTo(width, height);
-        ctx.lineTo(0, height);
-        ctx.closePath();
-        ctx.fillStyle = ribbon.fill;
-        ctx.fill();
+        v.vx *= DAMPING;
+        v.vy *= DAMPING;
+        v.velZ *= DAMPING;
+
+        v.x += v.vx;
+        v.y += v.vy;
+        v.offsetZ += v.velZ;
       }
 
-      // 4. Interactive Acoustic Ripples on click
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.radius += 3.2 * cfg.speed;
-        rp.alpha *= 0.975;
-        if (rp.alpha < 0.015) {
-          ripples.splice(i, 1);
-          continue;
+      // 2. 4-Neighbor Wave Propagation
+      for (let row = 0; row < ROWS; row++) {
+        for (let col = 0; col < COLS; col++) {
+          const idx = row * COLS + col;
+          const v = vertices[idx];
+          let neighborDelta = 0;
+          if (col > 0) neighborDelta += vertices[idx - 1].offsetZ - v.offsetZ;
+          if (col < COLS - 1) neighborDelta += vertices[idx + 1].offsetZ - v.offsetZ;
+          if (row > 0) neighborDelta += vertices[idx - COLS].offsetZ - v.offsetZ;
+          if (row < ROWS - 1) neighborDelta += vertices[idx + COLS].offsetZ - v.offsetZ;
+          v.velZ += neighborDelta * SPREAD * 0.25;
         }
-        ctx.beginPath();
-        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${rp.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
       }
     }
 
-    // Segmented mode switcher in Supporting Pane
-    const modeButtons = document.querySelectorAll("[data-wave-mode]");
-    const modeLabel = document.getElementById("wave-mode-label");
-    modeButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const nextMode = btn.getAttribute("data-wave-mode");
-        if (!nextMode || !MODES[nextMode]) return;
-        currentMode = nextMode;
-        modeButtons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-checked", active ? "true" : "false");
-        });
-        if (modeLabel) {
-          modeLabel.textContent = MODES[currentMode].label;
-        }
-        if (reducedMotion) {
-          drawFrame(0);
-        }
-      });
-    });
+    function drawMesh() {
+      ctx.fillStyle = "#08080a";
+      ctx.fillRect(0, 0, width, height);
 
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
+      // Horizontal & vertical mesh lines
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.018)";
+      ctx.lineWidth = 0.5;
+      ctx.beginPath();
+
+      for (let row = 0; row < ROWS; row++) {
+        for (let col = 0; col < COLS; col++) {
+          const v = vertices[row * COLS + col];
+          const sx = v.x;
+          const sy = v.y - v.offsetZ * 0.3;
+          if (col === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+      }
+
+      for (let col = 0; col < COLS; col++) {
+        for (let row = 0; row < ROWS; row++) {
+          const v = vertices[row * COLS + col];
+          const sx = v.x;
+          const sy = v.y - v.offsetZ * 0.3;
+          if (row === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+      }
+      ctx.stroke();
+
+      // Vertices & Glow
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+      const zoneW = width * 0.35;
+      const zoneH = height * 0.35;
+
+      for (let i = 0; i < vertices.length; i++) {
+        const v = vertices[i];
+        const sx = v.x;
+        const sy = v.y - v.offsetZ * 0.3;
+        const disp = Math.hypot(v.x - v.restX, v.y - v.restY) + Math.abs(v.offsetZ);
+
+        const cf = v.centerFactor;
+        let r = 130 + (245 - 130) * cf;
+        let g = 130 + (235 - 130) * cf;
+        let b = 140 + (210 - 140) * cf;
+
+        if (disp > 3) {
+          const activeBlend = Math.min(1, (disp - 3) / 18);
+          r += (255 - r) * activeBlend;
+          g += (252 - g) * activeBlend;
+          b += (245 - b) * activeBlend;
+        }
+
+        const size = 1 + cf * 1 + (disp > 0.5 ? disp * 0.05 : 0);
+        const baseAlpha = 0.06 + cf * 0.18;
+        const activeAlpha = disp > 0.5 ? Math.min(0.9, disp * 0.05) : 0;
+        let alpha = Math.max(baseAlpha, activeAlpha);
+
+        // Content zone dimming when cursor is inside hero
+        if (isHero && mouse.inside) {
+          const ex = (v.restX - cx) / zoneW;
+          const ey = (v.restY - cy) / zoneH;
+          const ellipseDist = ex * ex + ey * ey;
+          if (ellipseDist < 1) {
+            const dim = (1 - ellipseDist) * 0.7;
+            alpha *= 1 - dim;
+          }
+        }
+
+        const ri = Math.round(r);
+        const gi = Math.round(g);
+        const bi = Math.round(b);
+
+        if (disp > 1.5 || cf > 0.4) {
+          const glowRadius = size + 6;
+          const glowAlpha = Math.min(0.24, alpha * 0.28);
+          const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, glowRadius);
+          grad.addColorStop(0, `rgba(${ri}, ${gi}, ${bi}, ${glowAlpha.toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${ri}, ${gi}, ${bi}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(sx, sy, glowRadius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = `rgba(${ri}, ${gi}, ${bi}, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    buildGrid();
+    window.addEventListener("resize", buildGrid, { passive: true });
+
+    if (isHero) {
+      heroSection.addEventListener(
+        "mousemove",
+        (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+          mouse.inside = true;
+        },
+        { passive: true }
+      );
+      heroSection.addEventListener("mouseleave", () => {
+        mouse.inside = false;
+        mouse.pressing = false;
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+      heroSection.addEventListener("mousedown", () => {
+        mouse.pressing = true;
+      });
+      window.addEventListener("mouseup", () => {
+        mouse.pressing = false;
+      });
+    }
+
+    // Entrance animations (GSAP if loaded, graceful immediate fallback otherwise)
+    if (!reducedMotion && window.gsap) {
+      window.gsap.fromTo(
+        canvas,
+        { opacity: 0 },
+        { opacity: 1, duration: 2, ease: "power2.inOut" }
+      );
+      const reveals = document.querySelectorAll("[data-reveal]");
+      if (reveals.length > 0) {
+        window.gsap.fromTo(
+          reveals,
+          { opacity: 0, y: 30, scale: 0.94, filter: "blur(6px)" },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 1,
+            ease: "power4.out",
+            stagger: 0.13,
+            delay: 0.35,
+          }
+        );
+      }
+    }
 
     if (reducedMotion) {
-      drawFrame(0);
+      drawMesh();
       return;
     }
 
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        pointer.targetX = e.clientX / Math.max(window.innerWidth, 1);
-        pointer.targetY = e.clientY / Math.max(window.innerHeight, 1);
-      },
-      { passive: true }
-    );
-
-    window.addEventListener(
-      "pointerdown",
-      (e) => {
-        ripples.push({ x: e.clientX, y: e.clientY, radius: 12, alpha: 0.42 });
-        if (ripples.length > 6) ripples.shift();
-      },
-      { passive: true }
-    );
-
     function loop(now) {
-      drawFrame(now);
+      stepPhysics(now * 0.001);
+      drawMesh();
       requestAnimationFrame(loop);
     }
 
@@ -742,5 +812,9 @@
 
   renderSite();
   initHeaderScroll();
-  initMusicBackground();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMembrane);
+  } else {
+    initMembrane();
+  }
 })();

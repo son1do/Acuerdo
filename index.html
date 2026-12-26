@@ -4,27 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sonido</title>
-  <meta name="description" content="Sonidoのホームページ。音楽とコード、X・GitHub・Noteの記事をまとめています。" />
+  <meta name="description" content="Sonidoのホームページ。音楽とコード、Works・Note・Letterboxd・Galleryをまとめています。" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='50%25' stop-color='%237E22CE'/%3E%3Cstop offset='100%25' stop-color='%23DB2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,sans-serif' font-size='34' font-weight='700'%3ES%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2308080a' stroke='rgba(245,235,210,0.35)' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5ebd2' font-family='Georgia,serif' font-size='34' font-weight='500'%3ES%3C/text%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
 </head>
 <body>
-  <!-- Level 1: Music-Inspired Atmospheric Canvas + Grain -->
-  <div class="ambient-stage" aria-hidden="true">
-    <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
-    <div class="ambient-grain"></div>
-  </div>
-
   <!-- Top Navigation -->
   <header class="site-header" id="site-header">
     <div class="shell header-inner">
@@ -40,36 +35,41 @@
     </div>
   </header>
 
+  <!-- Membrane Interactive Hero Section (100vh) -->
+  <section class="membrane-hero" id="top">
+    <canvas id="membrane-canvas" class="membrane-canvas" aria-hidden="true"></canvas>
+
+    <div class="membrane-content">
+      <h1 class="membrane-title" data-reveal>
+        <span id="hero-title">Sonido</span>
+        <span class="membrane-title-dim">space</span>
+      </h1>
+
+      <p class="membrane-subtitle" id="hero-subtitle" data-reveal>
+        音楽のリズムとコードの設計、映画とゲームの記録。カーソルを動かし、クリックで深く触れる。
+      </p>
+
+      <div class="membrane-actions" data-reveal>
+        <a href="#works" class="button-primary">Works を見る</a>
+        <a href="./gallery.html" class="button-secondary">Gallery を開く</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Material 3 Canonical Layout: Supporting Pane (Primary + Supporting) -->
-  <main id="top" class="shell workspace">
+  <main class="shell workspace">
     <!-- Primary Focus Pane -->
     <div class="primary-pane">
-      <section class="hero-block">
-        <h1 class="hero-title" id="hero-title">Sonido</h1>
-        <p class="hero-subtitle" id="hero-subtitle">
-          音楽のリズムとコードの設計、日々の発見をひとつの場所に。
-        </p>
-        <div class="hero-action">
-          <a href="#notes" class="button-primary">
-            <span>Noteの記事を見る</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </a>
-        </div>
-      </section>
-
       <!-- Material 3 Canonical Layout: Feed for Works / Projects -->
       <section class="works-section" id="works" aria-labelledby="works-heading">
-        <div class="works-header">
+        <div class="section-header-row">
           <div>
             <h2 class="section-title" id="works-heading">Works</h2>
-            <p class="section-subtitle">GitHub で公開している制作物や実験プロジェクトのピックアップです。</p>
+            <p class="section-subtitle">GitHub で Pin している制作物とリポジトリです。</p>
           </div>
-          <a href="#" id="github-profile-link" class="button-ghost" target="_blank" rel="noopener noreferrer">
+          <a href="#" id="github-profile-link" class="button-secondary button-compact" target="_blank" rel="noopener noreferrer">
             <span>GitHub を見る</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7" />
               <path d="M7 7h10v10" />
             </svg>
@@ -79,18 +79,18 @@
       </section>
 
       <!-- Material 3 Canonical Layout: List-Detail for Note Articles -->
-      <section class="glass-card-elevated notes-pane" id="notes" aria-labelledby="notes-heading">
+      <section class="surface-elevated notes-pane" id="notes" aria-labelledby="notes-heading">
         <div class="notes-header">
           <div>
             <h2 class="section-title" id="notes-heading">Noteの記事</h2>
-            <p class="section-subtitle">気になる記事を選ぶと詳細を確認できます。</p>
+            <p class="section-subtitle">記事を選ぶと詳細を確認できます。</p>
           </div>
           <p class="metric-label notes-count" id="notes-count" aria-live="polite"></p>
         </div>
 
         <label class="search-wrap" for="note-search">
           <span class="sr-only">Noteの記事を検索</span>
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
           </svg>
@@ -118,7 +118,7 @@
             <div class="detail-action">
               <a href="#" id="detail-url" class="button-primary" target="_blank" rel="noopener noreferrer">
                 <span>Noteで記事を読む</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7" />
                   <path d="M7 7h10v10" />
                 </svg>
@@ -128,9 +128,9 @@
         </div>
 
         <div class="notes-footer">
-          <a href="#" id="note-profile-link" class="button-ghost" target="_blank" rel="noopener noreferrer">
+          <a href="#" id="note-profile-link" class="button-secondary button-compact" target="_blank" rel="noopener noreferrer">
             <span>Noteですべての記事を見る</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7" />
               <path d="M7 7h10v10" />
             </svg>
@@ -140,14 +140,14 @@
 
       <!-- Material 3 Canonical Layout: Feed for Letterboxd Films -->
       <section class="films-section" id="films" aria-labelledby="films-heading">
-        <div class="works-header">
+        <div class="section-header-row">
           <div>
             <h2 class="section-title" id="films-heading">Films</h2>
             <p class="section-subtitle">Letterboxd に記録している最近の映画レビューと視聴ログです。</p>
           </div>
-          <a href="#" id="letterboxd-profile-link" class="button-ghost" target="_blank" rel="noopener noreferrer">
+          <a href="#" id="letterboxd-profile-link" class="button-secondary button-compact" target="_blank" rel="noopener noreferrer">
             <span>Letterboxd を見る</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7" />
               <path d="M7 7h10v10" />
             </svg>
@@ -158,55 +158,36 @@
 
       <!-- Material 3 Canonical Layout: Feed Preview for Game Screenshots -->
       <section class="gallery-section" id="gallery" data-gallery-mode="preview" aria-labelledby="gallery-heading">
-        <div class="works-header">
+        <div class="section-header-row">
           <div>
             <h2 class="section-title" id="gallery-heading">Gallery</h2>
-            <p class="section-subtitle">Final Fantasy XIV や VRChat の最新スクリーンショットです。専用ページですべて閲覧できます。</p>
+            <p class="section-subtitle">Final Fantasy XIV や VRChat の最新スクリーンショットです。</p>
           </div>
-          <a href="./gallery.html" class="button-ghost" id="gallery-page-link">
+          <a href="./gallery.html" class="button-secondary button-compact" id="gallery-page-link">
             <span id="gallery-page-link-label">すべてのギャラリーを見る</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
             </svg>
           </a>
         </div>
         <div class="gallery-grid" id="gallery-grid"></div>
-        <div class="glass-card-standard gallery-empty" id="gallery-empty" hidden>
+        <div class="surface-card gallery-empty" id="gallery-empty" hidden>
           <p>スクリーンショットはまだ登録されていません。<code>assets/screenshots/ff14/</code> または <code>assets/screenshots/vrchat/</code> に画像を追加してください。</p>
         </div>
       </section>
     </div>
 
-    <!-- Supporting Pane (Persistent on Expanded, 2-col Feed on Medium, Stacked on Compact) -->
+    <!-- Supporting Pane -->
     <aside class="supporting-pane" aria-label="リンクとプロフィール">
-      <section class="glass-card-standard" id="links" aria-labelledby="links-heading">
+      <section class="surface-card" id="links" aria-labelledby="links-heading">
         <h2 class="pane-title" id="links-heading">Links</h2>
         <div class="platform-list" id="platform-list"></div>
       </section>
 
-      <section class="glass-card-standard" id="about" aria-labelledby="about-heading">
+      <section class="surface-card" id="about" aria-labelledby="about-heading">
         <h2 class="pane-title" id="about-heading">About Sonido</h2>
         <p class="about-text" id="about-text"></p>
-
-        <div class="wave-control-group">
-          <div class="wave-control-head">
-            <span class="metric-label">Sound Wave Mode</span>
-            <span class="metric-label" id="wave-mode-label">Aurora</span>
-          </div>
-          <div class="segmented-control" role="radiogroup" aria-label="背景の音楽ウェーブモード">
-            <button type="button" class="segment-option is-active" data-wave-mode="aurora" role="radio" aria-checked="true">
-              Aurora
-            </button>
-            <button type="button" class="segment-option" data-wave-mode="pulse" role="radio" aria-checked="false">
-              Pulse
-            </button>
-            <button type="button" class="segment-option" data-wave-mode="calm" role="radio" aria-checked="false">
-              Calm
-            </button>
-          </div>
-          <p class="wave-hint">画面のクリックや移動に合わせて音波が広がります。</p>
-        </div>
       </section>
     </aside>
   </main>
@@ -218,16 +199,16 @@
     </div>
   </footer>
 
-  <!-- Level 3 Elevated Glass Lightbox Modal -->
+  <!-- Lightbox Modal -->
   <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
-    <div class="glass-card-elevated lightbox-dialog">
+    <div class="surface-elevated lightbox-dialog">
       <div class="lightbox-top">
         <div class="lightbox-meta">
           <span class="work-meta" id="lightbox-game"></span>
           <time class="film-date" id="lightbox-date"></time>
         </div>
         <button type="button" class="icon-button" id="lightbox-close" aria-label="閉じる">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18" />
             <path d="m6 6 12 12" />
           </svg>
@@ -243,13 +224,13 @@
         </div>
         <div class="lightbox-nav">
           <button type="button" class="icon-button" id="lightbox-prev" aria-label="前のスクリーンショット">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m15 18-6-6 6-6" />
             </svg>
           </button>
           <span class="metric-label" id="lightbox-counter"></span>
           <button type="button" class="icon-button" id="lightbox-next" aria-label="次のスクリーンショット">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m9 18 6-6-6-6" />
             </svg>
           </button>
