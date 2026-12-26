@@ -27,7 +27,7 @@
         <a href="#works" class="nav-link">Works</a>
         <a href="#notes" class="nav-link">Note</a>
         <a href="#films" class="nav-link">Films</a>
-        <a href="./gallery.html" class="nav-link">Gallery</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
         <a href="#links" class="nav-link">Links</a>
         <a href="#about" class="nav-link">About</a>
       </nav>
@@ -49,7 +49,7 @@
 
       <div class="membrane-actions" data-reveal>
         <a href="#works" class="button-primary">Works を見る</a>
-        <a href="./gallery.html" class="button-secondary">Gallery を開く</a>
+        <a href="#gallery" class="button-secondary">Gallery を見る</a>
       </div>
     </div>
   </section>
@@ -60,7 +60,7 @@
     <div class="primary-pane">
       <!-- Tabbed Content Switcher: Works / Note / Films -->
       <section class="content-tabs-section" id="content-tabs" aria-label="コンテンツ切り替え">
-        <div class="content-tab-bar" role="tablist" aria-label="Works・Note・Films">
+        <div class="content-tab-bar" role="tablist" aria-label="Works・Note・Films・Gallery">
           <button
             type="button"
             class="content-tab is-active"
@@ -96,6 +96,18 @@
           >
             <span>Films</span>
             <span class="content-tab-count" id="tab-count-films"></span>
+          </button>
+          <button
+            type="button"
+            class="content-tab"
+            id="tab-gallery"
+            data-content-tab="gallery"
+            role="tab"
+            aria-selected="false"
+            aria-controls="gallery"
+          >
+            <span>Gallery</span>
+            <span class="content-tab-count" id="tab-count-gallery"></span>
           </button>
         </div>
 
@@ -194,27 +206,35 @@
           </div>
           <div class="films-grid" id="films-grid"></div>
         </section>
-      </section>
 
-      <!-- Material 3 Canonical Layout: Feed Preview for Game Screenshots -->
-      <section class="gallery-section" id="gallery" data-gallery-mode="preview" aria-labelledby="gallery-heading">
-        <div class="section-header-row">
-          <div>
-            <h2 class="section-title" id="gallery-heading">Gallery</h2>
-            <p class="section-subtitle">Final Fantasy XIV・VRChat のスクリーンショットや写真の最新ピックアップです。</p>
+        <!-- Material 3 Canonical Layout: Feed Preview for Game Screenshots & Photos -->
+        <section
+          class="gallery-section"
+          id="gallery"
+          role="tabpanel"
+          aria-labelledby="tab-gallery"
+          data-content-panel="gallery"
+          data-gallery-mode="preview"
+          hidden
+        >
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-title" id="gallery-heading">Gallery</h2>
+              <p class="section-subtitle">Final Fantasy XIV・VRChat のスクリーンショットや写真の最新ピックアップです。</p>
+            </div>
+            <a href="./gallery.html" class="button-secondary button-compact" id="gallery-page-link">
+              <span id="gallery-page-link-label">すべてのギャラリーを見る</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
           </div>
-          <a href="./gallery.html" class="button-secondary button-compact" id="gallery-page-link">
-            <span id="gallery-page-link-label">すべてのギャラリーを見る</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </a>
-        </div>
-        <div class="gallery-grid" id="gallery-grid"></div>
-        <div class="surface-card gallery-empty" id="gallery-empty" hidden>
-          <p>スクリーンショットはまだ登録されていません。<code>assets/screenshots/ff14/</code> または <code>assets/screenshots/vrchat/</code> に画像を追加してください。</p>
-        </div>
+          <div class="gallery-grid" id="gallery-grid"></div>
+          <div class="surface-card gallery-empty" id="gallery-empty" hidden>
+            <p>スクリーンショットはまだ登録されていません。<code>assets/screenshots/ff14/</code> または <code>assets/screenshots/vrchat/</code> に画像を追加してください。</p>
+          </div>
+        </section>
       </section>
     </div>
 

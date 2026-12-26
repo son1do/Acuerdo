@@ -115,17 +115,20 @@
     const tabCountWorks = document.getElementById("tab-count-works");
     const tabCountNotes = document.getElementById("tab-count-notes");
     const tabCountFilms = document.getElementById("tab-count-films");
+    const tabCountGallery = document.getElementById("tab-count-gallery");
     if (tabCountWorks) tabCountWorks.textContent = String(works.length);
     if (tabCountNotes) tabCountNotes.textContent = String(notes.length);
     if (tabCountFilms) tabCountFilms.textContent = String(films.length);
+    if (tabCountGallery) tabCountGallery.textContent = String(screenshots.length + photos.length);
 
-    // Content Tabs (Works / Note / Films) + Hash Sync
+    // Content Tabs (Works / Note / Films / Gallery) + Hash Sync
+    const TAB_KEYS = ["works", "notes", "films", "gallery"];
     const contentTabs = Array.from(document.querySelectorAll("[data-content-tab]"));
     const contentPanels = Array.from(document.querySelectorAll("[data-content-panel]"));
 
     if (contentTabs.length > 0 && contentPanels.length > 0) {
       function activateContentTab(tabKey, shouldScroll) {
-        if (!["works", "notes", "films"].includes(tabKey)) return;
+        if (!TAB_KEYS.includes(tabKey)) return;
         contentTabs.forEach((btn) => {
           const active = btn.getAttribute("data-content-tab") === tabKey;
           btn.classList.toggle("is-active", active);
@@ -159,20 +162,22 @@
         });
       });
 
-      // Intercept #works / #notes / #films anchor clicks on the page
-      document.querySelectorAll('a[href="#works"], a[href="#notes"], a[href="#films"]').forEach((link) => {
-        link.addEventListener("click", (e) => {
-          const key = link.getAttribute("href").slice(1);
-          e.preventDefault();
-          history.replaceState(null, "", `#${key}`);
-          activateContentTab(key, true);
+      // Intercept #works / #notes / #films / #gallery anchor clicks on the page
+      document
+        .querySelectorAll('a[href="#works"], a[href="#notes"], a[href="#films"], a[href="#gallery"]')
+        .forEach((link) => {
+          link.addEventListener("click", (e) => {
+            const key = link.getAttribute("href").slice(1);
+            e.preventDefault();
+            history.replaceState(null, "", `#${key}`);
+            activateContentTab(key, true);
+          });
         });
-      });
 
-      // Sync initial hash or hashchange (e.g., returning from gallery.html#films)
+      // Sync initial hash or hashchange
       const syncFromHash = (scroll) => {
         const key = window.location.hash.replace(/^#/, "");
-        if (["works", "notes", "films"].includes(key)) {
+        if (TAB_KEYS.includes(key)) {
           activateContentTab(key, scroll);
         }
       };
