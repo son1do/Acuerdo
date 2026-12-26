@@ -47,6 +47,15 @@ const server = http.createServer((req, res) => {
   });
 });
 
+server.on("error", (err) => {
+  if (err && err.code === "EADDRINUSE") {
+    console.log(`Sonido/Acuerdo preview ready (already running) at http://${HOST}:${PORT}/index.html`);
+    process.exit(0);
+  }
+  console.error(err);
+  process.exit(1);
+});
+
 server.listen(PORT, HOST, () => {
   console.log(`Sonido/Acuerdo preview ready at http://${HOST}:${PORT}/index.html`);
 });

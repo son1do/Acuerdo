@@ -73,7 +73,7 @@ node scripts/dev-server.mjs
 ```
 
 起動後、ブラウザで `http://127.0.0.1:8080/index.html` を開きます。  
-VS Code 内の組み込みブラウザで開く場合は、`Ctrl+Shift+P` → **`Simple Browser: Show`** を実行し、`http://127.0.0.1:8080/index.html` を入力してください（`.vscode/tasks.json` の `Start Preview Server (8080)` タスクからも起動できます）。
+VS Code 内の組み込みブラウザで自動起動する場合は、初回のみ `Ctrl+Shift+P` → **`Tasks: Manage Automatic Tasks`** → **`Allow Automatic Tasks`** を許可しておくと、次回以降フォルダを開くだけでサーバー起動＋Simple Browser が自動で開きます。
 
 ## 公開方法（GitHub Pages）
 
