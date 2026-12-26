@@ -626,6 +626,7 @@
     const lightboxClose = document.getElementById("lightbox-close");
     const lightboxPrev = document.getElementById("lightbox-prev");
     const lightboxNext = document.getElementById("lightbox-next");
+    const lightboxStrip = document.getElementById("lightbox-strip");
 
     const INITIAL_VISIBLE = isPreviewMode ? 4 : 18;
     const STEP_VISIBLE = 18;
@@ -796,8 +797,52 @@
       if (lightboxOpen) {
         lightboxOpen.href = item.image;
       }
+      if (lightboxStrip) {
+        renderLightboxStrip();
+      }
       syncUrlPhotoParam(getPhotoId(item));
       preloadAdjacent(activeShotIndex);
+    }
+
+    function renderLightboxStrip() {
+      if (!lightboxStrip) return;
+      const total = currentShots.length;
+      if (total <= 1) {
+        lightboxStrip.hidden = true;
+        return;
+      }
+      lightboxStrip.hidden = false;
+      const count = Math.min(5, total);
+      const half = Math.floor(count / 2);
+      const indices = [];
+      for (let offset = -half; offset <= half; offset++) {
+        if (indices.length >= count) break;
+        const idx = (activeShotIndex + offset + total) % total;
+        if (!indices.includes(idx)) indices.push(idx);
+      }
+      lightboxStrip.innerHTML = indices
+        .map((idx) => {
+          const shot = currentShots[idx];
+          const active = idx === activeShotIndex;
+          return `
+            <button
+              type="button"
+              class="lightbox-strip-btn${active ? " is-active" : ""}"
+              data-strip-index="${idx}"
+              aria-label="${idx + 1} 枚目の写真へ移動"
+              aria-current="${active ? "true" : "false"}"
+            >
+              <img
+                class="lightbox-strip-img"
+                src="${escapeHtml(shot.thumb || shot.image)}"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          `;
+        })
+        .join("");
     }
 
     function openLightbox(index) {
@@ -1140,6 +1185,17 @@
       lightboxNext.addEventListener("click", () => {
         stopSlideshow();
         stepLightbox(1);
+      });
+    }
+    if (lightboxStrip) {
+      lightboxStrip.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-strip-index]");
+        if (!btn) return;
+        const idx = Number(btn.getAttribute("data-strip-index"));
+        if (Number.isNaN(idx)) return;
+        stopSlideshow();
+        activeShotIndex = idx;
+        updateLightbox();
       });
     }
 
