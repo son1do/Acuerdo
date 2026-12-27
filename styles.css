@@ -5084,9 +5084,9 @@ button {
   --vis-chrome: rgba(243, 236, 224, 0.5);
   --vis-vignette: radial-gradient(
     125% 100% at 50% 44%,
-    transparent 32%,
-    rgba(7, 5, 4, 0.5) 72%,
-    rgba(5, 4, 3, 0.9) 100%
+    transparent 38%,
+    rgba(7, 5, 4, 0.34) 74%,
+    rgba(5, 4, 3, 0.72) 100%
   );
   position: relative;
   height: 100vh;
@@ -5126,7 +5126,7 @@ button {
   background-size: cover;
   background-repeat: no-repeat;
   background-position: 50% 50%;
-  filter: brightness(0.6) saturate(0.95);
+  filter: brightness(0.84) saturate(1.04);
   will-change: opacity, transform;
   animation: vis-kenburns 34s ease-in-out infinite alternate;
 }
