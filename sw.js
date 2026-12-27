@@ -18,6 +18,7 @@ const CORE_ASSETS = [
   "./world.js",
   "./data.js",
   "./assets/icon.svg",
+  "./assets/icon-mark.svg",
   "./manifest.webmanifest",
 ];
 

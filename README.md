@@ -57,7 +57,7 @@
 - `main.js` — 50×30 スプリング物理メッシュ Canvas、GSAP 入場アニメーション、データ描画、List-Detail 検索、3D カルーセル＆ライトボックス制御、Orbital Rhythm ミニゲーム
 - `manifest.webmanifest` — PWA / ホーム画面追加用の Web App Manifest
 - `sw.js` — Network-First 方式の軽量オフラインフォールバック用 Service Worker
-- `assets/icon.svg` — Sound Wave × "S" モノグラムのサイトアイコン（ファビコン・ヘッダーロゴ共通）
+- `assets/icon.svg` / `assets/icon-mark.svg` — Sound Wave × "S" モノグラムのサイトアイコン（ファビコン用・ヘッダー透過マーク用）
 - `assets/ogp.png` — SNS シェア用の 1200×630 OGP 画像
 - `assets/readme/` — `README.md` 掲載用のスクリーンショット画像（WebP）
 - `assets/letterboxd/` — Letterboxd エクスポート CSV（`ratings.csv` / `diary.csv` / `reviews.csv`）を配置するフォルダ
