@@ -1311,6 +1311,8 @@
     const carouselNextBtn = document.getElementById("gallery-carousel-next");
     const carouselAutoBtn = document.getElementById("gallery-carousel-auto");
     const carouselAutoLabel = document.getElementById("gallery-carousel-auto-label");
+    const carouselSpeedInput = document.getElementById("gallery-carousel-speed");
+    const carouselSpeedValue = document.getElementById("gallery-carousel-speed-value");
     const galleryTabBar = document.querySelector(".gallery-tabs");
     const galleryTabs = document.querySelectorAll("[data-gallery-tab]");
     const updateGalleryIndicator = attachTabIndicator(galleryTabBar, ".gallery-tab");
@@ -1900,6 +1902,16 @@
       let lastInteractionAt = performance.now();
       let entranceStartAt = performance.now();
       let autoEnabled = !reducedMotionQuery.matches;
+      let autoSpeedMultiplier = 1;
+      const SPEED_STORAGE_KEY = "sonido_gallery_auto_speed_v1";
+      try {
+        const savedSpeed = Number(sessionStorage.getItem(SPEED_STORAGE_KEY));
+        if (Number.isFinite(savedSpeed) && savedSpeed >= 0.2 && savedSpeed <= 4) {
+          autoSpeedMultiplier = savedSpeed;
+        }
+      } catch {
+        // Ignore storage restrictions
+      }
       let lastReportedCenter = -1;
 
       let cardW = 340;
@@ -1928,7 +1940,16 @@
           carouselAutoLabel.textContent = autoEnabled ? "Auto" : "Paused";
         }
       }
+      function updateSpeedUI() {
+        if (carouselSpeedInput) {
+          carouselSpeedInput.value = String(autoSpeedMultiplier);
+        }
+        if (carouselSpeedValue) {
+          carouselSpeedValue.textContent = `${autoSpeedMultiplier.toFixed(1)}×`;
+        }
+      }
       updateAutoButtonUI();
+      updateSpeedUI();
 
       function computeMetrics() {
         viewportW = Math.max(320, carouselViewport.clientWidth || window.innerWidth);
@@ -2048,7 +2069,7 @@
               velocity = 0;
             }
           } else if (autoEnabled && !reducedMotionQuery.matches && idleMs >= AUTO_DELAY && Math.abs(velocity) < 0.3) {
-            scrollX += AUTO_SPEED;
+            scrollX += AUTO_SPEED * autoSpeedMultiplier;
           }
         }
 
@@ -2261,6 +2282,22 @@
           autoEnabled = !autoEnabled;
           lastInteractionAt = performance.now() - (autoEnabled ? AUTO_DELAY : 0);
           updateAutoButtonUI();
+        });
+      }
+      if (carouselSpeedInput) {
+        carouselSpeedInput.addEventListener("input", (e) => {
+          const next = Number(e.target.value);
+          if (!Number.isFinite(next)) return;
+          autoSpeedMultiplier = Math.max(0.2, Math.min(4, next));
+          updateSpeedUI();
+          try {
+            sessionStorage.setItem(SPEED_STORAGE_KEY, String(autoSpeedMultiplier));
+          } catch {
+            // Ignore storage restrictions
+          }
+          if (autoEnabled) {
+            lastInteractionAt = performance.now() - AUTO_DELAY;
+          }
         });
       }
 

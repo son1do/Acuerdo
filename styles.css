@@ -2136,7 +2136,10 @@ button {
 .gallery-carousel-controls {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 10px;
+  padding: 0 16px;
 }
 
 .gallery-carousel-nav {
@@ -2193,6 +2196,72 @@ button {
 .gallery-carousel-auto[aria-pressed="true"] .gallery-carousel-auto-dot {
   background: var(--accent-warm);
   box-shadow: 0 0 8px rgba(245, 235, 210, 0.65);
+}
+
+.gallery-carousel-speed-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface-control);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.gallery-carousel-speed-label {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 10px;
+  color: var(--text-subtle);
+}
+
+.gallery-carousel-speed {
+  width: 84px;
+  height: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-full);
+  outline: none;
+  cursor: pointer;
+}
+
+.gallery-carousel-speed::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent-warm);
+  border: 1px solid rgba(8, 8, 10, 0.5);
+  box-shadow: 0 0 8px rgba(245, 235, 210, 0.45);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+.gallery-carousel-speed::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.gallery-carousel-speed::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent-warm);
+  border: 1px solid rgba(8, 8, 10, 0.5);
+  box-shadow: 0 0 8px rgba(245, 235, 210, 0.45);
+  cursor: pointer;
+}
+
+.gallery-carousel-speed-value {
+  min-width: 30px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
 }
 
 /* #26 Smooth Lightbox Open/Close Transition + #21 Ambient Color Glow */
