@@ -6339,19 +6339,6 @@
      #3 Command Palette (Ctrl+K / Cmd+K) Cross-Site Search & Jump
      -------------------------------------------------------------------------- */
   function initCommandPalette() {
-    const headerInner = document.querySelector(".site-header .header-inner");
-    const siteNav = document.querySelector(".site-header .site-nav");
-    if (headerInner && siteNav) {
-      const trigger = document.createElement("button");
-      trigger.type = "button";
-      trigger.className = "cmd-trigger-btn";
-      trigger.setAttribute("aria-label", "クイック検索を開く (Ctrl+K)");
-      trigger.title = "クイック検索 (Ctrl+K)";
-      trigger.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>⌘K</kbd>`;
-      siteNav.appendChild(trigger);
-      trigger.addEventListener("click", () => openPalette());
-    }
-
     const items = [
       { type: "Page", title: "Home", sub: "トップページ", href: "./index.html" },
       { type: "Page", title: "Works", sub: "GitHub 制作物・リポジトリ一覧", href: "./works.html" },

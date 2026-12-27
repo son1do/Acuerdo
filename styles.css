@@ -5729,33 +5729,6 @@ body.is-drawer-open {
 }
 
 /* Command Palette (#3) */
-.cmd-trigger-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 9px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text-muted);
-  font-size: 11px;
-  cursor: pointer;
-  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
-}
-
-.cmd-trigger-btn:hover {
-  color: var(--text-primary);
-  border-color: var(--border-warm);
-  background: rgba(245, 235, 210, 0.08);
-}
-
-.cmd-trigger-btn kbd {
-  font-family: inherit;
-  font-size: 10px;
-  letter-spacing: 0.04em;
-}
-
 .cmd-palette-overlay {
   position: fixed;
   inset: 0;
