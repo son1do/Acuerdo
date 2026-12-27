@@ -1344,23 +1344,37 @@ window.SONIDO_DATA = {
     {
       "title": "スクショも、写真加工も、AI背景透過も、画面録画も。Windows作業を1本で完結させるアプリ「Snipex」を作りました",
       "date": "2026.12.18",
-      "summary": "Windowsでのスクリーンショット撮影、画像編集、AI背景透過、容量圧縮、画面録画までを1本で完結させる自作アプリ「Snipex」の紹介記事です。",
-      "url": "https://note.com/sonido3/n/nb5d813a46903"
+      "summary": "Windows で日々の作業やブログ執筆、Discord / X への共有をしていると、こんなプチストレスを感じたことはありませんか？ 標準のスクショツールで撮ったあと、矢印やモザイクを入れるために 別の画像編集ソフトを開く ちょっと色味を整えたり、斜めの資料を補正したいだけなのに 重いソフトを起動する 背景透過や Discord 用の容量圧縮のために、毎回 Webサイトへアップロードしてダウンロードし直す 「今の瞬間を動画で残したかった！」と思っても、 重い録画ソフトを常駐させていなかった",
+      "url": "https://note.com/sonido3/n/nb5d813a46903",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/351328496/rectangle_large_type_2_d3e53eea59a2efae22c75f1aa8917550.png?width=800"
     },
     {
       "title": "TweetDeck 難民が欲しかった機能を全部詰め込んだ。複数 SNS × 複数アカウント対応ビューア「MultiTimeline」",
       "date": "2026.12.15",
-      "summary": "あのマルチカラム体験を今のSNS時代に復活させる、複数SNS・複数アカウント対応ビューア「MultiTimeline」の紹介記事です。",
-      "url": "https://note.com/sonido3/n/nd3beb126c835"
+      "summary": "「あのマルチカラム体験を、今の SNS 時代に復活させたい」 かつての TweetDeck（現 X Pro）が有料化して以来、複数アカウントやリストを横に並べて眺める快適な環境が一気に失われました。",
+      "url": "https://note.com/sonido3/n/nd3beb126c835",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/349812836/rectangle_large_type_2_c5850542539e8f21a6de4ec27fab75dd.png?width=800"
     },
     {
       "title": "Spotifyを聴きながら作業・ゲームする人のために、極小＆リッチな常駐ミニプレイヤーを自作した話",
       "date": "2026.12.13",
       "summary": "Spotifyを聴きながら作業やゲームをする人に向けて、コンパクトさとリッチなUIを両立した常駐ミニプレイヤーを自作した記録です。",
-      "url": "https://note.com/sonido3/n/n7b52522676cd"
+      "url": "https://note.com/sonido3/n/n7b52522676cd",
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348876974/rectangle_large_type_2_45503116c3ba273ed51efcd1151e7c4a.png?width=800"
     }
   ],
   "films": [
+    {
+      "title": "Backrooms",
+      "titleJa": "バックルームズ",
+      "year": "2026",
+      "rating": "3.5",
+      "ratingText": "★★★½",
+      "watchedDate": "2026.12.27",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/9/7/6/4/1/9/976419-backrooms-2026-0-600-0-900-crop.jpg?v=f7a99e3fc8",
+      "review": "家具店を営む主人公クラークとセラピストのメアリーが、自らの深層心理や過去の記憶が歪んで投影された空間へと向き合っていく。ジャンプスケアなどの単なるホラーというよりも、BackroomとStillLifeの醸し出す不気味な雰囲気のサイコホラーといった印象。正直全体を通して見て更に考察をみても内容が難解過ぎる、Backroomは迷い込んだ人の記憶を元に再構成された風景？",
+      "url": "https://letterboxd.com/sonido3/film/backrooms-2026/"
+    },
     {
       "title": "Witch on the Holy Night",
       "titleJa": "魔法使いの夜",

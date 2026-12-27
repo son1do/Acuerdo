@@ -13,6 +13,13 @@
       <description>Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。</description>
     </item>
     <item>
+      <title>[Film] バックルームズ (Backrooms) ★★★½</title>
+      <link>https://letterboxd.com/sonido3/film/backrooms-2026/</link>
+      <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/backrooms-2026/</guid>
+      <pubDate>Sun, 27 Dec 2026 03:00:00 GMT</pubDate>
+      <description>家具店を営む主人公クラークとセラピストのメアリーが、自らの深層心理や過去の記憶が歪んで投影された空間へと向き合っていく。ジャンプスケアなどの単なるホラーというよりも、BackroomとStillLifeの醸し出す不気味な雰囲気のサイコホラーといった印象。正直全体を通して見て更に考察をみても内容が難解過ぎる、Backroomは迷い込んだ人の記憶を元に再構成された風景？</description>
+    </item>
+    <item>
       <title>[Work] MultiTimeline</title>
       <link>https://github.com/son1do/MultiTimeline</link>
       <guid isPermaLink="false">work:https://github.com/son1do/MultiTimeline:2026.12.26</guid>
@@ -52,14 +59,14 @@
       <link>https://note.com/sonido3/n/nb5d813a46903</link>
       <guid isPermaLink="false">note:https://note.com/sonido3/n/nb5d813a46903</guid>
       <pubDate>Fri, 18 Dec 2026 03:00:00 GMT</pubDate>
-      <description>Windowsでのスクリーンショット撮影、画像編集、AI背景透過、容量圧縮、画面録画までを1本で完結させる自作アプリ「Snipex」の紹介記事です。</description>
+      <description>Windows で日々の作業やブログ執筆、Discord / X への共有をしていると、こんなプチストレスを感じたことはありませんか？ 標準のスクショツールで撮ったあと、矢印やモザイクを入れるために 別の画像編集ソフトを開く ちょっと色味を整えたり、斜めの資料を補正したいだけなのに 重いソフトを起動する 背景透過や Discord 用の容量圧縮のために、毎回 Webサイトへアップロードしてダウンロードし直す 「今の瞬間を動画で残したかった！」と思っても、 重い録画ソフトを常駐させていなかった</description>
     </item>
     <item>
       <title>[Note] TweetDeck 難民が欲しかった機能を全部詰め込んだ。複数 SNS × 複数アカウント対応ビューア「MultiTimeline」</title>
       <link>https://note.com/sonido3/n/nd3beb126c835</link>
       <guid isPermaLink="false">note:https://note.com/sonido3/n/nd3beb126c835</guid>
       <pubDate>Tue, 15 Dec 2026 03:00:00 GMT</pubDate>
-      <description>あのマルチカラム体験を今のSNS時代に復活させる、複数SNS・複数アカウント対応ビューア「MultiTimeline」の紹介記事です。</description>
+      <description>「あのマルチカラム体験を、今の SNS 時代に復活させたい」 かつての TweetDeck（現 X Pro）が有料化して以来、複数アカウントやリストを横に並べて眺める快適な環境が一気に失われました。</description>
     </item>
     <item>
       <title>[Note] Spotifyを聴きながら作業・ゲームする人のために、極小＆リッチな常駐ミニプレイヤーを自作した話</title>
@@ -172,13 +179,6 @@
       <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/my-love-story-with-yamada-kun-at-lv999-2025/</guid>
       <pubDate>Tue, 20 Jan 2026 03:00:00 GMT</pubDate>
       <description>山田くんとLv999の恋をする (My Love Story with Yamada-kun at Lv999) の視聴ログ</description>
-    </item>
-    <item>
-      <title>[Film] 愛の不時着 (Crash Landing on You) ★★★★</title>
-      <link>https://letterboxd.com/sonido3/film/crash-landing-on-you/</link>
-      <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/crash-landing-on-you/</guid>
-      <pubDate>Thu, 25 Dec 2025 03:00:00 GMT</pubDate>
-      <description>愛の不時着 (Crash Landing on You) の視聴ログ</description>
     </item>
   </channel>
 </rss>
