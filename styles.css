@@ -5968,6 +5968,116 @@ img.is-img-broken {
   cursor: pointer;
 }
 
+/* #18 Now Status Widget, #6 Note Reading Meta, #27 Films Histogram Tooltip & Grow */
+.now-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.now-widget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.now-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-ivory);
+  box-shadow: 0 0 10px rgba(245, 235, 210, 0.72);
+}
+
+.now-widget-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.now-widget-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.now-widget-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.now-widget-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.now-widget-value {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.note-reading-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.films-hist-bar-btn {
+  position: relative;
+}
+
+.films-hist-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translate(-50%, 4px);
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: rgba(16, 16, 20, 0.96);
+  border: 1px solid rgba(245, 235, 210, 0.24);
+  color: var(--accent-ivory);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  transition: opacity 150ms ease, transform 150ms var(--ease-out);
+}
+
+.films-hist-bar-btn:hover .films-hist-tooltip,
+.films-hist-bar-btn:focus-visible .films-hist-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes histBarGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.films-hist-fill {
+  transform-origin: bottom center;
+  animation: histBarGrow 540ms var(--ease-out) var(--bar-delay, 0ms) both;
+}
+
 /* ==========================================================================
    Reduced Motion
    ========================================================================== */

@@ -362,7 +362,15 @@
     </div>
 
     <!-- Supporting Pane -->
-    <aside class="supporting-pane" aria-label="最近の更新">
+    <aside class="supporting-pane" aria-label="近況と最近の更新">
+      <section class="surface-card now-widget" id="now-widget" aria-labelledby="now-widget-heading" hidden>
+        <div class="now-widget-head">
+          <h2 class="pane-title" id="now-widget-heading">Now</h2>
+          <span class="now-status-dot" aria-hidden="true"></span>
+        </div>
+        <dl class="now-widget-list" id="now-widget-list"></dl>
+      </section>
+
       <section class="surface-card" id="recent-activity" aria-labelledby="recent-activity-heading">
         <div class="activity-pane-head">
           <h2 class="pane-title" id="recent-activity-heading">Recent Updates</h2>

@@ -1628,13 +1628,34 @@
       });
     }
 
-    // #11 Films Rating Distribution Histogram (0.5 - 5.0 half-star steps)
+    // #18 Now / Recent Status Widget (Home & About)
+    const nowWidget = document.getElementById("now-widget");
+    const nowWidgetList = document.getElementById("now-widget-list");
+    if (nowWidget && nowWidgetList && Array.isArray(site.now) && site.now.length > 0) {
+      nowWidget.hidden = false;
+      nowWidgetList.innerHTML = site.now
+        .map(
+          (item) => `
+          <div class="now-widget-row">
+            <dt class="now-widget-label">${escapeHtml(item.label || "")}</dt>
+            <dd class="now-widget-value">${escapeHtml(item.value || "")}</dd>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // #11 Films Rating Distribution Histogram (0.5 - 5.0 half-star steps + #27 share tooltip & grow anim)
     if (filmsMode === "all" && filmsHistogram && films.length > 0) {
       const buckets = FILM_RATING_BUCKETS.map((key) => ({ key, label: key }));
       const counts = Object.fromEntries(buckets.map((b) => [b.key, 0]));
+      let totalRated = 0;
       films.forEach((f) => {
         const b = getFilmRatingBucket(f.rating);
-        if (b && b in counts) counts[b] += 1;
+        if (b && b in counts) {
+          counts[b] += 1;
+          totalRated += 1;
+        }
       });
       const maxCount = Math.max(1, ...Object.values(counts));
       filmsHistogram.hidden = false;
@@ -1644,20 +1665,22 @@
         </div>
         <div class="films-hist-bars">
           ${buckets
-            .map((b) => {
+            .map((b, idx) => {
               const count = counts[b.key] || 0;
               const pct = count > 0 ? Math.max(14, Math.round((count / maxCount) * 100)) : 4;
+              const sharePct = totalRated > 0 ? Math.round((count / totalRated) * 100) : 0;
               return `
                 <button
                   type="button"
                   class="films-hist-bar-btn${count === 0 ? " is-zero" : ""}"
                   data-hist-bucket="${b.key}"
                   aria-pressed="false"
-                  title="★${b.label}（${count} 本）で絞り込み"
+                  title="★${b.label}（${count} 本 / ${sharePct}%）で絞り込み"
                 >
+                  <span class="films-hist-tooltip" aria-hidden="true">★${b.label} · ${count}本 (${sharePct}%)</span>
                   <span class="films-hist-count">${count > 0 ? count : ""}</span>
                   <span class="films-hist-track">
-                    <span class="films-hist-fill" style="height:${pct}%"></span>
+                    <span class="films-hist-fill" style="height:${pct}%;--bar-delay:${idx * 35}ms"></span>
                   </span>
                   <span class="films-hist-label">${b.label}</span>
                 </button>
@@ -2041,7 +2064,12 @@
       const yearCandidate = params.get("year") || saved.year;
       const sortCandidate = params.get("sort") || saved.sort;
       const densityCandidate = saved.density;
+      let initialCarouselShotParam = null;
       const viewCandidate = params.get("view") || saved.view;
+      const shotParam = Number(params.get("shot"));
+      if (Number.isInteger(shotParam) && shotParam >= 1) {
+        initialCarouselShotParam = shotParam - 1;
+      }
 
       const availableTabs = new Set(["all", "game"]);
       if (photos.length > 0) availableTabs.add("photo");
@@ -2061,8 +2089,11 @@
       if (["2", "3", "4"].includes(String(densityCandidate))) {
         currentDensity = String(densityCandidate);
       }
-      if (carouselStage && ["grid", "carousel"].includes(viewCandidate)) {
-        currentView = viewCandidate;
+      if (carouselStage && ["grid", "carousel", "3d"].includes(viewCandidate)) {
+        currentView = viewCandidate === "3d" ? "carousel" : viewCandidate;
+      }
+      if (initialCarouselShotParam !== null) {
+        window.__sonidoInitialCarouselShot = initialCarouselShotParam;
       }
     }
 
@@ -2470,6 +2501,11 @@
         // Ignore storage restrictions
       }
       let lastReportedCenter = -1;
+      let shotUrlSyncTimer = null;
+      let tiltTargetX = 0;
+      let tiltTargetY = 0;
+      let tiltX = 0;
+      let tiltY = 0;
 
       let cardW = 340;
       let cardH = 460;
@@ -2640,6 +2676,18 @@
           carouselScrubInput.max = String(Math.max(0, total - 1));
           carouselScrubInput.value = String(centerShotIdx);
         }
+        // #4 Sync current 3D carousel position to URL query (?view=3d&shot=N)
+        if (!isPreviewMode && isActive) {
+          if (shotUrlSyncTimer) clearTimeout(shotUrlSyncTimer);
+          shotUrlSyncTimer = setTimeout(() => {
+            shotUrlSyncTimer = null;
+            if (!isActive) return;
+            const url = new URL(window.location.href);
+            url.searchParams.set("view", "3d");
+            url.searchParams.set("shot", String(centerShotIdx + 1));
+            window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+          }, 280);
+        }
         if (centerSlot && centerSlot.img) {
           const shot = currentShots[centerShotIdx];
           const key = (shot && (shot.thumb || shot.image)) || String(centerShotIdx);
@@ -2707,6 +2755,10 @@
         const centerSlot = slots[((centerVirtual % POOL_SIZE) + POOL_SIZE) % POOL_SIZE];
         updateHeader(centerShotIdx, total, centerSlot);
 
+        // Smooth center card 3D pointer tilt (#25)
+        tiltX += (tiltTargetX - tiltX) * Math.min(1, 0.14 * dtNorm);
+        tiltY += (tiltTargetY - tiltY) * Math.min(1, 0.14 * dtNorm);
+
         const elapsedSec = (now - entranceStartAt) / 1000;
         const skipEntrance = reducedMotionQuery.matches;
 
@@ -2722,7 +2774,9 @@
           const distNorm = visualPos / (viewportW * 0.55);
           const absDist = Math.min(Math.abs(distNorm), 1.5);
 
-          const rotateY = -distNorm * maxRot;
+          const nextCenter = absDist < 0.32;
+          const rotateY = -distNorm * maxRot + (nextCenter && !isDragging ? tiltX * 3.2 : 0);
+          const rotateX = nextCenter && !isDragging ? -tiltY * 3.0 : 0;
           const translateZ = absDist * maxZ;
           const depthScale = 1 - absDist * maxScale;
 
@@ -2739,7 +2793,7 @@
           }
 
           const finalScale = Math.max(0.45, depthScale * entranceScale);
-          slot.el.style.transform = `translate3d(${visualPos.toFixed(2)}px, ${yOffset.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${finalScale.toFixed(4)})`;
+          slot.el.style.transform = `translate3d(${visualPos.toFixed(2)}px, ${yOffset.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(${finalScale.toFixed(4)})`;
 
           const opStr = opacity.toFixed(3);
           if (slot.lastOp !== opStr) {
@@ -2753,13 +2807,12 @@
             slot.el.style.zIndex = zStr;
           }
 
-          const nextCenter = absDist < 0.32;
           if (slot.isCenter !== nextCenter) {
             slot.isCenter = nextCenter;
             slot.el.classList.toggle("is-center", nextCenter);
           }
 
-          const shineOffset = (visualPos / viewportW) * 200;
+          const shineOffset = (visualPos / viewportW) * 200 + (nextCenter ? tiltX * 26 : 0);
           const shineOpacity = Math.max(0.08, 0.85 - absDist * 0.55);
           slot.shine.style.opacity = shineOpacity.toFixed(2);
           slot.shine.style.transform = `translate3d(${shineOffset.toFixed(1)}px, 0, 0)`;
@@ -3015,12 +3068,43 @@
         { passive: true }
       );
 
+      // #25 Pointer tilt tracking on 3D carousel viewport
+      if (!reducedMotionQuery.matches) {
+        carouselViewport.addEventListener(
+          "pointermove",
+          (e) => {
+            if (!isActive || isDragging || e.pointerType === "touch") return;
+            const rect = carouselViewport.getBoundingClientRect();
+            const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+            const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+            tiltTargetX = Math.max(-1, Math.min(1, nx));
+            tiltTargetY = Math.max(-1, Math.min(1, ny));
+          },
+          { passive: true }
+        );
+        carouselViewport.addEventListener("pointerleave", () => {
+          tiltTargetX = 0;
+          tiltTargetY = 0;
+        });
+      }
+
       return {
         activate() {
           isActive = true;
           document.body.dataset.carousel3dActive = "1";
           window.dispatchEvent(new Event("sonido:bg-pause-sync"));
           computeMetrics();
+          if (
+            typeof window.__sonidoInitialCarouselShot === "number" &&
+            currentShots.length > 0
+          ) {
+            const clamped = Math.max(
+              0,
+              Math.min(currentShots.length - 1, window.__sonidoInitialCarouselShot)
+            );
+            scrollX = clamped * stride;
+            window.__sonidoInitialCarouselShot = null;
+          }
           lastFrameAt = performance.now();
           entranceStartAt = performance.now();
           lastInteractionAt = performance.now();
@@ -3032,6 +3116,10 @@
         },
         deactivate() {
           isActive = false;
+          if (shotUrlSyncTimer) {
+            clearTimeout(shotUrlSyncTimer);
+            shotUrlSyncTimer = null;
+          }
           delete document.body.dataset.carousel3dActive;
           window.dispatchEvent(new Event("sonido:bg-pause-sync"));
           stopLoop();
@@ -3732,7 +3820,7 @@
       if (detailReadTime) {
         const chars = String(item.summary || "").length + String(item.title || "").length;
         const mins = Math.max(2, Math.round(chars / 45));
-        detailReadTime.textContent = `Note 記事 · 読了目安 約 ${mins} 分`;
+        detailReadTime.textContent = `Note 記事 · 読了目安 約 ${mins} 分（抜粋 ${chars} 字）`;
       }
       if (detailTitle) detailTitle.innerHTML = highlightText(item.title, activeTokens);
       if (detailTagsEl) {
@@ -3805,6 +3893,8 @@
             ? `<img class="note-row-thumb" src="${escapeHtml(item.thumbnail)}" alt="" loading="lazy" decoding="async" />`
             : "";
           const newHtml = item._isNew ? `<span class="note-new-badge note-new-badge-sm">NEW</span>` : "";
+          const estChars = String(item.summary || "").length + String(item.title || "").length;
+          const estMins = Math.max(2, Math.round(estChars / 45));
           return `
             <li>
               <button
@@ -3818,6 +3908,7 @@
                 <div class="note-row-body">
                   <div class="note-row-meta">
                     <span class="note-row-date">${highlightText(item.date, activeTokens)}</span>
+                    <span class="note-reading-meta">約${estMins}分</span>
                     ${newHtml}
                   </div>
                   <span class="note-row-title">${highlightText(item.title, activeTokens)}</span>
@@ -3835,6 +3926,8 @@
               ? `<div class="note-grid-thumb-wrap"><img class="note-grid-thumb" src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" /></div>`
               : "";
             const newHtml = item._isNew ? `<span class="note-new-badge note-new-badge-sm">NEW</span>` : "";
+            const estChars = String(item.summary || "").length + String(item.title || "").length;
+            const estMins = Math.max(2, Math.round(estChars / 45));
             const tagsHtml = (item._tags || [])
               .slice(0, 3)
               .map((t) => `<span class="detail-tag-chip">${escapeHtml(t)}</span>`)
@@ -3847,6 +3940,7 @@
                 <div class="note-grid-body">
                   <div class="note-row-meta">
                     <time class="note-row-date">${highlightText(item.date, activeTokens)}</time>
+                    <span class="note-reading-meta">約${estMins}分</span>
                     ${newHtml}
                   </div>
                   <h3 class="note-grid-title">
