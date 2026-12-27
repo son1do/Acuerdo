@@ -315,6 +315,7 @@
                   <span class="yt-track-title">${escapeHtml(tr.title)}</span>
                   <span class="yt-track-author">${escapeHtml(tr.author || "")}</span>
                 </div>
+                <span class="track-eq-mini" aria-hidden="true"><span></span><span></span><span></span></span>
                 ${showThumb ? "" : ICONS.arrowUpRight}
               </a>
             </li>
@@ -351,9 +352,12 @@
             const coverHtml = pl.cover
               ? `<a class="spotify-cover-link" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer"><img class="spotify-cover-img" src="${escapeHtml(pl.cover)}" alt="${escapeHtml(title)} カバー" loading="lazy" decoding="async" /></a>`
               : "";
+            const bannerStyle = pl.cover
+              ? ` style="--pl-cover:url('${escapeHtml(pl.cover.replace(/'/g, "%27"))}')"`
+              : "";
             return `
               <article class="surface-elevated spotify-card" data-pl-store="${storeIdx}">
-                <div class="spotify-card-banner">
+                <div class="spotify-card-banner${pl.cover ? " has-cover-glow" : ""}"${bannerStyle}>
                   ${coverHtml}
                   <div class="spotify-banner-meta">
                     <span class="spotify-card-title-row">
@@ -926,8 +930,10 @@
           ${entries
             .map(([lang, cnt]) => {
               const pct = ((cnt / total) * 100).toFixed(2);
+              const pctRound = Math.round((cnt / total) * 100);
               const color = LANG_COLORS[lang] || "#8a8a96";
-              return `<button type="button" class="works-lang-segment" data-lang-pick="${escapeHtml(lang)}" style="width:${pct}%;background-color:${color}" title="${escapeHtml(lang)}: ${cnt} (${Math.round((cnt / total) * 100)}%)" aria-label="${escapeHtml(lang)} で絞り込み"></button>`;
+              const active = currentWorkLang === lang;
+              return `<button type="button" class="works-lang-segment${active ? " is-active" : ""}" data-lang-pick="${escapeHtml(lang)}" data-lang-tip="${escapeHtml(lang)} · ${cnt} 件 (${pctRound}%)" style="width:${pct}%;background-color:${color}" aria-label="${escapeHtml(lang)} (${cnt} 件・${pctRound}%) で絞り込み"></button>`;
             })
             .join("")}
         </div>
@@ -1193,10 +1199,15 @@
                   <span class="film-poster-fallback-year">${escapeHtml(f.year || "FILM")}</span>
                   <span class="film-poster-fallback-title">${escapeHtml(primaryTitle)}</span>
                 </div>`;
+          const overlayMeta =
+            f.rating || f.year
+              ? `<span class="film-poster-overlay" aria-hidden="true">${f.rating ? `★ ${escapeHtml(f.rating)}` : ""}${f.rating && f.year ? " · " : ""}${f.year ? escapeHtml(f.year) : ""}</span>`
+              : "";
           return `
             <article class="film-card${hasReview ? "" : " is-compact-film"}">
               <a class="film-poster-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">
                 ${posterMarkup}
+                ${overlayMeta}
               </a>
               <div class="film-body">
                 <div class="film-top">
@@ -3491,6 +3502,11 @@
             throw new Error(body.error || "送信に失敗しました。時間をおいて再度お試しください。");
           }
           lastSentAt = Date.now();
+          const sentSummary = {
+            category: category || "メッセージ",
+            name,
+            snippet: message.length > 90 ? `${message.slice(0, 90)}…` : message,
+          };
           contactForm.reset();
           try {
             sessionStorage.removeItem(CONTACT_DRAFT_KEY);
@@ -3499,6 +3515,39 @@
           }
           updateCharCount();
           setContactStatus("送信しました。ご連絡ありがとうございます。", "is-success");
+          // #28 Contact Success Summary Card
+          const parentCard = contactForm.parentElement;
+          if (parentCard) {
+            let doneCard = parentCard.querySelector(".contact-done-card");
+            if (!doneCard) {
+              doneCard = document.createElement("div");
+              doneCard.className = "contact-done-card";
+              parentCard.appendChild(doneCard);
+            }
+            doneCard.innerHTML = `
+              <div class="contact-done-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3 class="contact-done-title">メッセージを送信しました</h3>
+              <p class="contact-done-sub">${escapeHtml(sentSummary.name)} さん、ご連絡ありがとうございます。</p>
+              <div class="contact-done-meta">
+                <span class="contact-done-badge">${escapeHtml(sentSummary.category)}</span>
+                <p class="contact-done-snippet">${escapeHtml(sentSummary.snippet)}</p>
+              </div>
+              <button type="button" class="button-secondary button-compact contact-done-again">もう 1 通送る</button>
+            `;
+            contactForm.hidden = true;
+            doneCard.hidden = false;
+            const againBtn = doneCard.querySelector(".contact-done-again");
+            if (againBtn) {
+              againBtn.addEventListener("click", () => {
+                doneCard.hidden = true;
+                contactForm.hidden = false;
+                setContactStatus("", "");
+                if (contactName) contactName.focus();
+              });
+            }
+          }
           // #20 Contact Success Celebration Sparks
           if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             const rect = contactSubmit.getBoundingClientRect();
