@@ -324,9 +324,15 @@
     stageH = Math.max(320, rect.height || window.innerHeight);
     const S = Math.min(stageW, stageH);
     isPhone = S < 640;
-    ringRadius = S * (isPhone ? RING_R_PHONE : RING_R_DESKTOP);
+    const densityBoost = N > 9 ? Math.min(0.035, (N - 9) * 0.008) : 0;
+    ringRadius = S * ((isPhone ? RING_R_PHONE : RING_R_DESKTOP) + densityBoost);
     ringCY = stageH * RING_CY;
-    cardBox = Math.round(clamp(S * (isPhone ? CARD_FACTOR_PHONE : CARD_FACTOR_DESKTOP), 60, 184));
+
+    const baseBox = clamp(S * (isPhone ? CARD_FACTOR_PHONE : CARD_FACTOR_DESKTOP), 60, 184);
+    // Guarantee clean visual clearance between the 1.18x focal disc and its 0.86x neighbors for any N
+    const chord = 2 * ringRadius * Math.sin(Math.PI / N);
+    const maxSafeBox = chord / (isPhone ? 1.18 : 1.24);
+    cardBox = Math.round(clamp(Math.min(baseBox, maxSafeBox), 48, 184));
 
     for (let i = 0; i < discEls.length; i++) {
       discEls[i].style.width = `${cardBox}px`;
