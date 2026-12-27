@@ -39,7 +39,7 @@
 ## ファイル構成
 
 - `index.html` — Membrane 100vh ヒーロー＋M3 Supporting Pane / 6 タブ統合のトップページ
-- `works.html` — GitHub の全公開リポジトリ一覧ページ（キーワード検索・言語フィルタ・Grid / List 切替・Pinned 強調・Active 更新バッジ・GitHub Topics ピル＆最新リリースバッジ・言語別内訳バー・Live URL 表示対応）
+- `works.html` — GitHub の全公開リポジトリ一覧ページ（キーワード検索・言語フィルタ・Pinned 強調・Active 更新バッジ・GitHub Topics ピル＆最新リリースバッジ・言語別内訳バー・Live URL 表示対応）
 - `notes.html` — Note 記事（アイキャッチ自動表示・List / Cards 切替・自動タグ絞り込み・並び替え・年別フィルタ・NEW バッジ・前後ナビ＆`?note=` パーマリンク・検索ハイライト）の専用ページ
 - `films.html` — Letterboxd 映画レビュー（邦題・原題併記・キーワード検索・SVG スター・評価分布ヒストグラム・統計カード連動フィルタ・視聴年＆レビューありフィルタ・全文展開・視聴日／評価／公開年ソート対応）の専用ページ
 - `music.html` — お気に入りの Spotify / YouTube プレイリストを曲リスト＆各サービスへのリンクカードでまとめた専用ページ（曲検索付き）

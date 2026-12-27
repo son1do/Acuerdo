@@ -4808,23 +4808,6 @@ button {
   color: var(--text-primary);
 }
 
-.works-grid.is-list-view {
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
-.works-grid.is-list-view .work-card {
-  padding: 16px 20px;
-  gap: 10px;
-}
-
-.works-grid.is-list-view .work-desc {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
 /* ==========================================================================
    Links Page Enhancements (#1 3x3 Grid, #2 Brand Glow, #5 QR Modal, #7 Live Badges, #9 Toast)
    ========================================================================== */

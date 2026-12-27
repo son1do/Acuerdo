@@ -1286,27 +1286,12 @@
       `;
     }
 
-    const worksViewBtns = document.querySelectorAll("[data-works-view]");
-    const WORKS_VIEW_STORAGE_KEY = "sonido_works_view_v1";
-    let currentWorkView = "grid";
-
-    function applyWorksViewMode() {
-      if (!worksGrid || worksMode !== "all") return;
-      worksGrid.classList.toggle("is-list-view", currentWorkView === "list");
-      worksViewBtns.forEach((btn) => {
-        const active = btn.getAttribute("data-works-view") === currentWorkView;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-pressed", active ? "true" : "false");
-      });
-    }
-
     function syncWorksQuery() {
       if (worksMode !== "all") return;
       syncQueryParams({
         q: currentWorkQuery || null,
         lang: currentWorkLang !== "all" ? currentWorkLang : null,
         sort: currentWorkSort !== "updated" ? currentWorkSort : null,
-        view: currentWorkView === "list" ? "list" : null,
       });
     }
 
@@ -1339,14 +1324,6 @@
       const wp = new URLSearchParams(window.location.search);
       const qParam = (wp.get("q") || "").trim();
       const sortParam = wp.get("sort");
-      const viewParam = wp.get("view");
-      const savedView = (() => {
-        try {
-          return sessionStorage.getItem(WORKS_VIEW_STORAGE_KEY) || "";
-        } catch {
-          return "";
-        }
-      })();
       if (qParam && worksSearch) {
         currentWorkQuery = qParam;
         worksSearch.value = qParam;
@@ -1355,25 +1332,6 @@
         currentWorkSort = sortParam;
         worksSort.value = sortParam;
       }
-      if (viewParam === "list" || (!wp.has("view") && savedView === "list")) {
-        currentWorkView = "list";
-      }
-      applyWorksViewMode();
-
-      worksViewBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const next = btn.getAttribute("data-works-view");
-          if (!next || next === currentWorkView) return;
-          currentWorkView = next;
-          try {
-            sessionStorage.setItem(WORKS_VIEW_STORAGE_KEY, next);
-          } catch {
-            // Ignore storage restrictions
-          }
-          applyWorksViewMode();
-          syncWorksQuery();
-        });
-      });
 
       if (worksGrid) {
         worksGrid.addEventListener("click", (e) => {
