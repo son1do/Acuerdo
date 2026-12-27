@@ -6143,9 +6143,379 @@
   }
 
   /* --------------------------------------------------------------------------
-     #16 Lightweight PWA Service Worker Registration
+     #2 Mobile Slide Drawer Navigation (<= 768px)
+     -------------------------------------------------------------------------- */
+  function initMobileNavDrawer() {
+    const headerInner = document.querySelector(".site-header .header-inner");
+    const siteNav = document.querySelector(".site-header .site-nav");
+    if (!headerInner || !siteNav) return;
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "mobile-nav-toggle";
+    toggleBtn.setAttribute("aria-label", "メニューを開く");
+    toggleBtn.setAttribute("aria-expanded", "false");
+    toggleBtn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>`;
+    headerInner.appendChild(toggleBtn);
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "mobile-drawer-backdrop";
+    backdrop.hidden = true;
+
+    const drawer = document.createElement("aside");
+    drawer.className = "mobile-drawer";
+    drawer.setAttribute("aria-label", "モバイルナビゲーション");
+    drawer.setAttribute("aria-hidden", "true");
+
+    const linksHtml = Array.from(siteNav.querySelectorAll("a"))
+      .map((a) => {
+        const href = a.getAttribute("href") || "#";
+        const label = a.textContent || "";
+        const isCurrent = a.classList.contains("is-current");
+        return `<a href="${escapeAttr(href)}" class="mobile-drawer-link${isCurrent ? " is-current" : ""}"${isCurrent ? ' aria-current="page"' : ""}><span>${escapeHtml(label)}</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>`;
+      })
+      .join("");
+
+    drawer.innerHTML = `
+      <div class="mobile-drawer-head">
+        <span class="mobile-drawer-title">Navigation</span>
+        <button type="button" class="mobile-drawer-close" aria-label="メニューを閉じる">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <nav class="mobile-drawer-nav">${linksHtml}</nav>
+      <div class="mobile-drawer-foot">
+        <button type="button" class="mobile-drawer-cmd-btn" data-open-cmd>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>サイト内を横断検索</span>
+        </button>
+      </div>
+    `;
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(drawer);
+
+    const closeBtn = drawer.querySelector(".mobile-drawer-close");
+    const cmdBtn = drawer.querySelector("[data-open-cmd]");
+
+    function openDrawer() {
+      backdrop.hidden = false;
+      requestAnimationFrame(() => {
+        backdrop.classList.add("is-open");
+        drawer.classList.add("is-open");
+      });
+      drawer.setAttribute("aria-hidden", "false");
+      toggleBtn.setAttribute("aria-expanded", "true");
+      document.body.classList.add("is-drawer-open");
+    }
+
+    function closeDrawer() {
+      backdrop.classList.remove("is-open");
+      drawer.classList.remove("is-open");
+      drawer.setAttribute("aria-hidden", "true");
+      toggleBtn.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("is-drawer-open");
+      setTimeout(() => {
+        if (!drawer.classList.contains("is-open")) backdrop.hidden = true;
+      }, 240);
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      if (drawer.classList.contains("is-open")) closeDrawer();
+      else openDrawer();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    if (cmdBtn) {
+      cmdBtn.addEventListener("click", () => {
+        closeDrawer();
+        window.dispatchEvent(new Event("sonido:open-cmd"));
+      });
+    }
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+        closeDrawer();
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     #3 Command Palette (Ctrl+K / Cmd+K) Cross-Site Search & Jump
+     -------------------------------------------------------------------------- */
+  function initCommandPalette() {
+    const headerInner = document.querySelector(".site-header .header-inner");
+    const siteNav = document.querySelector(".site-header .site-nav");
+    if (headerInner && siteNav) {
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "cmd-trigger-btn";
+      trigger.setAttribute("aria-label", "クイック検索を開く (Ctrl+K)");
+      trigger.title = "クイック検索 (Ctrl+K)";
+      trigger.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>⌘K</kbd>`;
+      siteNav.appendChild(trigger);
+      trigger.addEventListener("click", () => openPalette());
+    }
+
+    const items = [
+      { type: "Page", title: "Home", sub: "トップページ", href: "./index.html" },
+      { type: "Page", title: "Works", sub: "GitHub 制作物・リポジトリ一覧", href: "./works.html" },
+      { type: "Page", title: "Note", sub: "Note 記事アーカイブ", href: "./notes.html" },
+      { type: "Page", title: "Films", sub: "Letterboxd 映画視聴ログ", href: "./films.html" },
+      { type: "Page", title: "Music", sub: "Spotify / YouTube プレイリスト", href: "./music.html" },
+      { type: "Page", title: "Gallery", sub: "スクリーンショット & 3D ビュー", href: "./gallery.html" },
+      { type: "Page", title: "World", sub: "リキッドガラスリングのワールド鑑賞", href: "./world.html" },
+      { type: "Page", title: "Links", sub: "SNS・外部プラットフォーム一覧", href: "./links.html" },
+      { type: "Page", title: "About", sub: "プロフィール・使用機材・好み", href: "./about.html" },
+      { type: "Page", title: "Contact", sub: "お問い合わせ・ミニゲーム", href: "./contact.html" },
+    ];
+
+    (data.works || []).forEach((w) => {
+      items.push({
+        type: "Work",
+        title: w.name || "Untitled",
+        sub: [w.language, w.description].filter(Boolean).join(" · "),
+        href: w.url || "./works.html",
+        external: Boolean(w.url),
+      });
+    });
+
+    (data.notes || []).forEach((n) => {
+      const slug = n.slug ? `?note=${encodeURIComponent(n.slug)}` : "";
+      items.push({
+        type: "Note",
+        title: n.title || "Note",
+        sub: [n.date, (n.tags || []).join(" ")].filter(Boolean).join(" · "),
+        href: `./notes.html${slug}`,
+      });
+    });
+
+    (data.films || []).forEach((f) => {
+      items.push({
+        type: "Film",
+        title: f.title || "Film",
+        sub: [f.rating ? `★${f.rating}` : "", f.year, f.watchedDate].filter(Boolean).join(" · "),
+        href: f.url || "./films.html",
+        external: Boolean(f.url),
+      });
+    });
+
+    (data.worlds || []).forEach((w) => {
+      items.push({
+        type: "World",
+        title: w.title || "World",
+        sub: w.caption || "VRChat World",
+        href: "./world.html",
+      });
+    });
+
+    const overlay = document.createElement("div");
+    overlay.className = "cmd-palette-overlay";
+    overlay.hidden = true;
+    overlay.innerHTML = `
+      <div class="cmd-palette-dialog" role="dialog" aria-modal="true" aria-label="サイト内クイック検索">
+        <div class="cmd-palette-input-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" class="cmd-palette-input" placeholder="ページ・Works・Note・映画・World を検索..." autocomplete="off" spellcheck="false" />
+          <kbd class="cmd-esc-hint">ESC</kbd>
+        </div>
+        <div class="cmd-palette-list" role="listbox"></div>
+        <div class="cmd-palette-foot">
+          <span>↑↓ で選択 · Enter で開く</span>
+          <span class="cmd-palette-count"></span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    const inputEl = overlay.querySelector(".cmd-palette-input");
+    const listEl = overlay.querySelector(".cmd-palette-list");
+    const countEl = overlay.querySelector(".cmd-palette-count");
+    let filtered = items.slice(0, 12);
+    let activeIdx = 0;
+
+    function renderResults() {
+      if (countEl) countEl.textContent = `${filtered.length} 件`;
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="cmd-palette-empty">一致する項目が見つかりませんでした。</div>`;
+        return;
+      }
+      listEl.innerHTML = filtered
+        .map(
+          (item, i) => `
+          <button type="button" class="cmd-palette-item${i === activeIdx ? " is-active" : ""}" role="option" aria-selected="${i === activeIdx ? "true" : "false"}" data-cmd-idx="${i}">
+            <span class="cmd-palette-badge">${escapeHtml(item.type)}</span>
+            <span class="cmd-palette-text">
+              <span class="cmd-palette-title">${escapeHtml(item.title)}</span>
+              ${item.sub ? `<span class="cmd-palette-sub">${escapeHtml(item.sub)}</span>` : ""}
+            </span>
+          </button>
+        `
+        )
+        .join("");
+    }
+
+    function executeItem(item) {
+      if (!item) return;
+      closePalette();
+      if (item.external) {
+        window.open(item.href, "_blank", "noopener,noreferrer");
+      } else {
+        window.location.href = item.href;
+      }
+    }
+
+    function openPalette() {
+      overlay.hidden = false;
+      requestAnimationFrame(() => overlay.classList.add("is-open"));
+      inputEl.value = "";
+      filtered = items.slice(0, 12);
+      activeIdx = 0;
+      renderResults();
+      setTimeout(() => inputEl.focus(), 10);
+    }
+
+    function closePalette() {
+      overlay.classList.remove("is-open");
+      setTimeout(() => {
+        if (!overlay.classList.contains("is-open")) overlay.hidden = true;
+      }, 160);
+    }
+
+    inputEl.addEventListener("input", () => {
+      const q = inputEl.value.trim().toLowerCase();
+      if (!q) {
+        filtered = items.slice(0, 12);
+      } else {
+        filtered = items
+          .filter(
+            (it) =>
+              it.title.toLowerCase().includes(q) ||
+              it.sub.toLowerCase().includes(q) ||
+              it.type.toLowerCase().includes(q)
+          )
+          .slice(0, 20);
+      }
+      activeIdx = 0;
+      renderResults();
+    });
+
+    listEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cmd-idx]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.cmdIdx);
+      executeItem(filtered[idx]);
+    });
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closePalette();
+    });
+
+    window.addEventListener("sonido:open-cmd", openPalette);
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (overlay.hidden) openPalette();
+        else closePalette();
+        return;
+      }
+      if (overlay.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closePalette();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (filtered.length > 0) {
+          activeIdx = (activeIdx + 1) % filtered.length;
+          renderResults();
+          const activeEl = listEl.querySelector(".cmd-palette-item.is-active");
+          if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (filtered.length > 0) {
+          activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+          renderResults();
+          const activeEl = listEl.querySelector(".cmd-palette-item.is-active");
+          if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        executeItem(filtered[activeIdx]);
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     #9 Unified Image Load Error Fallback with Retry
+     -------------------------------------------------------------------------- */
+  function initImageErrorFallback() {
+    document.addEventListener(
+      "error",
+      (e) => {
+        const img = e.target;
+        if (!img || img.tagName !== "IMG") return;
+        if (img.classList.contains("brand-icon") || img.dataset.fallbackApplied === "1") return;
+        const host = img.parentElement;
+        if (!host) return;
+        img.dataset.fallbackApplied = "1";
+        img.classList.add("is-img-broken");
+
+        if (host.querySelector(".img-error-fallback")) return;
+        if (getComputedStyle(host).position === "static") {
+          host.style.position = "relative";
+        }
+        const origSrc = img.getAttribute("src") || "";
+        const overlay = document.createElement("div");
+        overlay.className = "img-error-fallback";
+        overlay.innerHTML = `
+          <span class="img-error-label">画像を読み込めませんでした</span>
+          <button type="button" class="img-error-retry">再試行</button>
+        `;
+        const retryBtn = overlay.querySelector(".img-error-retry");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (!origSrc) return;
+            overlay.remove();
+            img.dataset.fallbackApplied = "";
+            img.classList.remove("is-img-broken");
+            const sep = origSrc.includes("?") ? "&" : "?";
+            img.src = `${origSrc}${sep}retry=${Date.now()}`;
+          });
+        }
+        host.appendChild(overlay);
+      },
+      true
+    );
+  }
+
+  /* --------------------------------------------------------------------------
+     #7 + #16 PWA Service Worker Registration, Offline Banner & Update Toast
      -------------------------------------------------------------------------- */
   function initServiceWorker() {
+    // Offline status banner
+    let offlineBanner = null;
+    function syncOfflineBanner() {
+      const isOffline = navigator.onLine === false;
+      if (isOffline) {
+        if (!offlineBanner) {
+          offlineBanner = document.createElement("div");
+          offlineBanner.className = "offline-status-banner";
+          offlineBanner.setAttribute("role", "status");
+          offlineBanner.textContent = "オフライン表示中 — キャッシュ済みのコンテンツを表示しています";
+          document.body.appendChild(offlineBanner);
+        }
+        requestAnimationFrame(() => offlineBanner.classList.add("is-visible"));
+      } else if (offlineBanner) {
+        offlineBanner.classList.remove("is-visible");
+      }
+    }
+    syncOfflineBanner();
+    window.addEventListener("online", syncOfflineBanner);
+    window.addEventListener("offline", syncOfflineBanner);
+
     if (
       !("serviceWorker" in navigator) ||
       (window.location.protocol !== "https:" &&
@@ -6154,13 +6524,48 @@
     ) {
       return;
     }
+
+    function showUpdateToast() {
+      if (document.querySelector(".sw-update-toast")) return;
+      const toast = document.createElement("div");
+      toast.className = "sw-update-toast";
+      toast.setAttribute("role", "status");
+      toast.innerHTML = `
+        <span>新しいバージョンが利用可能です</span>
+        <button type="button" class="sw-update-btn">再読み込み</button>
+        <button type="button" class="sw-update-dismiss" aria-label="閉じる">×</button>
+      `;
+      const reloadBtn = toast.querySelector(".sw-update-btn");
+      const dismissBtn = toast.querySelector(".sw-update-dismiss");
+      if (reloadBtn) reloadBtn.addEventListener("click", () => window.location.reload());
+      if (dismissBtn) dismissBtn.addEventListener("click", () => toast.remove());
+      document.body.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add("is-visible"));
+    }
+
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker
+        .register("./sw.js")
+        .then((reg) => {
+          reg.addEventListener("updatefound", () => {
+            const installing = reg.installing;
+            if (!installing) return;
+            installing.addEventListener("statechange", () => {
+              if (installing.state === "installed" && navigator.serviceWorker.controller) {
+                showUpdateToast();
+              }
+            });
+          });
+        })
+        .catch(() => {});
     });
   }
 
   renderSite();
   initHeaderScroll();
+  initMobileNavDrawer();
+  initCommandPalette();
+  initImageErrorFallback();
   initScrollReveal();
   initCardSpotlights();
   initBackToTop();
