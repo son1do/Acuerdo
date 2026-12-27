@@ -97,10 +97,45 @@
             autocomplete="off"
           />
         </label>
-        <p class="metric-label notes-count" id="notes-count" aria-live="polite"></p>
+        <div class="notes-header-controls">
+          <p class="metric-label notes-count" id="notes-count" aria-live="polite"></p>
+          <label class="gallery-filter-wrap" id="notes-year-wrap" for="notes-year" hidden>
+            <span class="sr-only">年で絞り込み</span>
+            <select id="notes-year" class="surface-select"></select>
+          </label>
+          <label class="gallery-filter-wrap" for="notes-sort">
+            <span class="sr-only">並び替え</span>
+            <select id="notes-sort" class="surface-select">
+              <option value="newest">新しい順</option>
+              <option value="oldest">古い順</option>
+            </select>
+          </label>
+          <div class="gallery-view-switch" role="group" aria-label="表示モード切替">
+            <button type="button" class="gallery-view-btn is-active" data-notes-view="list" aria-pressed="true" title="リスト詳細表示">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="6" height="16" rx="1" />
+                <rect x="12" y="4" width="9" height="16" rx="1" />
+              </svg>
+              <span>List</span>
+            </button>
+            <button type="button" class="gallery-view-btn" data-notes-view="cards" aria-pressed="false" title="カードグリッド表示">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+              <span>Cards</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div class="list-detail-grid">
+      <div class="notes-tags-bar" id="notes-tags" role="group" aria-label="タグで絞り込み" hidden></div>
+
+      <div class="notes-cards-grid" id="notes-cards" hidden></div>
+
+      <div class="list-detail-grid" id="notes-list-detail">
         <div class="notes-list-col">
           <ul class="notes-list" id="notes-list" role="listbox" aria-label="Note記事一覧"></ul>
           <div class="notes-empty" id="notes-empty" hidden>
@@ -109,11 +144,18 @@
         </div>
 
         <article class="note-detail-col" id="note-detail" aria-live="polite">
+          <div class="detail-cover-wrap" id="detail-cover-wrap" hidden>
+            <img id="detail-cover" class="detail-cover-img" src="" alt="" loading="lazy" decoding="async" />
+          </div>
           <div class="detail-meta-row">
-            <p class="metric-label" id="detail-date"></p>
+            <div class="detail-meta-left">
+              <span class="note-new-badge" id="detail-new-badge" hidden>NEW</span>
+              <p class="metric-label" id="detail-date"></p>
+            </div>
             <span class="metric-label detail-read-time" id="detail-read-time"></span>
           </div>
           <h2 class="detail-title" id="detail-title"></h2>
+          <div class="detail-tags" id="detail-tags" hidden></div>
           <p class="detail-summary" id="detail-summary"></p>
           <div class="detail-action">
             <a href="#" id="detail-url" class="button-primary" target="_blank" rel="noopener noreferrer">
@@ -131,7 +173,25 @@
               <span>リンクをコピー</span>
             </button>
           </div>
+          <div class="detail-pager" id="detail-pager" hidden>
+            <button type="button" class="button-secondary button-compact detail-pager-btn" id="detail-prev">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              <span>前の記事</span>
+            </button>
+            <span class="metric-label" id="detail-pager-pos"></span>
+            <button type="button" class="button-secondary button-compact detail-pager-btn" id="detail-next">
+              <span>次の記事</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
         </article>
+      </div>
+      <div class="notes-empty" id="notes-cards-empty" hidden>
+        <p>一致する記事が見つかりませんでした。</p>
       </div>
     </section>
   </main>
