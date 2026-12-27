@@ -1166,12 +1166,20 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-/* #14 Films Mini Stats Summary */
+/* #14 Films Mini Stats Summary + Histogram Side-by-Side */
+.films-overview-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
 .films-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
   padding: 16px 20px;
+  align-content: center;
 }
 
 .film-stat-item {
@@ -1285,9 +1293,10 @@ button {
 }
 
 .films-histogram {
-  padding: 14px 20px 16px;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 10px;
 }
 
@@ -4002,6 +4011,10 @@ button {
   .detail-action .button-primary,
   .detail-action .button-secondary {
     width: 100%;
+  }
+
+  .films-overview-row {
+    grid-template-columns: 1fr;
   }
 
   .films-stats {
