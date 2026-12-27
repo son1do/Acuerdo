@@ -1,7 +1,23 @@
 # Sonido/Acuerdo
 
 **Membrane** インタラクティブデザインと [Material 3 Canonical Layouts](https://m3.material.io/foundations/layout/canonical-examples/overview) を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。  
-50×30 のスプリング物理メッシュが動くフルビューポートヒーローの下に、Works（GitHub Pin）、Note 記事ブラウザ、Letterboxd 映画レビュー、ゲームスクリーンショットギャラリー、各種 SNS リンクを配置しています。
+**Live**: [https://son1do.github.io/Acuerdo/](https://son1do.github.io/Acuerdo/)
+
+![Sonido/Acuerdo コズミック時空メッシュヒーロー](./assets/readme/home-hero.webp)
+
+---
+
+## プレビュー
+
+| ホーム（6 タブ統合 & Recent Updates） | Gallery（3D モメンタムカルーセル & Auto 速度調整） |
+| :---: | :---: |
+| ![ホームコンテンツ](./assets/readme/home-content.webp) | ![Gallery 3D カルーセル](./assets/readme/gallery-3d.webp) |
+
+| Films（Letterboxd 連携・邦題併記・レビューあり絞り込み） | Contact & Orbital Rhythm ミニゲーム |
+| :---: | :---: |
+| ![Films ページ](./assets/readme/films.webp) | ![Contact ページ](./assets/readme/contact.webp) |
+
+---
 
 ## 特徴
 
@@ -13,7 +29,8 @@
   - **Playfair Display**（見出し）× **Geist / Noto Sans JP**（本文・UI）の 2 系統タイポグラフィと、`#08080a` / `#101013` / `#141418` の落ち着いたダークサーフェス＋極薄ヘアライン
 - **Material 3 Canonical Layouts**:
   - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane（6 タブ統合）・右に固定 Supporting Pane（Recent Updates 5 件）、Medium（〜959px）では 1 列スタックへ移行
-  - **Tabbed Content & Feed / Editorial**: トップページの **Works / Note / Films / Music / Gallery / Links** をスライディングインジケーター付きタブ切り替え UI に統合（URL ハッシュと連動）。Works は GitHub の作成日・更新日・スター数・言語別内訳バー・URL クエリ同期に対応し、Films（Letterboxd）は Wikidata 連携による邦題・原題併記・視聴統計サマリー・SVG スター評価＋レビュー全文展開に対応。専用ギャラリーページ（`gallery.html`）では年別フィルタ・列数密度切替（2 / 3 / 4 列）・**Grid / 3D モメンタムカルーセル表示切替**（スプリング慣性物理・4 層プログレッシブブラー・FLIP 拡大＆モーダル同期スライド）・並び替え・差分追記の無限スクロール・ライトボックスを提供
+  - **Tabbed Content & Feed / Editorial**: トップページの **Works / Note / Films / Music / Gallery / Links** をスライディングインジケーター付きタブ切り替え UI に統合（URL ハッシュと連動）。Works は GitHub の作成日・更新日・スター数・言語別内訳バー・URL クエリ同期に対応し、Films（Letterboxd）は RSS＋エクスポート CSV 統合による邦題・原題併記・視聴統計サマリー・SVG スター評価・レビューあり絞り込み＋レビュー全文展開に対応
+  - **Gallery（Grid / 3D モメンタムカルーセル）**: 専用ギャラリーページ（`gallery.html`）では年別フィルタ・列数密度切替（2 / 3 / 4 列）・**Grid / 3D モメンタムカルーセル表示切替**（スプリング慣性物理・4 層プログレッシブブラー・Auto スクロール＆速度スライダー・FLIP 拡大＆モーダル同期スライド）・並び替え・差分追記の無限スクロール・ライトボックスを提供
   - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペインが即座に切り替わる構造＋日本語揺れ吸収・複数語 AND 検索・ハイライト表示・読了目安・記事リンクコピーボタン・モバイル選択時自動スクロール
   - **ライトボックス & 共有 UX**: スワイプ送り・前後先読みプリロード・前後 5 枚フィルムストリップ・スライドショー自動再生（進行バー＆`Space` キー切替対応）・URL パーマリンク（`?photo=...`）＆リンクコピーボタン・画像読み込みエラー時のワンクリック再試行・フォーカストラップ＆復帰
   - **OGP / PWA**: 専用 OGP 画像（`assets/ogp.png`, 1200×630）、各種メタタグ、`manifest.webmanifest`（ホーム画面追加対応）を設定済み
@@ -22,11 +39,11 @@
 ## ファイル構成
 
 - `index.html` — Membrane 100vh ヒーロー＋M3 Supporting Pane / 6 タブ統合のトップページ
-- `works.html` — GitHub の全公開リポジトリ一覧ページ（キーワード検索・言語フィルタ・更新日／Pin 優先／名前順ソート・更新日／スター数／Live URL 表示対応）
+- `works.html` — GitHub の全公開リポジトリ一覧ページ（キーワード検索・言語フィルタ・更新日／作成日／Pin 優先／名前順ソート・言語別内訳バー・Live URL 表示対応）
 - `notes.html` — Note 記事（List-Detail＋検索ハイライト）の専用ページ
 - `films.html` — Letterboxd 映画レビュー（邦題・原題併記・キーワード検索・SVG スター・全文展開・評価＆レビューありフィルタ・視聴日／評価／公開年ソート対応）の専用ページ
-- `music.html` — お気に入りの Spotify / YouTube プレイリストをまとめた専用ページ
-- `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用のワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・Grid / 3D モメンタムカルーセル切替・並び替え・無限スクロール・スライドショー対応ライトボックス）
+- `music.html` — お気に入りの Spotify / YouTube プレイリストを曲リスト＆各サービスへのリンクカードでまとめた専用ページ（曲検索付き）
+- `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用のワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・Grid / 3D モメンタムカルーセル切替＆Auto 速度スライダー・並び替え・無限スクロール・スライドショー対応ライトボックス）
 - `links.html` — SNS・GitHub・Note・YouTube・Twitch・Letterboxd・VRChat の全アカウントを 2 列カード（ハンドルワンクリックコピー付き）でまとめた専用リンクページ
 - `about.html` — プロフィール・Favorites・Environment をまとめた 2 カラム専用ページ
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（カテゴリ別 Embed 色分け・下書き自動保存・右カラムに難易度切替＆ランク付き「Orbital Rhythm」ミニゲーム）
@@ -34,12 +51,14 @@
 - `404.html` — Membrane デザイン準拠のカスタム 404 ページ
 - `scripts/check-site.mjs` — 全 HTML ページのナビ・OGP・必須要素および `data.js` 参照先画像の実在を一括検証するチェックスクリプト
 - `styles.css` — Membrane カラー・タイポグラフィ・M3 レスポンシブブレイクポイントのスタイル
-- `data.js` — プロフィール、SNS・配信リンク（X / GitHub / Note / Bluesky / YouTube / Twitch / Letterboxd）、Works、Note 記事、Films、Gallery の設定データ
-- `main.js` — 50×30 スプリング物理メッシュ Canvas、GSAP 入場アニメーション、データ描画、List-Detail 検索、ギャラリー・ライトボックス制御
+- `data.js` — プロフィール、SNS・配信リンク、Works、Note 記事、Films、Music、Gallery の設定データ
+- `main.js` — 50×30 スプリング物理メッシュ Canvas、GSAP 入場アニメーション、データ描画、List-Detail 検索、3D カルーセル＆ライトボックス制御、Orbital Rhythm ミニゲーム
 - `manifest.webmanifest` — PWA / ホーム画面追加用の Web App Manifest
 - `sw.js` — Network-First 方式の軽量オフラインフォールバック用 Service Worker
 - `assets/icon.svg` — Sound Wave × "S" モノグラムのサイトアイコン（ファビコン・ヘッダーロゴ共通）
 - `assets/ogp.png` — SNS シェア用の 1200×630 OGP 画像
+- `assets/readme/` — `README.md` 掲載用のスクリーンショット画像（WebP）
+- `assets/letterboxd/` — Letterboxd エクスポート CSV（`ratings.csv` / `diary.csv` / `reviews.csv`）を配置するフォルダ
 - `assets/screenshots/ff14/` — Final Fantasy XIV のスクリーンショット画像を配置するフォルダ
 - `assets/screenshots/vrchat/` — VRChat のスクリーンショット画像を配置するフォルダ
 - `assets/screenshots/bns/` — Blade & Soul のスクリーンショット画像を配置するフォルダ
@@ -47,15 +66,15 @@
 - `assets/art/` — 描いてもらったイラスト・ファンアートを配置するフォルダ
 - `assets/thumbs/` — ギャラリー一覧表示用の軽量サムネイル（幅 640px WebP）を格納するフォルダ
 - `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
-- `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS（＋ `assets/letterboxd/` の CSV エクスポート取り込み）、ローカル画像をスキャンして `data.js` を自動更新する同期スクリプト
+- `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS（＋ `assets/letterboxd/` CSV 取り込み＆ポスター／邦題補完）、Spotify / YouTube プレイリスト、ローカル画像をスキャンして `data.js` を自動更新する同期スクリプト
 - `.github/workflows/ci.yml` — プッシュ／PR 時に JS 構文チェックと `scripts/check-site.mjs` を自動実行する CI ワークフロー
 - `.github/workflows/sync-content.yml` — 毎日 JST 06:00・画像追加プッシュ時・手動実行で WebP 最適化＆サムネイル生成と `data.js` 同期を自動実行・コミットする GitHub Actions ワークフロー
 - `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に GitHub Pages へ自動デプロイするワークフロー
-- `worker/src/index.js` / `worker/wrangler.jsonc` — Contact フォームの送信を Discord Webhook へ安全に中継する Cloudflare Worker（シークレット隠蔽・CORS 制限・ハニーポット付き）
+- `worker/src/index.js` / `worker/wrangler.jsonc` — Contact フォームの送信を Discord Webhook へ安全に中継する Cloudflare Worker（シークレット隠蔽・CORS 制限・ハニーポット・IP レート制限付き）
 
 ## GitHub Pin・Note 記事・Letterboxd・画像の自動同期
 
-`.github/workflows/sync-content.yml` により、**毎日 JST 06:00** および `assets/screenshots/`・`assets/photos/` への画像プッシュ時に自動で WebP 最適化・サムネイル生成・各種外部データ同期を実行し、変更があれば自動コミットします。
+`.github/workflows/sync-content.yml` により、**毎日 JST 06:00** および `assets/screenshots/`・`assets/photos/`・`assets/art/` への画像プッシュ時に自動で WebP 最適化・サムネイル生成・各種外部データ同期を実行し、変更があれば自動コミットします。
 
 - **GitHub から手動で今すぐ同期する**: リポジトリの **Actions > Sync GitHub Pins, Note, Letterboxd, and Images > Run workflow** をクリック
 - **ローカルで同期を実行する**:
@@ -82,8 +101,10 @@ Discord Webhook URL をブラウザ側へ露出させないため、`worker/` �
    ```
 3. 発行された Worker URL（例: `https://sonido-contact-webhook.<subdomain>.workers.dev`）を `data.js` の `site.contactEndpoint` に設定してプッシュすると、専用ページ（`contact.html`）から Discord へ直接届くようになります。
 
+### 画像・プロフィールデータの追加
+
 1. `platforms` / `site` は `data.js` を編集してください。
-2. 画像を追加したい場合は、ゲームスクショは `assets/screenshots/ff14/`・`assets/screenshots/vrchat/`・`assets/screenshots/bns/` へ、リアル写真は `assets/photos/` へ入れ、以下を実行すると WebP 最適化・サムネイル生成・`data.js` 反映まで一括で完了します。
+2. 画像を追加したい場合は、ゲームスクショは `assets/screenshots/ff14/`・`assets/screenshots/vrchat/`・`assets/screenshots/bns/` へ、リアル写真は `assets/photos/` へ、イラストは `assets/art/` へ入れ、以下を実行すると WebP 最適化・サムネイル生成・`data.js` 反映まで一括で完了します。
 
 ```powershell
 node scripts/optimize-images.mjs
