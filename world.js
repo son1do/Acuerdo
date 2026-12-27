@@ -183,7 +183,7 @@
   const bgFrag = document.createDocumentFragment();
   scenes.forEach((scene, i) => {
     const div = document.createElement("div");
-    div.className = "vis-bg";
+    div.className = i === 0 ? "vis-bg" : "vis-bg is-hidden";
     div.style.backgroundImage = `url("${scene.image.replace(/"/g, '\\"')}")`;
     div.style.backgroundPosition = scene.bgFocus;
     div.style.opacity = i === 0 ? "1" : "0";
@@ -478,6 +478,23 @@
   root.addEventListener("pointerup", finishDrag);
   root.addEventListener("pointercancel", finishDrag);
 
+  function cancelStuckDrag() {
+    if (!dragging) return;
+    dragging = false;
+    try {
+      if (dragPointerId !== null) root.releasePointerCapture(dragPointerId);
+    } catch {
+      // Ignore release errors
+    }
+    dragPointerId = null;
+    rotateTo(Math.round(pos));
+  }
+
+  window.addEventListener("blur", cancelStuckDrag);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelStuckDrag();
+  });
+
   // Keyboard accessibility on discs
   orbitEl.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
@@ -591,8 +608,8 @@
 
   let bgWrapSettled = false;
   let lastWobbleAt = 0;
-  const lastBgOp = new Array(N).fill("");
-  const lastBgHidden = new Array(N).fill(false);
+  const lastBgOp = scenes.map((_, i) => (i === 0 ? "1" : "0"));
+  const lastBgHidden = scenes.map((_, i) => i !== 0);
   const lastDiscFilter = new Array(N).fill("");
   const lastRimOp = new Array(N).fill("");
   const lastDiscZ = new Array(N).fill("");

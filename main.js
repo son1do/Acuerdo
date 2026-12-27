@@ -4410,6 +4410,13 @@
       recalcMaxScroll();
       scheduleUpdate();
     });
+    if (typeof ResizeObserver !== "undefined" && document.body) {
+      const bodyResizeObserver = new ResizeObserver(() => {
+        recalcMaxScroll();
+        scheduleUpdate();
+      });
+      bodyResizeObserver.observe(document.body);
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -5057,7 +5064,18 @@
       }
     }
 
-    let heroRect = isHero ? heroSection.getBoundingClientRect() : null;
+    function measureHeroBounds() {
+      if (!isHero) return null;
+      const r = heroSection.getBoundingClientRect();
+      return {
+        docLeft: r.left + window.scrollX,
+        docTop: r.top + window.scrollY,
+        width: r.width,
+        height: r.height,
+      };
+    }
+
+    let heroBounds = measureHeroBounds();
     let heroTransformDirty = false;
     let applyHeroContentTransform = null;
 
@@ -5069,7 +5087,7 @@
         if (resizeTimer) clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
           resizeTimer = null;
-          if (isHero) heroRect = heroSection.getBoundingClientRect();
+          if (isHero) heroBounds = measureHeroBounds();
           buildGrid();
           if (reducedMotion) drawMesh(0);
         }, 120);
@@ -5097,7 +5115,7 @@
       const updateHeroScrollDepth = () => {
         scrollDepthRaf = false;
         if (!heroContent || reducedMotion) return;
-        const h = Math.max((heroRect && heroRect.height) || window.innerHeight, 1);
+        const h = Math.max((heroBounds && heroBounds.height) || window.innerHeight, 1);
         heroScrollRatio = Math.min(1, Math.max(0, window.scrollY / (h * 0.78)));
         applyHeroContentTransform();
       };
@@ -5115,14 +5133,14 @@
       heroSection.addEventListener(
         "mousemove",
         (e) => {
-          const rect = heroRect || heroSection.getBoundingClientRect();
-          mouse.x = e.clientX - rect.left;
-          mouse.y = e.clientY - rect.top + window.scrollY;
+          const bounds = heroBounds || measureHeroBounds();
+          mouse.x = e.clientX + window.scrollX - bounds.docLeft;
+          mouse.y = e.clientY + window.scrollY - bounds.docTop;
           mouse.inside = true;
           // #14 Subtle Hero Content Parallax (batched to rAF)
           if (heroContent && !reducedMotion) {
-            const nx = (mouse.x / Math.max(rect.width, 1) - 0.5) * 2;
-            const ny = (mouse.y / Math.max(rect.height, 1) - 0.5) * 2;
+            const nx = (mouse.x / Math.max(bounds.width, 1) - 0.5) * 2;
+            const ny = (mouse.y / Math.max(bounds.height, 1) - 0.5) * 2;
             heroParallax.x = -nx * 4;
             heroParallax.y = -ny * 3;
             heroTransformDirty = true;
