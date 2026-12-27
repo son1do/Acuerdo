@@ -5097,7 +5097,13 @@
         }
 
         ctx.fillStyle = `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${alpha.toFixed(3)})`;
-        ctx.fillRect(sx - size, sy - size, size * 2, size * 2);
+        if (size > 1.7 || disp > 1.2) {
+          ctx.beginPath();
+          ctx.arc(sx, sy, size, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(sx - size, sy - size, size * 2, size * 2);
+        }
       }
 
       // #27 Click Impulse Ripple Rings
