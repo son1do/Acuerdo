@@ -7,7 +7,7 @@ window.SONIDO_DATA = {
   "site": {
     "name": "Sonido/Acuerdo",
     "subtitle": "Small artifacts of a wandering mind.",
-    "about": "音楽を聴きながらソフトウェア開発やデザイン、FF14/VRChatや配信を楽しんでいます。日々の発信はXやBlueskyへ、コードはGitHubへ、記事はNoteへ、映画レビューはLetterboxdへまとめています。",
+    "about": "Sonido（音・響き）と Acuerdo（和音・調和）。\n日々の中でふと心に残った音や景色、作ったものや観た映画が、ひとつの和音のように重なり合う小さなアーカイブです。",
     "aboutDetails": [],
     "aboutFavorites": [
       {
