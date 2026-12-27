@@ -1609,7 +1609,8 @@ window.SONIDO_DATA = {
       "watchedDate": "",
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/425/1063806.jpg",
       "review": "",
-      "url": "https://boxd.it/EzmK"
+      "url": "https://boxd.it/EzmK",
+      "titleJa": "サイレント映画"
     },
     {
       "title": "Zootopia",
@@ -1650,7 +1651,7 @@ window.SONIDO_DATA = {
       "rating": "4.5",
       "ratingText": "★★★★½",
       "watchedDate": "",
-      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/26/66924.jpg",
+      "poster": "",
       "review": "",
       "url": "https://boxd.it/15gO",
       "titleJa": "塔の上のラプンツェル"

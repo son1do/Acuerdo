@@ -736,8 +736,7 @@ async function fetchFallbackPoster(title, year) {
         const n = norm(s.name);
         const y = Number(String(s.premiered || "").slice(0, 4));
         const yearOk = !targetYear || !y || Math.abs(y - targetYear) <= 1;
-        const nameOk = n === targetNorm || n.includes(targetNorm) || targetNorm.includes(n);
-        return yearOk && nameOk;
+        return yearOk && n === targetNorm;
       });
       if (hit) {
         return hit.show.image.original || hit.show.image.medium;
