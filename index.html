@@ -363,7 +363,15 @@
     <!-- Supporting Pane -->
     <aside class="supporting-pane" aria-label="最近の更新">
       <section class="surface-card" id="recent-activity" aria-labelledby="recent-activity-heading">
-        <h2 class="pane-title" id="recent-activity-heading">Recent Updates</h2>
+        <div class="activity-pane-head">
+          <h2 class="pane-title" id="recent-activity-heading">Recent Updates</h2>
+          <div class="activity-filter-bar" role="group" aria-label="更新カテゴリ絞り込み">
+            <button type="button" class="activity-filter-pill is-active" data-activity-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="activity-filter-pill" data-activity-filter="Work" aria-pressed="false">Work</button>
+            <button type="button" class="activity-filter-pill" data-activity-filter="Note" aria-pressed="false">Note</button>
+            <button type="button" class="activity-filter-pill" data-activity-filter="Film" aria-pressed="false">Film</button>
+          </div>
+        </div>
         <ul class="activity-list" id="recent-activity-list"></ul>
       </section>
     </aside>

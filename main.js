@@ -614,24 +614,49 @@
       }
 
       activityItems.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-      recentActivityList.innerHTML = activityItems
-        .slice(0, 5)
-        .map((item) => {
-          const extAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
-          const dotClass = `activity-dot activity-dot-${item.kind.toLowerCase()}`;
-          return `
-            <li class="activity-item">
-              <a class="activity-link" href="${escapeHtml(item.url)}"${extAttrs}>
-                <div class="activity-top">
-                  <span class="activity-kind"><span class="${dotClass}" aria-hidden="true"></span>${escapeHtml(item.kind)}</span>
-                  <time class="activity-date">${escapeHtml(item.date)}</time>
-                </div>
-                <span class="activity-title">${escapeHtml(item.title)}</span>
-              </a>
-            </li>
-          `;
-        })
-        .join("");
+      let currentActivityKind = "all";
+      const activityFilterBtns = document.querySelectorAll("[data-activity-filter]");
+
+      function renderRecentActivity() {
+        const filtered =
+          currentActivityKind === "all"
+            ? activityItems
+            : activityItems.filter((item) => item.kind === currentActivityKind);
+        recentActivityList.innerHTML = filtered
+          .slice(0, 5)
+          .map((item) => {
+            const extAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+            const dotClass = `activity-dot activity-dot-${item.kind.toLowerCase()}`;
+            return `
+              <li class="activity-item">
+                <a class="activity-link" href="${escapeHtml(item.url)}"${extAttrs}>
+                  <div class="activity-top">
+                    <span class="activity-kind"><span class="${dotClass}" aria-hidden="true"></span>${escapeHtml(item.kind)}</span>
+                    <time class="activity-date">${escapeHtml(item.date)}</time>
+                  </div>
+                  <span class="activity-title">${escapeHtml(item.title)}</span>
+                </a>
+              </li>
+            `;
+          })
+          .join("");
+      }
+
+      activityFilterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.getAttribute("data-activity-filter") || "all";
+          if (next === currentActivityKind) return;
+          currentActivityKind = next;
+          activityFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          renderRecentActivity();
+        });
+      });
+
+      renderRecentActivity();
     }
 
     const tabCountWorks = document.getElementById("tab-count-works");
@@ -1021,19 +1046,61 @@
     const filmsCount = document.getElementById("films-count");
     const filmsEmpty = document.getElementById("films-empty");
     const filmsRatingFilter = document.getElementById("films-rating-filter");
+    const filmsYearWrap = document.getElementById("films-year-wrap");
+    const filmsYearFilter = document.getElementById("films-year-filter");
     const filmsSort = document.getElementById("films-sort");
     const filmsSearch = document.getElementById("films-search");
     const filmsReviewOnlyBtn = document.getElementById("films-review-only");
+    const filmsStats = document.getElementById("films-stats");
+    const filmsHistogram = document.getElementById("films-histogram");
 
     let currentFilmMinRating = 0;
+    let currentFilmExactBucket = ""; // "5.0" | "4.5" | "4.0" | "3.5" | "3.0" | ""
+    let currentFilmYear = "all";
     let currentFilmSort = "watched";
     let currentFilmQuery = "";
     let currentFilmReviewOnly = false;
 
-    function syncFilmsReviewToggleUI() {
-      if (!filmsReviewOnlyBtn) return;
-      filmsReviewOnlyBtn.classList.toggle("is-active", currentFilmReviewOnly);
-      filmsReviewOnlyBtn.setAttribute("aria-pressed", currentFilmReviewOnly ? "true" : "false");
+    function getFilmRatingBucket(ratingVal) {
+      const n = Number(ratingVal || 0);
+      if (n >= 5) return "5.0";
+      if (n >= 4.5) return "4.5";
+      if (n >= 4) return "4.0";
+      if (n >= 3.5) return "3.5";
+      return "3.0";
+    }
+
+    function syncFilmsFilterControlsUI() {
+      if (filmsReviewOnlyBtn) {
+        filmsReviewOnlyBtn.classList.toggle("is-active", currentFilmReviewOnly);
+        filmsReviewOnlyBtn.setAttribute("aria-pressed", currentFilmReviewOnly ? "true" : "false");
+      }
+      if (filmsRatingFilter) {
+        filmsRatingFilter.value = String(currentFilmMinRating);
+      }
+      if (filmsYearFilter) {
+        filmsYearFilter.value = currentFilmYear;
+      }
+      if (filmsStats) {
+        const topBtn = filmsStats.querySelector('[data-stat-action="top4"]');
+        const revBtn = filmsStats.querySelector('[data-stat-action="review"]');
+        if (topBtn) {
+          const active = currentFilmMinRating === 4 && !currentFilmExactBucket;
+          topBtn.classList.toggle("is-active", active);
+          topBtn.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+        if (revBtn) {
+          revBtn.classList.toggle("is-active", currentFilmReviewOnly);
+          revBtn.setAttribute("aria-pressed", currentFilmReviewOnly ? "true" : "false");
+        }
+      }
+      if (filmsHistogram) {
+        filmsHistogram.querySelectorAll("[data-hist-bucket]").forEach((btn) => {
+          const active = btn.getAttribute("data-hist-bucket") === currentFilmExactBucket;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
     }
 
     function renderFilms() {
@@ -1044,7 +1111,19 @@
         .filter(Boolean);
       let list = films.filter((f) => {
         if (currentFilmReviewOnly && !(f.review && f.review.trim().length > 0)) return false;
-        if (Number(f.rating || 0) < currentFilmMinRating) return false;
+        if (currentFilmExactBucket) {
+          if (getFilmRatingBucket(f.rating) !== currentFilmExactBucket) return false;
+        } else if (Number(f.rating || 0) < currentFilmMinRating) {
+          return false;
+        }
+        if (currentFilmYear !== "all") {
+          const y = (f.watchedDate || "").slice(0, 4);
+          if (currentFilmYear === "undated") {
+            if (y) return false;
+          } else if (y !== currentFilmYear) {
+            return false;
+          }
+        }
         if (queryTokens.length > 0) {
           const hay = normalizeSearchText(
             `${f.titleJa || ""} ${f.title || ""} ${f.review || ""} ${f.year || ""}`
@@ -1096,7 +1175,8 @@
           const originalSubtitle = f.titleJa
             ? `<p class="film-original-title">${escapeHtml(f.title)}${f.year ? ` · ${escapeHtml(f.year)}` : ""}</p>`
             : "";
-          const reviewText = f.review || "Letterboxd で視聴ログを記録しました。";
+          const hasReview = Boolean(f.review && f.review.trim().length > 0);
+          const reviewText = hasReview ? f.review.trim() : "";
           const isLong = reviewText.length > 120;
           const starsMarkup = f.rating
             ? renderStarIcons(f.rating)
@@ -1114,20 +1194,20 @@
                   <span class="film-poster-fallback-title">${escapeHtml(primaryTitle)}</span>
                 </div>`;
           return `
-            <article class="film-card">
+            <article class="film-card${hasReview ? "" : " is-compact-film"}">
               <a class="film-poster-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">
                 ${posterMarkup}
               </a>
               <div class="film-body">
                 <div class="film-top">
                   <span class="film-rating" aria-label="評価 ${escapeHtml(f.rating || f.ratingText || "")}">${starsMarkup}</span>
-                  <time class="film-date">${escapeHtml(f.watchedDate || "")}</time>
+                  ${f.watchedDate ? `<time class="film-date">${escapeHtml(f.watchedDate)}</time>` : ""}
                 </div>
                 <h3 class="film-title">
                   <a class="film-title-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(primaryTitle)}${yearMarkup}</a>
                 </h3>
                 ${originalSubtitle}
-                <p class="film-review" id="film-review-${idx}">${escapeHtml(reviewText)}</p>
+                ${hasReview ? `<p class="film-review" id="film-review-${idx}">${escapeHtml(reviewText)}</p>` : ""}
                 <div class="film-actions">
                   ${
                     isLong
@@ -1143,7 +1223,6 @@
         .join("");
     }
 
-    const filmsStats = document.getElementById("films-stats");
     if (filmsMode === "all" && filmsStats && films.length > 0) {
       const rated = films.filter((f) => Number(f.rating || 0) > 0);
       const avgRating =
@@ -1154,23 +1233,128 @@
       const reviewCount = films.filter((f) => f.review && f.review.trim().length > 0).length;
       filmsStats.hidden = false;
       filmsStats.innerHTML = `
-        <div class="film-stat-item">
+        <button type="button" class="film-stat-item film-stat-btn" data-stat-action="all" title="すべての映画を表示">
           <span class="film-stat-label">視聴ログ</span>
           <strong class="film-stat-value">${films.length} 本</strong>
-        </div>
+        </button>
         <div class="film-stat-item">
           <span class="film-stat-label">平均評価</span>
           <strong class="film-stat-value film-stat-value-accent">★ ${avgRating}</strong>
         </div>
-        <div class="film-stat-item">
+        <button type="button" class="film-stat-item film-stat-btn" data-stat-action="top4" aria-pressed="false" title="★4 以上で絞り込み">
           <span class="film-stat-label">★4 以上</span>
           <strong class="film-stat-value">${topCount} 本</strong>
-        </div>
-        <div class="film-stat-item">
+        </button>
+        <button type="button" class="film-stat-item film-stat-btn" data-stat-action="review" aria-pressed="false" title="レビュー付きのみで絞り込み">
           <span class="film-stat-label">レビュー付き</span>
           <strong class="film-stat-value">${reviewCount} 本</strong>
+        </button>
+      `;
+
+      filmsStats.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-stat-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-stat-action");
+        if (action === "all") {
+          currentFilmMinRating = 0;
+          currentFilmExactBucket = "";
+          currentFilmReviewOnly = false;
+          currentFilmYear = "all";
+          currentFilmQuery = "";
+          if (filmsSearch) filmsSearch.value = "";
+        } else if (action === "top4") {
+          currentFilmExactBucket = "";
+          currentFilmMinRating = currentFilmMinRating === 4 ? 0 : 4;
+        } else if (action === "review") {
+          currentFilmReviewOnly = !currentFilmReviewOnly;
+        }
+        syncFilmsFilterControlsUI();
+        syncFilmsQuery();
+        renderFilms();
+      });
+    }
+
+    // #11 Films Rating Distribution Histogram
+    if (filmsMode === "all" && filmsHistogram && films.length > 0) {
+      const buckets = [
+        { key: "5.0", label: "★5.0" },
+        { key: "4.5", label: "★4.5" },
+        { key: "4.0", label: "★4.0" },
+        { key: "3.5", label: "★3.5" },
+        { key: "3.0", label: "≤★3.0" },
+      ];
+      const counts = Object.fromEntries(buckets.map((b) => [b.key, 0]));
+      films.forEach((f) => {
+        const b = getFilmRatingBucket(f.rating);
+        counts[b] = (counts[b] || 0) + 1;
+      });
+      const maxCount = Math.max(1, ...Object.values(counts));
+      filmsHistogram.hidden = false;
+      filmsHistogram.innerHTML = `
+        <div class="films-hist-head">
+          <span class="film-stat-label">評価分布（クリックで絞り込み）</span>
+        </div>
+        <div class="films-hist-bars">
+          ${buckets
+            .map((b) => {
+              const count = counts[b.key] || 0;
+              const pct = Math.max(count > 0 ? 12 : 4, Math.round((count / maxCount) * 100));
+              return `
+                <button
+                  type="button"
+                  class="films-hist-bar-btn"
+                  data-hist-bucket="${b.key}"
+                  aria-pressed="false"
+                  title="${b.label}（${count} 本）で絞り込み"
+                >
+                  <span class="films-hist-count">${count}</span>
+                  <span class="films-hist-track">
+                    <span class="films-hist-fill" style="height:${pct}%"></span>
+                  </span>
+                  <span class="films-hist-label">${b.label}</span>
+                </button>
+              `;
+            })
+            .join("")}
         </div>
       `;
+      filmsHistogram.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-hist-bucket]");
+        if (!btn) return;
+        const bucket = btn.getAttribute("data-hist-bucket");
+        currentFilmExactBucket = currentFilmExactBucket === bucket ? "" : bucket;
+        if (currentFilmExactBucket) {
+          currentFilmMinRating = 0;
+        }
+        syncFilmsFilterControlsUI();
+        syncFilmsQuery();
+        renderFilms();
+      });
+    }
+
+    // #12 Films Watched Year Filter
+    if (filmsMode === "all" && filmsYearFilter && filmsYearWrap && films.length > 0) {
+      const filmYears = Array.from(
+        new Set(
+          films
+            .map((f) => (f.watchedDate || "").slice(0, 4))
+            .filter((y) => /^20\d{2}$/.test(y))
+        )
+      ).sort((a, b) => b.localeCompare(a));
+      const hasUndated = films.some((f) => !f.watchedDate);
+      if (filmYears.length > 0 || hasUndated) {
+        filmsYearWrap.hidden = false;
+        filmsYearFilter.innerHTML = [
+          `<option value="all">すべての視聴年</option>`,
+          ...filmYears.map((y) => `<option value="${y}">${y} 年</option>`),
+          ...(hasUndated ? [`<option value="undated">視聴日なし</option>`] : []),
+        ].join("");
+        filmsYearFilter.addEventListener("change", (e) => {
+          currentFilmYear = e.target.value;
+          syncFilmsQuery();
+          renderFilms();
+        });
+      }
     }
 
     function syncFilmsQuery() {
@@ -1178,6 +1362,8 @@
       syncQueryParams({
         q: currentFilmQuery || null,
         rating: currentFilmMinRating > 0 ? currentFilmMinRating : null,
+        bucket: currentFilmExactBucket || null,
+        year: currentFilmYear !== "all" ? currentFilmYear : null,
         review: currentFilmReviewOnly ? "1" : null,
         sort: currentFilmSort !== "watched" ? currentFilmSort : null,
       });
@@ -1187,30 +1373,38 @@
       const fp = new URLSearchParams(window.location.search);
       const qParam = (fp.get("q") || "").trim();
       const ratingParam = Number(fp.get("rating") || 0);
+      const bucketParam = fp.get("bucket") || "";
+      const yearParam = fp.get("year") || "";
       const reviewParam = fp.get("review");
       const sortParam = fp.get("sort");
       if (qParam && filmsSearch) {
         currentFilmQuery = qParam;
         filmsSearch.value = qParam;
       }
-      if ([3, 4].includes(ratingParam) && filmsRatingFilter) {
+      if ([3, 4, 5].includes(ratingParam) && filmsRatingFilter) {
         currentFilmMinRating = ratingParam;
-        filmsRatingFilter.value = String(ratingParam);
+      }
+      if (["5.0", "4.5", "4.0", "3.5", "3.0"].includes(bucketParam)) {
+        currentFilmExactBucket = bucketParam;
+        currentFilmMinRating = 0;
+      }
+      if (yearParam && filmsYearFilter && Array.from(filmsYearFilter.options).some((o) => o.value === yearParam)) {
+        currentFilmYear = yearParam;
       }
       if (reviewParam === "1" && filmsReviewOnlyBtn) {
         currentFilmReviewOnly = true;
-        syncFilmsReviewToggleUI();
       }
       if (sortParam && ["watched", "rating", "year"].includes(sortParam) && filmsSort) {
         currentFilmSort = sortParam;
         filmsSort.value = sortParam;
       }
+      syncFilmsFilterControlsUI();
     }
 
     if (filmsReviewOnlyBtn) {
       filmsReviewOnlyBtn.addEventListener("click", () => {
         currentFilmReviewOnly = !currentFilmReviewOnly;
-        syncFilmsReviewToggleUI();
+        syncFilmsFilterControlsUI();
         syncFilmsQuery();
         renderFilms();
       });
@@ -1274,6 +1468,8 @@
     if (filmsRatingFilter) {
       filmsRatingFilter.addEventListener("change", (e) => {
         currentFilmMinRating = Number(e.target.value) || 0;
+        currentFilmExactBucket = "";
+        syncFilmsFilterControlsUI();
         syncFilmsQuery();
         renderFilms();
       });
@@ -1319,6 +1515,7 @@
     const carouselAutoLabel = document.getElementById("gallery-carousel-auto-label");
     const carouselSpeedInput = document.getElementById("gallery-carousel-speed");
     const carouselSpeedValue = document.getElementById("gallery-carousel-speed-value");
+    const carouselScrubInput = document.getElementById("gallery-carousel-scrub");
     const galleryTabBar = document.querySelector(".gallery-tabs");
     const galleryTabs = document.querySelectorAll("[data-gallery-tab]");
     const updateGalleryIndicator = attachTabIndicator(galleryTabBar, ".gallery-tab");
@@ -1907,6 +2104,8 @@
       let scrollTarget = null;
       let lastInteractionAt = performance.now();
       let entranceStartAt = performance.now();
+      let lastFrameAt = performance.now();
+      let isScrubbing = false;
       let autoEnabled = !reducedMotionQuery.matches;
       let autoSpeedMultiplier = 1;
       const SPEED_STORAGE_KEY = "sonido_gallery_auto_speed_v1";
@@ -2025,7 +2224,54 @@
         slot.indexEl.textContent = `#${formatOrdinal(shotIdx + 1)}`;
       }
 
-      function updateHeader(centerShotIdx, total) {
+      // #19 Ambient color extractor for 3D carousel center card
+      const carouselAmbientCanvas = document.createElement("canvas");
+      carouselAmbientCanvas.width = 16;
+      carouselAmbientCanvas.height = 16;
+      const carouselAmbientCtx = carouselAmbientCanvas.getContext("2d", { willReadFrequently: true });
+      const carouselColorCache = new Map();
+
+      function applyCarouselAmbient(imgEl, cacheKey) {
+        if (!carouselStage || !carouselAmbientCtx) return;
+        if (carouselColorCache.has(cacheKey)) {
+          carouselStage.style.setProperty("--carousel-ambient-rgb", carouselColorCache.get(cacheKey));
+          return;
+        }
+        if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) return;
+        try {
+          carouselAmbientCtx.drawImage(imgEl, 0, 0, 16, 16);
+          const pixels = carouselAmbientCtx.getImageData(0, 0, 16, 16).data;
+          let rSum = 0;
+          let gSum = 0;
+          let bSum = 0;
+          let wSum = 0;
+          for (let i = 0; i < pixels.length; i += 4) {
+            const r = pixels[i];
+            const g = pixels[i + 1];
+            const b = pixels[i + 2];
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            const sat = max > 0 ? (max - min) / max : 0;
+            const w = 0.25 + sat * 1.4;
+            rSum += r * w;
+            gSum += g * w;
+            bSum += b * w;
+            wSum += w;
+          }
+          if (wSum > 0) {
+            const r = Math.min(245, Math.max(48, Math.round(rSum / wSum)));
+            const g = Math.min(235, Math.max(48, Math.round(gSum / wSum)));
+            const b = Math.min(245, Math.max(58, Math.round(bSum / wSum)));
+            const rgb = `${r}, ${g}, ${b}`;
+            carouselColorCache.set(cacheKey, rgb);
+            carouselStage.style.setProperty("--carousel-ambient-rgb", rgb);
+          }
+        } catch {
+          // Ignore canvas read errors
+        }
+      }
+
+      function updateHeader(centerShotIdx, total, centerSlot) {
         if (centerShotIdx === lastReportedCenter) return;
         lastReportedCenter = centerShotIdx;
         if (carouselNumEl) {
@@ -2038,6 +2284,27 @@
               : currentTab.toUpperCase();
           carouselMetaEl.textContent = `${label} · ${total} ITEMS`;
         }
+        if (carouselScrubInput && !isScrubbing) {
+          carouselScrubInput.max = String(Math.max(0, total - 1));
+          carouselScrubInput.value = String(centerShotIdx);
+        }
+        if (centerSlot && centerSlot.img) {
+          const shot = currentShots[centerShotIdx];
+          const key = (shot && (shot.thumb || shot.image)) || String(centerShotIdx);
+          if (centerSlot.img.complete && centerSlot.img.naturalWidth > 0) {
+            applyCarouselAmbient(centerSlot.img, key);
+          } else {
+            centerSlot.img.addEventListener(
+              "load",
+              () => {
+                if (lastReportedCenter === centerShotIdx) {
+                  applyCarouselAmbient(centerSlot.img, key);
+                }
+              },
+              { once: true }
+            );
+          }
+        }
       }
 
       function renderFrame(now) {
@@ -2046,6 +2313,9 @@
           rafId = null;
           return;
         }
+
+        const dtNorm = Math.min(2.5, Math.max(0.25, (now - lastFrameAt) / 16.6667));
+        lastFrameAt = now;
 
         if (document.hidden) {
           rafId = requestAnimationFrame(renderFrame);
@@ -2059,30 +2329,31 @@
             scrollX = scrollTarget;
             scrollTarget = null;
           } else {
-            scrollX += diff * 0.12;
+            scrollX += diff * (1 - Math.pow(0.88, dtNorm));
           }
           velocity = 0;
         } else if (!isDragging && !modalPaused) {
-          // 2. Momentum + spring snap + gentle auto-scroll
-          scrollX += velocity;
-          velocity *= FRICTION;
+          // 2. Momentum + spring snap + gentle auto-scroll (frame-rate independent via dtNorm)
+          scrollX += velocity * dtNorm;
+          velocity *= Math.pow(FRICTION, dtNorm);
           const idleMs = now - lastInteractionAt;
           if (Math.abs(velocity) < 0.8 && idleMs < AUTO_DELAY) {
             const nearest = Math.round(scrollX / stride) * stride;
-            velocity += (nearest - scrollX) * SNAP_STRENGTH;
+            velocity += (nearest - scrollX) * SNAP_STRENGTH * dtNorm;
             if (Math.abs(nearest - scrollX) < 0.15 && Math.abs(velocity) < 0.05) {
               scrollX = nearest;
               velocity = 0;
             }
           } else if (autoEnabled && !reducedMotionQuery.matches && idleMs >= AUTO_DELAY && Math.abs(velocity) < 0.3) {
-            scrollX += AUTO_SPEED * autoSpeedMultiplier;
+            scrollX += AUTO_SPEED * autoSpeedMultiplier * dtNorm;
           }
         }
 
         // 3. Assign virtualized slots around center index
         const centerVirtual = Math.round(scrollX / stride);
         const centerShotIdx = ((centerVirtual % total) + total) % total;
-        updateHeader(centerShotIdx, total);
+        const centerSlot = slots[((centerVirtual % POOL_SIZE) + POOL_SIZE) % POOL_SIZE];
+        updateHeader(centerShotIdx, total, centerSlot);
 
         const elapsedSec = (now - entranceStartAt) / 1000;
         const skipEntrance = reducedMotionQuery.matches;
@@ -2312,6 +2583,40 @@
           }
         });
       }
+      if (carouselSpeedValue) {
+        carouselSpeedValue.addEventListener("click", (e) => {
+          e.preventDefault();
+          autoSpeedMultiplier = 1;
+          updateSpeedUI();
+          try {
+            sessionStorage.setItem(SPEED_STORAGE_KEY, "1");
+          } catch {
+            // Ignore storage restrictions
+          }
+          if (autoEnabled) {
+            lastInteractionAt = performance.now() - AUTO_DELAY;
+          }
+        });
+      }
+      if (carouselScrubInput) {
+        carouselScrubInput.addEventListener("pointerdown", () => {
+          isScrubbing = true;
+        });
+        carouselScrubInput.addEventListener("pointerup", () => {
+          isScrubbing = false;
+        });
+        carouselScrubInput.addEventListener("change", () => {
+          isScrubbing = false;
+        });
+        carouselScrubInput.addEventListener("input", (e) => {
+          const total = currentShots.length;
+          if (!isActive || total === 0) return;
+          const targetIdx = Math.max(0, Math.min(total - 1, Number(e.target.value) || 0));
+          const baseCycle = Math.floor(Math.round(scrollX / stride) / total) * total;
+          scrollTarget = (baseCycle + targetIdx) * stride;
+          lastInteractionAt = performance.now();
+        });
+      }
 
       // Keyboard navigation when 3D carousel is active and lightbox is closed
       window.addEventListener("keydown", (e) => {
@@ -2319,7 +2624,13 @@
         if (lightbox && !lightbox.hidden) return;
         const tag = document.activeElement ? document.activeElement.tagName : "";
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-        if (e.key === "ArrowLeft") {
+        if (e.key === " ") {
+          if (tag === "BUTTON" && document.activeElement) document.activeElement.blur();
+          e.preventDefault();
+          autoEnabled = !autoEnabled;
+          lastInteractionAt = performance.now() - (autoEnabled ? AUTO_DELAY : 0);
+          updateAutoButtonUI();
+        } else if (e.key === "ArrowLeft") {
           e.preventDefault();
           stepBy(-1);
         } else if (e.key === "ArrowRight") {
@@ -2344,6 +2655,7 @@
         activate() {
           isActive = true;
           computeMetrics();
+          lastFrameAt = performance.now();
           entranceStartAt = performance.now();
           lastInteractionAt = performance.now();
           lastReportedCenter = -1;

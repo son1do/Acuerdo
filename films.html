@@ -103,9 +103,14 @@
             <span class="sr-only">評価で絞り込み</span>
             <select id="films-rating-filter" class="surface-select">
               <option value="0">すべての評価</option>
+              <option value="5">★★★★★ のみ</option>
               <option value="4">★★★★ 以上</option>
               <option value="3">★★★ 以上</option>
             </select>
+          </label>
+          <label class="gallery-filter-wrap" id="films-year-wrap" for="films-year-filter" hidden>
+            <span class="sr-only">視聴年で絞り込み</span>
+            <select id="films-year-filter" class="surface-select"></select>
           </label>
           <label class="gallery-filter-wrap" for="films-sort">
             <span class="sr-only">並び替え</span>
@@ -118,6 +123,7 @@
         </div>
       </div>
       <div class="surface-card films-stats" id="films-stats" aria-label="視聴統計サマリー" hidden></div>
+      <div class="surface-card films-histogram" id="films-histogram" aria-label="評価分布グラフ" hidden></div>
     </section>
 
     <section class="films-section" id="films" data-films-mode="all" aria-label="映画レビュー一覧">

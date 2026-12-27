@@ -28,7 +28,7 @@
 - **タイポグラフィ & ダークサーフェス**:
   - **Playfair Display**（見出し）× **Geist / Noto Sans JP**（本文・UI）の 2 系統タイポグラフィと、`#08080a` / `#101013` / `#141418` の落ち着いたダークサーフェス＋極薄ヘアライン
 - **Material 3 Canonical Layouts**:
-  - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane（6 タブ統合）・右に固定 Supporting Pane（Recent Updates 5 件）、Medium（〜959px）では 1 列スタックへ移行
+  - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane（6 タブ統合）・右に固定 Supporting Pane（Recent Updates 5 件・All / Work / Note / Film カテゴリ絞り込み付き）、Medium（〜959px）では 1 列スタックへ移行
   - **Tabbed Content & Feed / Editorial**: トップページの **Works / Note / Films / Music / Gallery / Links** をスライディングインジケーター付きタブ切り替え UI に統合（URL ハッシュと連動）。Works は GitHub の作成日・更新日・スター数・言語別内訳バー・URL クエリ同期に対応し、Films（Letterboxd）は RSS＋エクスポート CSV 統合による邦題・原題併記・視聴統計サマリー・SVG スター評価・レビューあり絞り込み＋レビュー全文展開に対応
   - **Gallery（Grid / 3D モメンタムカルーセル）**: 専用ギャラリーページ（`gallery.html`）では年別フィルタ・列数密度切替（2 / 3 / 4 列）・**Grid / 3D モメンタムカルーセル表示切替**（スプリング慣性物理・4 層プログレッシブブラー・Auto スクロール＆速度スライダー・FLIP 拡大＆モーダル同期スライド）・並び替え・差分追記の無限スクロール・ライトボックスを提供
   - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペインが即座に切り替わる構造＋日本語揺れ吸収・複数語 AND 検索・ハイライト表示・読了目安・記事リンクコピーボタン・モバイル選択時自動スクロール
@@ -41,9 +41,9 @@
 - `index.html` — Membrane 100vh ヒーロー＋M3 Supporting Pane / 6 タブ統合のトップページ
 - `works.html` — GitHub の全公開リポジトリ一覧ページ（キーワード検索・言語フィルタ・更新日／作成日／Pin 優先／名前順ソート・言語別内訳バー・Live URL 表示対応）
 - `notes.html` — Note 記事（List-Detail＋検索ハイライト）の専用ページ
-- `films.html` — Letterboxd 映画レビュー（邦題・原題併記・キーワード検索・SVG スター・全文展開・評価＆レビューありフィルタ・視聴日／評価／公開年ソート対応）の専用ページ
+- `films.html` — Letterboxd 映画レビュー（邦題・原題併記・キーワード検索・SVG スター・評価分布ヒストグラム・統計カード連動フィルタ・視聴年＆レビューありフィルタ・全文展開・視聴日／評価／公開年ソート対応）の専用ページ
 - `music.html` — お気に入りの Spotify / YouTube プレイリストを曲リスト＆各サービスへのリンクカードでまとめた専用ページ（曲検索付き）
-- `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用のワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・Grid / 3D モメンタムカルーセル切替＆Auto 速度スライダー・並び替え・無限スクロール・スライドショー対応ライトボックス）
+- `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用のワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・Grid / 3D モメンタムカルーセル切替＆Auto 速度スライダー・シークバー・アンビエントグロー・並び替え・無限スクロール・スライドショー対応ライトボックス）
 - `links.html` — SNS・GitHub・Note・YouTube・Twitch・Letterboxd・VRChat の全アカウントを 2 列カード（ハンドルワンクリックコピー付き）でまとめた専用リンクページ
 - `about.html` — プロフィール・Favorites・Environment をまとめた 2 カラム専用ページ
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（カテゴリ別 Embed 色分け・下書き自動保存・右カラムに難易度切替＆ランク付き「Orbital Rhythm」ミニゲーム）
