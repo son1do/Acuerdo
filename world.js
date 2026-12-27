@@ -346,6 +346,8 @@
   let ringRadius = 260;
   let ringCY = 48;
   let cardBox = 150;
+  let lastRenderedPos = NaN;
+  let lastRenderedEnter = -1;
 
   function computeLayout() {
     const rect = root.getBoundingClientRect();
@@ -374,6 +376,7 @@
       orbitRingEl.style.transform = `translate(-50%, -50%) translateY(${ringCY.toFixed(1)}px)`;
     }
     bakeGlassMap(cardBox);
+    lastRenderedPos = NaN;
   }
 
   // Motion & interaction state
@@ -450,12 +453,16 @@
     updateInspectCard(idx);
 
     if (glowEl && scene.accent) {
-      glowEl.style.background = `radial-gradient(closest-side, ${hexToRgba(scene.accent, 0.48)}, transparent)`;
+      glowEl.style.background = `radial-gradient(circle, ${hexToRgba(scene.accent, 0.34)} 0%, ${hexToRgba(scene.accent, 0.12)} 42%, transparent 72%)`;
       if (!reducedMotionQuery.matches) {
         glowEl.classList.remove("is-pulsing");
         void glowEl.offsetWidth;
         glowEl.classList.add("is-pulsing");
       }
+    }
+
+    for (let i = 0; i < discEls.length; i++) {
+      discEls[i].classList.toggle("is-focal", i === idx);
     }
   }
 
@@ -744,7 +751,7 @@
   let lastWobbleAt = 0;
   const lastBgOp = scenes.map((_, i) => (i === 0 ? "1" : "0"));
   const lastBgHidden = scenes.map((_, i) => i !== 0);
-  const lastDiscFilter = new Array(N).fill("");
+  const lastImgOp = new Array(N).fill("");
   const lastRimOp = new Array(N).fill("");
   const lastDiscZ = new Array(N).fill("");
 
@@ -765,21 +772,21 @@
       // 2. Entrance progress
       let bgProgress = 1;
       let enter = 1;
-      if (!reducedMotionQuery.matches) {
+      if (!reducedMotionQuery.matches && !entranceDone) {
         const sinceStart = Math.max(0, now - startTime - ENTER_DELAY);
         bgProgress = easeOutPower3(clamp(sinceStart / ENTER_BG_DUR, 0, 1));
         enter = easeOutPower4(clamp(sinceStart / ENTER_DUR, 0, 1));
         if (sinceStart >= ENTER_DUR + 200) {
           entranceDone = true;
+          bgProgress = 1;
+          enter = 1;
         }
       }
 
       if (bgWrap && !bgWrapSettled) {
-        const bgScale = 1 + (1 - bgProgress) * 0.12;
-        const bgBlur = (1 - bgProgress) * 20;
+        const bgScale = 1 + (1 - bgProgress) * 0.08;
         bgWrap.style.opacity = bgProgress.toFixed(3);
         bgWrap.style.transform = `scale(${bgScale.toFixed(4)})`;
-        bgWrap.style.filter = bgBlur > 0.05 ? `blur(${bgBlur.toFixed(2)}px)` : "none";
         if (bgProgress >= 1) {
           bgWrapSettled = true;
           bgWrap.style.willChange = "auto";
@@ -791,24 +798,21 @@
         glowEl.style.opacity = "0.320";
       }
 
-      const enterEased = smoothstep(enter);
-      const spin = (1 - enterEased) * ENTER_SPIN;
-      const er = 0.5 + 0.5 * enterEased;
-
       // 3. Publish focal index at midpoint of transition
       const nearestIdx = ((Math.round(pos) % N) + N) % N;
       publishFocal(nearestIdx);
 
-      // 4. Living liquid-glass wobble (Chromium only, throttled to ~24fps & paused during drag/tween)
+      // 4. Living liquid-glass wobble on focal disc only (~18fps, paused during drag/tween/inspect)
       if (
         isChromium &&
         !reducedMotionQuery.matches &&
         !dragging &&
         !isTweening &&
+        !isInspecting &&
         dispR &&
         dispG &&
         dispB &&
-        now - lastWobbleAt >= 42
+        now - lastWobbleAt >= 55
       ) {
         lastWobbleAt = now;
         const wob =
@@ -825,68 +829,77 @@
         dispB.setAttribute("scale", sB.toFixed(2));
       }
 
-      // 5. Cross-fade backdrops & position all N discs
-      for (let i = 0; i < N; i++) {
-        const off = wrapOff(i - pos);
-        const absOff = Math.abs(off);
+      // 5. Cross-fade backdrops & position all N discs (skip DOM writes when fully idle)
+      const needsSceneUpdate =
+        !entranceDone ||
+        Math.abs(pos - lastRenderedPos) > 0.0001 ||
+        enter !== lastRenderedEnter;
 
-        // Backdrop cross-fade (hide & pause Ken Burns on fully transparent layers)
-        const bgOp = clamp(1.05 - absOff, 0, 1);
-        const isHiddenBg = bgOp <= 0.002;
-        if (!isHiddenBg) {
-          ensureBgLoaded(i);
-        }
-        if (lastBgHidden[i] !== isHiddenBg) {
-          lastBgHidden[i] = isHiddenBg;
-          bgEls[i].classList.toggle("is-hidden", isHiddenBg);
-        }
-        const bgOpStr = isHiddenBg ? "0" : bgOp.toFixed(3);
-        if (lastBgOp[i] !== bgOpStr) {
-          lastBgOp[i] = bgOpStr;
-          bgEls[i].style.opacity = bgOpStr;
-        }
+      if (needsSceneUpdate) {
+        lastRenderedPos = pos;
+        lastRenderedEnter = enter;
 
-        // Ring geometry
-        const ang = -Math.PI / 2 + off * STEP_ANGLE + spin;
-        const bx = Math.cos(ang) * ringRadius * er;
-        const by = ringCY + Math.sin(ang) * ringRadius * er;
+        const enterEased = smoothstep(enter);
+        const spin = (1 - enterEased) * ENTER_SPIN;
+        const er = 0.5 + 0.5 * enterEased;
 
-        // Per-disc entrance stagger (top-first)
-        let le = 1;
-        if (!reducedMotionQuery.matches && enter < 1) {
-          const stg = (clamp(absOff, 0, N / 2) / (N / 2)) * 0.5;
-          le = smoothstep(clamp((enter - stg) / (1 - stg), 0, 1));
-        }
-        const eScale = 0.3 + 0.7 * le;
+        for (let i = 0; i < N; i++) {
+          const off = wrapOff(i - pos);
+          const absOff = Math.abs(off);
 
-        const topness = smoothstep(clamp(1 - absOff, 0, 1));
-        const s = BASE_SCALE + TOP_EMPHASIS * topness;
-        const lift = LIFT * topness;
-        const zStr = String(Math.round(100 + topness * 120 - by * 0.02));
+          // Backdrop cross-fade (hide & pause Ken Burns on fully transparent layers)
+          const bgOp = clamp(1.05 - absOff, 0, 1);
+          const isHiddenBg = bgOp <= 0.002;
+          if (!isHiddenBg) {
+            ensureBgLoaded(i);
+          }
+          if (lastBgHidden[i] !== isHiddenBg) {
+            lastBgHidden[i] = isHiddenBg;
+            bgEls[i].classList.toggle("is-hidden", isHiddenBg);
+          }
+          const bgOpStr = isHiddenBg ? "0" : bgOp.toFixed(3);
+          if (lastBgOp[i] !== bgOpStr) {
+            lastBgOp[i] = bgOpStr;
+            bgEls[i].style.opacity = bgOpStr;
+          }
 
-        const el = discEls[i];
-        el.style.transform = `translate(-50%, -50%) translate3d(${bx.toFixed(2)}px, ${(by - lift).toFixed(2)}px, 0) scale(${(s * eScale).toFixed(4)})`;
-        el.style.opacity = le.toFixed(3);
-        el.style.visibility = le < 0.02 ? "hidden" : "visible";
-        if (lastDiscZ[i] !== zStr) {
-          lastDiscZ[i] = zStr;
-          el.style.zIndex = zStr;
-        }
+          // Ring geometry
+          const ang = -Math.PI / 2 + off * STEP_ANGLE + spin;
+          const bx = Math.cos(ang) * ringRadius * er;
+          const by = ringCY + Math.sin(ang) * ringRadius * er;
 
-        const tone = scenes[i].tone;
-        const sepia = tone === "ink" ? 0.14 : tone === "photo" ? 0.08 : 0;
-        const gray = clamp((1 - topness) * 0.55, 0, 0.55);
-        const bright = 0.9 + 0.1 * topness;
-        const blurPx = (1 - le) * 8;
-        const nextFilter = `grayscale(${gray.toFixed(2)}) sepia(${sepia}) brightness(${bright.toFixed(2)})${blurPx > 0.05 ? ` blur(${blurPx.toFixed(1)}px)` : ""}`;
-        if (lastDiscFilter[i] !== nextFilter) {
-          lastDiscFilter[i] = nextFilter;
-          discImgs[i].style.filter = nextFilter;
-        }
-        const nextRimOp = (0.42 + 0.4 * topness).toFixed(2);
-        if (lastRimOp[i] !== nextRimOp) {
-          lastRimOp[i] = nextRimOp;
-          discRims[i].style.opacity = nextRimOp;
+          // Per-disc entrance stagger (top-first)
+          let le = 1;
+          if (!reducedMotionQuery.matches && enter < 1) {
+            const stg = (clamp(absOff, 0, N / 2) / (N / 2)) * 0.5;
+            le = smoothstep(clamp((enter - stg) / (1 - stg), 0, 1));
+          }
+          const eScale = 0.3 + 0.7 * le;
+
+          const topness = smoothstep(clamp(1 - absOff, 0, 1));
+          const s = BASE_SCALE + TOP_EMPHASIS * topness;
+          const lift = LIFT * topness;
+          const zStr = String(Math.round(100 + topness * 120 - by * 0.02));
+
+          const el = discEls[i];
+          el.style.transform = `translate(-50%, -50%) translate3d(${bx.toFixed(2)}px, ${(by - lift).toFixed(2)}px, 0) scale(${(s * eScale).toFixed(4)})`;
+          el.style.opacity = le.toFixed(3);
+          el.style.visibility = le < 0.02 ? "hidden" : "visible";
+          if (lastDiscZ[i] !== zStr) {
+            lastDiscZ[i] = zStr;
+            el.style.zIndex = zStr;
+          }
+
+          const nextImgOp = (0.58 + 0.42 * topness).toFixed(2);
+          if (lastImgOp[i] !== nextImgOp) {
+            lastImgOp[i] = nextImgOp;
+            discImgs[i].style.opacity = nextImgOp;
+          }
+          const nextRimOp = (0.42 + 0.4 * topness).toFixed(2);
+          if (lastRimOp[i] !== nextRimOp) {
+            lastRimOp[i] = nextRimOp;
+            discRims[i].style.opacity = nextRimOp;
+          }
         }
       }
     }
