@@ -488,6 +488,8 @@
     const platformList = document.getElementById("platform-list");
     if (platformList) {
       const isGridLinks = platformList.classList.contains("platform-list-grid");
+      const qrModal = document.getElementById("links-qr-modal");
+      const hasQrModal = Boolean(qrModal);
       const vrchatShotCount = screenshots.filter((s) => s.game === "VRChat").length;
       const platformLiveCounts = {
         github: (allWorks.length || works.length) > 0 ? `${allWorks.length || works.length} repos` : "",
@@ -537,18 +539,39 @@
                     <p class="platform-desc">${escapeHtml(p.description)}</p>
                   </div>
                 </a>
-                <button
-                  type="button"
-                  class="platform-copy-btn"
-                  data-copy-handle="${escapeHtml(p.handle)}"
-                  aria-label="${escapeHtml(p.name)} のハンドル ${escapeHtml(p.handle)} をコピー"
-                  title="ハンドルをコピー (${escapeHtml(p.handle)})"
-                >
-                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                  </svg>
-                </button>
+                <div class="platform-card-actions">
+                  ${
+                    hasQrModal
+                      ? `<button
+                    type="button"
+                    class="platform-copy-btn"
+                    data-qr-url="${escapeHtml(p.url)}"
+                    data-qr-title="${escapeHtml(p.name)} (${escapeHtml(p.handle)})"
+                    aria-label="${escapeHtml(p.name)} の QR コードを表示"
+                    title="QR コードを表示"
+                  >
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1" />
+                      <rect x="14" y="3" width="7" height="7" rx="1" />
+                      <rect x="3" y="14" width="7" height="7" rx="1" />
+                      <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2" />
+                    </svg>
+                  </button>`
+                      : ""
+                  }
+                  <button
+                    type="button"
+                    class="platform-copy-btn"
+                    data-copy-handle="${escapeHtml(p.handle)}"
+                    aria-label="${escapeHtml(p.name)} のハンドル ${escapeHtml(p.handle)} をコピー"
+                    title="ハンドルをコピー (${escapeHtml(p.handle)})"
+                  >
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                  </button>
+                </div>
               </article>
             `;
           }
@@ -588,24 +611,34 @@
         });
       }
 
-      // #5 Offline Pure-JS QR Code Modal (ISO/IEC 18004 Byte Mode, EC Level L, Version 3/4)
+      // #5 Offline Pure-JS QR Code Modal (ISO/IEC 18004 Byte Mode, EC Level L, Version 3/4/5)
       const qrOpenBtn = document.getElementById("links-qr-open");
-      const qrModal = document.getElementById("links-qr-modal");
+      const qrTitleEl = document.getElementById("links-qr-title");
       const qrCloseBtn = document.getElementById("links-qr-close");
       const qrSvgHost = document.getElementById("links-qr-svg");
       const qrUrlEl = document.getElementById("links-qr-url");
       const qrCopyBtn = document.getElementById("links-qr-copy");
 
-      if (qrOpenBtn && qrModal && qrSvgHost) {
+      if (qrModal && qrSvgHost) {
         function generateQrSvg(text) {
           const bytes = Array.from(new TextEncoder().encode(text));
-          // Version 3-L (29x29, 55 data bytes, 15 EC bytes) or Version 4-L (33x33, 80 data bytes, 20 EC bytes)
-          const useV4 = bytes.length > 53;
-          const ver = useV4 ? 4 : 3;
+          // Version 3-L (<=53B), Version 4-L (<=78B), Version 5-L (<=106B, 108 data + 26 EC)
+          let ver = 3;
+          let dataCap = 55;
+          let ecLen = 15;
+          let alignCenter = 22;
+          if (bytes.length > 78) {
+            ver = 5;
+            dataCap = 108;
+            ecLen = 26;
+            alignCenter = 30;
+          } else if (bytes.length > 53) {
+            ver = 4;
+            dataCap = 80;
+            ecLen = 20;
+            alignCenter = 26;
+          }
           const size = ver * 4 + 17;
-          const dataCap = useV4 ? 80 : 55;
-          const ecLen = useV4 ? 20 : 15;
-          const alignCenter = useV4 ? 26 : 22;
 
           // Build bit stream: Mode 0100 (Byte), 8-bit length, payload, terminator, pad bytes
           const bits = [];
@@ -763,11 +796,14 @@
           return `<svg viewBox="0 0 ${total} ${total}" width="212" height="212" shape-rendering="crispEdges" role="img" aria-label="QR Code"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${pathD}" fill="#08080a"/></svg>`;
         }
 
-        const shareUrl = "https://son1do.github.io/Acuerdo/links.html";
-        if (qrUrlEl) qrUrlEl.textContent = shareUrl;
-        qrSvgHost.innerHTML = generateQrSvg(shareUrl);
+        const defaultShareUrl = "https://son1do.github.io/Acuerdo/links.html";
+        let activeQrUrl = defaultShareUrl;
 
-        const openQr = () => {
+        const openQr = (url = defaultShareUrl, title = "Links QR Code") => {
+          activeQrUrl = url;
+          if (qrTitleEl) qrTitleEl.textContent = title;
+          if (qrUrlEl) qrUrlEl.textContent = url;
+          qrSvgHost.innerHTML = generateQrSvg(url);
           qrModal.hidden = false;
           requestAnimationFrame(() => qrModal.classList.add("is-open"));
           if (qrCloseBtn) qrCloseBtn.focus();
@@ -779,7 +815,18 @@
           }, 180);
         };
 
-        qrOpenBtn.addEventListener("click", openQr);
+        if (qrOpenBtn) {
+          qrOpenBtn.addEventListener("click", () => openQr(defaultShareUrl, "Links QR Code"));
+        }
+        if (isGridLinks) {
+          platformList.addEventListener("click", (e) => {
+            const qrBtn = e.target.closest("[data-qr-url]");
+            if (!qrBtn) return;
+            const url = qrBtn.getAttribute("data-qr-url");
+            const title = qrBtn.getAttribute("data-qr-title") || "QR Code";
+            if (url) openQr(url, title);
+          });
+        }
         if (qrCloseBtn) qrCloseBtn.addEventListener("click", closeQr);
         qrModal.addEventListener("click", (e) => {
           if (e.target === qrModal) closeQr();
@@ -790,8 +837,8 @@
         if (qrCopyBtn) {
           qrCopyBtn.addEventListener("click", async () => {
             try {
-              await copyTextWithFallback(shareUrl);
-              showCopyToast("Links ページの URL をコピーしました");
+              await copyTextWithFallback(activeQrUrl);
+              showCopyToast("URL をコピーしました");
             } catch {
               // Ignore clipboard error
             }

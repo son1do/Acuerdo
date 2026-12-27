@@ -4881,6 +4881,14 @@ button {
   white-space: nowrap;
 }
 
+.platform-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
 .copy-toast {
   position: fixed;
   left: 50%;
