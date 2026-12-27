@@ -28,12 +28,13 @@
 - **タイポグラフィ & ダークサーフェス**:
   - **Playfair Display**（見出し）× **Geist / Noto Sans JP**（本文・UI）の 2 系統タイポグラフィと、`#08080a` / `#101013` / `#141418` の落ち着いたダークサーフェス＋極薄ヘアライン
 - **Material 3 Canonical Layouts**:
-  - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane（6 タブ統合）・右に固定 Supporting Pane（Recent Updates 5 件・All / Work / Note / Film カテゴリ絞り込み付き）、Medium（〜959px）では 1 列スタックへ移行
-  - **Tabbed Content & Feed / Editorial**: トップページの **Works / Note / Films / Music / Gallery / Links** をスライディングインジケーター付きタブ切り替え UI に統合（URL ハッシュと連動）。Works は GitHub の作成日・更新日・スター数・言語別内訳バー・URL クエリ同期に対応し、Films（Letterboxd）は RSS＋エクスポート CSV 統合による邦題・原題併記・視聴統計サマリー・SVG スター評価・レビューあり絞り込み＋レビュー全文展開に対応
-  - **Gallery（Grid / 3D モメンタムカルーセル）**: 専用ギャラリーページ（`gallery.html`）では年別フィルタ・列数密度切替（2 / 3 / 4 列）・**Grid / 3D モメンタムカルーセル表示切替**（スプリング慣性物理・4 層プログレッシブブラー・Auto スクロール＆速度スライダー・FLIP 拡大＆モーダル同期スライド）・並び替え・差分追記の無限スクロール・ライトボックスを提供
-  - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペインが即座に切り替わる構造＋日本語揺れ吸収・複数語 AND 検索・ハイライト表示・読了目安・記事リンクコピーボタン・モバイル選択時自動スクロール
-  - **ライトボックス & 共有 UX**: スワイプ送り・前後先読みプリロード・前後 5 枚フィルムストリップ・スライドショー自動再生（進行バー＆`Space` キー切替対応）・URL パーマリンク（`?photo=...`）＆リンクコピーボタン・画像読み込みエラー時のワンクリック再試行・フォーカストラップ＆復帰
-  - **OGP / PWA**: 専用 OGP 画像（`assets/ogp.png`, 1200×630）、各種メタタグ、`manifest.webmanifest`（ホーム画面追加対応）を設定済み
+  - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane（6 タブ統合）・右に固定 Supporting Pane（Now ステータスウィジェット＋Recent Updates 5 件・All / Work / Note / Film カテゴリ絞り込み付き）、Medium（〜959px）では 1 列スタックへ移行
+  - **ナビゲーション & 横断検索**: モバイル（〜768px）向けスライドドロワーナビ、および `Ctrl+K` / `⌘K` で全ページ・Works・Note・Films・World を横断検索＆即ジャンプできるコマンドパレットを搭載
+  - **Tabbed Content & Feed / Editorial**: トップページの **Works / Note / Films / Music / Gallery / Links** をスライディングインジケーター付きタブ切り替え UI に統合（URL ハッシュと連動）。Works は GitHub の作成日・更新日・スター数・言語別内訳バー・URL クエリ同期に対応し、Films（Letterboxd）は RSS＋エクスポート CSV 統合による邦題・原題併記・視聴統計サマリー・SVG スター評価・割合ツールチップ＆伸長アニメ付き評価分布・レビューあり絞り込み＋レビュー全文展開に対応
+  - **Gallery（Grid / 3D モメンタムカルーセル）**: 専用ギャラリーページ（`gallery.html`）では年別フィルタ・列数密度切替（2 / 3 / 4 列）・**Grid / 3D モメンタムカルーセル表示切替**（スプリング慣性物理・中央カード 3D ポインターチルト・Auto スクロール＆速度スライダー・`?view=3d&shot=N` URL 同期・FLIP 拡大＆モーダル同期スライド）・並び替え・差分追記の無限スクロール・ライトボックスを提供
+  - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペインが即座に切り替わる構造＋日本語揺れ吸収・複数語 AND 検索・ハイライト表示・読了目安（一覧／カード／詳細）・記事リンクコピーボタン・モバイル選択時自動スクロール
+  - **ライトボックス & 共有 UX**: スワイプ送り・前後先読みプリロード・前後 5 枚フィルムストリップ・スライドショー自動再生（進行バー＆`Space` キー切替対応）・URL パーマリンク（`?photo=...`）＆リンクコピーボタン・サイト共通の画像読み込み失敗フォールバック＆ワンクリック再試行・フォーカストラップ＆復帰
+  - **OGP / PWA**: 専用 OGP 画像（`assets/ogp.png`, 1200×630）、各種メタタグ、`manifest.webmanifest`（ホーム画面追加対応）、オフライン表示バナー＆新バージョン更新通知トースト付き Service Worker を設定済み
 - **ビルド不要の静的構成**: HTML / CSS / JS のみで構成され、GitHub Pages 等にそのまま公開可能
 
 ## ファイル構成
@@ -44,9 +45,9 @@
 - `films.html` — Letterboxd 映画レビュー（邦題・原題併記・キーワード検索・SVG スター・評価分布ヒストグラム・統計カード連動フィルタ・視聴年＆レビューありフィルタ・全文展開・視聴日／評価／公開年ソート対応）の専用ページ
 - `music.html` — お気に入りの Spotify / YouTube プレイリストを曲リスト＆各サービスへのリンクカードでまとめた専用ページ（曲検索付き）
 - `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用のワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・Grid / 3D モメンタムカルーセル切替＆Auto 速度スライダー・シークバー・アンビエントグロー・並び替え・無限スクロール・スライドショー対応ライトボックス）
-- `world.html` — Snell の法則による物理屈折リキッドガラスリングで 9 つの情景を巡るフルビューポート専用ページ（`world.js`・`assets/worlds/` 画像自動同期＆`worlds.json` カスタムメタ対応）
+- `world.html` — Snell の法則による物理屈折リキッドガラスリングで情景を巡るフルビューポート専用ページ（オンデマンド背景読み込み・オービット軌道線＆`01 / NN` カウンター・フォーカル色光輪パルス・フルスクリーン拡大鑑賞モード対応）
 - `links.html` — SNS・GitHub・Note・YouTube・Twitch・Letterboxd・VRChat の全 9 アカウントを 3×3 カード（ブランドカラーホバー・サイト内ライブ件数バッジ・ハンドルコピー＆トースト通知・オフライン生成 QR コードモーダル付き）でまとめた専用リンクページ
-- `about.html` — プロフィール・Favorites・Environment をまとめた 2 カラム専用ページ
+- `about.html` — プロフィール・Now ステータス・Favorites・Environment をまとめた 2 カラム専用ページ
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（カテゴリ別 Embed 色分け・下書き自動保存・右カラムに難易度切替＆ランク付き「Orbital Rhythm」ミニゲーム）
 - `feed.xml` — Works・Note・Films の最新更新を自動生成する RSS 2.0 フィード
 - `404.html` — Membrane デザイン準拠のカスタム 404 ページ
