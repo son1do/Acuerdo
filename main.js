@@ -4189,12 +4189,11 @@
       const CATEGORY_PLACEHOLDERS = {
         "ご感想・メッセージ": "サイトや制作物のご感想など、お気軽にどうぞ",
         "制作・開発の相談": "ご相談内容・ツールや技術スタック・ご要望などをご記入ください",
-        "ゲーム・VRChat": "遊んでいるゲームや VRChat のお名前・フレンド申請のひとことなど",
         "その他": "メッセージを入力してください",
       };
 
       const syncCategoryUI = (val) => {
-        const next = val || "ご感想・メッセージ";
+        const next = val && val in CATEGORY_PLACEHOLDERS ? val : "ご感想・メッセージ";
         if (contactCategory) contactCategory.value = next;
         contactCatPills.forEach((pill) => {
           const active = pill.getAttribute("data-contact-cat") === next;
