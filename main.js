@@ -2414,9 +2414,6 @@
         card.innerHTML = `
           <img class="momentum-card-img" src="" alt="" decoding="async" />
           <div class="momentum-blur-layer momentum-blur-1" aria-hidden="true"></div>
-          <div class="momentum-blur-layer momentum-blur-2" aria-hidden="true"></div>
-          <div class="momentum-blur-layer momentum-blur-3" aria-hidden="true"></div>
-          <div class="momentum-blur-layer momentum-blur-4" aria-hidden="true"></div>
           <div class="momentum-tint" aria-hidden="true"></div>
           <div class="momentum-shine" data-shine aria-hidden="true"></div>
           <div class="momentum-ring" aria-hidden="true"></div>
@@ -2442,6 +2439,9 @@
           indexEl: card.querySelector(".momentum-index"),
           boundKey: "",
           shotIdx: 0,
+          lastZ: "",
+          lastOp: "",
+          isCenter: false,
         });
         fragment.appendChild(card);
       }
@@ -2740,17 +2740,29 @@
 
           const finalScale = Math.max(0.45, depthScale * entranceScale);
           slot.el.style.transform = `translate3d(${visualPos.toFixed(2)}px, ${yOffset.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${finalScale.toFixed(4)})`;
-          slot.el.style.opacity = opacity.toFixed(3);
-          slot.el.style.zIndex = String(Math.round((1.5 - absDist) * 100));
-          slot.el.style.boxShadow =
-            absDist < 0.32
-              ? "0 28px 60px rgba(0, 0, 0, 0.62), 0 4px 16px rgba(0, 0, 0, 0.35)"
-              : "0 16px 32px rgba(0, 0, 0, 0.42)";
+
+          const opStr = opacity.toFixed(3);
+          if (slot.lastOp !== opStr) {
+            slot.lastOp = opStr;
+            slot.el.style.opacity = opStr;
+          }
+
+          const zStr = String(Math.round((1.5 - absDist) * 100));
+          if (slot.lastZ !== zStr) {
+            slot.lastZ = zStr;
+            slot.el.style.zIndex = zStr;
+          }
+
+          const nextCenter = absDist < 0.32;
+          if (slot.isCenter !== nextCenter) {
+            slot.isCenter = nextCenter;
+            slot.el.classList.toggle("is-center", nextCenter);
+          }
 
           const shineOffset = (visualPos / viewportW) * 200;
-          const shineAlpha = Math.max(0.01, 0.12 - absDist * 0.08);
-          slot.shine.style.background = `linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, ${shineAlpha.toFixed(3)}) 50%, transparent 70%)`;
-          slot.shine.style.transform = `translateX(${shineOffset.toFixed(1)}px)`;
+          const shineOpacity = Math.max(0.08, 0.85 - absDist * 0.55);
+          slot.shine.style.opacity = shineOpacity.toFixed(2);
+          slot.shine.style.transform = `translate3d(${shineOffset.toFixed(1)}px, 0, 0)`;
         }
 
         rafId = requestAnimationFrame(renderFrame);
@@ -3006,6 +3018,8 @@
       return {
         activate() {
           isActive = true;
+          document.body.dataset.carousel3dActive = "1";
+          window.dispatchEvent(new Event("sonido:bg-pause-sync"));
           computeMetrics();
           lastFrameAt = performance.now();
           entranceStartAt = performance.now();
@@ -3018,6 +3032,8 @@
         },
         deactivate() {
           isActive = false;
+          delete document.body.dataset.carousel3dActive;
+          window.dispatchEvent(new Event("sonido:bg-pause-sync"));
           stopLoop();
         },
         resetData() {
@@ -4355,20 +4371,45 @@
       header.appendChild(progressBar);
     }
 
-    const update = () => {
-      const y = window.scrollY;
-      header.classList.toggle("is-scrolled", y > 24);
-      const maxScroll = Math.max(
+    let maxScroll = 1;
+    let rafPending = false;
+
+    const recalcMaxScroll = () => {
+      maxScroll = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
+    };
+
+    const update = () => {
+      rafPending = false;
+      const y = window.scrollY;
+      header.classList.toggle("is-scrolled", y > 24);
       const ratio = Math.min(1, Math.max(0, y / maxScroll));
       progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     };
 
+    const scheduleUpdate = () => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(update);
+    };
+
+    recalcMaxScroll();
     update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener(
+      "resize",
+      () => {
+        recalcMaxScroll();
+        scheduleUpdate();
+      },
+      { passive: true }
+    );
+    window.addEventListener("load", () => {
+      recalcMaxScroll();
+      scheduleUpdate();
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -4384,8 +4425,8 @@
     const isHero = Boolean(heroSection);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const COLS = 50;
-    const ROWS = 30;
+    const COLS = isHero ? 50 : 24;
+    const ROWS = isHero ? 30 : 14;
     const SPRING = 0.025;
     const DAMPING = 0.93;
     const SPREAD = 0.18;
@@ -4627,7 +4668,7 @@
       }
     }
 
-    function stepPhysics(timeSec) {
+    function stepPhysics(timeSec, dtNorm = 1) {
       const radius = mouse.pressing ? 200 : 130;
       const radiusSq = radius * radius;
       const invRadius = 1 / radius;
@@ -4635,12 +4676,13 @@
       const mouseInside = mouse.inside;
       const mx = mouse.x;
       const my = mouse.y;
+      const dampingStep = dtNorm === 1 ? DAMPING : Math.pow(DAMPING, dtNorm);
 
       // 1. Breathing + Cursor Force + Spring + Damping
       for (let i = 0; i < vertices.length; i++) {
         const v = vertices[i];
         const breathe = Math.sin(timeSec * 0.6 + v.col * 0.15 + v.row * 0.12) * 2;
-        v.velZ += (breathe - v.offsetZ) * 0.002;
+        v.velZ += (breathe - v.offsetZ) * 0.002 * dtNorm;
 
         if (mouseInside) {
           const dx = v.x - mx;
@@ -4649,7 +4691,7 @@
           if (distSq > 0.000001 && distSq < radiusSq) {
             const dist = Math.sqrt(distSq);
             const falloff = 1 - dist * invRadius;
-            const force = falloff * falloff * strength;
+            const force = falloff * falloff * strength * dtNorm;
             const invDist = 1 / dist;
             v.vx += dx * invDist * force * 0.12;
             v.vy += dy * invDist * force * 0.12;
@@ -4657,17 +4699,17 @@
           }
         }
 
-        v.vx += (v.restX - v.x) * SPRING;
-        v.vy += (v.restY - v.y) * SPRING;
-        v.velZ -= v.offsetZ * SPRING * 1.5;
+        v.vx += (v.restX - v.x) * SPRING * dtNorm;
+        v.vy += (v.restY - v.y) * SPRING * dtNorm;
+        v.velZ -= v.offsetZ * SPRING * 1.5 * dtNorm;
 
-        v.vx *= DAMPING;
-        v.vy *= DAMPING;
-        v.velZ *= DAMPING;
+        v.vx *= dampingStep;
+        v.vy *= dampingStep;
+        v.velZ *= dampingStep;
 
-        v.x += v.vx;
-        v.y += v.vy;
-        v.offsetZ += v.velZ;
+        v.x += v.vx * dtNorm;
+        v.y += v.vy * dtNorm;
+        v.offsetZ += v.velZ * dtNorm;
       }
 
       // 2. 4-Neighbor Wave Propagation
@@ -5015,6 +5057,10 @@
       }
     }
 
+    let heroRect = isHero ? heroSection.getBoundingClientRect() : null;
+    let heroTransformDirty = false;
+    let applyHeroContentTransform = null;
+
     buildGrid();
     let resizeTimer = null;
     window.addEventListener(
@@ -5023,6 +5069,7 @@
         if (resizeTimer) clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
           resizeTimer = null;
+          if (isHero) heroRect = heroSection.getBoundingClientRect();
           buildGrid();
           if (reducedMotion) drawMesh(0);
         }, 120);
@@ -5035,39 +5082,50 @@
       const heroParallax = { x: 0, y: 0 };
       let heroScrollRatio = 0;
 
-      function applyHeroContentTransform() {
+      applyHeroContentTransform = function applyTransform() {
+        heroTransformDirty = false;
         if (!heroContent || reducedMotion) return;
         const scale = 1 - heroScrollRatio * 0.06;
         const tx = heroParallax.x;
         const ty = heroParallax.y - heroScrollRatio * 28;
         heroContent.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
         heroContent.style.opacity = String(Math.max(0.18, 1 - heroScrollRatio * 0.82).toFixed(3));
-      }
+      };
 
       // #21 Scroll-linked Depth Fade Transition
+      let scrollDepthRaf = false;
       const updateHeroScrollDepth = () => {
+        scrollDepthRaf = false;
         if (!heroContent || reducedMotion) return;
-        const h = Math.max(heroSection.offsetHeight || window.innerHeight, 1);
+        const h = Math.max((heroRect && heroRect.height) || window.innerHeight, 1);
         heroScrollRatio = Math.min(1, Math.max(0, window.scrollY / (h * 0.78)));
         applyHeroContentTransform();
       };
       updateHeroScrollDepth();
-      window.addEventListener("scroll", updateHeroScrollDepth, { passive: true });
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (scrollDepthRaf) return;
+          scrollDepthRaf = true;
+          requestAnimationFrame(updateHeroScrollDepth);
+        },
+        { passive: true }
+      );
 
       heroSection.addEventListener(
         "mousemove",
         (e) => {
-          const rect = heroSection.getBoundingClientRect();
+          const rect = heroRect || heroSection.getBoundingClientRect();
           mouse.x = e.clientX - rect.left;
-          mouse.y = e.clientY - rect.top;
+          mouse.y = e.clientY - rect.top + window.scrollY;
           mouse.inside = true;
-          // #14 Subtle Hero Content Parallax
+          // #14 Subtle Hero Content Parallax (batched to rAF)
           if (heroContent && !reducedMotion) {
             const nx = (mouse.x / Math.max(rect.width, 1) - 0.5) * 2;
             const ny = (mouse.y / Math.max(rect.height, 1) - 0.5) * 2;
             heroParallax.x = -nx * 4;
             heroParallax.y = -ny * 3;
-            applyHeroContentTransform();
+            heroTransformDirty = true;
           }
         },
         { passive: true }
@@ -5079,7 +5137,7 @@
         mouse.y = -9999;
         heroParallax.x = 0;
         heroParallax.y = 0;
-        applyHeroContentTransform();
+        heroTransformDirty = true;
       });
       heroSection.addEventListener("mousedown", (e) => {
         mouse.pressing = true;
@@ -5163,25 +5221,41 @@
 
     let rafId = null;
     let isCanvasVisible = true;
+    let isSubpageScrolling = false;
+    let scrollPauseTimer = null;
     let lastFrameTime = 0;
-    const minFrameInterval = isHero ? 0 : 33; // ~30fps on ambient subpages
+    const minFrameInterval = isHero ? 0 : 40; // ~25fps on ambient subpages
+
+    function shouldRunLoop() {
+      if (!isCanvasVisible || document.hidden) return false;
+      if (!isHero && (isSubpageScrolling || document.body.dataset.carousel3dActive === "1")) {
+        return false;
+      }
+      return true;
+    }
 
     function loop(now) {
-      if (!isCanvasVisible || document.hidden) {
+      if (!shouldRunLoop()) {
         rafId = null;
         return;
       }
       if (minFrameInterval === 0 || now - lastFrameTime >= minFrameInterval) {
+        const dtMs = lastFrameTime > 0 ? now - lastFrameTime : 16.6667;
+        const dtNorm = Math.min(2.2, Math.max(0.35, dtMs / 16.6667));
         lastFrameTime = now;
         const timeSec = now * 0.001;
-        stepPhysics(timeSec);
+        if (heroTransformDirty && applyHeroContentTransform) {
+          applyHeroContentTransform();
+        }
+        stepPhysics(timeSec, isHero ? dtNorm : 1);
         drawMesh(timeSec);
       }
       rafId = requestAnimationFrame(loop);
     }
 
     function startLoop() {
-      if (rafId === null && isCanvasVisible && !document.hidden) {
+      if (rafId === null && shouldRunLoop()) {
+        lastFrameTime = 0;
         rafId = requestAnimationFrame(loop);
       }
     }
@@ -5191,6 +5265,29 @@
         cancelAnimationFrame(rafId);
         rafId = null;
       }
+    }
+
+    if (!isHero) {
+      // Draw initial ambient frame once immediately, then pause during active scrolling or 3D carousel
+      drawMesh(0);
+      window.addEventListener(
+        "scroll",
+        () => {
+          isSubpageScrolling = true;
+          stopLoop();
+          if (scrollPauseTimer) clearTimeout(scrollPauseTimer);
+          scrollPauseTimer = setTimeout(() => {
+            scrollPauseTimer = null;
+            isSubpageScrolling = false;
+            startLoop();
+          }, 160);
+        },
+        { passive: true }
+      );
+      window.addEventListener("sonido:bg-pause-sync", () => {
+        if (shouldRunLoop()) startLoop();
+        else stopLoop();
+      });
     }
 
     if (isHero && typeof IntersectionObserver !== "undefined") {
@@ -5263,14 +5360,27 @@
   function initCardSpotlights() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     document.querySelectorAll(".works-grid, .platform-list").forEach((container) => {
+      let pendingCard = null;
+      let pendingX = 0;
+      let pendingY = 0;
+      let rafScheduled = false;
       container.addEventListener(
         "pointermove",
         (e) => {
           const card = e.target.closest(".work-card, .platform-item");
           if (!card) return;
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+          pendingCard = card;
+          pendingX = e.clientX;
+          pendingY = e.clientY;
+          if (rafScheduled) return;
+          rafScheduled = true;
+          requestAnimationFrame(() => {
+            rafScheduled = false;
+            if (!pendingCard) return;
+            const rect = pendingCard.getBoundingClientRect();
+            pendingCard.style.setProperty("--mx", `${pendingX - rect.left}px`);
+            pendingCard.style.setProperty("--my", `${pendingY - rect.top}px`);
+          });
         },
         { passive: true }
       );
@@ -5289,11 +5399,21 @@
     btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>`;
     document.body.appendChild(btn);
 
+    let rafPending = false;
     const update = () => {
+      rafPending = false;
       btn.classList.toggle("is-visible", window.scrollY > 420);
     };
     update();
-    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(update);
+      },
+      { passive: true }
+    );
     btn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });

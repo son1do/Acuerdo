@@ -201,7 +201,6 @@ button {
   transition:
     background-color var(--duration-base) var(--ease-out),
     border-color var(--duration-base) var(--ease-out),
-    backdrop-filter var(--duration-base) var(--ease-out),
     padding var(--duration-base) var(--ease-out);
 }
 
@@ -2203,6 +2202,11 @@ button {
   text-align: left;
   color: #ffffff;
   outline: none;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42);
+}
+
+.momentum-card.is-center {
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.62), 0 4px 16px rgba(0, 0, 0, 0.35);
 }
 
 .momentum-card:focus-visible {
@@ -2224,7 +2228,7 @@ button {
   transform: scale(1.05);
 }
 
-/* 4 Progressive Blur Layers (bottom 20%) */
+/* Single-pass Bottom Blur Layer (GPU-friendly replacement for 4 stacked blurs) */
 .momentum-blur-layer {
   position: absolute;
   inset: 0;
@@ -2234,31 +2238,20 @@ button {
 }
 
 .momentum-blur-1 {
-  filter: blur(6px);
-  transform: scale(1.05);
-  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 14%, rgba(0, 0, 0, 0) 28%);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 14%, rgba(0, 0, 0, 0) 28%);
-}
-
-.momentum-blur-2 {
-  filter: blur(14px);
+  filter: blur(18px);
   transform: scale(1.08);
-  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 11%, rgba(0, 0, 0, 0) 22%);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 11%, rgba(0, 0, 0, 0) 22%);
-}
-
-.momentum-blur-3 {
-  filter: blur(28px);
-  transform: scale(1.12);
-  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 8%, rgba(0, 0, 0, 0) 16%);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 8%, rgba(0, 0, 0, 0) 16%);
-}
-
-.momentum-blur-4 {
-  filter: blur(50px);
-  transform: scale(1.16);
-  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 5%, rgba(0, 0, 0, 0) 10%);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 5%, rgba(0, 0, 0, 0) 10%);
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.55) 14%,
+    rgba(0, 0, 0, 0) 28%
+  );
+  mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.55) 14%,
+    rgba(0, 0, 0, 0) 28%
+  );
 }
 
 .momentum-tint {
@@ -2276,9 +2269,15 @@ button {
 .momentum-shine {
   position: absolute;
   inset: -10%;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 70%
+  );
   mix-blend-mode: overlay;
   pointer-events: none;
-  will-change: transform;
+  will-change: transform, opacity;
 }
 
 .momentum-ring {
@@ -5129,6 +5128,11 @@ button {
   filter: brightness(0.84) saturate(1.04);
   will-change: opacity, transform;
   animation: vis-kenburns 34s ease-in-out infinite alternate;
+}
+
+.vis-bg.is-hidden {
+  visibility: hidden;
+  animation-play-state: paused;
 }
 
 .vis-vignette {

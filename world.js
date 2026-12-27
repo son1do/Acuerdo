@@ -589,6 +589,14 @@
   computeLayout();
   publishFocal(0);
 
+  let bgWrapSettled = false;
+  let lastWobbleAt = 0;
+  const lastBgOp = new Array(N).fill("");
+  const lastBgHidden = new Array(N).fill(false);
+  const lastDiscFilter = new Array(N).fill("");
+  const lastRimOp = new Array(N).fill("");
+  const lastDiscZ = new Array(N).fill("");
+
   // Single rAF engine driving everything per frame
   function tick(now) {
     if (!document.hidden && isInView) {
@@ -615,15 +623,21 @@
         }
       }
 
-      if (bgWrap) {
+      if (bgWrap && !bgWrapSettled) {
         const bgScale = 1 + (1 - bgProgress) * 0.12;
         const bgBlur = (1 - bgProgress) * 20;
         bgWrap.style.opacity = bgProgress.toFixed(3);
         bgWrap.style.transform = `scale(${bgScale.toFixed(4)})`;
         bgWrap.style.filter = bgBlur > 0.05 ? `blur(${bgBlur.toFixed(2)}px)` : "none";
+        if (bgProgress >= 1) {
+          bgWrapSettled = true;
+          bgWrap.style.willChange = "auto";
+        }
       }
-      if (glowEl) {
+      if (glowEl && !bgWrapSettled) {
         glowEl.style.opacity = (0.32 * bgProgress).toFixed(3);
+      } else if (glowEl && glowEl.style.opacity !== "0.320") {
+        glowEl.style.opacity = "0.320";
       }
 
       const enterEased = smoothstep(enter);
@@ -634,8 +648,18 @@
       const nearestIdx = ((Math.round(pos) % N) + N) % N;
       publishFocal(nearestIdx);
 
-      // 4. Living liquid-glass wobble (Chromium only, skipped under reduced-motion)
-      if (isChromium && !reducedMotionQuery.matches && dispR && dispG && dispB) {
+      // 4. Living liquid-glass wobble (Chromium only, throttled to ~24fps & paused during drag/tween)
+      if (
+        isChromium &&
+        !reducedMotionQuery.matches &&
+        !dragging &&
+        !isTweening &&
+        dispR &&
+        dispG &&
+        dispB &&
+        now - lastWobbleAt >= 42
+      ) {
+        lastWobbleAt = now;
         const wob =
           1 +
           WOBBLE *
@@ -655,9 +679,18 @@
         const off = wrapOff(i - pos);
         const absOff = Math.abs(off);
 
-        // Backdrop cross-fade
+        // Backdrop cross-fade (hide & pause Ken Burns on fully transparent layers)
         const bgOp = clamp(1.05 - absOff, 0, 1);
-        bgEls[i].style.opacity = bgOp.toFixed(3);
+        const isHiddenBg = bgOp <= 0.002;
+        if (lastBgHidden[i] !== isHiddenBg) {
+          lastBgHidden[i] = isHiddenBg;
+          bgEls[i].classList.toggle("is-hidden", isHiddenBg);
+        }
+        const bgOpStr = isHiddenBg ? "0" : bgOp.toFixed(3);
+        if (lastBgOp[i] !== bgOpStr) {
+          lastBgOp[i] = bgOpStr;
+          bgEls[i].style.opacity = bgOpStr;
+        }
 
         // Ring geometry
         const ang = -Math.PI / 2 + off * STEP_ANGLE + spin;
@@ -675,21 +708,32 @@
         const topness = smoothstep(clamp(1 - absOff, 0, 1));
         const s = BASE_SCALE + TOP_EMPHASIS * topness;
         const lift = LIFT * topness;
-        const z = Math.round(100 + topness * 120 - by * 0.02);
+        const zStr = String(Math.round(100 + topness * 120 - by * 0.02));
 
         const el = discEls[i];
-        el.style.transform = `translate(-50%, -50%) translate(${bx.toFixed(2)}px, ${(by - lift).toFixed(2)}px) scale(${(s * eScale).toFixed(4)})`;
+        el.style.transform = `translate(-50%, -50%) translate3d(${bx.toFixed(2)}px, ${(by - lift).toFixed(2)}px, 0) scale(${(s * eScale).toFixed(4)})`;
         el.style.opacity = le.toFixed(3);
         el.style.visibility = le < 0.02 ? "hidden" : "visible";
-        el.style.zIndex = String(z);
+        if (lastDiscZ[i] !== zStr) {
+          lastDiscZ[i] = zStr;
+          el.style.zIndex = zStr;
+        }
 
         const tone = scenes[i].tone;
         const sepia = tone === "ink" ? 0.14 : tone === "photo" ? 0.08 : 0;
         const gray = clamp((1 - topness) * 0.55, 0, 0.55);
         const bright = 0.9 + 0.1 * topness;
         const blurPx = (1 - le) * 8;
-        discImgs[i].style.filter = `grayscale(${gray.toFixed(3)}) sepia(${sepia}) brightness(${bright.toFixed(3)})${blurPx > 0.05 ? ` blur(${blurPx.toFixed(2)}px)` : ""}`;
-        discRims[i].style.opacity = (0.42 + 0.4 * topness).toFixed(3);
+        const nextFilter = `grayscale(${gray.toFixed(2)}) sepia(${sepia}) brightness(${bright.toFixed(2)})${blurPx > 0.05 ? ` blur(${blurPx.toFixed(1)}px)` : ""}`;
+        if (lastDiscFilter[i] !== nextFilter) {
+          lastDiscFilter[i] = nextFilter;
+          discImgs[i].style.filter = nextFilter;
+        }
+        const nextRimOp = (0.42 + 0.4 * topness).toFixed(2);
+        if (lastRimOp[i] !== nextRimOp) {
+          lastRimOp[i] = nextRimOp;
+          discRims[i].style.opacity = nextRimOp;
+        }
       }
     }
 
