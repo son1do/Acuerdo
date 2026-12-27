@@ -2128,12 +2128,6 @@ button {
   color: var(--text-muted);
 }
 
-.gallery-carousel-hint {
-  font-size: 11px;
-  color: var(--text-subtle);
-  letter-spacing: 0.04em;
-}
-
 .gallery-carousel-viewport {
   position: relative;
   width: 100%;
