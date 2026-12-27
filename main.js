@@ -6266,7 +6266,7 @@
         const href = a.getAttribute("href") || "#";
         const label = a.textContent || "";
         const isCurrent = a.classList.contains("is-current");
-        return `<a href="${escapeAttr(href)}" class="mobile-drawer-link${isCurrent ? " is-current" : ""}"${isCurrent ? ' aria-current="page"' : ""}><span>${escapeHtml(label)}</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>`;
+        return `<a href="${escapeHtml(href)}" class="mobile-drawer-link${isCurrent ? " is-current" : ""}"${isCurrent ? ' aria-current="page"' : ""}><span>${escapeHtml(label)}</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>`;
       })
       .join("");
 
@@ -6409,7 +6409,7 @@
       <div class="cmd-palette-dialog" role="dialog" aria-modal="true" aria-label="サイト内クイック検索">
         <div class="cmd-palette-input-row">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" class="cmd-palette-input" placeholder="ページ・Works・Note・映画・World を検索..." autocomplete="off" spellcheck="false" />
+          <input type="search" id="cmd-palette-input" name="cmd-palette-search" class="cmd-palette-input" placeholder="ページ・Works・Note・映画・World を検索..." autocomplete="off" spellcheck="false" />
           <kbd class="cmd-esc-hint">ESC</kbd>
         </div>
         <div class="cmd-palette-list" role="listbox"></div>
