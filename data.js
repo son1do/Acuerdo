@@ -493,7 +493,7 @@ window.SONIDO_DATA = {
       {
         "title": "変拍子",
         "url": "https://open.spotify.com/playlist/6e5gYIPVZmZukAvwrySwM7",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
         "tracks": [
           {
             "title": "Levitation 21",
@@ -1434,7 +1434,7 @@ window.SONIDO_DATA = {
       "rating": "4.0",
       "ratingText": "★★★★",
       "watchedDate": "2026.07.11",
-      "poster": "",
+      "poster": "https://m.media-amazon.com/images/M/MV5BNWJmNjA4MzYtMzgxZC00NTFhLWE2MDQtZTFkODYzZjY3ZDY4XkEyXkFqcGc@._V1_UX600_.jpg",
       "review": "",
       "url": "https://boxd.it/i5S6R3"
     },
@@ -1510,7 +1510,7 @@ window.SONIDO_DATA = {
       "rating": "5.0",
       "ratingText": "★★★★★",
       "watchedDate": "2025.11.23",
-      "poster": "",
+      "poster": "https://m.media-amazon.com/images/M/MV5BMDUzMjNiNGQtN2I2Yi00M2ZjLWI4NTQtNDkwNjUzYmY4ZTY4XkEyXkFqcGc@._V1_UX600_.jpg",
       "review": "",
       "url": "https://boxd.it/i5RNRN",
       "titleJa": "秒速5センチメートル"
@@ -1565,7 +1565,7 @@ window.SONIDO_DATA = {
       "rating": "5.0",
       "ratingText": "★★★★★",
       "watchedDate": "",
-      "poster": "",
+      "poster": "https://m.media-amazon.com/images/M/MV5BNjY1OTAwNmUtYjY3Ny00MTFjLTk5MDctZmNiNTYwZTAyOWE1XkEyXkFqcGc@._V1_UX600_.jpg",
       "review": "",
       "url": "https://boxd.it/YJb8"
     },
@@ -1576,7 +1576,7 @@ window.SONIDO_DATA = {
       "rating": "5.0",
       "ratingText": "★★★★★",
       "watchedDate": "",
-      "poster": "",
+      "poster": "https://m.media-amazon.com/images/M/MV5BNzVjOWEwYjEtNDJhOC00YjUyLThjMWItMDQwZGY1ODM4YzI3XkEyXkFqcGc@._V1_UX600_.jpg",
       "review": "",
       "url": "https://boxd.it/PgDE"
     },
@@ -1587,7 +1587,7 @@ window.SONIDO_DATA = {
       "rating": "5.0",
       "ratingText": "★★★★★",
       "watchedDate": "",
-      "poster": "",
+      "poster": "https://m.media-amazon.com/images/M/MV5BZWFiNmRkY2MtN2ViZC00MzhhLWI0YWYtNzVlZWFmZDI3ZjE3XkEyXkFqcGc@._V1_UX600_.jpg",
       "review": "",
       "url": "https://boxd.it/Cgri"
     },
@@ -1619,7 +1619,7 @@ window.SONIDO_DATA = {
       "rating": "5.0",
       "ratingText": "★★★★★",
       "watchedDate": "",
-      "poster": "",
+      "poster": "https://m.media-amazon.com/images/M/MV5BOTMyMjEyNzIzMV5BMl5BanBnXkFtZTgwNzIyNjU0NzE@._V1_UX600_.jpg",
       "review": "",
       "url": "https://boxd.it/84xS"
     },
@@ -1630,7 +1630,7 @@ window.SONIDO_DATA = {
       "rating": "4.5",
       "ratingText": "★★★★½",
       "watchedDate": "",
-      "poster": "",
+      "poster": "https://m.media-amazon.com/images/M/MV5BYjg1Mjc3MjQtMTZjNy00YWVlLWFhMWEtMWI3ZTgxYjJmNmRlXkEyXkFqcGc@._V1_UX600_.jpg",
       "review": "",
       "url": "https://boxd.it/F0vO"
     },
@@ -1641,7 +1641,7 @@ window.SONIDO_DATA = {
       "rating": "4.5",
       "ratingText": "★★★★½",
       "watchedDate": "",
-      "poster": "",
+      "poster": "https://m.media-amazon.com/images/M/MV5BMTQ1MjQwMTE5OF5BMl5BanBnXkFtZTgwNjk3MTcyMDE@._V1_UX600_.jpg",
       "review": "",
       "url": "https://boxd.it/3GNa"
     },
@@ -1651,7 +1651,7 @@ window.SONIDO_DATA = {
       "rating": "4.5",
       "ratingText": "★★★★½",
       "watchedDate": "",
-      "poster": "",
+      "poster": "https://m.media-amazon.com/images/M/MV5BMTAxNDYxMjg0MjNeQTJeQWpwZ15BbWU3MDcyNTk2OTM@._V1_UX600_.jpg",
       "review": "",
       "url": "https://boxd.it/15gO",
       "titleJa": "塔の上のラプンツェル"
@@ -1663,7 +1663,7 @@ window.SONIDO_DATA = {
       "rating": "4.5",
       "ratingText": "★★★★½",
       "watchedDate": "",
-      "poster": "",
+      "poster": "https://m.media-amazon.com/images/M/MV5BMTY5OTU0OTc2NV5BMl5BanBnXkFtZTcwMzU4MDcyMQ@@._V1_UX600_.jpg",
       "review": "",
       "url": "https://boxd.it/1XLm"
     },
@@ -1674,7 +1674,7 @@ window.SONIDO_DATA = {
       "rating": "4.5",
       "ratingText": "★★★★½",
       "watchedDate": "",
-      "poster": "",
+      "poster": "https://m.media-amazon.com/images/M/MV5BMTc5NjExNTA5OV5BMl5BanBnXkFtZTYwMTQ0ODY2._V1_UX600_.jpg",
       "review": "",
       "url": "https://boxd.it/72i"
     },

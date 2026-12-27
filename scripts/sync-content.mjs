@@ -702,29 +702,41 @@ async function fetchFallbackPoster(title, year) {
   const targetNorm = norm(title);
   const targetYear = Number(year || 0);
 
-  // 1. iTunes Search API (US movies)
+  // 1. IMDb Suggestion API (movies, anime movies, and TV series with exact year matching)
   try {
-    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(title)}&media=movie&country=us&limit=6`;
-    const res = await fetchWithTimeout(url, { headers: { "User-Agent": "SonidoHomepage/1.0" } }, 7000);
-    if (res.ok) {
-      const json = await res.json();
-      const hit = (json.results || []).find((x) => {
-        if (!x.artworkUrl100) return false;
-        const n = norm(x.trackName);
-        const y = Number(String(x.releaseDate || "").slice(0, 4));
-        const yearOk = !targetYear || !y || Math.abs(y - targetYear) <= 1;
-        const nameOk = n === targetNorm || n.includes(targetNorm) || targetNorm.includes(n);
-        return yearOk && nameOk;
-      });
-      if (hit) {
-        return hit.artworkUrl100.replace(/100x100bb/i, "600x900bb");
+    const q = encodeURIComponent(
+      String(title || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9 ]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+    );
+    if (q) {
+      const url = `https://v3.sg.media-imdb.com/suggestion/x/${q}.json`;
+      const res = await fetchWithTimeout(url, { headers: { "User-Agent": "Mozilla/5.0" } });
+      if (res.ok) {
+        const json = await res.json();
+        const items = (json.d || []).filter((x) => x && x.i && x.i.imageUrl && x.y);
+        const exact = items.find(
+          (x) => (!targetYear || Number(x.y) === targetYear) && norm(x.l) === targetNorm
+        );
+        const yearMatch = items.find((x) => targetYear && Number(x.y) === targetYear);
+        const nearMatch = items.find(
+          (x) =>
+            (!targetYear || Math.abs(Number(x.y) - targetYear) <= 1) &&
+            (norm(x.l) === targetNorm || norm(x.l).includes(targetNorm))
+        );
+        const hit = exact || yearMatch || nearMatch;
+        if (hit && hit.i && hit.i.imageUrl) {
+          return hit.i.imageUrl.replace(/\._V1_\.jpg$/i, "._V1_UX600_.jpg");
+        }
       }
     }
   } catch {
     // Fallback to TVMaze
   }
 
-  // 2. TVMaze API (TV series / anime / dramas)
+  // 2. TVMaze API (TV series / anime / dramas — strict normalized title match)
   try {
     const url = `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(title)}`;
     const res = await fetchWithTimeout(url, { headers: { "User-Agent": "SonidoHomepage/1.0" } }, 7000);
