@@ -1694,6 +1694,38 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
+      "date": "2026.12.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_15-59-29.400_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_15-59-29.400_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_16-05-32.239_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_16-05-32.239_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_16-11-38.965_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_16-11-38.965_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_16-15-57.921_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_16-15-57.921_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.12.25",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-25_23-46-59.715_1920x1080.webp",
