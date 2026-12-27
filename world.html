@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World | Sonido/Acuerdo</title>
+  <meta name="description" content="Sonido/Acuerdo の World ギャラリー。屈折するリキッドガラスのリングで各ワールドの情景を巡るインタラクティブビューです。" />
+  <link rel="canonical" href="https://son1do.github.io/Acuerdo/world.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://son1do.github.io/Acuerdo/world.html" />
+  <meta property="og:site_name" content="Sonido/Acuerdo" />
+  <meta property="og:title" content="World | Sonido/Acuerdo" />
+  <meta property="og:description" content="屈折するリキッドガラスのリングで各ワールドの情景を巡るインタラクティブビュー。" />
+  <meta property="og:image" content="https://son1do.github.io/Acuerdo/assets/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="World | Sonido/Acuerdo" />
+  <meta name="twitter:description" content="屈折するリキッドガラスのリングで各ワールドの情景を巡るインタラクティブビュー。" />
+  <meta name="twitter:image" content="https://son1do.github.io/Acuerdo/assets/ogp.png" />
+  <meta name="theme-color" content="#0b0908" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+</head>
+<body class="world-page-body" data-page-title="World">
+  <!-- Top Navigation -->
+  <header class="site-header vis-site-header" id="site-header">
+    <div class="shell header-inner">
+      <a href="./index.html" class="brand-wordmark">
+        <img src="./assets/icon.svg" alt="" class="brand-icon" width="28" height="28" />
+        <span id="brand-name">Sonido/Acuerdo</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="./works.html" class="nav-link">Works</a>
+        <a href="./notes.html" class="nav-link">Note</a>
+        <a href="./films.html" class="nav-link">Films</a>
+        <a href="./music.html" class="nav-link">Music</a>
+        <a href="./gallery.html" class="nav-link">Gallery</a>
+        <a href="./world.html" class="nav-link is-current" aria-current="page">World</a>
+        <a href="./links.html" class="nav-link">Links</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <a href="./contact.html" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="vis-root" id="vis-root" aria-label="World インタラクティブシーンリング">
+      <div class="vis-bgwrap" id="vis-bgwrap" aria-hidden="true"></div>
+      <div class="vis-vignette" aria-hidden="true"></div>
+      <div class="vis-glow" id="vis-glow" aria-hidden="true"></div>
+
+      <!-- Shared Snell's-law convex liquid-glass SVG filter (Chromium native) -->
+      <svg class="vis-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <filter
+            id="vis-glass"
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
+            color-interpolation-filters="sRGB"
+          >
+            <feImage
+              id="vis-glass-map"
+              x="0"
+              y="0"
+              width="150"
+              height="150"
+              preserveAspectRatio="none"
+              result="dispMap"
+            />
+            <feDisplacementMap
+              id="vis-disp-r"
+              in="SourceGraphic"
+              in2="dispMap"
+              scale="20"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="dispR"
+            />
+            <feColorMatrix
+              in="dispR"
+              type="matrix"
+              values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+              result="chR"
+            />
+            <feDisplacementMap
+              id="vis-disp-g"
+              in="SourceGraphic"
+              in2="dispMap"
+              scale="18"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="dispG"
+            />
+            <feColorMatrix
+              in="dispG"
+              type="matrix"
+              values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+              result="chG"
+            />
+            <feDisplacementMap
+              id="vis-disp-b"
+              in="SourceGraphic"
+              in2="dispMap"
+              scale="16"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="dispB"
+            />
+            <feColorMatrix
+              in="dispB"
+              type="matrix"
+              values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+              result="chB"
+            />
+            <feBlend in="chR" in2="chG" mode="screen" result="chRG" />
+            <feBlend in="chRG" in2="chB" mode="screen" />
+          </filter>
+        </defs>
+      </svg>
+
+      <div class="vis-orbit" id="vis-orbit"></div>
+
+      <div class="vis-title" id="vis-title" aria-live="polite">
+        <h1 class="vis-title-name" id="vis-title-name"></h1>
+        <p class="vis-title-sub" id="vis-title-sub"></p>
+      </div>
+
+      <button type="button" class="vis-chev vis-chev-left" id="vis-chev-left" aria-label="Rotate left">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+      <button type="button" class="vis-chev vis-chev-right" id="vis-chev-right" aria-label="Rotate right">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </section>
+  </main>
+
+  <script src="./data.js"></script>
+  <script src="./world.js"></script>
+</body>
+</html>
