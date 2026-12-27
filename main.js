@@ -4184,15 +4184,69 @@
         // Ignore storage restrictions
       }
 
-      const updateCharCount = () => {
-        if (!contactCharCount) return;
-        contactCharCount.textContent = `${contactMessage.value.length} / 1500`;
+      const contactCatPills = contactForm.querySelectorAll("[data-contact-cat]");
+      const contactCharFill = document.getElementById("contact-char-fill");
+      const CATEGORY_PLACEHOLDERS = {
+        "ご感想・メッセージ": "サイトや制作物のご感想など、お気軽にどうぞ",
+        "制作・開発の相談": "ご相談内容・ツールや技術スタック・ご要望などをご記入ください",
+        "ゲーム・VRChat": "遊んでいるゲームや VRChat のお名前・フレンド申請のひとことなど",
+        "その他": "メッセージを入力してください",
       };
+
+      const syncCategoryUI = (val) => {
+        const next = val || "ご感想・メッセージ";
+        if (contactCategory) contactCategory.value = next;
+        contactCatPills.forEach((pill) => {
+          const active = pill.getAttribute("data-contact-cat") === next;
+          pill.classList.toggle("is-active", active);
+          pill.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        contactMessage.placeholder = CATEGORY_PLACEHOLDERS[next] || "メッセージを入力してください";
+      };
+
+      const updateCharCount = () => {
+        const len = contactMessage.value.length;
+        if (contactCharCount) {
+          contactCharCount.textContent = `${len} / 1500`;
+        }
+        if (contactCharFill) {
+          const pct = Math.min(100, (len / 1500) * 100);
+          contactCharFill.style.width = `${pct.toFixed(1)}%`;
+          contactCharFill.classList.toggle("is-warn", pct >= 85 && pct < 96);
+          contactCharFill.classList.toggle("is-limit", pct >= 96);
+        }
+      };
+
+      const markInvalidField = (el) => {
+        if (!el) return;
+        el.classList.remove("is-invalid");
+        void el.offsetWidth;
+        el.classList.add("is-invalid");
+        el.setAttribute("aria-invalid", "true");
+      };
+
+      const clearInvalidField = (el) => {
+        if (!el) return;
+        el.classList.remove("is-invalid");
+        el.removeAttribute("aria-invalid");
+      };
+
+      syncCategoryUI(contactCategory ? contactCategory.value : "ご感想・メッセージ");
       updateCharCount();
+      contactCatPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          syncCategoryUI(pill.getAttribute("data-contact-cat"));
+          saveContactDraft();
+        });
+      });
       if (contactCategory) contactCategory.addEventListener("change", saveContactDraft);
-      contactName.addEventListener("input", saveContactDraft);
+      contactName.addEventListener("input", () => {
+        if (contactName.value.trim()) clearInvalidField(contactName);
+        saveContactDraft();
+      });
       if (contactReply) contactReply.addEventListener("input", saveContactDraft);
       contactMessage.addEventListener("input", () => {
+        if (contactMessage.value.trim()) clearInvalidField(contactMessage);
         updateCharCount();
         saveContactDraft();
       });
@@ -4206,11 +4260,15 @@
         const website = contactWebsite ? contactWebsite.value : "";
 
         if (!name || !message) {
+          if (!name) markInvalidField(contactName);
+          if (!message) markInvalidField(contactMessage);
           setContactStatus("お名前とメッセージを入力してください。", "is-error");
           if (!name) contactName.focus();
           else contactMessage.focus();
           return;
         }
+        clearInvalidField(contactName);
+        clearInvalidField(contactMessage);
 
         const endpoint = String(site.contactEndpoint || "").trim();
         if (!endpoint) {
@@ -4249,6 +4307,9 @@
             snippet: message.length > 90 ? `${message.slice(0, 90)}…` : message,
           };
           contactForm.reset();
+          syncCategoryUI("ご感想・メッセージ");
+          clearInvalidField(contactName);
+          clearInvalidField(contactMessage);
           try {
             sessionStorage.removeItem(CONTACT_DRAFT_KEY);
           } catch {
