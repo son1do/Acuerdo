@@ -660,7 +660,7 @@ function loadLetterboxdCsvFilms() {
     if (r["Letterboxd URI"]) item.url = r["Letterboxd URI"];
   });
 
-  // 2. diary.csv (exact Watched Date)
+  // 2. diary.csv (exact Watched Date — keep latest date across rewatches)
   readCsvFile("diary.csv").forEach((r) => {
     const item = ensure(r);
     if (!item) return;
@@ -669,12 +669,15 @@ function loadLetterboxdCsvFilms() {
       item.ratingText = formatStarRating(item.rating);
     }
     if (r["Watched Date"]) {
-      item.watchedDate = r["Watched Date"].replace(/-/g, ".");
+      const candidate = r["Watched Date"].replace(/-/g, ".");
+      if (!item.watchedDate || candidate >= item.watchedDate) {
+        item.watchedDate = candidate;
+      }
     }
     if (r["Letterboxd URI"]) item.url = r["Letterboxd URI"];
   });
 
-  // 3. reviews.csv (review text + watched date)
+  // 3. reviews.csv (review text + watched date — keep latest date across rewatches)
   readCsvFile("reviews.csv").forEach((r) => {
     const item = ensure(r);
     if (!item) return;
@@ -683,7 +686,10 @@ function loadLetterboxdCsvFilms() {
       item.ratingText = formatStarRating(item.rating);
     }
     if (r["Watched Date"]) {
-      item.watchedDate = r["Watched Date"].replace(/-/g, ".");
+      const candidate = r["Watched Date"].replace(/-/g, ".");
+      if (!item.watchedDate || candidate >= item.watchedDate) {
+        item.watchedDate = candidate;
+      }
     }
     if (r.Review) {
       item.review = r.Review.replace(/\s+/g, " ").trim();

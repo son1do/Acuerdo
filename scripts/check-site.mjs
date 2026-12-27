@@ -153,6 +153,17 @@ if (fs.existsSync(ogpPath)) {
   check(ogpSize > 1000, `assets/ogp.png looks too small (${ogpSize} bytes)`);
 }
 
+// 4. Verify relative image links referenced in README.md exist
+const readmePath = path.join(ROOT, "README.md");
+if (fs.existsSync(readmePath)) {
+  const readme = fs.readFileSync(readmePath, "utf8");
+  const imgRegex = /!\[[^\]]*\]\(\.\/(assets\/[^)\s]+)\)/g;
+  let m;
+  while ((m = imgRegex.exec(readme)) !== null) {
+    check(fs.existsSync(path.join(ROOT, m[1])), `README.md: missing referenced image ./${m[1]}`);
+  }
+}
+
 if (errors.length > 0) {
   console.error("Site check FAILED:");
   errors.forEach((e) => console.error(`  - ${e}`));
