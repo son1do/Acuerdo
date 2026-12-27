@@ -1067,7 +1067,13 @@
             (b.watchedDate || "").localeCompare(a.watchedDate || "")
         );
       } else {
-        list.sort((a, b) => (b.watchedDate || "").localeCompare(a.watchedDate || ""));
+        list.sort(
+          (a, b) =>
+            (b.watchedDate || "").localeCompare(a.watchedDate || "") ||
+            Number(b.rating || 0) - Number(a.rating || 0) ||
+            Number(b.year || 0) - Number(a.year || 0) ||
+            (a.title || "").localeCompare(b.title || "")
+        );
       }
 
       if (filmsMode === "preview") {
@@ -2200,6 +2206,12 @@
       window.addEventListener("mouseup", () => {
         if (isDragging) endDrag();
       });
+      window.addEventListener("blur", () => {
+        if (isDragging) endDrag();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && isDragging) endDrag();
+      });
 
       // Touch events (axis-locked)
       carouselViewport.addEventListener(
@@ -2793,6 +2805,9 @@
         const targetCard = galleryGrid
           ? galleryGrid.querySelector(`[data-shot-index="${targetIdx}"]`)
           : null;
+        if (momentumCarousel && currentView === "carousel") {
+          momentumCarousel.syncToShot(targetIdx, 0);
+        }
         openLightbox(targetIdx);
         if (targetCard) {
           lastFocusedBeforeLightbox = targetCard;

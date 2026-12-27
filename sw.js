@@ -1,7 +1,17 @@
-const CACHE_NAME = "sonido-shell-v1";
+const SHELL_CACHE = "sonido-shell-v2";
+const MEDIA_CACHE = "sonido-media-v1";
+const MAX_MEDIA_ENTRIES = 60;
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./works.html",
+  "./notes.html",
+  "./films.html",
+  "./music.html",
+  "./gallery.html",
+  "./links.html",
+  "./about.html",
+  "./contact.html",
   "./styles.css",
   "./main.js",
   "./data.js",
@@ -9,10 +19,18 @@ const CORE_ASSETS = [
   "./manifest.webmanifest",
 ];
 
+async function trimCache(cacheName, maxEntries) {
+  const cache = await caches.open(cacheName);
+  const keys = await cache.keys();
+  if (keys.length <= maxEntries) return;
+  const excess = keys.slice(0, keys.length - maxEntries);
+  await Promise.all(excess.map((req) => cache.delete(req)));
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
-      .open(CACHE_NAME)
+      .open(SHELL_CACHE)
       .then((cache) => cache.addAll(CORE_ASSETS))
       .then(() => self.skipWaiting())
       .catch(() => {})
@@ -20,11 +38,12 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
+  const allowed = new Set([SHELL_CACHE, MEDIA_CACHE]);
   event.waitUntil(
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+        Promise.all(keys.filter((k) => !allowed.has(k)).map((k) => caches.delete(k)))
       )
       .then(() => self.clients.claim())
   );
@@ -36,6 +55,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const isMediaAsset = /\.(?:webp|png|jpe?g|gif|avif)$/i.test(url.pathname);
+  const targetCache = isMediaAsset ? MEDIA_CACHE : SHELL_CACHE;
+
   // Network-first so fresh deploys appear immediately, falling back to cache offline
   event.respondWith(
     fetch(req)
@@ -43,8 +65,9 @@ self.addEventListener("fetch", (event) => {
         if (res && res.ok && res.type === "basic") {
           const copy = res.clone();
           caches
-            .open(CACHE_NAME)
+            .open(targetCache)
             .then((cache) => cache.put(req, copy))
+            .then(() => (isMediaAsset ? trimCache(MEDIA_CACHE, MAX_MEDIA_ENTRIES) : undefined))
             .catch(() => {});
         }
         return res;
