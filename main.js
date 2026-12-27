@@ -1628,23 +1628,6 @@
       });
     }
 
-    // #18 Now / Recent Status Widget (Home & About)
-    const nowWidget = document.getElementById("now-widget");
-    const nowWidgetList = document.getElementById("now-widget-list");
-    if (nowWidget && nowWidgetList && Array.isArray(site.now) && site.now.length > 0) {
-      nowWidget.hidden = false;
-      nowWidgetList.innerHTML = site.now
-        .map(
-          (item) => `
-          <div class="now-widget-row">
-            <dt class="now-widget-label">${escapeHtml(item.label || "")}</dt>
-            <dd class="now-widget-value">${escapeHtml(item.value || "")}</dd>
-          </div>
-        `
-        )
-        .join("");
-    }
-
     // #11 Films Rating Distribution Histogram (0.5 - 5.0 half-star steps + #27 share tooltip & grow anim)
     if (filmsMode === "all" && filmsHistogram && films.length > 0) {
       const buckets = FILM_RATING_BUCKETS.map((key) => ({ key, label: key }));

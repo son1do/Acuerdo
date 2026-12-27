@@ -8,11 +8,6 @@ window.SONIDO_DATA = {
     "name": "Sonido/Acuerdo",
     "subtitle": "Small artifacts of a wandering mind.",
     "about": "音楽を聴きながらソフトウェア開発やデザイン、FF14/VRChatや配信を楽しんでいます。日々の発信はXやBlueskyへ、コードはGitHubへ、記事はNoteへ、映画レビューはLetterboxdへまとめています。",
-    "now": [
-      { "label": "Playing", "value": "VRChat · Final Fantasy XIV" },
-      { "label": "Listening", "value": "Chill / Favorite Playlists" },
-      { "label": "Building", "value": "Sonido/Acuerdo & Desktop Tools" }
-    ],
     "aboutDetails": [],
     "aboutFavorites": [
       {

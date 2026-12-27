@@ -5987,64 +5987,7 @@ img.is-img-broken {
   cursor: pointer;
 }
 
-/* #18 Now Status Widget, #6 Note Reading Meta, #27 Films Histogram Tooltip & Grow */
-.now-widget {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.now-widget-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.now-status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-ivory);
-  box-shadow: 0 0 10px rgba(245, 235, 210, 0.72);
-}
-
-.now-widget-list {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.now-widget-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.now-widget-row:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.now-widget-label {
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.now-widget-value {
-  margin: 0;
-  font-size: 0.84rem;
-  color: var(--text-primary);
-  text-align: right;
-}
-
+/* #6 Note Reading Meta, #27 Films Histogram Tooltip & Grow */
 .note-reading-meta {
   font-size: 0.72rem;
   color: var(--text-muted);
