@@ -81,7 +81,7 @@ window.SONIDO_DATA = {
       {
         "title": "Playlist_sonido",
         "url": "https://open.spotify.com/playlist/3bqn2r9ltzOPVoQ72yjGZp",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
         "tracks": [
           {
             "title": "TOKYO VAMPIRE HOTEL",
@@ -493,7 +493,7 @@ window.SONIDO_DATA = {
       {
         "title": "変拍子",
         "url": "https://open.spotify.com/playlist/6e5gYIPVZmZukAvwrySwM7",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
         "tracks": [
           {
             "title": "Levitation 21",
@@ -1066,7 +1066,7 @@ window.SONIDO_DATA = {
     ],
     "copyright": "© 2026 Sonido/Acuerdo",
     "contactEndpoint": "https://sonido-contact-webhook.mktsonido.workers.dev",
-    "syncedAt": "2026.12.27"
+    "syncedAt": "2026.12.28"
   },
   "platforms": [
     {
@@ -1184,7 +1184,7 @@ window.SONIDO_DATA = {
       "description": "Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。",
       "stars": 0,
       "createdAt": "2026.12.26",
-      "updatedAt": "2026.12.27",
+      "updatedAt": "2026.12.28",
       "pinned": false,
       "url": "https://github.com/son1do/Acuerdo",
       "homepage": "https://son1do.github.io/Acuerdo/"
@@ -1672,6 +1672,14 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
+      "date": "2026.12.28",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-28_00-41-25.360_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-28_00-41-25.360_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.12.27",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_15-59-29.400_1920x1080.webp",
@@ -1700,6 +1708,22 @@ window.SONIDO_DATA = {
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_16-15-57.921_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_16-15-57.921_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_22-04-40.369_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_22-04-40.369_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.27",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_23-40-07.704_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_23-40-07.704_1920x1080.webp"
     },
     {
       "title": "",
