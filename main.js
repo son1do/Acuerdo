@@ -813,7 +813,8 @@
           (w) =>
             (w.title || "").toLowerCase().includes(q) ||
             (w.description || "").toLowerCase().includes(q) ||
-            (w.stack || "").toLowerCase().includes(q)
+            (w.stack || "").toLowerCase().includes(q) ||
+            (Array.isArray(w.topics) && w.topics.some((t) => String(t).toLowerCase().includes(q)))
         );
       }
 
@@ -837,9 +838,23 @@
         worksEmpty.hidden = list.length > 0;
       }
 
+      const isActiveWithinDays = (dateStr, days = 7) => {
+        const m = String(dateStr || "").match(/^(\d{4})\.(\d{2})\.(\d{2})$/);
+        if (!m) return false;
+        const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        const diff = (Date.now() - ms) / (1000 * 60 * 60 * 24);
+        return diff >= -1 && diff <= days;
+      };
+
       worksGrid.innerHTML = list
         .map((w) => {
           const statsParts = [];
+          if (w.releaseTag) {
+            const relHref = w.releaseUrl || `${w.url}/releases/latest`;
+            statsParts.push(
+              `<a class="work-release-badge" href="${escapeHtml(relHref)}" target="_blank" rel="noopener noreferrer" title="最新リリースを開く">${escapeHtml(w.releaseTag)}</a>`
+            );
+          }
           if (w.homepage) {
             statsParts.push(
               `<a class="work-live-link" href="${escapeHtml(w.homepage)}" target="_blank" rel="noopener noreferrer">Live ↗</a>`
@@ -865,22 +880,44 @@
           const statsHtml = statsParts.length
             ? `<div class="work-stats">${statsParts.join("")}</div>`
             : "";
-          const categoryLabel =
-            worksMode === "all" && w.pinned ? `Pinned · ${w.category}` : w.category;
+          const isPinnedAll = worksMode === "all" && Boolean(w.pinned);
+          const isActiveNow = isActiveWithinDays(w.updatedAt, 7);
+          const pinBadge = isPinnedAll
+            ? `<span class="work-pin-badge">PINNED</span>`
+            : "";
+          const activeBadge = isActiveNow
+            ? `<span class="work-active-badge" title="直近7日以内に更新"><span class="work-active-dot" aria-hidden="true"></span>Active</span>`
+            : "";
+          const topicsHtml =
+            Array.isArray(w.topics) && w.topics.length > 0
+              ? `<div class="work-topics">${w.topics
+                  .slice(0, 4)
+                  .map(
+                    (t) =>
+                      `<button type="button" class="work-topic-chip" data-work-topic="${escapeHtml(t)}">#${escapeHtml(t)}</button>`
+                  )
+                  .join("")}</div>`
+              : "";
           const langDot = getLangDot(w);
+          const hasNestedInteractive = Boolean(w.homepage || w.releaseTag || topicsHtml);
 
-          if (w.homepage) {
+          if (hasNestedInteractive) {
             return `
-              <article class="work-card">
-                <div>
+              <article class="work-card${isPinnedAll ? " is-pinned-work" : ""}">
+                <div class="work-card-main">
                   <div class="work-card-top">
-                    <span class="work-meta">${escapeHtml(categoryLabel)}</span>
-                    <a href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(w.title)} を GitHub で開く">${ICONS.arrowUpRight}</a>
+                    <div class="work-meta-group">
+                      <span class="work-meta">${escapeHtml(w.category)}</span>
+                      ${pinBadge}
+                      ${activeBadge}
+                    </div>
+                    <a class="work-ext-arrow" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(w.title)} を GitHub で開く">${ICONS.arrowUpRight}</a>
                   </div>
                   <h3 class="work-title">
                     <a class="film-title-link" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(w.title)}</a>
                   </h3>
                   <p class="work-desc">${escapeHtml(w.description)}</p>
+                  ${topicsHtml}
                 </div>
                 <div class="work-footer">
                   <p class="work-stack">${langDot}<span>${escapeHtml(w.stack)}</span></p>
@@ -891,10 +928,14 @@
           }
 
           return `
-            <a class="work-card" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">
-              <div>
+            <a class="work-card${isPinnedAll ? " is-pinned-work" : ""}" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">
+              <div class="work-card-main">
                 <div class="work-card-top">
-                  <span class="work-meta">${escapeHtml(categoryLabel)}</span>
+                  <div class="work-meta-group">
+                    <span class="work-meta">${escapeHtml(w.category)}</span>
+                    ${pinBadge}
+                    ${activeBadge}
+                  </div>
                   ${ICONS.arrowUpRight}
                 </div>
                 <h3 class="work-title">${escapeHtml(w.title)}</h3>
@@ -957,12 +998,27 @@
       `;
     }
 
+    const worksViewBtns = document.querySelectorAll("[data-works-view]");
+    const WORKS_VIEW_STORAGE_KEY = "sonido_works_view_v1";
+    let currentWorkView = "grid";
+
+    function applyWorksViewMode() {
+      if (!worksGrid || worksMode !== "all") return;
+      worksGrid.classList.toggle("is-list-view", currentWorkView === "list");
+      worksViewBtns.forEach((btn) => {
+        const active = btn.getAttribute("data-works-view") === currentWorkView;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
     function syncWorksQuery() {
       if (worksMode !== "all") return;
       syncQueryParams({
         q: currentWorkQuery || null,
         lang: currentWorkLang !== "all" ? currentWorkLang : null,
         sort: currentWorkSort !== "updated" ? currentWorkSort : null,
+        view: currentWorkView === "list" ? "list" : null,
       });
     }
 
@@ -995,6 +1051,14 @@
       const wp = new URLSearchParams(window.location.search);
       const qParam = (wp.get("q") || "").trim();
       const sortParam = wp.get("sort");
+      const viewParam = wp.get("view");
+      const savedView = (() => {
+        try {
+          return sessionStorage.getItem(WORKS_VIEW_STORAGE_KEY) || "";
+        } catch {
+          return "";
+        }
+      })();
       if (qParam && worksSearch) {
         currentWorkQuery = qParam;
         worksSearch.value = qParam;
@@ -1002,6 +1066,38 @@
       if (sortParam && ["updated", "created", "pinned", "name"].includes(sortParam) && worksSort) {
         currentWorkSort = sortParam;
         worksSort.value = sortParam;
+      }
+      if (viewParam === "list" || (!wp.has("view") && savedView === "list")) {
+        currentWorkView = "list";
+      }
+      applyWorksViewMode();
+
+      worksViewBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.getAttribute("data-works-view");
+          if (!next || next === currentWorkView) return;
+          currentWorkView = next;
+          try {
+            sessionStorage.setItem(WORKS_VIEW_STORAGE_KEY, next);
+          } catch {
+            // Ignore storage restrictions
+          }
+          applyWorksViewMode();
+          syncWorksQuery();
+        });
+      });
+
+      if (worksGrid) {
+        worksGrid.addEventListener("click", (e) => {
+          const topicBtn = e.target.closest("[data-work-topic]");
+          if (!topicBtn) return;
+          const topic = topicBtn.getAttribute("data-work-topic") || "";
+          if (!topic) return;
+          currentWorkQuery = currentWorkQuery.toLowerCase() === topic.toLowerCase() ? "" : topic;
+          if (worksSearch) worksSearch.value = currentWorkQuery;
+          syncWorksQuery();
+          renderWorks();
+        });
       }
     }
 
