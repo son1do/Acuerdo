@@ -1128,7 +1128,7 @@ window.SONIDO_DATA = {
     {
       "id": "vrchat",
       "name": "VRChat",
-      "handle": "Sonido",
+      "handle": "sonido3",
       "description": "VRChat のプロフィールページ。フレンド申請はこちらから。",
       "url": "https://vrchat.com/home/user/usr_403b9d58-71ee-4e90-9886-27171046a39a"
     }
