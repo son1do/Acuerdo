@@ -505,28 +505,285 @@ async function fetchLetterboxdFilms(existingFilms = []) {
     return film;
   });
 
-  // Merge with existing films so items pushed past Letterboxd's 10-item RSS cap are preserved
-  const mergedByKey = new Map();
-  existingFilms.forEach((f) => {
-    if (!f) return;
-    const key = f.url || `${f.title}|${f.year || ""}`;
-    mergedByKey.set(key, f);
-  });
-  fetchedFilms.forEach((f) => {
-    const key = f.url || `${f.title}|${f.year || ""}`;
-    const prev = mergedByKey.get(key);
-    if (prev && prev.titleJa && !f.titleJa) {
-      f.titleJa = prev.titleJa;
-    }
-    mergedByKey.set(key, f);
-  });
+  // Merge with local Letterboxd CSV exports (assets/letterboxd/{ratings,diary,reviews}.csv)
+  const csvFilms = loadLetterboxdCsvFilms();
+  const normalizeFilmKey = (title, year) =>
+    `${String(title || "").trim().toLowerCase()}|${String(year || "").trim()}`;
 
-  return Array.from(mergedByKey.values()).sort((a, b) => {
+  const mergedByKey = new Map();
+  const upsertFilm = (incoming, preferIncoming = true) => {
+    if (!incoming || !incoming.title) return;
+    const key = normalizeFilmKey(incoming.title, incoming.year);
+    const prev = mergedByKey.get(key);
+    if (!prev) {
+      mergedByKey.set(key, { ...incoming });
+      return;
+    }
+    const merged = { ...prev };
+    const pick = (a, b) => (preferIncoming ? a || b : b || a);
+    merged.title = pick(incoming.title, prev.title);
+    merged.titleJa = pick(incoming.titleJa, prev.titleJa);
+    merged.year = pick(incoming.year, prev.year);
+    merged.rating = pick(incoming.rating, prev.rating);
+    merged.ratingText = formatStarRating(merged.rating);
+    merged.watchedDate = pick(incoming.watchedDate, prev.watchedDate);
+    merged.poster = pick(incoming.poster, prev.poster);
+    merged.review = pick(incoming.review, prev.review);
+    // Prefer canonical letterboxd.com URLs over short boxd.it links
+    const prevIsCanonical = /letterboxd\.com\//.test(prev.url || "");
+    const incIsCanonical = /letterboxd\.com\//.test(incoming.url || "");
+    if (incIsCanonical && !prevIsCanonical) merged.url = incoming.url;
+    else if (prevIsCanonical && !incIsCanonical) merged.url = prev.url;
+    else merged.url = pick(incoming.url, prev.url);
+    mergedByKey.set(key, merged);
+  };
+
+  existingFilms.forEach((f) => upsertFilm(f, true));
+  csvFilms.forEach((f) => upsertFilm(f, true));
+  fetchedFilms.forEach((f) => upsertFilm(f, true));
+
+  // Enrich any films missing poster or Japanese title via iTunes US / TVMaze / Wikidata
+  const mergedList = Array.from(mergedByKey.values());
+  for (const film of mergedList) {
+    if (!film.poster) {
+      film.poster = await fetchFallbackPoster(film.title, film.year);
+    }
+    if (!film.titleJa) {
+      const ja = await fetchWikidataJapaneseTitleByName(film.title, film.year);
+      if (ja && ja !== film.title) {
+        film.titleJa = ja;
+      }
+    }
+    if (!film.titleJa) delete film.titleJa;
+  }
+
+  return mergedList.sort((a, b) => {
     const da = a.watchedDate || "";
     const db = b.watchedDate || "";
     if (db !== da) return db.localeCompare(da);
+    const ra = Number(a.rating || 0);
+    const rb = Number(b.rating || 0);
+    if (rb !== ra) return rb - ra;
+    const ya = Number(a.year || 0);
+    const yb = Number(b.year || 0);
+    if (yb !== ya) return yb - ya;
     return (a.title || "").localeCompare(b.title || "");
   });
+}
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+  const s = String(text || "").replace(/^\uFEFF/, "");
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (s[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\r" || ch === "\n") {
+      if (ch === "\r" && s[i + 1] === "\n") i++;
+      row.push(field);
+      field = "";
+      if (row.some((c) => c.trim() !== "")) rows.push(row);
+      row = [];
+    } else {
+      field += ch;
+    }
+  }
+  if (field !== "" || row.length > 0) {
+    row.push(field);
+    if (row.some((c) => c.trim() !== "")) rows.push(row);
+  }
+  if (rows.length < 2) return [];
+  const headers = rows[0].map((h) => h.trim());
+  return rows.slice(1).map((cols) => {
+    const obj = {};
+    headers.forEach((h, idx) => {
+      obj[h] = (cols[idx] || "").trim();
+    });
+    return obj;
+  });
+}
+
+function loadLetterboxdCsvFilms() {
+  const dir = path.join(ROOT_DIR, "assets", "letterboxd");
+  if (!fs.existsSync(dir)) return [];
+  const readCsvFile = (name) => {
+    const full = path.join(dir, name);
+    if (!fs.existsSync(full)) return [];
+    return parseCsv(fs.readFileSync(full, "utf8"));
+  };
+
+  const byKey = new Map();
+  const keyOf = (r) => `${String(r.Name || "").trim().toLowerCase()}|${String(r.Year || "").trim()}`;
+  const ensure = (r) => {
+    const key = keyOf(r);
+    if (!key || key === "|") return null;
+    if (!byKey.has(key)) {
+      byKey.set(key, {
+        title: (r.Name || "").trim(),
+        year: (r.Year || "").trim(),
+        rating: "",
+        ratingText: "",
+        watchedDate: "",
+        poster: "",
+        review: "",
+        url: "",
+      });
+    }
+    return byKey.get(key);
+  };
+
+  // 1. ratings.csv (all rated films including rating-only items)
+  readCsvFile("ratings.csv").forEach((r) => {
+    const item = ensure(r);
+    if (!item) return;
+    if (r.Rating) {
+      item.rating = String(Number(r.Rating).toFixed(1));
+      item.ratingText = formatStarRating(item.rating);
+    }
+    if (r["Letterboxd URI"]) item.url = r["Letterboxd URI"];
+  });
+
+  // 2. diary.csv (exact Watched Date)
+  readCsvFile("diary.csv").forEach((r) => {
+    const item = ensure(r);
+    if (!item) return;
+    if (r.Rating) {
+      item.rating = String(Number(r.Rating).toFixed(1));
+      item.ratingText = formatStarRating(item.rating);
+    }
+    if (r["Watched Date"]) {
+      item.watchedDate = r["Watched Date"].replace(/-/g, ".");
+    }
+    if (r["Letterboxd URI"]) item.url = r["Letterboxd URI"];
+  });
+
+  // 3. reviews.csv (review text + watched date)
+  readCsvFile("reviews.csv").forEach((r) => {
+    const item = ensure(r);
+    if (!item) return;
+    if (r.Rating) {
+      item.rating = String(Number(r.Rating).toFixed(1));
+      item.ratingText = formatStarRating(item.rating);
+    }
+    if (r["Watched Date"]) {
+      item.watchedDate = r["Watched Date"].replace(/-/g, ".");
+    }
+    if (r.Review) {
+      item.review = r.Review.replace(/\s+/g, " ").trim();
+    }
+    if (r["Letterboxd URI"]) item.url = r["Letterboxd URI"];
+  });
+
+  return Array.from(byKey.values());
+}
+
+async function fetchFallbackPoster(title, year) {
+  const norm = (s) =>
+    String(s || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+  const targetNorm = norm(title);
+  const targetYear = Number(year || 0);
+
+  // 1. iTunes Search API (US movies)
+  try {
+    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(title)}&media=movie&country=us&limit=6`;
+    const res = await fetchWithTimeout(url, { headers: { "User-Agent": "SonidoHomepage/1.0" } }, 7000);
+    if (res.ok) {
+      const json = await res.json();
+      const hit = (json.results || []).find((x) => {
+        if (!x.artworkUrl100) return false;
+        const n = norm(x.trackName);
+        const y = Number(String(x.releaseDate || "").slice(0, 4));
+        const yearOk = !targetYear || !y || Math.abs(y - targetYear) <= 1;
+        const nameOk = n === targetNorm || n.includes(targetNorm) || targetNorm.includes(n);
+        return yearOk && nameOk;
+      });
+      if (hit) {
+        return hit.artworkUrl100.replace(/100x100bb/i, "600x900bb");
+      }
+    }
+  } catch {
+    // Fallback to TVMaze
+  }
+
+  // 2. TVMaze API (TV series / anime / dramas)
+  try {
+    const url = `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(title)}`;
+    const res = await fetchWithTimeout(url, { headers: { "User-Agent": "SonidoHomepage/1.0" } }, 7000);
+    if (res.ok) {
+      const list = await res.json();
+      const hit = (list || []).find((entry) => {
+        const s = entry && entry.show;
+        if (!s || !s.image || (!s.image.original && !s.image.medium)) return false;
+        const n = norm(s.name);
+        const y = Number(String(s.premiered || "").slice(0, 4));
+        const yearOk = !targetYear || !y || Math.abs(y - targetYear) <= 1;
+        const nameOk = n === targetNorm || n.includes(targetNorm) || targetNorm.includes(n);
+        return yearOk && nameOk;
+      });
+      if (hit) {
+        return hit.show.image.original || hit.show.image.medium;
+      }
+    }
+  } catch {
+    // Ignore poster lookup error
+  }
+
+  return "";
+}
+
+async function fetchWikidataJapaneseTitleByName(title, year) {
+  try {
+    const searchUrl = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(
+      title
+    )}&language=en&format=json&limit=5`;
+    const res = await fetchWithTimeout(
+      searchUrl,
+      { headers: { "User-Agent": "SonidoHomepage/1.0" } },
+      7000
+    );
+    if (!res.ok) return "";
+    const json = await res.json();
+    const candidates = (json.search || []).filter((item) => {
+      const desc = String(item.description || "").toLowerCase();
+      return /film|movie|anime|television|tv series|drama|series/.test(desc);
+    });
+    const best =
+      candidates.find((c) => year && String(c.description || "").includes(String(year))) ||
+      candidates[0];
+    if (!best || !best.id) return "";
+
+    const entUrl = `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${best.id}&props=labels&languages=ja&format=json`;
+    const entRes = await fetchWithTimeout(
+      entUrl,
+      { headers: { "User-Agent": "SonidoHomepage/1.0" } },
+      7000
+    );
+    if (!entRes.ok) return "";
+    const entJson = await entRes.json();
+    const ja = entJson.entities && entJson.entities[best.id] && entJson.entities[best.id].labels && entJson.entities[best.id].labels.ja;
+    return ja && ja.value ? String(ja.value).trim() : "";
+  } catch {
+    return "";
+  }
 }
 
 const SCREENSHOT_GROUPS = [

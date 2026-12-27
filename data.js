@@ -1417,6 +1417,28 @@ window.SONIDO_DATA = {
       "url": "https://letterboxd.com/sonido3/film/chiikawa-the-movie-the-secret-of-the-mermaid/"
     },
     {
+      "title": "Glass Heart",
+      "year": "2025",
+      "rating": "5.0",
+      "ratingText": "★★★★★",
+      "watchedDate": "2026.09.06",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/569/1424742.jpg",
+      "review": "",
+      "url": "https://boxd.it/i5S0fx",
+      "titleJa": "グラスハート"
+    },
+    {
+      "title": "The Full-Time Wife Escapist",
+      "titleJa": "逃げるは恥だが役に立つ",
+      "year": "2016",
+      "rating": "4.0",
+      "ratingText": "★★★★",
+      "watchedDate": "2026.07.11",
+      "poster": "",
+      "review": "",
+      "url": "https://boxd.it/i5S6R3"
+    },
+    {
       "title": "Unnatural",
       "titleJa": "アンナチュラル",
       "year": "2018",
@@ -1468,7 +1490,8 @@ window.SONIDO_DATA = {
       "watchedDate": "2026.01.20",
       "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/0/0/7/2/8/1300728-my-love-story-with-yamada-kun-at-lv999-2025-0-600-0-900-crop.jpg?v=cec19a06b2",
       "review": "",
-      "url": "https://letterboxd.com/sonido3/film/my-love-story-with-yamada-kun-at-lv999-2025/"
+      "url": "https://letterboxd.com/sonido3/film/my-love-story-with-yamada-kun-at-lv999-2025/",
+      "titleJa": "山田くんとLv999の恋をする"
     },
     {
       "title": "Crash Landing on You",
@@ -1480,6 +1503,17 @@ window.SONIDO_DATA = {
       "poster": "https://a.ltrbxd.com/resized/film-poster/7/3/0/8/0/3/730803-crash-landing-on-you-0-600-0-900-crop.jpg?v=70556e6192",
       "review": "",
       "url": "https://letterboxd.com/sonido3/film/crash-landing-on-you/"
+    },
+    {
+      "title": "5 Centimeters per Second",
+      "year": "2025",
+      "rating": "5.0",
+      "ratingText": "★★★★★",
+      "watchedDate": "2025.11.23",
+      "poster": "",
+      "review": "",
+      "url": "https://boxd.it/i5RNRN",
+      "titleJa": "秒速5センチメートル"
     },
     {
       "title": "Online Love",
@@ -1523,6 +1557,136 @@ window.SONIDO_DATA = {
       "poster": "https://a.ltrbxd.com/resized/film-poster/6/1/3/5/1/61351-gantz-perfect-answer-0-600-0-900-crop.jpg?v=8cb0f531d7",
       "review": "",
       "url": "https://letterboxd.com/sonido3/film/gantz-perfect-answer/"
+    },
+    {
+      "title": "Cosmic Princess Kaguya!",
+      "titleJa": "超かぐや姫!",
+      "year": "2026",
+      "rating": "5.0",
+      "ratingText": "★★★★★",
+      "watchedDate": "",
+      "poster": "",
+      "review": "",
+      "url": "https://boxd.it/YJb8"
+    },
+    {
+      "title": "Attack on Titan: THE LAST ATTACK",
+      "titleJa": "劇場版「進撃の巨人」完結編 THE LAST ATTACK",
+      "year": "2024",
+      "rating": "5.0",
+      "ratingText": "★★★★★",
+      "watchedDate": "",
+      "poster": "",
+      "review": "",
+      "url": "https://boxd.it/PgDE"
+    },
+    {
+      "title": "HAIKYU!! The Dumpster Battle",
+      "titleJa": "劇場版ハイキュー!! ゴミ捨て場の決戦",
+      "year": "2024",
+      "rating": "5.0",
+      "ratingText": "★★★★★",
+      "watchedDate": "",
+      "poster": "",
+      "review": "",
+      "url": "https://boxd.it/Cgri"
+    },
+    {
+      "title": "Vivant",
+      "year": "2023",
+      "rating": "5.0",
+      "ratingText": "★★★★★",
+      "watchedDate": "",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/494/1235682.jpg",
+      "review": "",
+      "url": "https://boxd.it/INN4"
+    },
+    {
+      "title": "Silent",
+      "year": "2022",
+      "rating": "5.0",
+      "ratingText": "★★★★★",
+      "watchedDate": "",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/425/1063806.jpg",
+      "review": "",
+      "url": "https://boxd.it/EzmK"
+    },
+    {
+      "title": "Zootopia",
+      "titleJa": "ズートピア",
+      "year": "2016",
+      "rating": "5.0",
+      "ratingText": "★★★★★",
+      "watchedDate": "",
+      "poster": "",
+      "review": "",
+      "url": "https://boxd.it/84xS"
+    },
+    {
+      "title": "Zootopia 2",
+      "titleJa": "ズートピア2",
+      "year": "2025",
+      "rating": "4.5",
+      "ratingText": "★★★★½",
+      "watchedDate": "",
+      "poster": "",
+      "review": "",
+      "url": "https://boxd.it/F0vO"
+    },
+    {
+      "title": "Frozen",
+      "titleJa": "アナと雪の女王",
+      "year": "2013",
+      "rating": "4.5",
+      "ratingText": "★★★★½",
+      "watchedDate": "",
+      "poster": "",
+      "review": "",
+      "url": "https://boxd.it/3GNa"
+    },
+    {
+      "title": "Tangled",
+      "year": "2010",
+      "rating": "4.5",
+      "ratingText": "★★★★½",
+      "watchedDate": "",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/26/66924.jpg",
+      "review": "",
+      "url": "https://boxd.it/15gO",
+      "titleJa": "塔の上のラプンツェル"
+    },
+    {
+      "title": "The Incredibles",
+      "titleJa": "Mr.インクレディブル",
+      "year": "2004",
+      "rating": "4.5",
+      "ratingText": "★★★★½",
+      "watchedDate": "",
+      "poster": "",
+      "review": "",
+      "url": "https://boxd.it/1XLm"
+    },
+    {
+      "title": "Finding Nemo",
+      "titleJa": "ファインディング・ニモ",
+      "year": "2003",
+      "rating": "4.5",
+      "ratingText": "★★★★½",
+      "watchedDate": "",
+      "poster": "",
+      "review": "",
+      "url": "https://boxd.it/72i"
+    },
+    {
+      "title": "DARLING in the FRANXX",
+      "year": "2018",
+      "rating": "3.0",
+      "ratingText": "★★★",
+      "watchedDate": "",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/138/346431.jpg",
+      "review": "",
+      "url": "https://boxd.it/pDmO",
+      "titleJa": "ダーリン・イン・ザ・フランキス"
     }
   ],
   "screenshots": [

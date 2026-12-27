@@ -1086,16 +1086,22 @@
           const starsMarkup = f.rating
             ? renderStarIcons(f.rating)
             : escapeHtml(f.ratingText || "");
-          return `
-            <article class="film-card">
-              <a class="film-poster-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">
-                <img
+          const posterMarkup = f.poster
+            ? `<img
                   class="film-poster"
                   src="${escapeHtml(f.poster)}"
                   alt="${escapeHtml(primaryTitle)} ポスター"
                   loading="lazy"
                   decoding="async"
-                />
+                />`
+            : `<div class="film-poster film-poster-fallback" aria-label="${escapeHtml(primaryTitle)}">
+                  <span class="film-poster-fallback-year">${escapeHtml(f.year || "FILM")}</span>
+                  <span class="film-poster-fallback-title">${escapeHtml(primaryTitle)}</span>
+                </div>`;
+          return `
+            <article class="film-card">
+              <a class="film-poster-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">
+                ${posterMarkup}
               </a>
               <div class="film-body">
                 <div class="film-top">
