@@ -1068,13 +1068,13 @@
     let currentFilmQuery = "";
     let currentFilmReviewOnly = false;
 
+    const FILM_RATING_BUCKETS = ["0.5", "1.0", "1.5", "2.0", "2.5", "3.0", "3.5", "4.0", "4.5", "5.0"];
+
     function getFilmRatingBucket(ratingVal) {
       const n = Number(ratingVal || 0);
-      if (n >= 5) return "5.0";
-      if (n >= 4.5) return "4.5";
-      if (n >= 4) return "4.0";
-      if (n >= 3.5) return "3.5";
-      return "3.0";
+      if (!Number.isFinite(n) || n <= 0) return "";
+      const snapped = Math.max(0.5, Math.min(5, Math.round(n * 2) / 2));
+      return snapped.toFixed(1);
     }
 
     function syncFilmsFilterControlsUI() {
@@ -1286,40 +1286,34 @@
       });
     }
 
-    // #11 Films Rating Distribution Histogram
+    // #11 Films Rating Distribution Histogram (0.5 - 5.0 half-star steps)
     if (filmsMode === "all" && filmsHistogram && films.length > 0) {
-      const buckets = [
-        { key: "5.0", label: "★5.0" },
-        { key: "4.5", label: "★4.5" },
-        { key: "4.0", label: "★4.0" },
-        { key: "3.5", label: "★3.5" },
-        { key: "3.0", label: "≤★3.0" },
-      ];
+      const buckets = FILM_RATING_BUCKETS.map((key) => ({ key, label: key }));
       const counts = Object.fromEntries(buckets.map((b) => [b.key, 0]));
       films.forEach((f) => {
         const b = getFilmRatingBucket(f.rating);
-        counts[b] = (counts[b] || 0) + 1;
+        if (b && b in counts) counts[b] += 1;
       });
       const maxCount = Math.max(1, ...Object.values(counts));
       filmsHistogram.hidden = false;
       filmsHistogram.innerHTML = `
         <div class="films-hist-head">
-          <span class="film-stat-label">評価分布（クリックで絞り込み）</span>
+          <span class="film-stat-label">評価分布 0.5–5.0（クリックで絞り込み）</span>
         </div>
         <div class="films-hist-bars">
           ${buckets
             .map((b) => {
               const count = counts[b.key] || 0;
-              const pct = Math.max(count > 0 ? 12 : 4, Math.round((count / maxCount) * 100));
+              const pct = count > 0 ? Math.max(14, Math.round((count / maxCount) * 100)) : 4;
               return `
                 <button
                   type="button"
-                  class="films-hist-bar-btn"
+                  class="films-hist-bar-btn${count === 0 ? " is-zero" : ""}"
                   data-hist-bucket="${b.key}"
                   aria-pressed="false"
-                  title="${b.label}（${count} 本）で絞り込み"
+                  title="★${b.label}（${count} 本）で絞り込み"
                 >
-                  <span class="films-hist-count">${count}</span>
+                  <span class="films-hist-count">${count > 0 ? count : ""}</span>
                   <span class="films-hist-track">
                     <span class="films-hist-fill" style="height:${pct}%"></span>
                   </span>
@@ -1396,7 +1390,7 @@
       if ([3, 3.5, 4, 4.5, 5].includes(ratingParam) && filmsRatingFilter) {
         currentFilmMinRating = ratingParam;
       }
-      if (["5.0", "4.5", "4.0", "3.5", "3.0"].includes(bucketParam)) {
+      if (FILM_RATING_BUCKETS.includes(bucketParam)) {
         currentFilmExactBucket = bucketParam;
         currentFilmMinRating = 0;
       }

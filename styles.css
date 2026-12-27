@@ -1312,8 +1312,8 @@ button {
 
 .films-hist-bars {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
   align-items: end;
 }
 
@@ -1321,8 +1321,8 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 8px 6px 6px;
+  gap: 5px;
+  padding: 6px 2px 5px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
@@ -1333,6 +1333,14 @@ button {
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
+}
+
+.films-hist-bar-btn.is-zero .films-hist-fill {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.films-hist-bar-btn.is-zero .films-hist-label {
+  opacity: 0.48;
 }
 
 .films-hist-bar-btn:hover {
@@ -1348,7 +1356,8 @@ button {
 }
 
 .films-hist-count {
-  font-size: 11px;
+  min-height: 14px;
+  font-size: 10px;
   font-variant-numeric: tabular-nums;
   color: var(--text-subtle);
 }
@@ -1359,8 +1368,8 @@ button {
 
 .films-hist-track {
   width: 100%;
-  max-width: 44px;
-  height: 44px;
+  max-width: 28px;
+  height: 46px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1382,9 +1391,10 @@ button {
 }
 
 .films-hist-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
 
 .film-poster {
