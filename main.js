@@ -1904,23 +1904,23 @@
       function computeMetrics() {
         viewportW = Math.max(320, carouselViewport.clientWidth || window.innerWidth);
         if (viewportW < 640) {
-          cardW = 250;
-          cardH = 350;
+          cardW = 300;
+          cardH = 200;
           maxRot = 8;
           maxZ = -60;
-          maxScale = 0.25;
+          maxScale = 0.22;
         } else if (viewportW < 1024) {
-          cardW = 290;
-          cardH = 400;
+          cardW = 420;
+          cardH = 264;
           maxRot = 12;
           maxZ = -95;
-          maxScale = 0.3;
+          maxScale = 0.28;
         } else {
-          cardW = 340;
-          cardH = 460;
+          cardW = 540;
+          cardH = 330;
           maxRot = 14;
           maxZ = -120;
-          maxScale = 0.35;
+          maxScale = 0.32;
         }
         stride = cardW + GAP;
         carouselViewport.style.height = `${cardH + 72}px`;
