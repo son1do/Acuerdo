@@ -1269,8 +1269,19 @@
     const galleryYearWrap = document.getElementById("gallery-year-wrap");
     const galleryYear = document.getElementById("gallery-year");
     const gallerySort = document.getElementById("gallery-sort");
+    const galleryDensityWrap = document.getElementById("gallery-density-wrap");
     const galleryDensity = document.getElementById("gallery-density");
     const galleryReset = document.getElementById("gallery-reset");
+    const galleryViewBtns = document.querySelectorAll("[data-gallery-view]");
+    const carouselStage = document.getElementById("gallery-carousel-stage");
+    const carouselViewport = document.getElementById("gallery-carousel-viewport");
+    const carouselTrack = document.getElementById("gallery-carousel-track");
+    const carouselNumEl = document.getElementById("gallery-carousel-num");
+    const carouselMetaEl = document.getElementById("gallery-carousel-meta");
+    const carouselPrevBtn = document.getElementById("gallery-carousel-prev");
+    const carouselNextBtn = document.getElementById("gallery-carousel-next");
+    const carouselAutoBtn = document.getElementById("gallery-carousel-auto");
+    const carouselAutoLabel = document.getElementById("gallery-carousel-auto-label");
     const galleryTabBar = document.querySelector(".gallery-tabs");
     const galleryTabs = document.querySelectorAll("[data-gallery-tab]");
     const updateGalleryIndicator = attachTabIndicator(galleryTabBar, ".gallery-tab");
@@ -1317,6 +1328,7 @@
     let currentYear = "all";
     let currentSort = "newest";
     let currentDensity = "3";
+    let currentView = "grid";
     let currentShots = [...allMedia];
     let visibleCount = INITIAL_VISIBLE;
     let renderedCount = 0;
@@ -1411,6 +1423,7 @@
             year: currentYear,
             sort: currentSort,
             density: currentDensity,
+            view: currentView,
           })
         );
       } catch {
@@ -1426,6 +1439,8 @@
         else url.searchParams.delete("year");
         if (currentSort !== "newest") url.searchParams.set("sort", currentSort);
         else url.searchParams.delete("sort");
+        if (currentView === "carousel") url.searchParams.set("view", "carousel");
+        else url.searchParams.delete("view");
         window.history.replaceState(null, "", url.pathname + url.search + url.hash);
       }
     }
@@ -1444,6 +1459,7 @@
       const yearCandidate = params.get("year") || saved.year;
       const sortCandidate = params.get("sort") || saved.sort;
       const densityCandidate = saved.density;
+      const viewCandidate = params.get("view") || saved.view;
 
       const availableTabs = new Set(["all", "game"]);
       if (photos.length > 0) availableTabs.add("photo");
@@ -1462,6 +1478,9 @@
       }
       if (["2", "3", "4"].includes(String(densityCandidate))) {
         currentDensity = String(densityCandidate);
+      }
+      if (carouselStage && ["grid", "carousel"].includes(viewCandidate)) {
+        currentView = viewCandidate;
       }
     }
 
@@ -1557,7 +1576,9 @@
         .join("");
     }
 
-    function openLightbox(index) {
+    let momentumCarousel = null;
+
+    function openLightbox(index, sourceRect = null) {
       if (!lightbox || currentShots.length === 0) return;
       if (lightboxCloseTimer) {
         clearTimeout(lightboxCloseTimer);
@@ -1567,8 +1588,41 @@
       activeShotIndex = index;
       updateLightbox();
       lightbox.hidden = false;
+      if (momentumCarousel) {
+        momentumCarousel.setModalPaused(true);
+      }
+      const dialog = lightbox.querySelector(".lightbox-dialog");
+      const canFlip =
+        sourceRect &&
+        dialog &&
+        typeof window.gsap !== "undefined" &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       requestAnimationFrame(() => {
         lightbox.classList.add("is-open");
+        if (canFlip) {
+          const finalRect = dialog.getBoundingClientRect();
+          if (finalRect.width > 0 && finalRect.height > 0) {
+            const dx = sourceRect.left + sourceRect.width / 2 - (finalRect.left + finalRect.width / 2);
+            const dy = sourceRect.top + sourceRect.height / 2 - (finalRect.top + finalRect.height / 2);
+            const sx = Math.max(0.25, Math.min(1, sourceRect.width / finalRect.width));
+            const sy = Math.max(0.25, Math.min(1, sourceRect.height / finalRect.height));
+            window.gsap.killTweensOf(dialog);
+            window.gsap.fromTo(
+              dialog,
+              { x: dx, y: dy, scaleX: sx, scaleY: sy, opacity: 0.72 },
+              {
+                x: 0,
+                y: 0,
+                scaleX: 1,
+                scaleY: 1,
+                opacity: 1,
+                duration: 0.48,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+              }
+            );
+          }
+        }
       });
       document.body.style.overflow = "hidden";
       if (lightboxClose) lightboxClose.focus();
@@ -1577,10 +1631,18 @@
     function closeLightbox() {
       if (!lightbox || lightbox.hidden) return;
       stopSlideshow();
+      const dialog = lightbox.querySelector(".lightbox-dialog");
+      if (dialog && typeof window.gsap !== "undefined") {
+        window.gsap.killTweensOf(dialog);
+        window.gsap.set(dialog, { clearProps: "transform,opacity" });
+      }
       lightbox.classList.remove("is-open");
       document.body.style.overflow = "";
       activeShotIndex = -1;
       syncUrlPhotoParam("");
+      if (momentumCarousel) {
+        momentumCarousel.setModalPaused(false);
+      }
       const prevEl = lastFocusedBeforeLightbox;
       lastFocusedBeforeLightbox = null;
       lightboxCloseTimer = setTimeout(() => {
@@ -1592,10 +1654,30 @@
       }, 210);
     }
 
+    function animateLightboxCrossfade() {
+      if (
+        !lightboxImg ||
+        typeof window.gsap === "undefined" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        return;
+      }
+      window.gsap.killTweensOf(lightboxImg);
+      window.gsap.fromTo(
+        lightboxImg,
+        { opacity: 0.2, scale: 1.03 },
+        { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out", clearProps: "transform,opacity" }
+      );
+    }
+
     function stepLightbox(delta) {
       if (currentShots.length === 0) return;
       activeShotIndex = (activeShotIndex + delta + currentShots.length) % currentShots.length;
       updateLightbox();
+      animateLightboxCrossfade();
+      if (momentumCarousel && currentView === "carousel") {
+        momentumCarousel.syncToShot(activeShotIndex, delta);
+      }
     }
 
     function renderGalleryCardHtml(shot, idx) {
@@ -1679,7 +1761,7 @@
       bindThumbLoadFade(galleryGrid);
 
       if (galleryActions && galleryMoreBtn) {
-        if (isPreviewMode || currentShots.length <= INITIAL_VISIBLE) {
+        if (isPreviewMode || currentView === "carousel" || currentShots.length <= INITIAL_VISIBLE) {
           galleryActions.hidden = true;
         } else {
           galleryActions.hidden = false;
@@ -1692,6 +1774,551 @@
         }
       }
     }
+
+    function applyGalleryViewMode() {
+      const isCarousel = Boolean(carouselStage) && currentView === "carousel";
+      if (galleryViewBtns.length > 0) {
+        galleryViewBtns.forEach((btn) => {
+          const active = btn.getAttribute("data-gallery-view") === (isCarousel ? "carousel" : "grid");
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+      if (galleryDensityWrap) {
+        galleryDensityWrap.hidden = isCarousel;
+      }
+      if (galleryGrid) {
+        galleryGrid.hidden = isCarousel;
+      }
+      if (galleryActions) {
+        if (isCarousel) galleryActions.hidden = true;
+      }
+      if (carouselStage) {
+        carouselStage.hidden = !isCarousel || currentShots.length === 0;
+      }
+      if (momentumCarousel) {
+        if (isCarousel && currentShots.length > 0) {
+          momentumCarousel.activate();
+        } else {
+          momentumCarousel.deactivate();
+        }
+      }
+    }
+
+    function createMomentumCarousel() {
+      if (!carouselStage || !carouselViewport || !carouselTrack) return null;
+
+      const POOL_SIZE = 11;
+      const HALF_POOL = Math.floor(POOL_SIZE / 2);
+      const GAP = 22;
+      const FRICTION = 0.935;
+      const SNAP_STRENGTH = 0.035;
+      const AUTO_SPEED = 0.45;
+      const AUTO_DELAY = 3200;
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const slots = [];
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < POOL_SIZE; i++) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "momentum-card";
+        card.dataset.slot = String(i);
+        card.dataset.boundShot = "";
+        card.innerHTML = `
+          <img class="momentum-card-img" src="" alt="" decoding="async" />
+          <div class="momentum-blur-layer momentum-blur-1" aria-hidden="true"></div>
+          <div class="momentum-blur-layer momentum-blur-2" aria-hidden="true"></div>
+          <div class="momentum-blur-layer momentum-blur-3" aria-hidden="true"></div>
+          <div class="momentum-blur-layer momentum-blur-4" aria-hidden="true"></div>
+          <div class="momentum-tint" aria-hidden="true"></div>
+          <div class="momentum-shine" data-shine aria-hidden="true"></div>
+          <div class="momentum-ring" aria-hidden="true"></div>
+          <span class="momentum-tag"></span>
+          <div class="momentum-bottom">
+            <div class="momentum-bottom-left">
+              <h3 class="momentum-title"></h3>
+              <p class="momentum-subtitle"></p>
+            </div>
+            <div class="momentum-bottom-right">
+              <span class="momentum-index"></span>
+            </div>
+          </div>
+        `;
+        slots.push({
+          el: card,
+          img: card.querySelector(".momentum-card-img"),
+          blurs: Array.from(card.querySelectorAll(".momentum-blur-layer")),
+          shine: card.querySelector("[data-shine]"),
+          tag: card.querySelector(".momentum-tag"),
+          title: card.querySelector(".momentum-title"),
+          subtitle: card.querySelector(".momentum-subtitle"),
+          indexEl: card.querySelector(".momentum-index"),
+          boundKey: "",
+          shotIdx: 0,
+        });
+        fragment.appendChild(card);
+      }
+      carouselTrack.innerHTML = "";
+      carouselTrack.appendChild(fragment);
+
+      let isActive = false;
+      let modalPaused = false;
+      let rafId = null;
+      let scrollX = 0;
+      let velocity = 0;
+      let scrollTarget = null;
+      let lastInteractionAt = performance.now();
+      let entranceStartAt = performance.now();
+      let autoEnabled = !reducedMotionQuery.matches;
+      let lastReportedCenter = -1;
+
+      let cardW = 340;
+      let cardH = 460;
+      let stride = cardW + GAP;
+      let maxRot = 14;
+      let maxZ = -120;
+      let maxScale = 0.35;
+      let viewportW = window.innerWidth;
+
+      // Drag state
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragLastX = 0;
+      let dragLastTime = 0;
+      let dragVelocity = 0;
+      let dragTotalDist = 0;
+      let touchAxis = null; // "h" | "v" | null
+      let suppressClickUntil = 0;
+
+      function updateAutoButtonUI() {
+        if (!carouselAutoBtn) return;
+        carouselAutoBtn.setAttribute("aria-pressed", autoEnabled ? "true" : "false");
+        if (carouselAutoLabel) {
+          carouselAutoLabel.textContent = autoEnabled ? "Auto" : "Paused";
+        }
+      }
+      updateAutoButtonUI();
+
+      function computeMetrics() {
+        viewportW = Math.max(320, carouselViewport.clientWidth || window.innerWidth);
+        if (viewportW < 640) {
+          cardW = 250;
+          cardH = 350;
+          maxRot = 8;
+          maxZ = -60;
+          maxScale = 0.25;
+        } else if (viewportW < 1024) {
+          cardW = 290;
+          cardH = 400;
+          maxRot = 12;
+          maxZ = -95;
+          maxScale = 0.3;
+        } else {
+          cardW = 340;
+          cardH = 460;
+          maxRot = 14;
+          maxZ = -120;
+          maxScale = 0.35;
+        }
+        stride = cardW + GAP;
+        carouselViewport.style.height = `${cardH + 72}px`;
+        carouselViewport.style.minHeight = `${cardH + 72}px`;
+        for (let i = 0; i < slots.length; i++) {
+          const el = slots[i].el;
+          el.style.width = `${cardW}px`;
+          el.style.height = `${cardH}px`;
+          el.style.marginLeft = `${-cardW / 2}px`;
+          el.style.marginTop = `${-cardH / 2}px`;
+        }
+      }
+
+      function formatOrdinal(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function bindSlot(slot, shotIdx, total) {
+        const shot = currentShots[shotIdx];
+        if (!shot) return;
+        const src = shot.thumb || shot.image;
+        const key = `${shotIdx}|${src}|${total}`;
+        slot.shotIdx = shotIdx;
+        if (slot.boundKey === key) return;
+        slot.boundKey = key;
+
+        slot.el.dataset.shotIndex = String(shotIdx);
+        slot.el.setAttribute(
+          "aria-label",
+          `${shot.title || shot.game || "Gallery"} (${shotIdx + 1} / ${total}) を拡大表示`
+        );
+        slot.img.src = src;
+        slot.img.alt = shot.title || `${shot.game || "Gallery"} 画像`;
+        const bgUrl = `url("${src.replace(/"/g, '\\"')}")`;
+        for (let b = 0; b < slot.blurs.length; b++) {
+          slot.blurs[b].style.backgroundImage = bgUrl;
+        }
+        slot.tag.textContent = shot.game || "Gallery";
+        const displayTitle = shot.title || shot.game || "Untitled";
+        const displaySub = shot.title
+          ? shot.date || shot.caption || ""
+          : shot.date || shot.caption || "";
+        slot.title.textContent = displayTitle;
+        slot.subtitle.textContent = displaySub;
+        slot.subtitle.hidden = !displaySub;
+        slot.indexEl.textContent = `#${formatOrdinal(shotIdx + 1)}`;
+      }
+
+      function updateHeader(centerShotIdx, total) {
+        if (centerShotIdx === lastReportedCenter) return;
+        lastReportedCenter = centerShotIdx;
+        if (carouselNumEl) {
+          carouselNumEl.textContent = `nº ${formatOrdinal(centerShotIdx + 1)}`;
+        }
+        if (carouselMetaEl) {
+          const label =
+            currentTab === "game" && currentGame !== "all"
+              ? currentGame
+              : currentTab.toUpperCase();
+          carouselMetaEl.textContent = `${label} · ${total} ITEMS`;
+        }
+      }
+
+      function renderFrame(now) {
+        const total = currentShots.length;
+        if (!isActive || total === 0) {
+          rafId = null;
+          return;
+        }
+
+        if (document.hidden) {
+          rafId = requestAnimationFrame(renderFrame);
+          return;
+        }
+
+        // 1. Smooth scroll target lerp (runs even while modal is open so background syncs)
+        if (scrollTarget !== null) {
+          const diff = scrollTarget - scrollX;
+          if (Math.abs(diff) < 0.5) {
+            scrollX = scrollTarget;
+            scrollTarget = null;
+          } else {
+            scrollX += diff * 0.12;
+          }
+          velocity = 0;
+        } else if (!isDragging && !modalPaused) {
+          // 2. Momentum + spring snap + gentle auto-scroll
+          scrollX += velocity;
+          velocity *= FRICTION;
+          const idleMs = now - lastInteractionAt;
+          if (Math.abs(velocity) < 0.8 && idleMs < AUTO_DELAY) {
+            const nearest = Math.round(scrollX / stride) * stride;
+            velocity += (nearest - scrollX) * SNAP_STRENGTH;
+            if (Math.abs(nearest - scrollX) < 0.15 && Math.abs(velocity) < 0.05) {
+              scrollX = nearest;
+              velocity = 0;
+            }
+          } else if (autoEnabled && !reducedMotionQuery.matches && idleMs >= AUTO_DELAY && Math.abs(velocity) < 0.3) {
+            scrollX += AUTO_SPEED;
+          }
+        }
+
+        // 3. Assign virtualized slots around center index
+        const centerVirtual = Math.round(scrollX / stride);
+        const centerShotIdx = ((centerVirtual % total) + total) % total;
+        updateHeader(centerShotIdx, total);
+
+        const elapsedSec = (now - entranceStartAt) / 1000;
+        const skipEntrance = reducedMotionQuery.matches;
+
+        for (let offset = -HALF_POOL; offset <= HALF_POOL; offset++) {
+          const vIdx = centerVirtual + offset;
+          const slotIdx = ((vIdx % POOL_SIZE) + POOL_SIZE) % POOL_SIZE;
+          const slot = slots[slotIdx];
+          const shotIdx = ((vIdx % total) + total) % total;
+
+          bindSlot(slot, shotIdx, total);
+
+          const visualPos = vIdx * stride - scrollX;
+          const distNorm = visualPos / (viewportW * 0.55);
+          const absDist = Math.min(Math.abs(distNorm), 1.5);
+
+          const rotateY = -distNorm * maxRot;
+          const translateZ = absDist * maxZ;
+          const depthScale = 1 - absDist * maxScale;
+
+          let yOffset = 0;
+          let entranceScale = 1;
+          let opacity = 1;
+          if (!skipEntrance) {
+            const cardStart = 0.08 + Math.abs(offset) * 0.055;
+            const progress = Math.max(0, Math.min(1, (elapsedSec - cardStart) / 0.72));
+            const ease = 1 - Math.pow(1 - progress, 4);
+            yOffset = (1 - ease) * 52;
+            entranceScale = 0.94 + ease * 0.06;
+            opacity = ease;
+          }
+
+          const finalScale = Math.max(0.45, depthScale * entranceScale);
+          slot.el.style.transform = `translate3d(${visualPos.toFixed(2)}px, ${yOffset.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${finalScale.toFixed(4)})`;
+          slot.el.style.opacity = opacity.toFixed(3);
+          slot.el.style.zIndex = String(Math.round((1.5 - absDist) * 100));
+          slot.el.style.boxShadow =
+            absDist < 0.32
+              ? "0 28px 60px rgba(0, 0, 0, 0.62), 0 4px 16px rgba(0, 0, 0, 0.35)"
+              : "0 16px 32px rgba(0, 0, 0, 0.42)";
+
+          const shineOffset = (visualPos / viewportW) * 200;
+          const shineAlpha = Math.max(0.01, 0.12 - absDist * 0.08);
+          slot.shine.style.background = `linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, ${shineAlpha.toFixed(3)}) 50%, transparent 70%)`;
+          slot.shine.style.transform = `translateX(${shineOffset.toFixed(1)}px)`;
+        }
+
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
+      function startLoop() {
+        if (rafId === null) {
+          rafId = requestAnimationFrame(renderFrame);
+        }
+      }
+
+      function stopLoop() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function startDrag(clientX, clientY) {
+        isDragging = true;
+        dragStartX = clientX;
+        dragStartY = clientY;
+        dragLastX = clientX;
+        dragLastTime = performance.now();
+        dragVelocity = 0;
+        dragTotalDist = 0;
+        touchAxis = null;
+        velocity = 0;
+        scrollTarget = null;
+        lastInteractionAt = performance.now();
+        carouselViewport.classList.add("is-dragging");
+      }
+
+      function moveDrag(clientX, clientY, isTouch) {
+        if (!isDragging) return false;
+        if (isTouch && touchAxis === null) {
+          const dx0 = Math.abs(clientX - dragStartX);
+          const dy0 = Math.abs(clientY - dragStartY);
+          if (dx0 < 8 && dy0 < 8) return false;
+          touchAxis = dx0 > dy0 * 1.2 ? "h" : "v";
+        }
+        if (isTouch && touchAxis === "v") return false;
+
+        const now = performance.now();
+        const dt = Math.max(8, now - dragLastTime);
+        const dx = clientX - dragLastX;
+        scrollX -= dx;
+        dragVelocity = (-dx / dt) * 16;
+        dragTotalDist += Math.abs(dx);
+        dragLastX = clientX;
+        dragLastTime = now;
+        lastInteractionAt = now;
+        return true;
+      }
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        carouselViewport.classList.remove("is-dragging");
+        velocity = Math.max(-45, Math.min(45, dragVelocity));
+        lastInteractionAt = performance.now();
+        if (dragTotalDist > 5) {
+          suppressClickUntil = performance.now() + 260;
+        }
+      }
+
+      // Mouse events
+      carouselViewport.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        startDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        moveDrag(e.clientX, e.clientY, false);
+      });
+      window.addEventListener("mouseup", () => {
+        if (isDragging) endDrag();
+      });
+
+      // Touch events (axis-locked)
+      carouselViewport.addEventListener(
+        "touchstart",
+        (e) => {
+          if (e.touches.length !== 1) return;
+          startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        },
+        { passive: true }
+      );
+      carouselViewport.addEventListener(
+        "touchmove",
+        (e) => {
+          if (!isDragging || e.touches.length !== 1) return;
+          const consumed = moveDrag(e.touches[0].clientX, e.touches[0].clientY, true);
+          if (consumed) e.preventDefault();
+        },
+        { passive: false }
+      );
+      carouselViewport.addEventListener(
+        "touchend",
+        () => {
+          if (isDragging) endDrag();
+        },
+        { passive: true }
+      );
+      carouselViewport.addEventListener(
+        "touchcancel",
+        () => {
+          if (isDragging) endDrag();
+        },
+        { passive: true }
+      );
+
+      // Horizontal wheel capture (leave vertical wheel untouched for page scrolling)
+      carouselViewport.addEventListener(
+        "wheel",
+        (e) => {
+          if (!isActive || modalPaused) return;
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 0.5 && Math.abs(e.deltaX) > 1) {
+            e.preventDefault();
+            scrollTarget = null;
+            scrollX += e.deltaX * 0.85;
+            velocity = Math.max(-28, Math.min(28, e.deltaX * 0.2));
+            lastInteractionAt = performance.now();
+          }
+        },
+        { passive: false }
+      );
+
+      // Card click -> FLIP Lightbox open
+      carouselTrack.addEventListener("click", (e) => {
+        if (performance.now() < suppressClickUntil) {
+          e.preventDefault();
+          return;
+        }
+        const card = e.target.closest(".momentum-card");
+        if (!card) return;
+        const idx = Number(card.dataset.shotIndex);
+        if (Number.isNaN(idx)) return;
+        const rect = card.getBoundingClientRect();
+        openLightbox(idx, rect);
+      });
+
+      function stepBy(delta) {
+        if (!isActive || currentShots.length === 0) return;
+        const base = scrollTarget !== null ? scrollTarget : Math.round(scrollX / stride) * stride;
+        scrollTarget = base + delta * stride;
+        lastInteractionAt = performance.now();
+      }
+
+      if (carouselPrevBtn) {
+        carouselPrevBtn.addEventListener("click", () => stepBy(-1));
+      }
+      if (carouselNextBtn) {
+        carouselNextBtn.addEventListener("click", () => stepBy(1));
+      }
+      if (carouselAutoBtn) {
+        carouselAutoBtn.addEventListener("click", () => {
+          autoEnabled = !autoEnabled;
+          lastInteractionAt = performance.now() - (autoEnabled ? AUTO_DELAY : 0);
+          updateAutoButtonUI();
+        });
+      }
+
+      // Keyboard navigation when 3D carousel is active and lightbox is closed
+      window.addEventListener("keydown", (e) => {
+        if (!isActive || modalPaused) return;
+        if (lightbox && !lightbox.hidden) return;
+        const tag = document.activeElement ? document.activeElement.tagName : "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepBy(-1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepBy(1);
+        }
+      });
+
+      window.addEventListener(
+        "resize",
+        () => {
+          if (!isActive) return;
+          const currentVirtual = scrollX / stride;
+          computeMetrics();
+          scrollX = currentVirtual * stride;
+          scrollTarget = null;
+        },
+        { passive: true }
+      );
+
+      return {
+        activate() {
+          isActive = true;
+          computeMetrics();
+          entranceStartAt = performance.now();
+          lastInteractionAt = performance.now();
+          lastReportedCenter = -1;
+          for (let i = 0; i < slots.length; i++) {
+            slots[i].boundKey = "";
+          }
+          startLoop();
+        },
+        deactivate() {
+          isActive = false;
+          stopLoop();
+        },
+        resetData() {
+          scrollX = 0;
+          velocity = 0;
+          scrollTarget = null;
+          lastReportedCenter = -1;
+          entranceStartAt = performance.now();
+          lastInteractionAt = performance.now();
+          for (let i = 0; i < slots.length; i++) {
+            slots[i].boundKey = "";
+          }
+          if (isActive && currentShots.length > 0) {
+            computeMetrics();
+            startLoop();
+          }
+        },
+        setModalPaused(paused) {
+          modalPaused = paused;
+          if (!paused) {
+            lastInteractionAt = performance.now();
+          }
+        },
+        syncToShot(targetShotIdx, directionHint = 0) {
+          const total = currentShots.length;
+          if (!isActive || total === 0) return;
+          const currentVirtual =
+            scrollTarget !== null ? Math.round(scrollTarget / stride) : Math.round(scrollX / stride);
+          const currentShot = ((currentVirtual % total) + total) % total;
+          let diff = targetShotIdx - currentShot;
+          if (directionHint > 0 && diff <= 0) diff += total;
+          else if (directionHint < 0 && diff >= 0) diff -= total;
+          else {
+            if (diff > total / 2) diff -= total;
+            if (diff < -total / 2) diff += total;
+          }
+          scrollTarget = (currentVirtual + diff) * stride;
+          lastInteractionAt = performance.now();
+        },
+      };
+    }
+
+    momentumCarousel = createMomentumCarousel();
 
     function syncGameFilterVisibility() {
       if (!galleryFilter || !galleryFilterWrap) return;
@@ -1735,6 +2362,23 @@
         galleryReset.hidden = !isFiltered;
       }
       paintGalleryCards();
+      if (momentumCarousel) {
+        momentumCarousel.resetData();
+      }
+      applyGalleryViewMode();
+    }
+
+    if (galleryViewBtns.length > 0) {
+      galleryViewBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextView = btn.getAttribute("data-gallery-view");
+          if (!nextView || nextView === currentView) return;
+          currentView = nextView;
+          saveGalleryState();
+          paintGalleryCards();
+          applyGalleryViewMode();
+        });
+      });
     }
 
     galleryTabs.forEach((tab) => {
@@ -1991,6 +2635,10 @@
         stopSlideshow();
         activeShotIndex = idx;
         updateLightbox();
+        animateLightboxCrossfade();
+        if (momentumCarousel && currentView === "carousel") {
+          momentumCarousel.syncToShot(activeShotIndex, 0);
+        }
       });
     }
 
@@ -4118,7 +4766,7 @@
     let ticking = false;
     const updateYear = () => {
       ticking = false;
-      if (window.scrollY < 320) {
+      if (gridEl.hidden || window.scrollY < 320) {
         pill.classList.remove("is-visible");
         return;
       }
