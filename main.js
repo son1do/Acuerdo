@@ -4244,7 +4244,7 @@
           if (contactReply && typeof saved.contact === "string" && !contactReply.value) {
             contactReply.value = saved.contact;
           }
-          if (typeof saved.message === "string" && !contactMessage.value) {
+          if (typeof saved.message === "string" && saved.message.trim() && !contactMessage.value) {
             contactMessage.value = saved.message;
           }
         }
@@ -4454,6 +4454,7 @@
      Scrolled Header Separation & #22 Scroll Progress Hairline
      -------------------------------------------------------------------------- */
   function initHeaderScroll() {
+    if (document.body && document.body.classList.contains("world-page-body")) return;
     const header = document.getElementById("site-header");
     if (!header) return;
 
@@ -5503,6 +5504,7 @@
      #3 Back to Top Floating Button
      -------------------------------------------------------------------------- */
   function initBackToTop() {
+    if (document.body && document.body.classList.contains("world-page-body")) return;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "back-to-top";

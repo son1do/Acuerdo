@@ -499,7 +499,16 @@
 
   root.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
-    if (e.target.closest(".vis-chev")) return;
+    if (
+      e.target.closest(".vis-chev") ||
+      e.target.closest(".vis-title") ||
+      e.target.closest(".vis-inspect-card") ||
+      e.target.closest(".site-header") ||
+      e.target.closest(".mobile-drawer") ||
+      e.target.closest(".cmd-palette-overlay")
+    ) {
+      return;
+    }
     dragging = true;
     dragPointerId = e.pointerId;
     dragStartX = e.clientX;
