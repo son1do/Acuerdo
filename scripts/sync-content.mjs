@@ -485,7 +485,7 @@ async function fetchLetterboxdFilms(existingFilms = []) {
     missingTvIds
   );
 
-  return rawItems.map((item) => {
+  const fetchedFilms = rawItems.map((item) => {
     const titleJa =
       item.existingTitleJa ||
       (item.tmdbMovieId ? movieMap.get(item.tmdbMovieId) || "" : "") ||
@@ -503,6 +503,29 @@ async function fetchLetterboxdFilms(existingFilms = []) {
     film.review = item.review;
     film.url = item.url;
     return film;
+  });
+
+  // Merge with existing films so items pushed past Letterboxd's 10-item RSS cap are preserved
+  const mergedByKey = new Map();
+  existingFilms.forEach((f) => {
+    if (!f) return;
+    const key = f.url || `${f.title}|${f.year || ""}`;
+    mergedByKey.set(key, f);
+  });
+  fetchedFilms.forEach((f) => {
+    const key = f.url || `${f.title}|${f.year || ""}`;
+    const prev = mergedByKey.get(key);
+    if (prev && prev.titleJa && !f.titleJa) {
+      f.titleJa = prev.titleJa;
+    }
+    mergedByKey.set(key, f);
+  });
+
+  return Array.from(mergedByKey.values()).sort((a, b) => {
+    const da = a.watchedDate || "";
+    const db = b.watchedDate || "";
+    if (db !== da) return db.localeCompare(da);
+    return (a.title || "").localeCompare(b.title || "");
   });
 }
 
