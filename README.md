@@ -26,7 +26,7 @@
 - `notes.html` — Note 記事（List-Detail＋検索ハイライト）の専用ページ
 - `films.html` — Letterboxd 映画レビュー（邦題・原題併記・キーワード検索・SVG スター・全文展開・評価フィルタ・視聴日／評価／公開年ソート対応）の専用ページ
 - `music.html` — お気に入りの Spotify / YouTube プレイリストをまとめた専用ページ
-- `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用のワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・Grid / 3D モメンタムカルーセル切替・並び替え・リセット・無限スクロール・スライドショー対応ライトボックス）
+- `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用のワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・Grid / 3D モメンタムカルーセル切替・並び替え・無限スクロール・スライドショー対応ライトボックス）
 - `links.html` — SNS・GitHub・Note・YouTube・Twitch・Letterboxd・VRChat の全アカウントを 2 列カード（ハンドルワンクリックコピー付き）でまとめた専用リンクページ
 - `about.html` — プロフィール・Favorites・Environment をまとめた 2 カラム専用ページ
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（カテゴリ別 Embed 色分け・下書き自動保存・右カラムに難易度切替＆ランク付き「Orbital Rhythm」ミニゲーム）

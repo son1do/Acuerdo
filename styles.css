@@ -3598,11 +3598,6 @@ button {
     min-width: 0;
   }
 
-  .gallery-toolbar-controls .gallery-reset-btn {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
-
   .gallery-view-switch {
     grid-column: 1 / -1;
     justify-self: start;

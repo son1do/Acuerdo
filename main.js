@@ -1271,7 +1271,6 @@
     const gallerySort = document.getElementById("gallery-sort");
     const galleryDensityWrap = document.getElementById("gallery-density-wrap");
     const galleryDensity = document.getElementById("gallery-density");
-    const galleryReset = document.getElementById("gallery-reset");
     const galleryViewBtns = document.querySelectorAll("[data-gallery-view]");
     const carouselStage = document.getElementById("gallery-carousel-stage");
     const carouselViewport = document.getElementById("gallery-carousel-viewport");
@@ -2353,14 +2352,6 @@
 
       currentShots = filtered;
       visibleCount = INITIAL_VISIBLE;
-      if (galleryReset) {
-        const isFiltered =
-          currentTab !== "all" ||
-          currentGame !== "all" ||
-          currentYear !== "all" ||
-          currentSort !== "newest";
-        galleryReset.hidden = !isFiltered;
-      }
       paintGalleryCards();
       if (momentumCarousel) {
         momentumCarousel.resetData();
@@ -2574,27 +2565,6 @@
         lightboxRetry.hidden = true;
         const sep = item.image.includes("?") ? "&" : "?";
         lightboxImg.src = `${item.image}${sep}retry=${Date.now()}`;
-      });
-    }
-
-    if (galleryReset) {
-      galleryReset.addEventListener("click", () => {
-        currentTab = "all";
-        currentGame = "all";
-        currentYear = "all";
-        currentSort = "newest";
-        galleryTabs.forEach((t) => {
-          const active = t.getAttribute("data-gallery-tab") === "all";
-          t.classList.toggle("is-active", active);
-          t.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        updateGalleryIndicator();
-        if (galleryFilter) galleryFilter.value = "all";
-        if (galleryYear) galleryYear.value = "all";
-        if (gallerySort) gallerySort.value = "newest";
-        syncGameFilterVisibility();
-        saveGalleryState();
-        renderGallery();
       });
     }
 
