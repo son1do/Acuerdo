@@ -488,19 +488,52 @@
     const platformList = document.getElementById("platform-list");
     if (platformList) {
       const isGridLinks = platformList.classList.contains("platform-list-grid");
+      const vrchatShotCount = screenshots.filter((s) => s.game === "VRChat").length;
+      const platformLiveCounts = {
+        github: (allWorks.length || works.length) > 0 ? `${allWorks.length || works.length} repos` : "",
+        note: notes.length > 0 ? `${notes.length} articles` : "",
+        letterboxd: films.length > 0 ? `${films.length} films` : "",
+        vrchat: vrchatShotCount > 0 ? `${vrchatShotCount} shots` : "",
+      };
+
+      // #9 Reusable Floating Toast Notification
+      let copyToastTimer = null;
+      function showCopyToast(message) {
+        let toast = document.getElementById("copy-toast");
+        if (!toast) {
+          toast = document.createElement("div");
+          toast.id = "copy-toast";
+          toast.className = "copy-toast";
+          toast.setAttribute("role", "status");
+          toast.setAttribute("aria-live", "polite");
+          document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        if (copyToastTimer) clearTimeout(copyToastTimer);
+        copyToastTimer = setTimeout(() => {
+          toast.classList.remove("is-visible");
+          copyToastTimer = null;
+        }, 1800);
+      }
+
       platformList.innerHTML = platforms
         .map((p) => {
           const icon = ICONS[p.id] || ICONS.note;
+          const liveBadge = platformLiveCounts[p.id]
+            ? `<span class="platform-live-badge">${escapeHtml(platformLiveCounts[p.id])}</span>`
+            : "";
           if (isGridLinks) {
             return `
-              <article class="platform-item platform-item-card">
+              <article class="platform-item platform-item-card" data-platform-id="${escapeHtml(p.id)}">
                 <a class="platform-card-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
                   <span class="platform-icon-wrap">${icon}</span>
                   <div class="platform-meta">
                     <div class="platform-head">
                       <span class="platform-name">${escapeHtml(p.name)}</span>
-                      <span class="platform-handle">${escapeHtml(p.handle)}</span>
+                      ${liveBadge}
                     </div>
+                    <span class="platform-handle">${escapeHtml(p.handle)}</span>
                     <p class="platform-desc">${escapeHtml(p.description)}</p>
                   </div>
                 </a>
@@ -520,7 +553,7 @@
             `;
           }
           return `
-            <a class="platform-item" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+            <a class="platform-item" data-platform-id="${escapeHtml(p.id)}" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
               <span class="platform-icon-wrap">${icon}</span>
               <div class="platform-meta">
                 <div class="platform-head">
@@ -544,6 +577,7 @@
             await copyTextWithFallback(handle);
             btn.classList.add("is-copied");
             btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+            showCopyToast(`「${handle}」をコピーしました`);
             setTimeout(() => {
               btn.classList.remove("is-copied");
               btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
@@ -552,6 +586,217 @@
             // Clipboard unavailable
           }
         });
+      }
+
+      // #5 Offline Pure-JS QR Code Modal (ISO/IEC 18004 Byte Mode, EC Level L, Version 3/4)
+      const qrOpenBtn = document.getElementById("links-qr-open");
+      const qrModal = document.getElementById("links-qr-modal");
+      const qrCloseBtn = document.getElementById("links-qr-close");
+      const qrSvgHost = document.getElementById("links-qr-svg");
+      const qrUrlEl = document.getElementById("links-qr-url");
+      const qrCopyBtn = document.getElementById("links-qr-copy");
+
+      if (qrOpenBtn && qrModal && qrSvgHost) {
+        function generateQrSvg(text) {
+          const bytes = Array.from(new TextEncoder().encode(text));
+          // Version 3-L (29x29, 55 data bytes, 15 EC bytes) or Version 4-L (33x33, 80 data bytes, 20 EC bytes)
+          const useV4 = bytes.length > 53;
+          const ver = useV4 ? 4 : 3;
+          const size = ver * 4 + 17;
+          const dataCap = useV4 ? 80 : 55;
+          const ecLen = useV4 ? 20 : 15;
+          const alignCenter = useV4 ? 26 : 22;
+
+          // Build bit stream: Mode 0100 (Byte), 8-bit length, payload, terminator, pad bytes
+          const bits = [];
+          const pushBits = (val, len) => {
+            for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+          };
+          pushBits(0b0100, 4);
+          pushBits(bytes.length, 8);
+          bytes.forEach((b) => pushBits(b, 8));
+          const maxBits = dataCap * 8;
+          for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+          while (bits.length % 8 !== 0) bits.push(0);
+          const dataBytes = [];
+          for (let i = 0; i < bits.length; i += 8) {
+            let v = 0;
+            for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+            dataBytes.push(v);
+          }
+          const padCycle = [0xec, 0x11];
+          for (let i = 0; dataBytes.length < dataCap; i++) {
+            dataBytes.push(padCycle[i % 2]);
+          }
+
+          // GF(256) with primitive polynomial 0x11d
+          const gfExp = new Uint8Array(512);
+          const gfLog = new Uint8Array(256);
+          let x = 1;
+          for (let i = 0; i < 255; i++) {
+            gfExp[i] = x;
+            gfLog[x] = i;
+            x <<= 1;
+            if (x & 0x100) x ^= 0x11d;
+          }
+          for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+          const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : gfExp[gfLog[a] + gfLog[b]]);
+
+          let gen = [1];
+          for (let i = 0; i < ecLen; i++) {
+            const next = new Array(gen.length + 1).fill(0);
+            for (let j = 0; j < gen.length; j++) {
+              next[j] ^= gen[j];
+              next[j + 1] ^= gfMul(gen[j], gfExp[i]);
+            }
+            gen = next;
+          }
+          const ec = new Array(ecLen).fill(0);
+          for (const d of dataBytes) {
+            const factor = d ^ ec.shift();
+            ec.push(0);
+            for (let i = 0; i < ecLen; i++) {
+              ec[i] ^= gfMul(gen[i + 1], factor);
+            }
+          }
+          const codewords = [...dataBytes, ...ec];
+
+          // Matrix setup
+          const mat = Array.from({ length: size }, () => new Int8Array(size));
+          const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+          const setFunc = (r, c, dark) => {
+            if (r < 0 || c < 0 || r >= size || c >= size) return;
+            mat[r][c] = dark ? 1 : 0;
+            isFunc[r][c] = 1;
+          };
+          const drawFinder = (r0, c0) => {
+            for (let dr = -1; dr <= 7; dr++) {
+              for (let dc = -1; dc <= 7; dc++) {
+                const r = r0 + dr;
+                const c = c0 + dc;
+                if (r < 0 || c < 0 || r >= size || c >= size) continue;
+                const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                const dark =
+                  inOuter &&
+                  (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+                setFunc(r, c, dark);
+              }
+            }
+          };
+          drawFinder(0, 0);
+          drawFinder(0, size - 7);
+          drawFinder(size - 7, 0);
+
+          // Alignment pattern
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+              setFunc(alignCenter + dr, alignCenter + dc, dark);
+            }
+          }
+          // Timing patterns
+          for (let i = 8; i < size - 8; i++) {
+            setFunc(6, i, i % 2 === 0);
+            setFunc(i, 6, i % 2 === 0);
+          }
+          // Dark module & reserve format info
+          setFunc(size - 8, 8, true);
+          for (let i = 0; i < 9; i++) {
+            if (!isFunc[8][i]) setFunc(8, i, false);
+            if (!isFunc[i][8]) setFunc(i, 8, false);
+          }
+          for (let i = 0; i < 8; i++) {
+            setFunc(8, size - 1 - i, false);
+            setFunc(size - 1 - i, 8, false);
+          }
+
+          // Place data bits (mask 0: (r + c) % 2 === 0)
+          const allBits = [];
+          codewords.forEach((b) => {
+            for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1);
+          });
+          let bitIdx = 0;
+          let up = true;
+          for (let right = size - 1; right >= 1; right -= 2) {
+            if (right === 6) right = 5;
+            for (let step = 0; step < size; step++) {
+              const r = up ? size - 1 - step : step;
+              for (let dx = 0; dx < 2; dx++) {
+                const c = right - dx;
+                if (isFunc[r][c]) continue;
+                const bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                const masked = (r + c) % 2 === 0 ? bit ^ 1 : bit;
+                mat[r][c] = masked;
+              }
+            }
+            up = !up;
+          }
+
+          // Format info for EC Level L (01) + Mask 0 (000) -> 01000 -> BCH -> XOR 101010000010010 = 0x77c4
+          const fmt = 0x77c4;
+          const fmtCoords1 = [
+            [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+            [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8],
+          ];
+          const fmtCoords2 = [
+            [size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8], [size - 5, 8], [size - 6, 8], [size - 7, 8],
+            [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5], [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1],
+          ];
+          for (let i = 0; i < 15; i++) {
+            const bit = (fmt >> (14 - i)) & 1;
+            const [r1, c1] = fmtCoords1[i];
+            const [r2, c2] = fmtCoords2[i];
+            mat[r1][c1] = bit;
+            mat[r2][c2] = bit;
+          }
+
+          const quiet = 3;
+          const total = size + quiet * 2;
+          let pathD = "";
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (mat[r][c]) {
+                pathD += `M${c + quiet},${r + quiet}h1v1h-1z`;
+              }
+            }
+          }
+          return `<svg viewBox="0 0 ${total} ${total}" width="212" height="212" shape-rendering="crispEdges" role="img" aria-label="QR Code"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${pathD}" fill="#08080a"/></svg>`;
+        }
+
+        const shareUrl = "https://son1do.github.io/Acuerdo/links.html";
+        if (qrUrlEl) qrUrlEl.textContent = shareUrl;
+        qrSvgHost.innerHTML = generateQrSvg(shareUrl);
+
+        const openQr = () => {
+          qrModal.hidden = false;
+          requestAnimationFrame(() => qrModal.classList.add("is-open"));
+          if (qrCloseBtn) qrCloseBtn.focus();
+        };
+        const closeQr = () => {
+          qrModal.classList.remove("is-open");
+          setTimeout(() => {
+            qrModal.hidden = true;
+          }, 180);
+        };
+
+        qrOpenBtn.addEventListener("click", openQr);
+        if (qrCloseBtn) qrCloseBtn.addEventListener("click", closeQr);
+        qrModal.addEventListener("click", (e) => {
+          if (e.target === qrModal) closeQr();
+        });
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !qrModal.hidden) closeQr();
+        });
+        if (qrCopyBtn) {
+          qrCopyBtn.addEventListener("click", async () => {
+            try {
+              await copyTextWithFallback(shareUrl);
+              showCopyToast("Links ページの URL をコピーしました");
+            } catch {
+              // Ignore clipboard error
+            }
+          });
+        }
       }
     }
 

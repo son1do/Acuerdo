@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Links | Sonido/Acuerdo</title>
-  <meta name="description" content="Sonido/Acuerdo の各種 SNS・GitHub・Note・YouTube・Twitch・Letterboxd リンク一覧です。" />
+  <meta name="description" content="Sonido/Acuerdo の各種 SNS・GitHub・Note・YouTube・Twitch・Letterboxd・VRChat リンク一覧です。" />
   <link rel="canonical" href="https://son1do.github.io/Acuerdo/links.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://son1do.github.io/Acuerdo/links.html" />
   <meta property="og:site_name" content="Sonido/Acuerdo" />
   <meta property="og:title" content="Links | Sonido/Acuerdo" />
-  <meta property="og:description" content="Sonido/Acuerdo の各種 SNS・配信・外部アカウントリンク一覧です。" />
+  <meta property="og:description" content="Sonido/Acuerdo の各種 SNS・配信・VRChat・外部アカウントリンク一覧です。" />
   <meta property="og:image" content="https://son1do.github.io/Acuerdo/assets/ogp.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Links | Sonido/Acuerdo" />
-  <meta name="twitter:description" content="Sonido/Acuerdo の各種 SNS・配信・外部アカウントリンク一覧です。" />
+  <meta name="twitter:description" content="Sonido/Acuerdo の各種 SNS・配信・VRChat・外部アカウントリンク一覧です。" />
   <meta name="twitter:image" content="https://son1do.github.io/Acuerdo/assets/ogp.png" />
   <meta name="theme-color" content="#08080a" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -64,6 +64,15 @@
           </p>
         </div>
         <div class="page-head-actions">
+          <button type="button" id="links-qr-open" class="button-secondary button-compact">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2" />
+            </svg>
+            <span>QR コード</span>
+          </button>
           <a href="./contact.html" class="button-primary">
             <span>Contact へ</span>
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -92,6 +101,26 @@
       <div class="footer-links" id="footer-links"></div>
     </div>
   </footer>
+
+  <!-- QR Code Share Modal (#5) -->
+  <div class="qr-modal-backdrop" id="links-qr-modal" role="dialog" aria-modal="true" aria-labelledby="links-qr-title" hidden>
+    <div class="surface-elevated qr-modal-dialog">
+      <div class="qr-modal-head">
+        <h2 class="qr-modal-title" id="links-qr-title">Links QR Code</h2>
+        <button type="button" class="icon-button" id="links-qr-close" aria-label="閉じる">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="qr-code-box" id="links-qr-svg" aria-label="Links ページの QR コード"></div>
+      <p class="qr-modal-url" id="links-qr-url">https://son1do.github.io/Acuerdo/links.html</p>
+      <button type="button" class="button-secondary button-compact qr-modal-copy" id="links-qr-copy">
+        URL をコピー
+      </button>
+    </div>
+  </div>
 
   <script src="./data.js"></script>
   <script src="./main.js"></script>

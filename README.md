@@ -44,7 +44,7 @@
 - `films.html` — Letterboxd 映画レビュー（邦題・原題併記・キーワード検索・SVG スター・評価分布ヒストグラム・統計カード連動フィルタ・視聴年＆レビューありフィルタ・全文展開・視聴日／評価／公開年ソート対応）の専用ページ
 - `music.html` — お気に入りの Spotify / YouTube プレイリストを曲リスト＆各サービスへのリンクカードでまとめた専用ページ（曲検索付き）
 - `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用のワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・Grid / 3D モメンタムカルーセル切替＆Auto 速度スライダー・シークバー・アンビエントグロー・並び替え・無限スクロール・スライドショー対応ライトボックス）
-- `links.html` — SNS・GitHub・Note・YouTube・Twitch・Letterboxd・VRChat の全アカウントを 2 列カード（ハンドルワンクリックコピー付き）でまとめた専用リンクページ
+- `links.html` — SNS・GitHub・Note・YouTube・Twitch・Letterboxd・VRChat の全 9 アカウントを 3×3 カード（ブランドカラーホバー・サイト内ライブ件数バッジ・ハンドルコピー＆トースト通知・オフライン生成 QR コードモーダル付き）でまとめた専用リンクページ
 - `about.html` — プロフィール・Favorites・Environment をまとめた 2 カラム専用ページ
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（カテゴリ別 Embed 色分け・下書き自動保存・右カラムに難易度切替＆ランク付き「Orbital Rhythm」ミニゲーム）
 - `feed.xml` — Works・Note・Films の最新更新を自動生成する RSS 2.0 フィード
