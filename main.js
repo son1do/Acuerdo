@@ -1976,10 +1976,14 @@
       if (galleryEmpty) {
         galleryEmpty.hidden = currentShots.length > 0;
         if (galleryEmptyText && currentShots.length === 0) {
-          galleryEmptyText.innerHTML =
-            currentTab === "photo" || currentTab === "art"
-              ? "None"
-              : "画像がまだ登録されていません。<code>assets/screenshots/</code>・<code>assets/photos/</code>・<code>assets/art/</code> に画像を追加して同期してください。";
+          if (allMedia.length > 0 && (currentYear !== "all" || currentGame !== "all")) {
+            galleryEmptyText.textContent = "現在の絞り込み条件に一致する画像がありません。";
+          } else {
+            galleryEmptyText.innerHTML =
+              currentTab === "photo" || currentTab === "art"
+                ? "None"
+                : "画像がまだ登録されていません。<code>assets/screenshots/</code>・<code>assets/photos/</code>・<code>assets/art/</code> に画像を追加して同期してください。";
+          }
         }
       }
 
@@ -2721,6 +2725,40 @@
 
     momentumCarousel = createMomentumCarousel();
 
+    function syncYearFilterOptions() {
+      if (!galleryYear || !galleryYearWrap) return;
+      let scope =
+        currentTab === "all"
+          ? allMedia
+          : allMedia.filter((item) => item._kind === currentTab);
+      if (currentTab === "game" && currentGame && currentGame !== "all") {
+        scope = scope.filter((s) => s.game === currentGame);
+      }
+      const years = Array.from(
+        new Set(
+          scope
+            .map((m) => (m.date || "").slice(0, 4))
+            .filter((y) => /^20\d{2}$/.test(y))
+        )
+      ).sort((a, b) => b.localeCompare(a));
+
+      if (years.length > 1) {
+        galleryYearWrap.hidden = false;
+        galleryYear.innerHTML = [
+          `<option value="all">すべての年</option>`,
+          ...years.map((y) => `<option value="${y}">${y} 年</option>`),
+        ].join("");
+        if (!years.includes(currentYear)) {
+          currentYear = "all";
+        }
+        galleryYear.value = currentYear;
+      } else {
+        galleryYearWrap.hidden = true;
+        currentYear = "all";
+        galleryYear.value = "all";
+      }
+    }
+
     function syncGameFilterVisibility() {
       if (!galleryFilter || !galleryFilterWrap) return;
       const games = Array.from(new Set(screenshots.map((s) => s.game).filter(Boolean)));
@@ -2730,6 +2768,7 @@
         currentGame = "all";
         galleryFilter.value = "all";
       }
+      syncYearFilterOptions();
     }
 
     function renderGallery() {
@@ -2817,33 +2856,14 @@
       updateGalleryIndicator();
     }
 
-    // #13 Year Filter
+    // #13 Year Filter (dynamically scoped to current tab & game)
     if (galleryYear && galleryYearWrap) {
-      const years = Array.from(
-        new Set(
-          allMedia
-            .map((m) => (m.date || "").slice(0, 4))
-            .filter((y) => /^20\d{2}$/.test(y))
-        )
-      ).sort((a, b) => b.localeCompare(a));
-
-      if (years.length > 1) {
-        galleryYearWrap.hidden = false;
-        galleryYear.innerHTML = [
-          `<option value="all">すべての年</option>`,
-          ...years.map((y) => `<option value="${y}">${y} 年</option>`),
-        ].join("");
-        if (years.includes(currentYear)) {
-          galleryYear.value = currentYear;
-        } else {
-          currentYear = "all";
-        }
-        galleryYear.addEventListener("change", (e) => {
-          currentYear = e.target.value;
-          saveGalleryState();
-          renderGallery();
-        });
-      }
+      galleryYear.addEventListener("change", (e) => {
+        currentYear = e.target.value;
+        saveGalleryState();
+        renderGallery();
+      });
+      syncYearFilterOptions();
     }
 
     // #18 Gallery Grid Density
@@ -2871,6 +2891,7 @@
         }
         galleryFilter.addEventListener("change", (e) => {
           currentGame = e.target.value;
+          syncYearFilterOptions();
           saveGalleryState();
           renderGallery();
         });
