@@ -1241,7 +1241,9 @@ window.SONIDO_DATA = {
       "createdAt": "2026.12.13",
       "updatedAt": "2026.12.26",
       "pinned": true,
-      "url": "https://github.com/son1do/MultiTimeline"
+      "url": "https://github.com/son1do/MultiTimeline",
+      "releaseTag": "v0.1.4",
+      "releaseUrl": "https://github.com/son1do/MultiTimeline/releases/tag/v0.1.4"
     },
     {
       "title": "Snipex",
@@ -1253,7 +1255,9 @@ window.SONIDO_DATA = {
       "createdAt": "2026.12.16",
       "updatedAt": "2026.12.25",
       "pinned": true,
-      "url": "https://github.com/son1do/Snipex"
+      "url": "https://github.com/son1do/Snipex",
+      "releaseTag": "v0.1.2",
+      "releaseUrl": "https://github.com/son1do/Snipex/releases/tag/v0.1.2"
     },
     {
       "title": "SpotifyPlayer",
@@ -1265,7 +1269,9 @@ window.SONIDO_DATA = {
       "createdAt": "2026.12.12",
       "updatedAt": "2026.12.25",
       "pinned": true,
-      "url": "https://github.com/son1do/SpotifyPlayer"
+      "url": "https://github.com/son1do/SpotifyPlayer",
+      "releaseTag": "v0.1.3",
+      "releaseUrl": "https://github.com/son1do/SpotifyPlayer/releases/tag/v0.1.3"
     },
     {
       "title": "AIAssistant",

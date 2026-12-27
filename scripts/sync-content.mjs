@@ -227,6 +227,26 @@ async function fetchRepoSummary(repoName) {
   };
 }
 
+async function fetchLatestRelease(repoName, headers) {
+  try {
+    const res = await fetchWithTimeout(
+      `https://api.github.com/repos/${GITHUB_USER}/${repoName}/releases/latest`,
+      { headers }
+    );
+    if (!res.ok) return null;
+    const rel = await res.json();
+    if (rel && rel.tag_name) {
+      return {
+        releaseTag: String(rel.tag_name).trim(),
+        releaseUrl: normalizeHomepageUrl(rel.html_url) || `https://github.com/${GITHUB_USER}/${repoName}/releases/latest`,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 async function fetchAllPublicRepos(existingAllWorks, pinnedWorks) {
   const headers = {
     "User-Agent": USER_AGENT,
@@ -250,7 +270,7 @@ async function fetchAllPublicRepos(existingAllWorks, pinnedWorks) {
   const existingByUrl = new Map(existingAllWorks.map((w) => [w.url, w]));
   const visibleRepos = repos.filter((repo) => !repo.fork && !repo.private);
 
-  // #15 Fetch missing README leads in parallel
+  // #15 Fetch missing README leads & latest releases in parallel
   const result = await Promise.all(
     visibleRepos.map(async (repo) => {
       const url = repo.html_url;
@@ -261,6 +281,11 @@ async function fetchAllPublicRepos(existingAllWorks, pinnedWorks) {
       const updatedAt = repo.pushed_at ? formatDateJst(repo.pushed_at) : "";
       const stars = typeof repo.stargazers_count === "number" ? repo.stargazers_count : 0;
       const homepage = normalizeHomepageUrl(repo.homepage) || (pinned && pinned.homepage) || "";
+      const topics = Array.isArray(repo.topics)
+        ? repo.topics.map((t) => String(t).trim()).filter(Boolean).slice(0, 6)
+        : existing && Array.isArray(existing.topics)
+          ? existing.topics
+          : [];
 
       let description = sanitizeRepoDescription(
         (pinned && pinned.description) ||
@@ -275,13 +300,18 @@ async function fetchAllPublicRepos(existingAllWorks, pinnedWorks) {
         description = `${repo.name} の公開リポジトリです。`;
       }
 
+      const release = await fetchLatestRelease(repo.name, headers);
+      const releaseTag =
+        (release && release.releaseTag) || (existing && existing.releaseTag) || "";
+      const releaseUrl =
+        (release && release.releaseUrl) || (existing && existing.releaseUrl) || "";
+
       const item = {
         title: repo.name,
         category:
           (pinned && pinned.category) ||
           (existing && existing.category) ||
-          (Array.isArray(repo.topics) && repo.topics[0]) ||
-          (language || "Repository"),
+          (topics[0] || language || "Repository"),
         language: language || "Other",
         stack: (pinned && pinned.stack) || language || "Repository",
         description,
@@ -292,6 +322,11 @@ async function fetchAllPublicRepos(existingAllWorks, pinnedWorks) {
         url,
       };
       if (homepage) item.homepage = homepage;
+      if (topics.length > 0) item.topics = topics;
+      if (releaseTag) {
+        item.releaseTag = releaseTag;
+        item.releaseUrl = releaseUrl;
+      }
       return item;
     })
   );
