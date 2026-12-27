@@ -4394,6 +4394,29 @@
     let height = 0;
     let dpr = 1;
     let vertices = [];
+    let backdropCanvas = null;
+    let bottomFadeGrad = null;
+
+    function createGlowSprite(r, g, b) {
+      const size = 32;
+      const off = document.createElement("canvas");
+      off.width = size;
+      off.height = size;
+      const octx = off.getContext("2d");
+      if (!octx) return null;
+      const half = size * 0.5;
+      const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 1)`);
+      grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, 0.36)`);
+      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+      octx.fillStyle = grad;
+      octx.fillRect(0, 0, size, size);
+      return off;
+    }
+
+    const warmGlowSprite = createGlowSprite(245, 235, 210);
+    const coolGlowSprite = createGlowSprite(194, 218, 255);
+    const whiteGlowSprite = createGlowSprite(255, 252, 245);
 
     const mouse = { x: -9999, y: -9999, inside: false, pressing: false };
     const smoothMouse = { nx: 0, ny: 0 };
@@ -4477,11 +4500,82 @@
       });
     }
 
+    function bakeBackdrop() {
+      const off = document.createElement("canvas");
+      off.width = Math.max(1, Math.floor(width));
+      off.height = Math.max(1, Math.floor(height));
+      const bctx = off.getContext("2d");
+      if (!bctx) return null;
+
+      // 1. Deep space base gradient
+      const bgGrad = bctx.createLinearGradient(0, 0, 0, height);
+      bgGrad.addColorStop(0, "#05060b");
+      bgGrad.addColorStop(0.55, "#07080e");
+      bgGrad.addColorStop(1, "#08080a");
+      bctx.fillStyle = bgGrad;
+      bctx.fillRect(0, 0, width, height);
+
+      // 2. Subtle cosmic nebulae
+      const maxDim = Math.max(width, height);
+      const nebulae = isHero
+        ? [
+            { x: width * 0.24, y: height * 0.3, r: maxDim * 0.52, color: "rgba(56, 78, 152, 0.175)" },
+            { x: width * 0.78, y: height * 0.64, r: maxDim * 0.48, color: "rgba(74, 126, 174, 0.11)" },
+            { x: width * 0.52, y: height * 0.46, r: maxDim * 0.36, color: "rgba(245, 235, 210, 0.068)" },
+          ]
+        : [
+            { x: width * 0.25, y: height * 0.25, r: maxDim * 0.48, color: "rgba(56, 78, 152, 0.09)" },
+            { x: width * 0.78, y: height * 0.72, r: maxDim * 0.45, color: "rgba(74, 126, 174, 0.06)" },
+          ];
+
+      for (let i = 0; i < nebulae.length; i++) {
+        const n = nebulae[i];
+        const g = bctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
+        g.addColorStop(0, n.color);
+        g.addColorStop(1, "rgba(8, 8, 10, 0)");
+        bctx.fillStyle = g;
+        bctx.fillRect(0, 0, width, height);
+      }
+
+      // 2.5 Diagonal Milky Way dust band (hero only)
+      if (isHero) {
+        const diag = Math.hypot(width, height);
+        const bandHalf = Math.min(width, height) * 0.24;
+        bctx.save();
+        bctx.translate(width * 0.5, height * 0.48);
+        bctx.rotate(-0.38);
+
+        const bandGrad = bctx.createLinearGradient(0, -bandHalf, 0, bandHalf);
+        bandGrad.addColorStop(0, "rgba(8, 8, 10, 0)");
+        bandGrad.addColorStop(0.28, "rgba(88, 114, 184, 0.055)");
+        bandGrad.addColorStop(0.5, "rgba(245, 235, 210, 0.048)");
+        bandGrad.addColorStop(0.72, "rgba(88, 114, 184, 0.05)");
+        bandGrad.addColorStop(1, "rgba(8, 8, 10, 0)");
+        bctx.fillStyle = bandGrad;
+        bctx.fillRect(-diag * 0.6, -bandHalf, diag * 1.2, bandHalf * 2);
+
+        for (let i = 0; i < milkyWayDust.length; i++) {
+          const d = milkyWayDust[i];
+          const dx = d.along * diag;
+          const dy = d.spread * diag;
+          bctx.fillStyle = d.warm
+            ? `rgba(245, 235, 210, ${d.alpha.toFixed(3)})`
+            : `rgba(196, 214, 255, ${d.alpha.toFixed(3)})`;
+          bctx.beginPath();
+          bctx.arc(dx, dy, d.r, 0, Math.PI * 2);
+          bctx.fill();
+        }
+        bctx.restore();
+      }
+
+      return off;
+    }
+
     function buildGrid() {
       const rect = canvas.parentElement.getBoundingClientRect();
       width = Math.max(1, Math.floor(rect.width));
       height = Math.max(1, Math.floor(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -4513,16 +4607,34 @@
             offsetZ: 0,
             velZ: 0,
             centerFactor,
+            baseR: 130 + (245 - 130) * centerFactor,
+            baseG: 130 + (235 - 130) * centerFactor,
+            baseB: 140 + (210 - 140) * centerFactor,
           });
         }
       }
 
       buildStars();
+      backdropCanvas = bakeBackdrop();
+
+      if (isHero) {
+        const fadeH = Math.min(180, height * 0.24);
+        bottomFadeGrad = ctx.createLinearGradient(0, height - fadeH, 0, height);
+        bottomFadeGrad.addColorStop(0, "rgba(8, 8, 10, 0)");
+        bottomFadeGrad.addColorStop(1, "#08080a");
+      } else {
+        bottomFadeGrad = null;
+      }
     }
 
     function stepPhysics(timeSec) {
       const radius = mouse.pressing ? 200 : 130;
+      const radiusSq = radius * radius;
+      const invRadius = 1 / radius;
       const strength = mouse.pressing ? 30 : 15;
+      const mouseInside = mouse.inside;
+      const mx = mouse.x;
+      const my = mouse.y;
 
       // 1. Breathing + Cursor Force + Spring + Damping
       for (let i = 0; i < vertices.length; i++) {
@@ -4530,15 +4642,17 @@
         const breathe = Math.sin(timeSec * 0.6 + v.col * 0.15 + v.row * 0.12) * 2;
         v.velZ += (breathe - v.offsetZ) * 0.002;
 
-        if (mouse.inside) {
-          const dx = v.x - mouse.x;
-          const dy = v.y - mouse.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 0.001 && dist < radius) {
-            const falloff = 1 - dist / radius;
+        if (mouseInside) {
+          const dx = v.x - mx;
+          const dy = v.y - my;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > 0.000001 && distSq < radiusSq) {
+            const dist = Math.sqrt(distSq);
+            const falloff = 1 - dist * invRadius;
             const force = falloff * falloff * strength;
-            v.vx += (dx / dist) * force * 0.12;
-            v.vy += (dy / dist) * force * 0.12;
+            const invDist = 1 / dist;
+            v.vx += dx * invDist * force * 0.12;
+            v.vy += dy * invDist * force * 0.12;
             v.velZ += force * 0.4;
           }
         }
@@ -4578,93 +4692,12 @@
       smoothMouse.nx += (targetNx - smoothMouse.nx) * 0.05;
       smoothMouse.ny += (targetNy - smoothMouse.ny) * 0.05;
 
-      // 1. Deep space base gradient
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-      bgGrad.addColorStop(0, "#05060b");
-      bgGrad.addColorStop(0.55, "#07080e");
-      bgGrad.addColorStop(1, "#08080a");
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, width, height);
-
-      // 2. Subtle cosmic nebulae
-      const breath = Math.sin(timeSec * 0.25) * 0.015;
-      const nebulae = isHero
-        ? [
-            {
-              x: width * (0.24 + Math.sin(timeSec * 0.09) * 0.025) - smoothMouse.nx * 14,
-              y: height * (0.3 + Math.cos(timeSec * 0.08) * 0.02) - smoothMouse.ny * 10,
-              r: Math.max(width, height) * 0.52,
-              color: `rgba(56, 78, 152, ${(0.17 + breath).toFixed(3)})`,
-            },
-            {
-              x: width * (0.78 + Math.cos(timeSec * 0.07) * 0.025) - smoothMouse.nx * 18,
-              y: height * (0.64 + Math.sin(timeSec * 0.09) * 0.02) - smoothMouse.ny * 12,
-              r: Math.max(width, height) * 0.48,
-              color: `rgba(74, 126, 174, ${(0.11 - breath).toFixed(3)})`,
-            },
-            {
-              x: width * 0.52 - smoothMouse.nx * 10,
-              y: height * 0.46 - smoothMouse.ny * 8,
-              r: Math.max(width, height) * 0.36,
-              color: `rgba(245, 235, 210, ${(0.065 + breath * 0.6).toFixed(3)})`,
-            },
-          ]
-        : [
-            {
-              x: width * 0.25,
-              y: height * 0.25,
-              r: Math.max(width, height) * 0.48,
-              color: "rgba(56, 78, 152, 0.09)",
-            },
-            {
-              x: width * 0.78,
-              y: height * 0.72,
-              r: Math.max(width, height) * 0.45,
-              color: "rgba(74, 126, 174, 0.06)",
-            },
-          ];
-
-      for (let i = 0; i < nebulae.length; i++) {
-        const n = nebulae[i];
-        const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
-        g.addColorStop(0, n.color);
-        g.addColorStop(1, "rgba(8, 8, 10, 0)");
-        ctx.fillStyle = g;
+      // 1-2.5 Blit pre-baked deep-space gradient, nebulae & Milky Way dust
+      if (backdropCanvas) {
+        ctx.drawImage(backdropCanvas, 0, 0, width, height);
+      } else {
+        ctx.fillStyle = "#07080e";
         ctx.fillRect(0, 0, width, height);
-      }
-
-      // 2.5 #19 Diagonal Milky Way dust band (hero only)
-      if (isHero) {
-        const diag = Math.hypot(width, height);
-        const bandHalf = Math.min(width, height) * 0.24;
-        ctx.save();
-        ctx.translate(
-          width * 0.5 - smoothMouse.nx * 10,
-          height * 0.48 - smoothMouse.ny * 7
-        );
-        ctx.rotate(-0.38);
-
-        const bandGrad = ctx.createLinearGradient(0, -bandHalf, 0, bandHalf);
-        bandGrad.addColorStop(0, "rgba(8, 8, 10, 0)");
-        bandGrad.addColorStop(0.28, "rgba(88, 114, 184, 0.055)");
-        bandGrad.addColorStop(0.5, "rgba(245, 235, 210, 0.048)");
-        bandGrad.addColorStop(0.72, "rgba(88, 114, 184, 0.05)");
-        bandGrad.addColorStop(1, "rgba(8, 8, 10, 0)");
-        ctx.fillStyle = bandGrad;
-        ctx.fillRect(-diag * 0.6, -bandHalf, diag * 1.2, bandHalf * 2);
-
-        for (let i = 0; i < milkyWayDust.length; i++) {
-          const d = milkyWayDust[i];
-          const dx = d.along * diag;
-          const dy = d.spread * diag;
-          ctx.fillStyle = d.warm
-            ? `rgba(245, 235, 210, ${d.alpha.toFixed(3)})`
-            : `rgba(196, 214, 255, ${d.alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(dx, dy, d.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
       }
 
       // 3. Multi-layer twinkling starfield (+ #11 interactive constellation lines near cursor)
@@ -4696,13 +4729,12 @@
 
         if (s.sparkle && isHero) {
           const halo = s.r * 5.2;
-          const hg = ctx.createRadialGradient(px, py, 0, px, py, halo);
-          hg.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, ${(alpha * 0.34).toFixed(3)})`);
-          hg.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
-          ctx.fillStyle = hg;
-          ctx.beginPath();
-          ctx.arc(px, py, halo, 0, Math.PI * 2);
-          ctx.fill();
+          const sprite = cb > cr ? coolGlowSprite : warmGlowSprite;
+          if (sprite) {
+            ctx.globalAlpha = alpha * 0.34;
+            ctx.drawImage(sprite, px - halo, py - halo, halo * 2, halo * 2);
+            ctx.globalAlpha = 1;
+          }
 
           const arm = s.r * 3.8;
           ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${(alpha * 0.42).toFixed(3)})`;
@@ -4790,13 +4822,13 @@
           const sx = Math.cos(angle) * o.rx;
           const sy = Math.sin(angle) * o.ry;
 
-          const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, o.dotRadius * 5.5);
-          sg.addColorStop(0, `rgba(${o.dotColor}, 0.55)`);
-          sg.addColorStop(1, `rgba(${o.dotColor}, 0)`);
-          ctx.fillStyle = sg;
-          ctx.beginPath();
-          ctx.arc(sx, sy, o.dotRadius * 5.5, 0, Math.PI * 2);
-          ctx.fill();
+          const satSprite = i === 0 ? warmGlowSprite : coolGlowSprite;
+          if (satSprite) {
+            const satGlowR = o.dotRadius * 5.5;
+            ctx.globalAlpha = 0.55;
+            ctx.drawImage(satSprite, sx - satGlowR, sy - satGlowR, satGlowR * 2, satGlowR * 2);
+            ctx.globalAlpha = 1;
+          }
 
           ctx.fillStyle = `rgba(${o.dotColor}, 0.92)`;
           ctx.beginPath();
@@ -4882,19 +4914,21 @@
       // Vertices & Glow
       const cx = width * 0.5;
       const cy = height * 0.5;
-      const zoneW = width * 0.35;
-      const zoneH = height * 0.35;
+      const invZoneW = 1 / (width * 0.35 || 1);
+      const invZoneH = 1 / (height * 0.35 || 1);
+      const dimCenter = isHero && mouse.inside;
 
       for (let i = 0; i < vertices.length; i++) {
         const v = vertices[i];
         const sx = v.x;
         const sy = v.y - v.offsetZ * 0.3;
-        const disp = Math.hypot(v.x - v.restX, v.y - v.restY) + Math.abs(v.offsetZ);
+        const disp =
+          Math.abs(v.x - v.restX) + Math.abs(v.y - v.restY) + Math.abs(v.offsetZ);
 
         const cf = v.centerFactor;
-        let r = 130 + (245 - 130) * cf;
-        let g = 130 + (235 - 130) * cf;
-        let b = 140 + (210 - 140) * cf;
+        let r = v.baseR;
+        let g = v.baseG;
+        let b = v.baseB;
 
         if (disp > 3) {
           const activeBlend = Math.min(1, (disp - 3) / 18);
@@ -4903,42 +4937,40 @@
           b += (245 - b) * activeBlend;
         }
 
-        const size = 1 + cf * 1 + (disp > 0.5 ? disp * 0.05 : 0);
+        const size = 1 + cf + (disp > 0.5 ? disp * 0.05 : 0);
         const baseAlpha = 0.06 + cf * 0.18;
         const activeAlpha = disp > 0.5 ? Math.min(0.9, disp * 0.05) : 0;
-        let alpha = Math.max(baseAlpha, activeAlpha);
+        let alpha = baseAlpha > activeAlpha ? baseAlpha : activeAlpha;
 
         // Content zone dimming when cursor is inside hero
-        if (isHero && mouse.inside) {
-          const ex = (v.restX - cx) / zoneW;
-          const ey = (v.restY - cy) / zoneH;
+        if (dimCenter) {
+          const ex = (v.restX - cx) * invZoneW;
+          const ey = (v.restY - cy) * invZoneH;
           const ellipseDist = ex * ex + ey * ey;
           if (ellipseDist < 1) {
-            const dim = (1 - ellipseDist) * 0.7;
-            alpha *= 1 - dim;
+            alpha *= 1 - (1 - ellipseDist) * 0.7;
           }
         }
 
-        const ri = Math.round(r);
-        const gi = Math.round(g);
-        const bi = Math.round(b);
-
         if (disp > 1.5 || cf > 0.4) {
-          const glowRadius = size + 6;
-          const glowAlpha = Math.min(0.24, alpha * 0.28);
-          const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, glowRadius);
-          grad.addColorStop(0, `rgba(${ri}, ${gi}, ${bi}, ${glowAlpha.toFixed(3)})`);
-          grad.addColorStop(1, `rgba(${ri}, ${gi}, ${bi}, 0)`);
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(sx, sy, glowRadius, 0, Math.PI * 2);
-          ctx.fill();
+          const glowSprite = disp > 5 ? whiteGlowSprite : warmGlowSprite;
+          if (glowSprite) {
+            const glowRadius = size + 6;
+            const glowAlpha = Math.min(0.24, alpha * 0.28);
+            ctx.globalAlpha = glowAlpha;
+            ctx.drawImage(
+              glowSprite,
+              sx - glowRadius,
+              sy - glowRadius,
+              glowRadius * 2,
+              glowRadius * 2
+            );
+            ctx.globalAlpha = 1;
+          }
         }
 
-        ctx.fillStyle = `rgba(${ri}, ${gi}, ${bi}, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(sx, sy, size, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${alpha.toFixed(3)})`;
+        ctx.fillRect(sx - size, sy - size, size * 2, size * 2);
       }
 
       // #27 Click Impulse Ripple Rings
@@ -4976,12 +5008,9 @@
       }
 
       // Seamless bottom fade into page obsidian background
-      if (isHero) {
+      if (isHero && bottomFadeGrad) {
         const fadeH = Math.min(180, height * 0.24);
-        const bottomFade = ctx.createLinearGradient(0, height - fadeH, 0, height);
-        bottomFade.addColorStop(0, "rgba(8, 8, 10, 0)");
-        bottomFade.addColorStop(1, "#08080a");
-        ctx.fillStyle = bottomFade;
+        ctx.fillStyle = bottomFadeGrad;
         ctx.fillRect(0, height - fadeH, width, fadeH);
       }
     }
