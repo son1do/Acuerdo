@@ -1774,6 +1774,39 @@ button {
   color: var(--text-primary);
 }
 
+.films-review-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background-color: var(--surface-control);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.films-review-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--border-warm);
+  background-color: var(--surface-hover);
+}
+
+.films-review-toggle.is-active {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg);
+}
+
 /* Gallery View Mode Switch (Grid / 3D Momentum Carousel) */
 .gallery-view-switch {
   display: inline-flex;
@@ -3623,6 +3656,11 @@ button {
   .gallery-toolbar-controls .surface-select {
     width: 100%;
     min-width: 0;
+  }
+
+  .gallery-toolbar-controls .films-review-toggle {
+    grid-column: 1 / -1;
+    width: 100%;
   }
 
   .gallery-view-switch {

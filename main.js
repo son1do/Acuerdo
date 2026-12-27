@@ -1023,10 +1023,18 @@
     const filmsRatingFilter = document.getElementById("films-rating-filter");
     const filmsSort = document.getElementById("films-sort");
     const filmsSearch = document.getElementById("films-search");
+    const filmsReviewOnlyBtn = document.getElementById("films-review-only");
 
     let currentFilmMinRating = 0;
     let currentFilmSort = "watched";
     let currentFilmQuery = "";
+    let currentFilmReviewOnly = false;
+
+    function syncFilmsReviewToggleUI() {
+      if (!filmsReviewOnlyBtn) return;
+      filmsReviewOnlyBtn.classList.toggle("is-active", currentFilmReviewOnly);
+      filmsReviewOnlyBtn.setAttribute("aria-pressed", currentFilmReviewOnly ? "true" : "false");
+    }
 
     function renderFilms() {
       if (!filmsGrid) return;
@@ -1035,6 +1043,7 @@
         .split(/\s+/)
         .filter(Boolean);
       let list = films.filter((f) => {
+        if (currentFilmReviewOnly && !(f.review && f.review.trim().length > 0)) return false;
         if (Number(f.rating || 0) < currentFilmMinRating) return false;
         if (queryTokens.length > 0) {
           const hay = normalizeSearchText(
@@ -1163,6 +1172,7 @@
       syncQueryParams({
         q: currentFilmQuery || null,
         rating: currentFilmMinRating > 0 ? currentFilmMinRating : null,
+        review: currentFilmReviewOnly ? "1" : null,
         sort: currentFilmSort !== "watched" ? currentFilmSort : null,
       });
     }
@@ -1171,6 +1181,7 @@
       const fp = new URLSearchParams(window.location.search);
       const qParam = (fp.get("q") || "").trim();
       const ratingParam = Number(fp.get("rating") || 0);
+      const reviewParam = fp.get("review");
       const sortParam = fp.get("sort");
       if (qParam && filmsSearch) {
         currentFilmQuery = qParam;
@@ -1180,10 +1191,23 @@
         currentFilmMinRating = ratingParam;
         filmsRatingFilter.value = String(ratingParam);
       }
+      if (reviewParam === "1" && filmsReviewOnlyBtn) {
+        currentFilmReviewOnly = true;
+        syncFilmsReviewToggleUI();
+      }
       if (sortParam && ["watched", "rating", "year"].includes(sortParam) && filmsSort) {
         currentFilmSort = sortParam;
         filmsSort.value = sortParam;
       }
+    }
+
+    if (filmsReviewOnlyBtn) {
+      filmsReviewOnlyBtn.addEventListener("click", () => {
+        currentFilmReviewOnly = !currentFilmReviewOnly;
+        syncFilmsReviewToggleUI();
+        syncFilmsQuery();
+        renderFilms();
+      });
     }
 
     if (filmsSearch) {
