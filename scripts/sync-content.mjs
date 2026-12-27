@@ -1198,10 +1198,23 @@ function scanLocalWorlds(existingWorlds = []) {
       metaOverrides.get(entry.name.toLowerCase()) ||
       metaOverrides.get(stem.toLowerCase());
 
-    const prettyTitle = stem.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+    const vrcMatch = stem.match(/^VRChat_(\d{4})-(\d{2})-(\d{2})_/i);
+    const defaultTitle = vrcMatch
+      ? `World ${String(idx + 1).padStart(2, "0")}`
+      : stem.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim() || `World ${String(idx + 1).padStart(2, "0")}`;
+    const defaultCaption = vrcMatch
+      ? `${vrcMatch[1]}.${vrcMatch[2]}.${vrcMatch[3]} · VRChat`
+      : "A scene from the archive";
+    const existingTitleIsRawVrc = existing && /^VRChat \d{4} \d{2} \d{2} \d{2}/i.test(existing.title || "");
     const item = {
-      title: (override && override.title) || (existing && existing.title) || prettyTitle || `World ${idx + 1}`,
-      caption: (override && override.caption) || (existing && existing.caption) || "A scene from the archive",
+      title:
+        (override && override.title) ||
+        (!existingTitleIsRawVrc && existing && existing.title) ||
+        defaultTitle,
+      caption:
+        (override && override.caption) ||
+        (!existingTitleIsRawVrc && existing && existing.caption) ||
+        defaultCaption,
       image: relPath,
       bgFocus: (override && override.bgFocus) || (existing && existing.bgFocus) || "50% 50%",
       thumbFocus: (override && override.thumbFocus) || (existing && existing.thumbFocus) || "50% 50%",

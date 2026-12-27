@@ -3691,5 +3691,149 @@ window.SONIDO_DATA = {
       "thumb": "./assets/thumbs/art/Sonido_transparent.webp"
     }
   ],
-  "worlds": []
+  "worlds": [
+    {
+      "title": "World 01",
+      "caption": "2026.05.07 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-05-07_20-57-13.142_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#9bcf6a",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-05-07_20-57-13.142_1920x1080.webp"
+    },
+    {
+      "title": "World 02",
+      "caption": "2026.05.12 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-05-12_02-14-12.775_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#a9b6a0",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-05-12_02-14-12.775_1920x1080.webp"
+    },
+    {
+      "title": "World 03",
+      "caption": "2026.05.12 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-05-12_02-19-30.520_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#cdbf86",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-05-12_02-19-30.520_1920x1080.webp"
+    },
+    {
+      "title": "World 04",
+      "caption": "2026.05.27 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-05-27_01-19-54.967_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#e0903a",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-05-27_01-19-54.967_1920x1080.webp"
+    },
+    {
+      "title": "World 05",
+      "caption": "2026.05.27 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-05-27_01-24-12.907_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#d98a7a",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-05-27_01-24-12.907_1920x1080.webp"
+    },
+    {
+      "title": "World 06",
+      "caption": "2026.07.07 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-07-07_21-40-19.162_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#7fa6cf",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-07-07_21-40-19.162_1920x1080.webp"
+    },
+    {
+      "title": "World 07",
+      "caption": "2026.07.07 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-07-07_21-41-27.426_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#cda86a",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-07-07_21-41-27.426_1920x1080.webp"
+    },
+    {
+      "title": "World 08",
+      "caption": "2026.07.07 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-07-07_21-43-33.873_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#e8702f",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-07-07_21-43-33.873_1920x1080.webp"
+    },
+    {
+      "title": "World 09",
+      "caption": "2026.08.16 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-08-16_23-56-51.373_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#cf9ab0",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-08-16_23-56-51.373_1920x1080.webp"
+    },
+    {
+      "title": "World 10",
+      "caption": "2026.08.17 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-08-17_00-04-21.002_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#9bcf6a",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-08-17_00-04-21.002_1920x1080.webp"
+    },
+    {
+      "title": "World 11",
+      "caption": "2026.09.21 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-09-21_06-38-43.765_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#a9b6a0",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-09-21_06-38-43.765_1920x1080.webp"
+    },
+    {
+      "title": "World 12",
+      "caption": "2026.11.29 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-11-29_03-18-55.192_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#cdbf86",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-11-29_03-18-55.192_1920x1080.webp"
+    },
+    {
+      "title": "World 13",
+      "caption": "2026.12.24 · VRChat",
+      "image": "./assets/worlds/VRChat_2026-12-24_22-30-34.331_1920x1080.webp",
+      "bgFocus": "50% 50%",
+      "thumbFocus": "50% 50%",
+      "thumbScale": 1.25,
+      "tone": "paint",
+      "accent": "#e0903a",
+      "thumb": "./assets/thumbs/worlds/VRChat_2026-12-24_22-30-34.331_1920x1080.webp"
+    }
+  ]
 };
