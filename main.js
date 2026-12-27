@@ -166,6 +166,7 @@
         html += `<svg class="star-svg star-svg-empty" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${starPath}"/></svg>`;
       }
     }
+    html += `<span class="star-score">${num.toFixed(1)}</span>`;
     return html;
   }
 
@@ -1392,7 +1393,7 @@
         currentFilmQuery = qParam;
         filmsSearch.value = qParam;
       }
-      if ([3, 4, 5].includes(ratingParam) && filmsRatingFilter) {
+      if ([3, 3.5, 4, 4.5, 5].includes(ratingParam) && filmsRatingFilter) {
         currentFilmMinRating = ratingParam;
       }
       if (["5.0", "4.5", "4.0", "3.5", "3.0"].includes(bucketParam)) {
