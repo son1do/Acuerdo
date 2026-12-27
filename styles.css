@@ -6078,6 +6078,75 @@ img.is-img-broken {
   animation: histBarGrow 540ms var(--ease-out) var(--bar-delay, 0ms) both;
 }
 
+/* #23 Magnetic Hover, #24 Section Heading Reveal Hairline, #26 1px Edge Highlight */
+.is-magnetic {
+  transition: transform 240ms var(--ease-out);
+  will-change: transform;
+}
+
+@keyframes headingHairlineSweep {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.9;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 0.55;
+  }
+}
+
+.section-reveal .section-title,
+.section-reveal .pane-title {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+.section-reveal:not(.is-pending) .section-title::after,
+.section-reveal:not(.is-pending) .pane-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 235, 210, 0.72),
+    rgba(245, 235, 210, 0.16) 65%,
+    transparent
+  );
+  transform-origin: left center;
+  animation: headingHairlineSweep 680ms var(--ease-out) both;
+  pointer-events: none;
+}
+
+.work-card,
+.film-card,
+.note-grid-card {
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.work-card:hover,
+.work-card:focus-within,
+.film-card:hover,
+.film-card:focus-within,
+.note-grid-card:hover,
+.note-grid-card:focus-within {
+  border-color: rgba(245, 235, 210, 0.28);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(245, 235, 210, 0.22),
+    0 0 0 1px rgba(245, 235, 210, 0.08);
+}
+
 /* ==========================================================================
    Reduced Motion
    ========================================================================== */

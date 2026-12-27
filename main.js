@@ -6655,6 +6655,53 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+     #23 Magnetic Hover Micro-interaction on Hero Hairline & Primary CTAs
+     -------------------------------------------------------------------------- */
+  function initMagneticElements() {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(pointer: coarse)").matches
+    ) {
+      return;
+    }
+    const targets = document.querySelectorAll(
+      ".hero-scroll-hairline, .button-primary, .page-head-actions .button-secondary"
+    );
+    targets.forEach((el) => {
+      let rafId = null;
+      let tx = 0;
+      let ty = 0;
+      el.classList.add("is-magnetic");
+
+      el.addEventListener(
+        "pointermove",
+        (e) => {
+          const rect = el.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+          const strength = el.classList.contains("hero-scroll-hairline") ? 6 : 4;
+          tx = nx * strength;
+          ty = ny * strength;
+          if (rafId !== null) return;
+          rafId = requestAnimationFrame(() => {
+            rafId = null;
+            el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+          });
+        },
+        { passive: true }
+      );
+
+      el.addEventListener("pointerleave", () => {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        el.style.transform = "";
+      });
+    });
+  }
+
   renderSite();
   initHeaderScroll();
   initMobileNavDrawer();
@@ -6662,6 +6709,7 @@
   initImageErrorFallback();
   initScrollReveal();
   initCardSpotlights();
+  initMagneticElements();
   initBackToTop();
   initNavPrefetch();
   initGalleryYearPill();
