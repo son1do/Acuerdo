@@ -1362,17 +1362,6 @@ window.SONIDO_DATA = {
   ],
   "films": [
     {
-      "title": "Chiikawa the Movie: The Secret of the Mermaid Island",
-      "titleJa": "映画ちいかわ 人魚の島のひみつ",
-      "year": "2026",
-      "rating": "3.0",
-      "ratingText": "★★★",
-      "watchedDate": "2026.12.27",
-      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/5/7/2/1/2/1457212-chiikawa-the-movie-the-secret-of-the-mermaid-0-600-0-900-crop.jpg?v=7fab0811d7",
-      "review": "",
-      "url": "https://letterboxd.com/sonido3/film/chiikawa-the-movie-the-secret-of-the-mermaid/"
-    },
-    {
       "title": "Witch on the Holy Night",
       "titleJa": "魔法使いの夜",
       "year": "2026",
@@ -1415,6 +1404,17 @@ window.SONIDO_DATA = {
       "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/2/1/3/5/7/1621357-until-the-t-shirt-dries-0-600-0-900-crop.jpg?v=a2a31b4ae3",
       "review": "身近な人に抱く わかりあえなさ を描くヒューマンドラマ 登場人物がそれぞれ抱える秘密、コインランドリーそしてバスの中で何があったのか、少しずつ解き明かされる Silentの監督と同じとのことでドラマ全体の雰囲気が似ていて、余韻を感じるような演出がされている 失踪癖については、身近にも同じように突然消えていった友人がいたので、本人の心理状態とか説明されていて、見てよかったと思った。 家族ってなんなんだろな、人付き合いって難しいな、他人の理解できない部分も受け入れてあげようと思った",
       "url": "https://letterboxd.com/sonido3/film/until-the-t-shirt-dries/"
+    },
+    {
+      "title": "Chiikawa the Movie: The Secret of the Mermaid Island",
+      "titleJa": "映画ちいかわ 人魚の島のひみつ",
+      "year": "2026",
+      "rating": "3.0",
+      "ratingText": "★★★",
+      "watchedDate": "2026.09.22",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/5/7/2/1/2/1457212-chiikawa-the-movie-the-secret-of-the-mermaid-0-600-0-900-crop.jpg?v=7fab0811d7",
+      "review": "",
+      "url": "https://letterboxd.com/sonido3/film/chiikawa-the-movie-the-secret-of-the-mermaid/"
     },
     {
       "title": "Unnatural",
