@@ -3690,5 +3690,6 @@ window.SONIDO_DATA = {
       "image": "./assets/art/Sonido_transparent.webp",
       "thumb": "./assets/thumbs/art/Sonido_transparent.webp"
     }
-  ]
+  ],
+  "worlds": []
 };

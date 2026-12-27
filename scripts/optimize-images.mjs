@@ -9,6 +9,7 @@ const GROUPS = [
   { src: path.join(ROOT_DIR, "assets", "screenshots", "bns"), thumb: path.join(ROOT_DIR, "assets", "thumbs", "bns") },
   { src: path.join(ROOT_DIR, "assets", "photos"), thumb: path.join(ROOT_DIR, "assets", "thumbs", "photos") },
   { src: path.join(ROOT_DIR, "assets", "art"), thumb: path.join(ROOT_DIR, "assets", "thumbs", "art") },
+  { src: path.join(ROOT_DIR, "assets", "worlds"), thumb: path.join(ROOT_DIR, "assets", "thumbs", "worlds") },
 ];
 
 const SOURCE_EXTS = new Set([".png", ".jpg", ".jpeg", ".webp"]);

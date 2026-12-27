@@ -9,6 +9,7 @@ const CORE_ASSETS = [
   "./films.html",
   "./music.html",
   "./gallery.html",
+  "./world.html",
   "./links.html",
   "./about.html",
   "./contact.html",

@@ -3,9 +3,9 @@ import path from "node:path";
 import vm from "node:vm";
 
 const ROOT = process.cwd();
-const PAGES = ["index.html", "works.html", "notes.html", "films.html", "music.html", "gallery.html", "links.html", "about.html", "contact.html"];
+const PAGES = ["index.html", "works.html", "notes.html", "films.html", "music.html", "gallery.html", "world.html", "links.html", "about.html", "contact.html"];
 const ALL_HTML = [...PAGES, "404.html"];
-const REQUIRED_NAV = ["./works.html", "./notes.html", "./films.html", "./music.html", "./gallery.html", "./links.html", "./about.html", "./contact.html"];
+const REQUIRED_NAV = ["./works.html", "./notes.html", "./films.html", "./music.html", "./gallery.html", "./world.html", "./links.html", "./about.html", "./contact.html"];
 
 const errors = [];
 
@@ -103,6 +103,15 @@ if (fs.existsSync(dataPath)) {
     if (item.thumb && item.thumb.startsWith("./")) {
       const p = path.join(ROOT, item.thumb.slice(2));
       check(fs.existsSync(p), `Missing thumb file: ${item.thumb}`);
+    }
+  }
+
+  for (const w of data.worlds || []) {
+    if (w.image && w.image.startsWith("./")) {
+      check(fs.existsSync(path.join(ROOT, w.image.slice(2))), `Missing world image: ${w.image}`);
+    }
+    if (w.thumb && w.thumb.startsWith("./")) {
+      check(fs.existsSync(path.join(ROOT, w.thumb.slice(2))), `Missing world thumb: ${w.thumb}`);
     }
   }
 

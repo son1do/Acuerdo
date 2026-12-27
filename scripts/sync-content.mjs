@@ -1148,6 +1148,75 @@ function scanLocalArt(existingArt) {
   return discovered;
 }
 
+function scanLocalWorlds(existingWorlds = []) {
+  const dirPath = path.join(ROOT_DIR, "assets", "worlds");
+  if (!fs.existsSync(dirPath)) return existingWorlds;
+
+  const metaOverrides = new Map();
+  const metaPath = path.join(dirPath, "worlds.json");
+  if (fs.existsSync(metaPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+      if (Array.isArray(parsed)) {
+        parsed.forEach((m) => {
+          if (m && m.file) metaOverrides.set(String(m.file).toLowerCase(), m);
+          if (m && m.image) metaOverrides.set(path.basename(String(m.image)).toLowerCase(), m);
+        });
+      }
+    } catch {
+      // Ignore invalid worlds.json
+    }
+  }
+
+  const existingByImage = new Map((existingWorlds || []).map((w) => [w.image, w]));
+  const existingByBase = new Map((existingWorlds || []).map((w) => [stripExtPath(w.image), w]));
+  const defaultAccents = [
+    "#9bcf6a", "#a9b6a0", "#cdbf86", "#e0903a", "#d98a7a",
+    "#7fa6cf", "#cda86a", "#e8702f", "#cf9ab0",
+  ];
+
+  const discovered = [];
+  const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+  entries.sort((a, b) => a.name.localeCompare(b.name));
+
+  let idx = 0;
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    const ext = path.extname(entry.name).toLowerCase();
+    if (!IMAGE_EXTENSIONS.has(ext)) continue;
+
+    const relPath = `./assets/worlds/${entry.name}`;
+    const stem = path.parse(entry.name).name;
+    const thumbFile = `${stem}.webp`;
+    const thumbDiskPath = path.join(ROOT_DIR, "assets", "thumbs", "worlds", thumbFile);
+    const thumbRelPath = fs.existsSync(thumbDiskPath)
+      ? `./assets/thumbs/worlds/${thumbFile}`
+      : "";
+    const existing =
+      existingByImage.get(relPath) || existingByBase.get(stripExtPath(relPath));
+    const override =
+      metaOverrides.get(entry.name.toLowerCase()) ||
+      metaOverrides.get(stem.toLowerCase());
+
+    const prettyTitle = stem.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+    const item = {
+      title: (override && override.title) || (existing && existing.title) || prettyTitle || `World ${idx + 1}`,
+      caption: (override && override.caption) || (existing && existing.caption) || "A scene from the archive",
+      image: relPath,
+      bgFocus: (override && override.bgFocus) || (existing && existing.bgFocus) || "50% 50%",
+      thumbFocus: (override && override.thumbFocus) || (existing && existing.thumbFocus) || "50% 50%",
+      thumbScale: Number((override && override.thumbScale) || (existing && existing.thumbScale) || 1.25),
+      tone: (override && override.tone) || (existing && existing.tone) || "paint",
+      accent: (override && override.accent) || (existing && existing.accent) || defaultAccents[idx % defaultAccents.length],
+    };
+    if (thumbRelPath) item.thumb = thumbRelPath;
+    discovered.push(item);
+    idx++;
+  }
+
+  return discovered;
+}
+
 async function fetchYoutubeTracksFromPage(listId) {
   const res = await fetchWithTimeout(
     `https://www.youtube.com/playlist?list=${encodeURIComponent(listId)}`,
@@ -1415,6 +1484,7 @@ async function main() {
   const nextScreenshots = scanLocalScreenshots(current.screenshots || []);
   const nextPhotos = scanLocalPhotos(current.photos || []);
   const nextArt = scanLocalArt(current.art || []);
+  const nextWorlds = scanLocalWorlds(current.worlds || []);
   const nextPlaylists = await syncYoutubePlaylistTracks(current.site.spotifyPlaylists || []);
 
   const payloadWithoutSyncedAt = {
@@ -1427,6 +1497,7 @@ async function main() {
     screenshots: nextScreenshots,
     photos: nextPhotos,
     art: nextArt,
+    worlds: nextWorlds,
   };
   delete payloadWithoutSyncedAt.site.syncedAt;
 
@@ -1457,6 +1528,7 @@ async function main() {
     screenshots: nextScreenshots,
     photos: nextPhotos,
     art: nextArt,
+    worlds: nextWorlds,
   };
 
 function escapeXml(str) {

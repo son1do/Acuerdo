@@ -11,6 +11,7 @@ on:
       - "assets/screenshots/**"
       - "assets/photos/**"
       - "assets/art/**"
+      - "assets/worlds/**"
   workflow_dispatch:
 
 permissions:
