@@ -127,11 +127,37 @@
         </defs>
       </svg>
 
+      <div class="vis-orbit-ring" id="vis-orbit-ring" aria-hidden="true"></div>
       <div class="vis-orbit" id="vis-orbit"></div>
 
-      <div class="vis-title" id="vis-title" aria-live="polite">
-        <h1 class="vis-title-name" id="vis-title-name"></h1>
-        <p class="vis-title-sub" id="vis-title-sub"></p>
+      <button type="button" class="vis-title" id="vis-title" aria-live="polite" aria-label="現在のワールドを拡大表示">
+        <span class="vis-title-name" id="vis-title-name"></span>
+        <span class="vis-title-sub" id="vis-title-sub"></span>
+      </button>
+
+      <div class="vis-counter" id="vis-counter" aria-live="polite">
+        <span class="vis-counter-current" id="vis-counter-current">01</span>
+        <span class="vis-counter-sep" aria-hidden="true">/</span>
+        <span class="vis-counter-total" id="vis-counter-total">09</span>
+      </div>
+
+      <div class="vis-inspect-card" id="vis-inspect-card" role="dialog" aria-modal="false" aria-label="ワールド詳細表示" hidden>
+        <div class="vis-inspect-meta">
+          <span class="vis-inspect-index" id="vis-inspect-index">01 / 09</span>
+          <h2 class="vis-inspect-title" id="vis-inspect-title"></h2>
+          <p class="vis-inspect-sub" id="vis-inspect-sub"></p>
+        </div>
+        <div class="vis-inspect-actions">
+          <button type="button" class="vis-inspect-btn" id="vis-inspect-prev" aria-label="前のワールド">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="vis-inspect-btn" id="vis-inspect-next" aria-label="次のワールド">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="vis-inspect-btn vis-inspect-close" id="vis-inspect-close" aria-label="リング表示に戻る">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
       </div>
 
       <button type="button" class="vis-chev vis-chev-left" id="vis-chev-left" aria-label="Rotate left">

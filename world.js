@@ -6,8 +6,18 @@
 
   const bgWrap = document.getElementById("vis-bgwrap");
   const glowEl = document.getElementById("vis-glow");
+  const orbitRingEl = document.getElementById("vis-orbit-ring");
   const orbitEl = document.getElementById("vis-orbit");
   const titleWrap = document.getElementById("vis-title");
+  const counterCurrentEl = document.getElementById("vis-counter-current");
+  const counterTotalEl = document.getElementById("vis-counter-total");
+  const inspectCard = document.getElementById("vis-inspect-card");
+  const inspectIndexEl = document.getElementById("vis-inspect-index");
+  const inspectTitleEl = document.getElementById("vis-inspect-title");
+  const inspectSubEl = document.getElementById("vis-inspect-sub");
+  const inspectPrevBtn = document.getElementById("vis-inspect-prev");
+  const inspectNextBtn = document.getElementById("vis-inspect-next");
+  const inspectCloseBtn = document.getElementById("vis-inspect-close");
   const chevLeft = document.getElementById("vis-chev-left");
   const chevRight = document.getElementById("vis-chev-right");
   const glassMapEl = document.getElementById("vis-glass-map");
@@ -178,13 +188,23 @@
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
   }
 
-  // Build Backdrop & Disc DOM
+  // Build Backdrop & Disc DOM (#1 on-demand background image loading)
   const bgEls = [];
+  const bgLoaded = new Array(N).fill(false);
+
+  function ensureBgLoaded(idx) {
+    const i = ((idx % N) + N) % N;
+    if (bgLoaded[i]) return;
+    bgLoaded[i] = true;
+    const scene = scenes[i];
+    if (!scene || !bgEls[i]) return;
+    bgEls[i].style.backgroundImage = `url("${scene.image.replace(/"/g, '\\"')}")`;
+  }
+
   const bgFrag = document.createDocumentFragment();
   scenes.forEach((scene, i) => {
     const div = document.createElement("div");
     div.className = i === 0 ? "vis-bg" : "vis-bg is-hidden";
-    div.style.backgroundImage = `url("${scene.image.replace(/"/g, '\\"')}")`;
     div.style.backgroundPosition = scene.bgFocus;
     div.style.opacity = i === 0 ? "1" : "0";
     bgFrag.appendChild(div);
@@ -192,6 +212,15 @@
   });
   bgWrap.innerHTML = "";
   bgWrap.appendChild(bgFrag);
+
+  // Preload focal and immediate neighbors only
+  ensureBgLoaded(0);
+  ensureBgLoaded(1);
+  ensureBgLoaded(N - 1);
+
+  if (counterTotalEl) {
+    counterTotalEl.textContent = String(N).padStart(2, "0");
+  }
 
   const discEls = [];
   const discImgs = [];
@@ -338,6 +367,12 @@
       discEls[i].style.width = `${cardBox}px`;
       discEls[i].style.height = `${cardBox}px`;
     }
+    if (orbitRingEl) {
+      const diameter = Math.round(ringRadius * 2);
+      orbitRingEl.style.width = `${diameter}px`;
+      orbitRingEl.style.height = `${diameter}px`;
+      orbitRingEl.style.transform = `translate(-50%, -50%) translateY(${ringCY.toFixed(1)}px)`;
+    }
     bakeGlassMap(cardBox);
   }
 
@@ -354,6 +389,38 @@
   let lastAdvanceAt = performance.now();
   let isHovered = false;
   let isInView = true;
+  let isInspecting = false;
+
+  function formatCounter(idx) {
+    return String(idx + 1).padStart(2, "0");
+  }
+
+  function updateInspectCard(idx) {
+    const scene = scenes[idx];
+    if (!scene) return;
+    if (inspectIndexEl) {
+      inspectIndexEl.textContent = `${formatCounter(idx)} / ${String(N).padStart(2, "0")}`;
+    }
+    if (inspectTitleEl) inspectTitleEl.textContent = scene.title;
+    if (inspectSubEl) inspectSubEl.textContent = scene.caption;
+  }
+
+  function openInspect() {
+    if (isInspecting) return;
+    isInspecting = true;
+    root.classList.add("is-inspect");
+    if (inspectCard) inspectCard.hidden = false;
+    updateInspectCard(focalIndex >= 0 ? focalIndex : 0);
+    markInput();
+  }
+
+  function closeInspect() {
+    if (!isInspecting) return;
+    isInspecting = false;
+    root.classList.remove("is-inspect");
+    if (inspectCard) inspectCard.hidden = true;
+    markInput();
+  }
 
   function publishFocal(idx) {
     if (idx === focalIndex) return;
@@ -361,19 +428,34 @@
     const scene = scenes[idx];
     if (!scene || !titleWrap) return;
 
+    // On-demand preload focal + immediate neighbors
+    ensureBgLoaded(idx);
+    ensureBgLoaded(idx + 1);
+    ensureBgLoaded(idx - 1);
+
     // Remount title + caption so CSS entrance animations replay cleanly
     titleWrap.innerHTML = "";
-    const h1 = document.createElement("h1");
+    const h1 = document.createElement("span");
     h1.className = "vis-title-name";
     h1.textContent = scene.title;
-    const p = document.createElement("p");
+    const p = document.createElement("span");
     p.className = "vis-title-sub";
     p.textContent = scene.caption;
     titleWrap.appendChild(h1);
     titleWrap.appendChild(p);
 
+    if (counterCurrentEl) {
+      counterCurrentEl.textContent = formatCounter(idx);
+    }
+    updateInspectCard(idx);
+
     if (glowEl && scene.accent) {
-      glowEl.style.background = `radial-gradient(closest-side, ${hexToRgba(scene.accent, 0.45)}, transparent)`;
+      glowEl.style.background = `radial-gradient(closest-side, ${hexToRgba(scene.accent, 0.48)}, transparent)`;
+      if (!reducedMotionQuery.matches) {
+        glowEl.classList.remove("is-pulsing");
+        void glowEl.offsetWidth;
+        glowEl.classList.add("is-pulsing");
+      }
     }
   }
 
@@ -466,7 +548,11 @@
     markInput();
 
     if (Math.abs(totalDx) <= 4 && dragDownIndex >= 0) {
-      goTo(dragDownIndex);
+      if (dragDownIndex === focalIndex) {
+        openInspect();
+      } else {
+        goTo(dragDownIndex);
+      }
       return;
     }
     const projection = isPhone
@@ -571,10 +657,49 @@
   if (chevLeft) chevLeft.addEventListener("click", () => step(-1));
   if (chevRight) chevRight.addEventListener("click", () => step(1));
 
+  if (titleWrap) {
+    titleWrap.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openInspect();
+    });
+  }
+  if (inspectCloseBtn) {
+    inspectCloseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeInspect();
+    });
+  }
+  if (inspectPrevBtn) {
+    inspectPrevBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      markInput();
+      step(-1);
+    });
+  }
+  if (inspectNextBtn) {
+    inspectNextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      markInput();
+      step(1);
+    });
+  }
+  root.addEventListener("click", (e) => {
+    if (!isInspecting) return;
+    if (e.target.closest(".vis-inspect-card") || e.target.closest(".vis-title") || e.target.closest(".vis-med")) {
+      return;
+    }
+    closeInspect();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isInspecting) {
+      closeInspect();
+    }
+  });
+
   // Auto-rotate (360ms check interval, dwells ~3.6s, pauses 4.4s after user input)
   setInterval(() => {
     if (reducedMotionQuery.matches) return;
-    if (!entranceDone || !isInView || document.hidden || dragging || isTweening) return;
+    if (!entranceDone || !isInView || document.hidden || dragging || isTweening || isInspecting) return;
     const now = performance.now();
     if (now - lastInputAt < USER_IDLE) return;
     if (now - lastAdvanceAt < AUTO_INTERVAL) return;
@@ -699,6 +824,9 @@
         // Backdrop cross-fade (hide & pause Ken Burns on fully transparent layers)
         const bgOp = clamp(1.05 - absOff, 0, 1);
         const isHiddenBg = bgOp <= 0.002;
+        if (!isHiddenBg) {
+          ensureBgLoaded(i);
+        }
         if (lastBgHidden[i] !== isHiddenBg) {
           lastBgHidden[i] = isHiddenBg;
           bgEls[i].classList.toggle("is-hidden", isHiddenBg);

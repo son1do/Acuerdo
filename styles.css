@@ -5156,6 +5156,38 @@ button {
   pointer-events: none;
   z-index: 0;
   opacity: 0;
+  transition: background 0.65s ease;
+}
+
+@keyframes vis-glow-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.24;
+  }
+  45% {
+    transform: translate(-50%, -50%) scale(1.12);
+    opacity: 0.44;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.32;
+  }
+}
+
+.vis-glow.is-pulsing {
+  animation: vis-glow-pulse 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vis-orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 236, 224, 0.085);
+  box-shadow: 0 0 0 1px rgba(243, 236, 224, 0.02) inset;
+  pointer-events: none;
+  z-index: 40;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .vis-defs {
@@ -5242,15 +5274,164 @@ button {
 
 .vis-title {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 50%;
   top: 55.5%;
-  transform: translateY(-50%);
+  transform: translate(-50%, -50%);
   text-align: center;
   color: var(--vis-ink);
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
   z-index: 60;
-  padding: 0 24px;
+  padding: 12px 24px;
+  border-radius: 16px;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vis-title:hover {
+  transform: translate(-50%, calc(-50% - 2px));
+}
+
+.vis-title-name,
+.vis-title-sub {
+  display: block;
+}
+
+.vis-counter {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(18px, 3.2vh, 34px);
+  transform: translateX(-50%);
+  z-index: 260;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(243, 236, 224, 0.72);
+  background: rgba(10, 8, 6, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.vis-counter-current {
+  color: var(--vis-ink);
+  font-weight: 500;
+}
+
+.vis-counter-sep {
+  opacity: 0.4;
+}
+
+/* Fullscreen Inspect Mode (#11) */
+.vis-root.is-inspect .vis-bg {
+  filter: brightness(1) saturate(1.06);
+  transition: filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vis-root.is-inspect .vis-vignette {
+  opacity: 0.45;
+  transition: opacity 0.5s ease;
+}
+
+.vis-root.is-inspect .vis-orbit,
+.vis-root.is-inspect .vis-orbit-ring,
+.vis-root.is-inspect .vis-title,
+.vis-root.is-inspect .vis-chev,
+.vis-root.is-inspect .vis-counter {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vis-root .vis-orbit {
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vis-inspect-card {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(20px, 4vh, 40px);
+  transform: translateX(-50%);
+  z-index: 360;
+  width: min(560px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: rgba(12, 11, 10, 0.68);
+  border: 1px solid rgba(243, 236, 224, 0.16);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  color: var(--vis-ink);
+}
+
+.vis-inspect-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vis-inspect-index {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: rgba(243, 236, 224, 0.58);
+}
+
+.vis-inspect-title {
+  margin: 0;
+  font-family: "Poppins", "Noto Sans JP", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.25;
+  color: var(--vis-ink);
+}
+
+.vis-inspect-sub {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vis-ink-soft);
+}
+
+.vis-inspect-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.vis-inspect-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--vis-ink);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.vis-inspect-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(243, 236, 224, 0.32);
+}
+
+.vis-inspect-btn:active {
+  transform: scale(0.92);
 }
 
 @keyframes vis-rise {
