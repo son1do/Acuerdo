@@ -612,7 +612,6 @@
       }
 
       // #5 Offline Pure-JS QR Code Modal (ISO/IEC 18004 Byte Mode, EC Level L, Version 3/4/5)
-      const qrOpenBtn = document.getElementById("links-qr-open");
       const qrTitleEl = document.getElementById("links-qr-title");
       const qrCloseBtn = document.getElementById("links-qr-close");
       const qrSvgHost = document.getElementById("links-qr-svg");
@@ -815,9 +814,6 @@
           }, 180);
         };
 
-        if (qrOpenBtn) {
-          qrOpenBtn.addEventListener("click", () => openQr(defaultShareUrl, "Links QR Code"));
-        }
         if (isGridLinks) {
           platformList.addEventListener("click", (e) => {
             const qrBtn = e.target.closest("[data-qr-url]");
