@@ -193,6 +193,20 @@ if (fs.existsSync(ogpPath)) {
   check(ogpSize > 1000, `assets/ogp.png looks too small (${ogpSize} bytes)`);
 }
 
+for (const slug of ["works", "notes", "films", "music", "gallery", "world", "links", "about", "contact"]) {
+  const p = path.join(ROOT, "assets", "ogp", `${slug}.png`);
+  check(fs.existsSync(p), `Missing per-page OGP image: assets/ogp/${slug}.png`);
+  if (fs.existsSync(p)) {
+    const buf = fs.readFileSync(p);
+    check(buf.length > 1000, `assets/ogp/${slug}.png looks too small (${buf.length} bytes)`);
+    if (buf.length >= 24 && buf.toString("ascii", 1, 4) === "PNG") {
+      const w = buf.readUInt32BE(16);
+      const h = buf.readUInt32BE(20);
+      check(w === 1200 && h === 630, `assets/ogp/${slug}.png unexpected dimensions (${w}x${h}, expected 1200x630)`);
+    }
+  }
+}
+
 // 4. Verify relative image links referenced in README.md exist
 const readmePath = path.join(ROOT, "README.md");
 if (fs.existsSync(readmePath)) {

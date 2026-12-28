@@ -77,10 +77,12 @@
 - `assets/art/` — 描いてもらったイラスト・ファンアートを配置するフォルダ
 - `assets/worlds/` — `world.html`（Visionaries リキッドガラスリング）に表示する画像を配置するフォルダ（任意の `worlds.json` でタイトル・キャプション・フォーカス位置の個別指定も可能）
 - `assets/thumbs/` — ギャラリー一覧表示用の軽量サムネイル（幅 640px WebP）を格納するフォルダ
+- `assets/ogp/` — 各サブページ専用の 1200×630 OGP 画像（`scripts/generate-ogp.mjs` で自動生成）
+- `scripts/generate-ogp.mjs` — `data.js` の件数とページごとのテーマカラーから 1200×630 のページ別 OGP 画像を一括生成するスクリプト
 - `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
 - `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS（＋ `assets/letterboxd/` CSV 取り込み＆ポスター／邦題補完）、Spotify / YouTube プレイリスト、ローカル画像をスキャンして `data.js` を自動更新する同期スクリプト
 - `.github/workflows/ci.yml` — プッシュ／PR 時および毎週日曜 JST 07:00 に JS 構文チェック・HTML/CSS 品質検証・外部リンク切れチェックを自動実行する CI ワークフロー
-- `.github/workflows/sync-content.yml` — 毎日 JST 06:00・画像追加プッシュ時・手動実行で WebP 最適化＆サムネイル生成と `data.js` 同期を自動実行・コミットする GitHub Actions ワークフロー
+- `.github/workflows/sync-content.yml` — 毎日 JST 06:00・画像追加プッシュ時・手動実行で WebP 最適化＆サムネイル生成・`data.js` 同期・`check-site.mjs` による整合性検証を自動実行・コミットする GitHub Actions ワークフロー
 - `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に GitHub Pages へ自動デプロイするワークフロー
 - `worker/src/index.js` / `worker/wrangler.jsonc` — Contact フォームの送信を Discord Webhook へ安全に中継する Cloudflare Worker（シークレット隠蔽・CORS 制限・ハニーポット・IP レート制限付き）
 
