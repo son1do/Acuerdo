@@ -7,14 +7,19 @@
   S.createGallery3D = function createGallery3D(ctx) {
     const {
       getShots,
+      getFilterState,
+      isPreviewMode,
       openLightbox,
       lightbox,
       carouselStage,
       carouselViewport,
       carouselTrack,
-      carouselPrev,
-      carouselNext,
+      carouselNumEl,
+      carouselMetaEl,
+      carouselPrevBtn,
+      carouselNextBtn,
       carouselAutoBtn,
+      carouselAutoLabel,
       carouselSpeedInput,
       carouselSpeedValue,
       carouselScrubInput,
@@ -275,10 +280,11 @@
         carouselNumEl.textContent = `nº ${formatOrdinal(centerShotIdx + 1)}`;
       }
       if (carouselMetaEl) {
+        const fs = typeof getFilterState === "function" ? getFilterState() : { tab: "all", game: "all" };
         const label =
-          currentTab === "game" && currentGame !== "all"
-            ? currentGame
-            : currentTab.toUpperCase();
+          fs.tab === "game" && fs.game !== "all"
+            ? fs.game
+            : String(fs.tab || "all").toUpperCase();
         carouselMetaEl.textContent = `${label} · ${total} ITEMS`;
       }
       if (carouselScrubInput && !isScrubbing) {
