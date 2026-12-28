@@ -344,6 +344,7 @@
 
     const trail = [];
     const ripples = [];
+    const shockwaves = [];
     const sparks = [];
     const bgStars = Array.from({ length: 42 }, () => ({
       nx: Math.random(),
@@ -437,10 +438,30 @@
       targetHalf = Math.max(cfg.minArc, cfg.baseArc - combo * cfg.arcStep);
     }
 
-    function spawnHitEffects(cx, cy, radius, colorRgb, count) {
+    function spawnHitEffects(cx, cy, radius, colorRgb, count, isPerfect = false) {
       const sx = cx + Math.cos(angle) * radius;
       const sy = cy + Math.sin(angle) * radius;
       ripples.push({ x: sx, y: sy, r: 8, alpha: 0.65, color: colorRgb });
+      shockwaves.push({
+        x: cx,
+        y: cy,
+        r: radius,
+        speed: isPerfect ? 2.5 : 1.9,
+        alpha: isPerfect ? 0.58 : 0.34,
+        lineWidth: isPerfect ? 2.6 : 1.7,
+        color: colorRgb,
+      });
+      if (isPerfect) {
+        shockwaves.push({
+          x: cx,
+          y: cy,
+          r: radius * 0.94,
+          speed: 1.55,
+          alpha: 0.34,
+          lineWidth: 1.4,
+          color: "255, 250, 240",
+        });
+      }
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = 1.2 + Math.random() * 2.6;
@@ -507,7 +528,8 @@
           cy,
           radius,
           isPerfect ? "245, 235, 210" : "186, 214, 255",
-          isPerfect ? 14 : 8
+          isPerfect ? 14 : 8,
+          isPerfect
         );
         playTone(isPerfect ? "perfect" : "good", combo);
         flashText = isPerfect ? `PERFECT +${pts}` : `GOOD +${pts}`;
@@ -521,6 +543,15 @@
         combo = 0;
         lives -= 1;
         missFlash = 0.32;
+        shockwaves.push({
+          x: cx,
+          y: cy,
+          r: radius,
+          speed: 1.35,
+          alpha: 0.42,
+          lineWidth: 2.0,
+          color: "244, 140, 140",
+        });
         playTone("miss", 0);
         if (lives <= 0) {
           state = "gameover";
@@ -812,6 +843,23 @@
       ctx.beginPath();
       ctx.arc(satX, satY, 5.2, 0, Math.PI * 2);
       ctx.fill();
+
+      // Orbit ring shockwaves (#23)
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.r += sw.speed;
+        sw.alpha *= 0.91;
+        sw.lineWidth *= 0.97;
+        if (sw.alpha < 0.015) {
+          shockwaves.splice(i, 1);
+          continue;
+        }
+        ctx.strokeStyle = `rgba(${sw.color}, ${sw.alpha.toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.6, sw.lineWidth);
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
       // Hit ripples
       for (let i = ripples.length - 1; i >= 0; i--) {

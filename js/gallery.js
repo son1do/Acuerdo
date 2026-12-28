@@ -318,7 +318,7 @@
       return;
     }
     lightboxStrip.hidden = false;
-    const count = Math.min(5, total);
+    const count = Math.min(11, total);
     const half = Math.floor(count / 2);
     const indices = [];
     for (let offset = -half; offset <= half; offset++) {
@@ -349,6 +349,18 @@
         `;
       })
       .join("");
+    const activeStripBtn = lightboxStrip.querySelector(".lightbox-strip-btn.is-active");
+    if (activeStripBtn && typeof activeStripBtn.scrollIntoView === "function") {
+      const reduced =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      requestAnimationFrame(() => {
+        activeStripBtn.scrollIntoView({
+          behavior: reduced ? "auto" : "smooth",
+          inline: "center",
+          block: "nearest",
+        });
+      });
+    }
   }
 
   let momentumCarousel = null;

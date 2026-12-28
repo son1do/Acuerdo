@@ -782,6 +782,45 @@
     renderRecentActivity();
   }
 
+  // Home World Preview Banner (#15)
+  const worldPreviewCard = document.getElementById("home-world-preview");
+  const worldsSource = Array.isArray(data.worlds) ? data.worlds : [];
+  if (worldPreviewCard && worldsSource.length > 0) {
+    const wImg = document.getElementById("home-world-img");
+    const wTitle = document.getElementById("home-world-title");
+    const wCaption = document.getElementById("home-world-caption");
+    const wCount = document.getElementById("home-world-count");
+    const wShuffle = document.getElementById("home-world-shuffle");
+
+    let currentWorldIdx = Math.floor(Math.random() * worldsSource.length);
+
+    function renderWorldPreview(idx) {
+      const item = worldsSource[idx];
+      if (!item) return;
+      if (wImg) {
+        wImg.src = item.thumb || item.image || "";
+        wImg.alt = item.title ? `World ${item.title}` : "World preview";
+      }
+      if (wTitle) wTitle.textContent = item.title || String(idx + 1).padStart(2, "0");
+      if (wCaption) wCaption.textContent = item.caption || "VRChat World Archive";
+      if (wCount) wCount.textContent = `${worldsSource.length} scenes · Liquid Glass Ring`;
+    }
+
+    renderWorldPreview(currentWorldIdx);
+    worldPreviewCard.hidden = false;
+
+    if (wShuffle && worldsSource.length > 1) {
+      wShuffle.addEventListener("click", () => {
+        let nextIdx = currentWorldIdx;
+        while (nextIdx === currentWorldIdx) {
+          nextIdx = Math.floor(Math.random() * worldsSource.length);
+        }
+        currentWorldIdx = nextIdx;
+        renderWorldPreview(currentWorldIdx);
+      });
+    }
+  }
+
   const tabCountWorks = document.getElementById("tab-count-works");
   const tabCountNotes = document.getElementById("tab-count-notes");
   const tabCountFilms = document.getElementById("tab-count-films");

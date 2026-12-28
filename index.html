@@ -414,6 +414,39 @@
         </div>
         <ul class="activity-list" id="recent-activity-list"></ul>
       </section>
+
+      <section class="surface-card world-preview-card" id="home-world-preview" aria-labelledby="home-world-heading" hidden>
+        <div class="world-preview-head">
+          <div>
+            <h2 class="pane-title" id="home-world-heading">World</h2>
+            <p class="world-preview-sub" id="home-world-count"></p>
+          </div>
+          <button
+            type="button"
+            class="icon-button world-preview-shuffle"
+            id="home-world-shuffle"
+            aria-label="別のワールドシーンを表示"
+            title="別のシーンを見る"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8" />
+              <line x1="4" y1="20" x2="21" y2="3" />
+              <polyline points="21 16 21 21 16 21" />
+              <line x1="15" y1="15" x2="21" y2="21" />
+              <line x1="4" y1="4" x2="9" y2="9" />
+            </svg>
+          </button>
+        </div>
+        <a href="./world.html" class="world-preview-stage" id="home-world-link">
+          <img alt="" class="world-preview-img" id="home-world-img" loading="lazy" decoding="async" />
+          <div class="world-preview-scrim" aria-hidden="true"></div>
+          <div class="world-preview-overlay">
+            <span class="world-preview-title" id="home-world-title"></span>
+            <span class="world-preview-caption" id="home-world-caption"></span>
+            <span class="world-preview-cta">Explore World ↗</span>
+          </div>
+        </a>
+      </section>
     </aside>
   </main>
 
