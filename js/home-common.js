@@ -338,7 +338,7 @@
         if (isGridLinks) {
           return `
             <article class="platform-item platform-item-card" data-platform-id="${escapeHtml(p.id)}">
-              <a class="platform-card-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+              <a class="platform-card-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer me">
                 <span class="platform-icon-wrap">${icon}</span>
                 <div class="platform-meta">
                   <div class="platform-head">
@@ -386,7 +386,7 @@
           `;
         }
         return `
-          <a class="platform-item" data-platform-id="${escapeHtml(p.id)}" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+          <a class="platform-item" data-platform-id="${escapeHtml(p.id)}" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer me">
             <span class="platform-icon-wrap">${icon}</span>
             <div class="platform-meta">
               <div class="platform-head">

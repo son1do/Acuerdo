@@ -214,7 +214,7 @@
       const platformHtml = platforms
         .map(
           (p) => `
-            <a class="footer-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+            <a class="footer-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer me">
               ${escapeHtml(p.name)}
             </a>
           `
