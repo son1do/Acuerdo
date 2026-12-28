@@ -23,8 +23,7 @@
     noteProfileLink.href = notePlatform.url;
   }
 
-  // Footer links (+ #23 RSS link)
-
+  const pageTitle = document.body ? document.body.getAttribute("data-page-title") : "";
   const notesList = document.getElementById("notes-list");
   const notesCount = document.getElementById("notes-count");
   const notesEmpty = document.getElementById("notes-empty");

@@ -882,9 +882,6 @@
     });
   }
 
-  renderSite();
-  initHeaderScroll();
-
   renderCoreChrome();
   initHeaderScroll();
   initMobileNavDrawer();

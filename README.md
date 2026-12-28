@@ -54,7 +54,15 @@
 - `scripts/check-site.mjs` — 全 HTML ページのナビ・OGP・必須要素および `data.js` 参照先画像の実在を一括検証するチェックスクリプト
 - `styles.css` — Membrane カラー・タイポグラフィ・M3 レスポンシブブレイクポイントのスタイル
 - `data.js` — プロフィール、SNS・配信リンク、Works、Note 記事、Films、Music、Gallery の設定データ
-- `main.js` — 50×30 スプリング物理メッシュ Canvas、GSAP 入場アニメーション、データ描画、List-Detail 検索、3D カルーセル＆ライトボックス制御、Orbital Rhythm ミニゲーム
+- `js/` — 機能別に分割したフロントエンドスクリプト（各ページで必要なモジュールのみ読み込み）
+  - `js/core.js` — 共通ユーティリティ・`window.SONIDO` 名前空間・ヘッダー/フッター描画・モバイルドロワー・`Ctrl+K` コマンドパレット・画像エラーフォールバック・SW 更新通知・磁気ホバー
+  - `js/membrane.js` — 50×30 コズミック時空メッシュヒーロー & サブページ軽量背景 Canvas
+  - `js/home-common.js` — About・Music プレイリスト・Links（QR モーダル／コピー）・Recent Updates・ホーム 6 タブ切替
+  - `js/works.js` — GitHub リポジトリ一覧・言語バー・検索・ソート
+  - `js/films.js` — Letterboxd 映画ログ（Grid / Fan-Stack Deck 切替・評価分布・フィルタ）
+  - `js/gallery.js` — ギャラリー（Grid / 3D モメンタムカルーセル・FLIP ライトボックス・無限スクロール）
+  - `js/notes.js` — Note 記事（List-Detail / Cards・検索ハイライト・パーマリンク）
+  - `js/contact.js` — お問い合わせフォーム & Orbital Rhythm ミニゲーム
 - `manifest.webmanifest` — PWA / ホーム画面追加用の Web App Manifest
 - `sw.js` — Network-First 方式の軽量オフラインフォールバック用 Service Worker
 - `assets/icon.svg` / `assets/icon-mark.svg` — Sound Wave × "S" モノグラムのサイトアイコン（ファビコン用・ヘッダー透過マーク用）
