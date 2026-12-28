@@ -25,7 +25,12 @@
   } = data;
 
   const aboutTextEl = document.getElementById("about-text");
-  if (aboutTextEl) aboutTextEl.textContent = site.about;
+  if (aboutTextEl) {
+    const escapedAbout = escapeHtml(site.about || "");
+    aboutTextEl.innerHTML = escapedAbout
+      .replace(/Sonido/g, '<em class="about-word-accent">Sonido</em>')
+      .replace(/Acuerdo/g, '<em class="about-word-accent">Acuerdo</em>');
+  }
 
 
   const GEAR_ICONS = {

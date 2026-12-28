@@ -157,7 +157,11 @@
                 .join("")}</div>`
             : "";
         const langDot = getLangDot(w);
-        const hasNestedInteractive = Boolean(w.homepage || w.releaseTag || topicsHtml);
+        const hasNestedInteractive = worksMode === "all" || Boolean(w.homepage || w.releaseTag || topicsHtml);
+        const detailBtnHtml =
+          worksMode === "all"
+            ? `<button type="button" class="work-detail-trigger" data-work-detail="${escapeHtml(w.title)}">詳細</button>`
+            : "";
 
         if (hasNestedInteractive) {
           return `
@@ -169,7 +173,10 @@
                     ${pinBadge}
                     ${activeBadge}
                   </div>
-                  <a class="work-ext-arrow" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(w.title)} を GitHub で開く">${ICONS.arrowUpRight}</a>
+                  <div class="work-card-top-actions">
+                    ${detailBtnHtml}
+                    <a class="work-ext-arrow" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(w.title)} を GitHub で開く">${ICONS.arrowUpRight}</a>
+                  </div>
                 </div>
                 <h3 class="work-title">
                   <a class="film-title-link" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(w.title)}</a>
@@ -207,6 +214,107 @@
         `;
       })
       .join("");
+  }
+
+  // #13 Repository Quick Detail Modal (Works dedicated page)
+  if (worksMode === "all" && worksGrid) {
+    const modalBackdrop = document.createElement("div");
+    modalBackdrop.className = "work-modal-backdrop";
+    modalBackdrop.hidden = true;
+    modalBackdrop.innerHTML = `
+      <div class="surface-elevated work-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="work-modal-title">
+        <div class="work-modal-head">
+          <div class="work-modal-meta" id="work-modal-meta"></div>
+          <button type="button" class="icon-button work-modal-close" aria-label="閉じる">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <h2 class="work-modal-title" id="work-modal-title"></h2>
+        <p class="work-modal-desc" id="work-modal-desc"></p>
+        <div class="work-modal-topics" id="work-modal-topics" hidden></div>
+        <dl class="work-modal-specs" id="work-modal-specs"></dl>
+        <div class="work-modal-actions" id="work-modal-actions"></div>
+      </div>
+    `;
+    document.body.appendChild(modalBackdrop);
+
+    const mMeta = modalBackdrop.querySelector("#work-modal-meta");
+    const mTitle = modalBackdrop.querySelector("#work-modal-title");
+    const mDesc = modalBackdrop.querySelector("#work-modal-desc");
+    const mTopics = modalBackdrop.querySelector("#work-modal-topics");
+    const mSpecs = modalBackdrop.querySelector("#work-modal-specs");
+    const mActions = modalBackdrop.querySelector("#work-modal-actions");
+    const mClose = modalBackdrop.querySelector(".work-modal-close");
+
+    function closeWorkModal() {
+      modalBackdrop.classList.remove("is-open");
+      setTimeout(() => {
+        if (!modalBackdrop.classList.contains("is-open")) modalBackdrop.hidden = true;
+      }, 180);
+    }
+
+    function openWorkModal(work) {
+      if (!work) return;
+      if (mMeta) {
+        mMeta.innerHTML = [
+          `<span class="work-meta">${escapeHtml(work.category || work.language || "Repository")}</span>`,
+          work.pinned ? `<span class="work-pin-badge">PINNED</span>` : "",
+          work.releaseTag ? `<span class="work-release-badge">${escapeHtml(work.releaseTag)}</span>` : "",
+        ].join("");
+      }
+      if (mTitle) mTitle.textContent = work.title || "";
+      if (mDesc) mDesc.textContent = work.description || "説明文はありません。";
+      if (mTopics) {
+        if (Array.isArray(work.topics) && work.topics.length > 0) {
+          mTopics.hidden = false;
+          mTopics.innerHTML = work.topics
+            .map((t) => `<span class="detail-tag-chip">#${escapeHtml(t)}</span>`)
+            .join("");
+        } else {
+          mTopics.hidden = true;
+        }
+      }
+      if (mSpecs) {
+        const rows = [
+          ["Stack", work.stack || work.language || "—"],
+          ["Created", work.createdAt || "—"],
+          ["Updated", work.updatedAt || "—"],
+          ...(typeof work.stars === "number" ? [["Stars", `★ ${work.stars}`]] : []),
+        ];
+        mSpecs.innerHTML = rows
+          .map(([k, v]) => `<div class="work-modal-spec-row"><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`)
+          .join("");
+      }
+      if (mActions) {
+        const relHref = work.releaseTag ? (work.releaseUrl || `${work.url}/releases/latest`) : "";
+        mActions.innerHTML = [
+          `<a class="button-primary" href="${escapeHtml(work.url)}" target="_blank" rel="noopener noreferrer"><span>GitHub で見る</span>${ICONS.arrowUpRight}</a>`,
+          work.homepage
+            ? `<a class="button-secondary button-compact" href="${escapeHtml(work.homepage)}" target="_blank" rel="noopener noreferrer"><span>Live デモ ↗</span></a>`
+            : "",
+          relHref
+            ? `<a class="button-secondary button-compact" href="${escapeHtml(relHref)}" target="_blank" rel="noopener noreferrer"><span>Release ${escapeHtml(work.releaseTag)} ↗</span></a>`
+            : "",
+        ].join("");
+      }
+      modalBackdrop.hidden = false;
+      requestAnimationFrame(() => modalBackdrop.classList.add("is-open"));
+    }
+
+    worksGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-work-detail]");
+      if (!btn) return;
+      const titleKey = btn.getAttribute("data-work-detail");
+      const found = worksSource.find((w) => w.title === titleKey);
+      if (found) openWorkModal(found);
+    });
+    if (mClose) mClose.addEventListener("click", closeWorkModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeWorkModal();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modalBackdrop.hidden) closeWorkModal();
+    });
   }
 
   const worksLangBar = document.getElementById("works-lang-bar");

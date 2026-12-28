@@ -140,10 +140,16 @@
         <span class="vis-title-sub" id="vis-title-sub"></span>
       </button>
 
-      <div class="vis-counter" id="vis-counter" aria-live="polite">
-        <span class="vis-counter-current" id="vis-counter-current">01</span>
-        <span class="vis-counter-sep" aria-hidden="true">/</span>
-        <span class="vis-counter-total" id="vis-counter-total">09</span>
+      <div class="vis-corner-bar">
+        <button type="button" class="vis-auto-toggle" id="vis-auto-toggle" aria-pressed="true" title="自動回転の ON/OFF (Space)">
+          <span class="vis-auto-dot" aria-hidden="true"></span>
+          <span id="vis-auto-label">Auto</span>
+        </button>
+        <div class="vis-counter" id="vis-counter" aria-live="polite">
+          <span class="vis-counter-current" id="vis-counter-current">01</span>
+          <span class="vis-counter-sep" aria-hidden="true">/</span>
+          <span class="vis-counter-total" id="vis-counter-total">09</span>
+        </div>
       </div>
 
       <div class="vis-inspect-card" id="vis-inspect-card" role="dialog" aria-modal="false" aria-label="ワールド詳細表示" hidden>

@@ -9,6 +9,8 @@
   const orbitRingEl = document.getElementById("vis-orbit-ring");
   const orbitEl = document.getElementById("vis-orbit");
   const titleWrap = document.getElementById("vis-title");
+  const autoToggleBtn = document.getElementById("vis-auto-toggle");
+  const autoToggleLabel = document.getElementById("vis-auto-label");
   const counterCurrentEl = document.getElementById("vis-counter-current");
   const counterTotalEl = document.getElementById("vis-counter-total");
   const inspectCard = document.getElementById("vis-inspect-card");
@@ -393,6 +395,27 @@
   let isHovered = false;
   let isInView = true;
   let isInspecting = false;
+  let autoRotateEnabled = !reducedMotionQuery.matches;
+
+  function syncAutoToggleUI() {
+    if (!autoToggleBtn) return;
+    autoToggleBtn.setAttribute("aria-pressed", autoRotateEnabled ? "true" : "false");
+    if (autoToggleLabel) {
+      autoToggleLabel.textContent = autoRotateEnabled ? "Auto" : "Paused";
+    }
+  }
+  syncAutoToggleUI();
+
+  if (autoToggleBtn) {
+    autoToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      autoRotateEnabled = !autoRotateEnabled;
+      syncAutoToggleUI();
+      if (autoRotateEnabled) {
+        lastInputAt = performance.now() - USER_IDLE;
+      }
+    });
+  }
 
   function formatCounter(idx) {
     return String(idx + 1).padStart(2, "0");
@@ -509,6 +532,7 @@
     if (
       e.target.closest(".vis-chev") ||
       e.target.closest(".vis-title") ||
+      e.target.closest(".vis-corner-bar") ||
       e.target.closest(".vis-inspect-card") ||
       e.target.closest(".site-header") ||
       e.target.closest(".mobile-drawer") ||
@@ -672,6 +696,14 @@
     } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       e.preventDefault();
       step(-1);
+    } else if (e.key === " ") {
+      if (tag === "BUTTON" && document.activeElement) document.activeElement.blur();
+      e.preventDefault();
+      autoRotateEnabled = !autoRotateEnabled;
+      syncAutoToggleUI();
+      if (autoRotateEnabled) {
+        lastInputAt = performance.now() - USER_IDLE;
+      }
     }
   });
 
@@ -720,7 +752,7 @@
 
   // Auto-rotate (360ms check interval, dwells ~3.6s, pauses 4.4s after user input)
   setInterval(() => {
-    if (reducedMotionQuery.matches) return;
+    if (reducedMotionQuery.matches || !autoRotateEnabled) return;
     if (!entranceDone || !isInView || document.hidden || dragging || isTweening || isInspecting) return;
     const now = performance.now();
     if (now - lastInputAt < USER_IDLE) return;
