@@ -112,6 +112,11 @@ Discord Webhook URL をブラウザ側へ露出させないため、`worker/` �
    ```
 3. 発行された Worker URL（例: `https://sonido-contact-webhook.<subdomain>.workers.dev`）を `data.js` の `site.contactEndpoint` に設定してプッシュすると、専用ページ（`contact.html`）から Discord へ直接届くようになります。
 
+### アクセス解析（Cloudflare Web Analytics）のセットアップ
+
+1. Cloudflare ダッシュボードで **Analytics & Logs > Web Analytics > サイトを追加** を開き、ホスト名に `son1do.github.io` を登録します。
+2. 発行されたスニペット内の `token`（32 文字の英数字）を `data.js` の `site.cloudflareAnalyticsToken` に設定してプッシュすると、全ページで自動的にアクセス計測が開始されます（ローカル環境 `localhost` / `127.0.0.1` は自動除外）。
+
 ### 画像・プロフィールデータの追加
 
 1. `platforms` / `site` は `data.js` を編集してください。

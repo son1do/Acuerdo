@@ -882,6 +882,30 @@
     });
   }
 
+  function initCloudflareAnalytics() {
+    const token =
+      data.site && typeof data.site.cloudflareAnalyticsToken === "string"
+        ? data.site.cloudflareAnalyticsToken.trim()
+        : "";
+    if (!token) return;
+    const host = window.location.hostname;
+    if (
+      window.location.protocol !== "https:" ||
+      host === "localhost" ||
+      host === "127.0.0.1"
+    ) {
+      return;
+    }
+    if (document.querySelector('script[src*="cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+    const script = document.createElement("script");
+    script.defer = true;
+    script.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    script.setAttribute("data-cf-beacon", JSON.stringify({ token }));
+    document.head.appendChild(script);
+  }
+
   renderCoreChrome();
   initHeaderScroll();
   initMobileNavDrawer();
@@ -893,4 +917,5 @@
   initBackToTop();
   initNavPrefetch();
   initServiceWorker();
+  initCloudflareAnalytics();
 })();

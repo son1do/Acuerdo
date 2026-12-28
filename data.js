@@ -1108,6 +1108,7 @@ window.SONIDO_DATA = {
     ],
     "copyright": "© 2026 Sonido/Acuerdo",
     "contactEndpoint": "https://sonido-contact-webhook.mktsonido.workers.dev",
+    "cloudflareAnalyticsToken": "",
     "syncedAt": "2026.12.28"
   },
   "platforms": [
