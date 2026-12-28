@@ -944,10 +944,38 @@
     document.head.appendChild(script);
   }
 
+  function initNotFoundActions() {
+    const randomBtn = document.getElementById("notfound-random-btn");
+    const cmdBtn = document.getElementById("notfound-cmd-btn");
+    if (randomBtn) {
+      const targets = [
+        "./works.html",
+        "./notes.html",
+        "./films.html",
+        "./music.html",
+        "./gallery.html",
+        "./world.html",
+        "./links.html",
+        "./about.html",
+        "./contact.html",
+      ];
+      randomBtn.addEventListener("click", () => {
+        const dest = targets[Math.floor(Math.random() * targets.length)];
+        window.location.href = dest;
+      });
+    }
+    if (cmdBtn) {
+      cmdBtn.addEventListener("click", () => {
+        window.dispatchEvent(new Event("sonido:open-cmd"));
+      });
+    }
+  }
+
   renderCoreChrome();
   initHeaderScroll();
   initMobileNavDrawer();
   initCommandPalette();
+  initNotFoundActions();
   initImageErrorFallback();
   initScrollReveal();
   initCardSpotlights();
