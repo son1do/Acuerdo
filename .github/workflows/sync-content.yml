@@ -48,6 +48,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sync-content.mjs
 
+      - name: Verify site integrity before committing
+        run: node scripts/check-site.mjs
+
       - name: Commit updated assets and data.js if changed
         run: |
           git add -A data.js feed.xml sitemap.xml assets/screenshots/ assets/photos/ assets/art/ assets/worlds/ assets/thumbs/

@@ -39,6 +39,7 @@ jobs:
           node --check data.js
           node --check scripts/sync-content.mjs
           node --check scripts/optimize-images.mjs
+          node --check scripts/generate-ogp.mjs
           node --check scripts/check-site.mjs
 
       - name: Run site integrity checks
