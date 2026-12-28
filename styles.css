@@ -6106,6 +6106,322 @@ img.is-img-broken {
 }
 
 /* ==========================================================================
+   Films Fan-Stack Drag Gallery (Deck View)
+   ========================================================================== */
+
+.films-deck-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 16px 40px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(251, 146, 60, 0.11) 0%,
+    rgba(251, 146, 60, 0.04) 42%,
+    rgba(16, 16, 19, 0.72) 82%
+  );
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.films-deck-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.films-deck-star {
+  color: #fb923c;
+  flex-shrink: 0;
+}
+
+.films-deck-eyebrow-line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.films-deck-viewport {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  overflow: visible;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.films-deck-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.films-deck-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  overflow: hidden;
+  background: #141418;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.films-deck-slot-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.films-deck-slot-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: var(--accent-ivory);
+  background: linear-gradient(145deg, #1b1b22, #101014);
+}
+
+.films-deck-slot-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.films-deck-cards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.films-deck-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 20px;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform, opacity;
+  outline: none;
+}
+
+.films-deck-image-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #141418;
+}
+
+.films-deck-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.films-deck-card-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(150deg, #1c1c24, #0f0f13);
+}
+
+.films-deck-card-fallback span {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.films-deck-card-fallback strong {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--accent-ivory);
+}
+
+.films-deck-overlay {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.films-deck-inset-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.films-deck-ghost {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.films-deck-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  border: 2.5px solid #fb923c;
+  box-shadow: 0 0 24px rgba(251, 146, 60, 0.24);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.films-deck-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.52),
+    0 4px 12px rgba(0, 0, 0, 0.34);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.films-deck-detail {
+  margin-top: 18px;
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.films-deck-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.films-deck-meta strong {
+  color: #fb923c;
+  font-weight: 600;
+}
+
+.films-deck-meta-sep {
+  opacity: 0.4;
+}
+
+.films-deck-title {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.25;
+  min-height: 1.3em;
+  color: var(--text-primary);
+}
+
+.films-deck-original {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.films-deck-review {
+  margin: 4px 0 2px;
+  max-width: 460px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.films-deck-actions {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.films-deck-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--text-primary);
+  color: #08080a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: opacity 160ms ease, transform 160ms var(--ease-out);
+}
+
+.films-deck-primary-btn:hover {
+  opacity: 0.9;
+}
+
+.films-deck-primary-btn:active {
+  transform: scale(0.96);
+}
+
+.films-deck-nav-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.films-deck-trust {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.films-deck-trust-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fb923c;
+  box-shadow: 0 0 8px rgba(251, 146, 60, 0.65);
+}
+
+/* ==========================================================================
    Reduced Motion
    ========================================================================== */
 

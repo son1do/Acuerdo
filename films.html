@@ -123,6 +123,37 @@
               <option value="year">公開年順</option>
             </select>
           </label>
+          <div class="gallery-view-switch" role="group" aria-label="表示モード切替">
+            <button
+              type="button"
+              class="gallery-view-btn is-active"
+              data-films-view="grid"
+              aria-pressed="true"
+              title="グリッド一覧表示"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+              <span>Grid</span>
+            </button>
+            <button
+              type="button"
+              class="gallery-view-btn"
+              data-films-view="deck"
+              aria-pressed="false"
+              title="Fan-Stack ドラッグデッキ表示"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="7" y="4" width="10" height="16" rx="2" />
+                <path d="M4 7.5 7 6.5v11l-3-1a1.5 1.5 0 0 1-1-1.4V8.9a1.5 1.5 0 0 1 1-1.4Z" />
+                <path d="M20 7.5 17 6.5v11l3-1a1.5 1.5 0 0 0 1-1.4V8.9a1.5 1.5 0 0 0-1-1.4Z" />
+              </svg>
+              <span>Deck</span>
+            </button>
+          </div>
         </div>
       </div>
       <div class="films-overview-row">
@@ -133,6 +164,60 @@
 
     <section class="films-section" id="films" data-films-mode="all" aria-label="映画レビュー一覧">
       <div class="films-grid" id="films-grid"></div>
+      <div class="films-deck-stage" id="films-deck-stage" hidden>
+        <div class="films-deck-eyebrow">
+          <svg class="films-deck-star" viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6L12 2z" />
+          </svg>
+          <span class="films-deck-eyebrow-line" aria-hidden="true"></span>
+          <span class="films-deck-eyebrow-label" id="films-deck-eyebrow-label">Letterboxd · Film Deck</span>
+          <span class="films-deck-eyebrow-line" aria-hidden="true"></span>
+          <svg class="films-deck-star" viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6L12 2z" />
+          </svg>
+        </div>
+
+        <div class="films-deck-viewport" id="films-deck-viewport" aria-label="映画ファンスタック・ドラッグギャラリー">
+          <div class="films-deck-slot" data-slot-left aria-hidden="true">
+            <img class="films-deck-slot-img" alt="" decoding="async" />
+            <div class="films-deck-slot-fallback" hidden></div>
+            <div class="films-deck-slot-overlay"></div>
+            <div class="films-deck-inset-ring"></div>
+          </div>
+          <div class="films-deck-slot" data-slot-right aria-hidden="true">
+            <img class="films-deck-slot-img" alt="" decoding="async" />
+            <div class="films-deck-slot-fallback" hidden></div>
+            <div class="films-deck-slot-overlay"></div>
+            <div class="films-deck-inset-ring"></div>
+          </div>
+          <div class="films-deck-cards" id="films-deck-cards"></div>
+        </div>
+
+        <div class="films-deck-detail" id="films-deck-detail" aria-live="polite">
+          <div class="films-deck-meta" id="films-deck-meta"></div>
+          <h2 class="films-deck-title" id="films-deck-title"></h2>
+          <p class="films-deck-original" id="films-deck-original" hidden></p>
+          <p class="films-deck-review" id="films-deck-review" hidden></p>
+          <div class="films-deck-actions">
+            <button type="button" class="icon-button films-deck-nav-btn" id="films-deck-prev" aria-label="前の映画">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <a href="#" class="films-deck-primary-btn" id="films-deck-link" target="_blank" rel="noopener noreferrer">
+              <span>Letterboxd で見る</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+            <button type="button" class="icon-button films-deck-nav-btn" id="films-deck-next" aria-label="次の映画">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="films-deck-trust">
+            <span class="films-deck-trust-dot" aria-hidden="true"></span>
+            <span id="films-deck-counter">01 / 01</span>
+            <span aria-hidden="true">·</span>
+            <span>Drag / Wheel / ← →</span>
+          </div>
+        </div>
+      </div>
       <div class="surface-card gallery-empty" id="films-empty" hidden>
         <p>条件に一致する映画がありませんでした。</p>
       </div>
