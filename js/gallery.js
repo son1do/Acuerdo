@@ -605,7 +605,7 @@
       card.dataset.slot = String(i);
       card.dataset.boundShot = "";
       card.innerHTML = `
-        <img class="momentum-card-img" src="" alt="" decoding="async" />
+        <img class="momentum-card-img" alt="" decoding="async" />
         <div class="momentum-blur-layer momentum-blur-1" aria-hidden="true"></div>
         <div class="momentum-tint" aria-hidden="true"></div>
         <div class="momentum-shine" data-shine aria-hidden="true"></div>
@@ -757,6 +757,19 @@
         "aria-label",
         `${shot.title || shot.game || "Gallery"} (${shotIdx + 1} / ${total}) を拡大表示`
       );
+      // Clear any previous error fallback before recycling this virtual slot
+      slot.img.classList.remove("is-img-broken");
+      slot.img.dataset.fallbackApplied = "";
+      const staleFallback = slot.el.querySelector(".img-error-fallback");
+      if (staleFallback) staleFallback.remove();
+
+      slot.img.onerror = () => {
+        if (shot.thumb && shot.image && slot.img.dataset.triedFull !== "1") {
+          slot.img.dataset.triedFull = "1";
+          slot.img.src = shot.image;
+        }
+      };
+      slot.img.dataset.triedFull = "";
       slot.img.src = src;
       slot.img.alt = shot.title || `${shot.game || "Gallery"} 画像`;
       const bgUrl = `url("${src.replace(/"/g, '\\"')}")`;

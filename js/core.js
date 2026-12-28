@@ -728,11 +728,30 @@
      -------------------------------------------------------------------------- */
   function initImageErrorFallback() {
     document.addEventListener(
+      "load",
+      (e) => {
+        const img = e.target;
+        if (!img || img.tagName !== "IMG") return;
+        if (img.classList.contains("is-img-broken") || img.dataset.fallbackApplied === "1") {
+          img.classList.remove("is-img-broken");
+          img.dataset.fallbackApplied = "";
+          const host = img.parentElement;
+          const existing = host && host.querySelector(".img-error-fallback");
+          if (existing) existing.remove();
+        }
+      },
+      true
+    );
+
+    document.addEventListener(
       "error",
       (e) => {
         const img = e.target;
         if (!img || img.tagName !== "IMG") return;
-        if (img.classList.contains("brand-icon") || img.dataset.fallbackApplied === "1") return;
+        const origSrc = (img.getAttribute("src") || "").trim();
+        if (!origSrc || img.classList.contains("brand-icon") || img.dataset.fallbackApplied === "1") {
+          return;
+        }
         const host = img.parentElement;
         if (!host) return;
         img.dataset.fallbackApplied = "1";
@@ -742,7 +761,6 @@
         if (getComputedStyle(host).position === "static") {
           host.style.position = "relative";
         }
-        const origSrc = img.getAttribute("src") || "";
         const overlay = document.createElement("div");
         overlay.className = "img-error-fallback";
         overlay.innerHTML = `
@@ -754,12 +772,13 @@
           retryBtn.addEventListener("click", (ev) => {
             ev.preventDefault();
             ev.stopPropagation();
-            if (!origSrc) return;
+            const currentSrc = (img.getAttribute("src") || origSrc).trim();
+            if (!currentSrc) return;
             overlay.remove();
             img.dataset.fallbackApplied = "";
             img.classList.remove("is-img-broken");
-            const sep = origSrc.includes("?") ? "&" : "?";
-            img.src = `${origSrc}${sep}retry=${Date.now()}`;
+            const sep = currentSrc.includes("?") ? "&" : "?";
+            img.src = `${currentSrc}${sep}retry=${Date.now()}`;
           });
         }
         host.appendChild(overlay);
