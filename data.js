@@ -1411,8 +1411,7 @@ window.SONIDO_DATA = {
         "TypeScript",
         "自作アプリ",
         "デスクトップアプリ",
-        "Electron",
-        "47386"
+        "Electron"
       ]
     }
   ],

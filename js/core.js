@@ -546,18 +546,20 @@
       { type: "Page", title: "Contact", sub: "お問い合わせ・ミニゲーム", href: "./contact.html" },
     ];
 
-    (data.works || []).forEach((w) => {
+    (data.allWorks || data.works || []).forEach((w) => {
       items.push({
         type: "Work",
-        title: w.name || "Untitled",
-        sub: [w.language, w.description].filter(Boolean).join(" · "),
+        title: w.title || w.name || "Untitled",
+        sub: [w.stack || w.language, w.description].filter(Boolean).join(" · "),
         href: w.url || "./works.html",
         external: Boolean(w.url),
       });
     });
 
     (data.notes || []).forEach((n) => {
-      const slug = n.slug ? `?note=${encodeURIComponent(n.slug)}` : "";
+      const slugMatch = String(n.url || "").match(/\/n\/([a-zA-Z0-9_-]+)/);
+      const slugVal = n.slug || (slugMatch ? slugMatch[1] : "");
+      const slug = slugVal ? `?note=${encodeURIComponent(slugVal)}` : "";
       items.push({
         type: "Note",
         title: n.title || "Note",

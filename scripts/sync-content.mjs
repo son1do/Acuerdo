@@ -107,7 +107,7 @@ async function fetchNoteHashtags(url) {
           ? entry.hashtag.name.replace(/^#/, "").trim()
           : ""
       )
-      .filter(Boolean);
+      .filter((t) => Boolean(t) && !/^\d+$/.test(t));
     return Array.from(new Set(tags));
   } catch {
     return null;

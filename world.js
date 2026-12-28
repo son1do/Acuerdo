@@ -657,8 +657,13 @@
     { passive: false }
   );
 
-  // Keyboard navigation (always active on dedicated World page when not in inputs)
+  function isOverlayModalOpen() {
+    return Boolean(document.querySelector(".cmd-palette-overlay:not([hidden])"));
+  }
+
+  // Keyboard navigation (always active on dedicated World page when not in inputs or command palette)
   window.addEventListener("keydown", (e) => {
+    if (isOverlayModalOpen()) return;
     const tag = document.activeElement ? document.activeElement.tagName : "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
@@ -707,6 +712,7 @@
     closeInspect();
   });
   window.addEventListener("keydown", (e) => {
+    if (isOverlayModalOpen()) return;
     if (e.key === "Escape" && isInspecting) {
       closeInspect();
     }
