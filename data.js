@@ -81,7 +81,7 @@ window.SONIDO_DATA = {
       {
         "title": "Playlist_sonido",
         "url": "https://open.spotify.com/playlist/3bqn2r9ltzOPVoQ72yjGZp",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
         "tracks": [
           {
             "title": "TOKYO VAMPIRE HOTEL",
@@ -493,7 +493,7 @@ window.SONIDO_DATA = {
       {
         "title": "変拍子",
         "url": "https://open.spotify.com/playlist/6e5gYIPVZmZukAvwrySwM7",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
         "tracks": [
           {
             "title": "Levitation 21",
@@ -1109,7 +1109,7 @@ window.SONIDO_DATA = {
     "copyright": "© 2026 Sonido/Acuerdo",
     "contactEndpoint": "https://sonido-contact-webhook.mktsonido.workers.dev",
     "cloudflareAnalyticsToken": "670153d9ab1849c8af3203e490c37c76",
-    "syncedAt": "2026.12.28"
+    "syncedAt": "2026.12.29"
   },
   "platforms": [
     {
@@ -1194,7 +1194,7 @@ window.SONIDO_DATA = {
       "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
       "stars": 0,
       "createdAt": "2026.12.12",
-      "updatedAt": "2026.12.28",
+      "updatedAt": "2026.12.29",
       "url": "https://github.com/son1do/SpotifyPlayer"
     },
     {
@@ -1204,7 +1204,7 @@ window.SONIDO_DATA = {
       "description": "X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。",
       "stars": 0,
       "createdAt": "2026.12.13",
-      "updatedAt": "2026.12.28",
+      "updatedAt": "2026.12.29",
       "url": "https://github.com/son1do/MultiTimeline"
     },
     {
@@ -1214,7 +1214,7 @@ window.SONIDO_DATA = {
       "description": "- 範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。",
       "stars": 0,
       "createdAt": "2026.12.16",
-      "updatedAt": "2026.12.28",
+      "updatedAt": "2026.12.29",
       "url": "https://github.com/son1do/Snipex"
     }
   ],
@@ -1227,11 +1227,11 @@ window.SONIDO_DATA = {
       "description": "- 範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。",
       "stars": 0,
       "createdAt": "2026.12.16",
-      "updatedAt": "2026.12.28",
+      "updatedAt": "2026.12.29",
       "pinned": true,
       "url": "https://github.com/son1do/Snipex",
-      "releaseTag": "v0.1.2",
-      "releaseUrl": "https://github.com/son1do/Snipex/releases/tag/v0.1.2"
+      "releaseTag": "v0.1.3",
+      "releaseUrl": "https://github.com/son1do/Snipex/releases/tag/v0.1.3"
     },
     {
       "title": "SpotifyPlayer",
@@ -1241,11 +1241,11 @@ window.SONIDO_DATA = {
       "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
       "stars": 0,
       "createdAt": "2026.12.12",
-      "updatedAt": "2026.12.28",
+      "updatedAt": "2026.12.29",
       "pinned": true,
       "url": "https://github.com/son1do/SpotifyPlayer",
-      "releaseTag": "v0.1.3",
-      "releaseUrl": "https://github.com/son1do/SpotifyPlayer/releases/tag/v0.1.3"
+      "releaseTag": "v0.1.4",
+      "releaseUrl": "https://github.com/son1do/SpotifyPlayer/releases/tag/v0.1.4"
     },
     {
       "title": "MultiTimeline",
@@ -1255,23 +1255,11 @@ window.SONIDO_DATA = {
       "description": "X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。",
       "stars": 0,
       "createdAt": "2026.12.13",
-      "updatedAt": "2026.12.28",
+      "updatedAt": "2026.12.29",
       "pinned": true,
       "url": "https://github.com/son1do/MultiTimeline",
-      "releaseTag": "v0.1.4",
-      "releaseUrl": "https://github.com/son1do/MultiTimeline/releases/tag/v0.1.4"
-    },
-    {
-      "title": "AIAssistant",
-      "category": "Discord Bot · AI",
-      "language": "TypeScript",
-      "stack": "TypeScript · Gemini API",
-      "description": "Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。",
-      "stars": 0,
-      "createdAt": "2026.11.27",
-      "updatedAt": "2026.12.28",
-      "pinned": true,
-      "url": "https://github.com/son1do/AIAssistant"
+      "releaseTag": "v0.1.5",
+      "releaseUrl": "https://github.com/son1do/MultiTimeline/releases/tag/v0.1.5"
     },
     {
       "title": "Acuerdo",
@@ -1285,6 +1273,18 @@ window.SONIDO_DATA = {
       "pinned": false,
       "url": "https://github.com/son1do/Acuerdo",
       "homepage": "https://son1do.github.io/Acuerdo/"
+    },
+    {
+      "title": "AIAssistant",
+      "category": "Discord Bot · AI",
+      "language": "TypeScript",
+      "stack": "TypeScript · Gemini API",
+      "description": "Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。",
+      "stars": 0,
+      "createdAt": "2026.11.27",
+      "updatedAt": "2026.12.28",
+      "pinned": true,
+      "url": "https://github.com/son1do/AIAssistant"
     },
     {
       "title": "StreamHub",
@@ -1353,28 +1353,67 @@ window.SONIDO_DATA = {
       "date": "2026.12.28",
       "summary": "こんにちは。今回は、コンサートホールやライブハウスなど「いい音のする空間」がどのように設計されてきたのか、 室内音響学の基礎理論 についてまとめてみます。 実は音響学は、物理学や建築学だけでなく、電気電子工学、心理学、生理学、音楽など、非常に多くの分野が交差する奥深い学問です。",
       "url": "https://note.com/sonido3/n/n099224dd8730",
-      "thumbnail": "https://assets.st-note.com/production/uploads/images/357014898/rectangle_large_type_2_d77a40bda76592af62b72caec463cc8d.jpeg?width=800"
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/357014898/rectangle_large_type_2_d77a40bda76592af62b72caec463cc8d.jpeg?width=800",
+      "tags": [
+        "ホール",
+        "室内",
+        "音響設計",
+        "残響時間"
+      ]
     },
     {
       "title": "スクショも、写真加工も、AI背景透過も、画面録画も。Windows作業を1本で完結させるアプリ「Snipex」を作りました",
       "date": "2026.12.18",
       "summary": "Windows で日々の作業やブログ執筆、Discord / X への共有をしていると、こんなプチストレスを感じたことはありませんか？ 標準のスクショツールで撮ったあと、矢印やモザイクを入れるために 別の画像編集ソフトを開く ちょっと色味を整えたり、斜めの資料を補正したいだけなのに 重いソフトを起動する 背景透過や Discord 用の容量圧縮のために、毎回 Webサイトへアップロードしてダウンロードし直す 「今の瞬間を動画で残したかった！」と思っても、 重い録画ソフトを常駐させていなかった",
       "url": "https://note.com/sonido3/n/nb5d813a46903",
-      "thumbnail": "https://assets.st-note.com/production/uploads/images/351328496/rectangle_large_type_2_d3e53eea59a2efae22c75f1aa8917550.png?width=800"
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/351328496/rectangle_large_type_2_d3e53eea59a2efae22c75f1aa8917550.png?width=800",
+      "tags": [
+        "個人開発",
+        "python",
+        "windows",
+        "作業効率化",
+        "画像編集",
+        "スクリーンショット",
+        "OSS",
+        "ツール紹介"
+      ]
     },
     {
       "title": "TweetDeck 難民が欲しかった機能を全部詰め込んだ。複数 SNS × 複数アカウント対応ビューア「MultiTimeline」",
       "date": "2026.12.15",
       "summary": "「あのマルチカラム体験を、今の SNS 時代に復活させたい」 かつての TweetDeck（現 X Pro）が有料化して以来、複数アカウントやリストを横に並べて眺める快適な環境が一気に失われました。",
       "url": "https://note.com/sonido3/n/nd3beb126c835",
-      "thumbnail": "https://assets.st-note.com/production/uploads/images/349812836/rectangle_large_type_2_c5850542539e8f21a6de4ec27fab75dd.png?width=800"
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/349812836/rectangle_large_type_2_c5850542539e8f21a6de4ec27fab75dd.png?width=800",
+      "tags": [
+        "SNS",
+        "Twitter",
+        "個人開発",
+        "仕事効率化",
+        "Threads",
+        "アプリ開発",
+        "windows",
+        "オープンソース",
+        "bluesky",
+        "TweetDeck"
+      ]
     },
     {
       "title": "Spotifyを聴きながら作業・ゲームする人のために、極小＆リッチな常駐ミニプレイヤーを自作した話",
       "date": "2026.12.13",
       "summary": "Spotifyを聴きながら作業やゲームをする人に向けて、コンパクトさとリッチなUIを両立した常駐ミニプレイヤーを自作した記録です。",
       "url": "https://note.com/sonido3/n/n7b52522676cd",
-      "thumbnail": "https://assets.st-note.com/production/uploads/images/348876974/rectangle_large_type_2_45503116c3ba273ed51efcd1151e7c4a.png?width=800"
+      "thumbnail": "https://assets.st-note.com/production/uploads/images/348876974/rectangle_large_type_2_45503116c3ba273ed51efcd1151e7c4a.png?width=800",
+      "tags": [
+        "プログラミング",
+        "個人開発",
+        "Spotify",
+        "react",
+        "TypeScript",
+        "自作アプリ",
+        "デスクトップアプリ",
+        "Electron",
+        "47386"
+      ]
     }
   ],
   "films": [

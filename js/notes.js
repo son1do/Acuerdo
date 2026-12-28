@@ -65,6 +65,11 @@
   ];
 
   function extractNoteTags(item) {
+    if (Array.isArray(item.tags) && item.tags.length > 0) {
+      return item.tags
+        .map((t) => String(t || "").replace(/^#/, "").trim())
+        .filter(Boolean);
+    }
     const text = `${item.title || ""} ${item.summary || ""}`;
     const matched = [];
     NOTE_TAG_RULES.forEach((rule) => {

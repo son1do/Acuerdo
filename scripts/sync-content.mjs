@@ -88,6 +88,32 @@ function extractNoteLead(rawHtml) {
   return `${cleaned.slice(0, maxLen).trim()}…`;
 }
 
+async function fetchNoteHashtags(url) {
+  const m = String(url || "").match(/\/n\/([a-zA-Z0-9_-]+)/);
+  if (!m) return null;
+  try {
+    const apiUrl = `https://note.com/api/v3/notes/${m[1]}`;
+    const res = await fetchWithTimeout(apiUrl, {
+      headers: { "User-Agent": USER_AGENT },
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    const list = json && json.data && Array.isArray(json.data.hashtag_notes)
+      ? json.data.hashtag_notes
+      : [];
+    const tags = list
+      .map((entry) =>
+        entry && entry.hashtag && typeof entry.hashtag.name === "string"
+          ? entry.hashtag.name.replace(/^#/, "").trim()
+          : ""
+      )
+      .filter(Boolean);
+    return Array.from(new Set(tags));
+  } catch {
+    return null;
+  }
+}
+
 async function fetchNoteArticles(existingNotes = []) {
   const rssUrl = `https://note.com/${NOTE_ID}/rss`;
   const res = await fetchWithTimeout(rssUrl, {
@@ -132,6 +158,12 @@ async function fetchNoteArticles(existingNotes = []) {
     const article = { title, date, summary, url };
     if (thumbnail || (existing && existing.thumbnail)) {
       article.thumbnail = thumbnail || existing.thumbnail;
+    }
+    const fetchedTags = await fetchNoteHashtags(url);
+    if (Array.isArray(fetchedTags) && fetchedTags.length > 0) {
+      article.tags = fetchedTags;
+    } else if (existing && Array.isArray(existing.tags) && existing.tags.length > 0) {
+      article.tags = existing.tags;
     }
     fetched.push(article);
   }
