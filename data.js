@@ -81,7 +81,7 @@ window.SONIDO_DATA = {
       {
         "title": "Playlist_sonido",
         "url": "https://open.spotify.com/playlist/3bqn2r9ltzOPVoQ72yjGZp",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
         "tracks": [
           {
             "title": "TOKYO VAMPIRE HOTEL",
@@ -493,7 +493,7 @@ window.SONIDO_DATA = {
       {
         "title": "変拍子",
         "url": "https://open.spotify.com/playlist/6e5gYIPVZmZukAvwrySwM7",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
         "tracks": [
           {
             "title": "Levitation 21",
