@@ -1,0 +1,532 @@
+/* ==========================================================================
+   World Page — Visionaries Revolving Ring of Liquid-Glass Scenes (world.html)
+   ========================================================================== */
+.world-page-body {
+  margin: 0;
+  background: #0b0908;
+  overflow: hidden;
+}
+
+.vis-site-header {
+  z-index: 400;
+  background: linear-gradient(to bottom, rgba(11, 9, 8, 0.72), transparent);
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.vis-root {
+  --vis-stage: #0b0908;
+  --vis-ink: #f3ece0;
+  --vis-ink-soft: rgba(243, 236, 224, 0.6);
+  --vis-chrome: rgba(243, 236, 224, 0.5);
+  --vis-vignette: radial-gradient(
+    125% 100% at 50% 44%,
+    rgba(7, 5, 4, 0.14) 0%,
+    rgba(7, 5, 4, 0.18) 38%,
+    rgba(7, 5, 4, 0.42) 74%,
+    rgba(5, 4, 3, 0.78) 100%
+  );
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--vis-stage);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.vis-root:active {
+  cursor: grabbing;
+}
+
+.vis-bgwrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  will-change: opacity, transform;
+}
+
+@keyframes vis-kenburns {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.04) translate(-0.6%, -0.8%);
+  }
+}
+
+.vis-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  will-change: opacity, transform;
+  animation: vis-kenburns 34s ease-in-out infinite alternate;
+}
+
+.vis-bg.is-hidden {
+  visibility: hidden;
+  animation-play-state: paused;
+}
+
+.vis-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--vis-vignette);
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.vis-glow {
+  position: absolute;
+  left: 50%;
+  top: 55.5%;
+  width: 56vmin;
+  height: 56vmin;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(229, 214, 184, 0.32) 0%,
+    rgba(229, 214, 184, 0.12) 42%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: background 0.65s ease;
+}
+
+@keyframes vis-glow-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.24;
+  }
+  45% {
+    transform: translate(-50%, -50%) scale(1.12);
+    opacity: 0.44;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.32;
+  }
+}
+
+.vis-glow.is-pulsing {
+  animation: vis-glow-pulse 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vis-orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 236, 224, 0.085);
+  box-shadow: 0 0 0 1px rgba(243, 236, 224, 0.02) inset;
+  pointer-events: none;
+  z-index: 40;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vis-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vis-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.vis-med {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(240, 244, 250, 0.08);
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform, opacity;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.42),
+    0 3px 10px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+.vis-med.is-focal {
+  backdrop-filter: blur(4px) saturate(1.12);
+  -webkit-backdrop-filter: blur(4px) saturate(1.12);
+}
+
+.vis-root.vis-native-glass .vis-med.is-focal {
+  backdrop-filter: url(#vis-glass) saturate(1.14);
+  -webkit-backdrop-filter: url(#vis-glass) saturate(1.14);
+}
+
+.vis-med:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--vis-ink),
+    0 20px 46px rgba(0, 0, 0, 0.55);
+}
+
+.vis-med-face {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #0b0907;
+  box-shadow:
+    inset 0 0 7px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.vis-med-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.vis-med-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 40%),
+    radial-gradient(circle at 72% 80%, rgba(255, 250, 242, 0.12), rgba(255, 250, 242, 0) 30%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 -7px 16px rgba(0, 0, 0, 0.26),
+    0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.vis-title {
+  position: absolute;
+  left: 50%;
+  top: 55.5%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--vis-ink);
+  pointer-events: auto;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  z-index: 60;
+  padding: 12px 24px;
+  border-radius: 16px;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vis-title:hover {
+  transform: translate(-50%, calc(-50% - 2px));
+}
+
+.vis-title-name,
+.vis-title-sub {
+  display: block;
+}
+
+.vis-corner-bar {
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  bottom: clamp(16px, 2.8vh, 28px);
+  z-index: 260;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.35s ease;
+}
+
+.vis-auto-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 236, 224, 0.78);
+  background: rgba(10, 8, 6, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.vis-auto-toggle:hover {
+  background: rgba(10, 8, 6, 0.54);
+  border-color: rgba(243, 236, 224, 0.28);
+  color: var(--vis-ink);
+}
+
+.vis-auto-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(243, 236, 224, 0.35);
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.vis-auto-toggle[aria-pressed="true"] .vis-auto-dot {
+  background: #f5ebd2;
+  box-shadow: 0 0 8px rgba(245, 235, 210, 0.72);
+}
+
+.vis-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(243, 236, 224, 0.72);
+  background: rgba(10, 8, 6, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+.vis-counter-current {
+  color: var(--vis-ink);
+  font-weight: 500;
+}
+
+.vis-counter-sep {
+  opacity: 0.4;
+}
+
+/* Fullscreen Inspect Mode (#11) */
+.vis-root.is-inspect .vis-vignette {
+  opacity: 0.22;
+}
+
+.vis-root.is-inspect .vis-orbit,
+.vis-root.is-inspect .vis-orbit-ring,
+.vis-root.is-inspect .vis-title,
+.vis-root.is-inspect .vis-chev,
+.vis-root.is-inspect .vis-corner-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vis-root .vis-orbit {
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vis-inspect-card {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(20px, 4vh, 40px);
+  transform: translateX(-50%);
+  z-index: 360;
+  width: min(560px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: rgba(12, 11, 10, 0.68);
+  border: 1px solid rgba(243, 236, 224, 0.16);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  color: var(--vis-ink);
+}
+
+.vis-inspect-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vis-inspect-index {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: rgba(243, 236, 224, 0.58);
+}
+
+.vis-inspect-title {
+  margin: 0;
+  font-family: "Poppins", "Noto Sans JP", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.25;
+  color: var(--vis-ink);
+}
+
+.vis-inspect-sub {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vis-ink-soft);
+}
+
+.vis-inspect-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.vis-inspect-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--vis-ink);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.vis-inspect-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(243, 236, 224, 0.32);
+}
+
+.vis-inspect-btn:active {
+  transform: scale(0.92);
+}
+
+@keyframes vis-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes vis-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vis-title-name {
+  font-family: "Poppins", "Noto Sans JP", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(21px, 3vw, 37px);
+  line-height: 1.16;
+  letter-spacing: 0.015em;
+  margin: 0;
+  max-width: min(46vw, 470px);
+  margin-inline: auto;
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.55);
+  animation: vis-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vis-title-sub {
+  font-family: "Geist", "Noto Sans JP", system-ui, sans-serif;
+  margin: 16px auto 0;
+  max-width: min(44vw, 440px);
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  text-transform: uppercase;
+  color: rgba(243, 236, 224, 0.84);
+  text-shadow:
+    0 1px 10px rgba(0, 0, 0, 0.85),
+    0 2px 24px rgba(0, 0, 0, 0.65);
+  min-height: 1.2em;
+  animation: vis-fade 0.55s ease 0.12s both;
+}
+
+.vis-chev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--vis-ink);
+  background: rgba(10, 8, 6, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px) saturate(1.04) brightness(0.92);
+  -webkit-backdrop-filter: blur(8px) saturate(1.04) brightness(0.92);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  opacity: 0.72;
+  cursor: pointer;
+  z-index: 300;
+  transition: background 0.25s, transform 0.25s, opacity 0.25s;
+}
+
+.vis-chev:hover {
+  opacity: 1;
+  background: rgba(10, 8, 6, 0.5);
+}
+
+.vis-chev:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+.vis-chev-left {
+  left: clamp(14px, 3vw, 40px);
+}
+
+.vis-chev-right {
+  right: clamp(14px, 3vw, 40px);
+}
+
+@media (max-width: 640px) {
+  .vis-chev {
+    display: none;
+  }
+
+  .vis-title-name {
+    font-size: clamp(19px, 5.2vw, 26px);
+    max-width: 50vw;
+  }
+
+  .vis-title-sub {
+    max-width: 48vw;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+  }
+}

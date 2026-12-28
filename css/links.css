@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Links Page Enhancements (#1 3x3 Grid, #2 Brand Glow, #5 QR Modal, #7 Live Badges, #9 Toast)
+   ========================================================================== */
+@media (min-width: 960px) {
+  .links-page-section .platform-list-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.platform-item-card[data-platform-id="x"] { --brand-rgb: 245, 235, 210; }
+.platform-item-card[data-platform-id="github"] { --brand-rgb: 220, 224, 235; }
+.platform-item-card[data-platform-id="note"] { --brand-rgb: 65, 201, 180; }
+.platform-item-card[data-platform-id="bluesky"] { --brand-rgb: 56, 152, 255; }
+.platform-item-card[data-platform-id="youtube"] { --brand-rgb: 255, 78, 78; }
+.platform-item-card[data-platform-id="twitch"] { --brand-rgb: 169, 112, 255; }
+.platform-item-card[data-platform-id="letterboxd"] { --brand-rgb: 64, 188, 244; }
+.platform-item-card[data-platform-id="vrchat"] { --brand-rgb: 77, 214, 235; }
+
+.platform-item-card[data-platform-id] {
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    background-color 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+
+.platform-item-card[data-platform-id]:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--brand-rgb, 245, 235, 210), 0.36);
+  background: linear-gradient(
+    145deg,
+    rgba(var(--brand-rgb, 245, 235, 210), 0.08) 0%,
+    var(--surface-elevated) 60%
+  );
+  box-shadow: 0 12px 28px -12px rgba(var(--brand-rgb, 245, 235, 210), 0.28);
+}
+
+.platform-item-card[data-platform-id]:hover .platform-icon-wrap {
+  border-color: rgba(var(--brand-rgb, 245, 235, 210), 0.45);
+  color: rgb(var(--brand-rgb, 245, 235, 210));
+}
+
+.platform-live-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface-control);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.platform-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 95;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(245, 235, 210, 0.32);
+  background: rgba(16, 16, 20, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.copy-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.qr-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 8, 10, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 180ms var(--ease-out);
+}
+
+.qr-modal-backdrop[hidden] {
+  display: none;
+}
+
+.qr-modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.qr-modal-dialog {
+  width: min(340px, 100%);
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transform: translateY(8px) scale(0.97);
+  transition: transform 200ms var(--ease-out);
+}
+
+.qr-modal-backdrop.is-open .qr-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.qr-modal-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qr-modal-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.qr-code-box {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  line-height: 0;
+}
+
+.qr-code-box svg {
+  display: block;
+  width: 212px;
+  height: 212px;
+}
+
+.qr-modal-url {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  word-break: break-all;
+  text-align: center;
+}
+
+.qr-modal-copy {
+  width: 100%;
+  justify-content: center;
+}

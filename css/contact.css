@@ -1,0 +1,445 @@
+/* Contact Page 2-Column Layout + Orbital Rhythm Mini Game */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.contact-page-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.orbital-game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.orbital-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.orbital-head-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.orbital-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-control);
+  border: 1px solid var(--border);
+}
+
+.orbital-mode-btn {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.orbital-mode-btn.is-active {
+  background-color: var(--text-primary);
+  color: var(--bg);
+}
+
+.orbital-title {
+  margin-bottom: 4px;
+}
+
+.orbital-sub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.orbital-sound-btn.is-muted {
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+.orbital-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.orbital-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.orbital-stat-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.orbital-stat-val {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.orbital-stat-accent {
+  color: var(--accent-ivory);
+}
+
+.orbital-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 360px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: radial-gradient(circle at 50% 45%, #0d101b 0%, #07080d 72%, #050508 100%);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.orbital-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+.orbital-lives {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.orbital-life-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-ivory);
+  box-shadow: 0 0 8px rgba(245, 235, 210, 0.55);
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.orbital-life-dot.is-lost {
+  opacity: 0.16;
+  box-shadow: none;
+  transform: scale(0.75);
+}
+
+.orbital-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.orbital-hint {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 14px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-field:has(.contact-textarea) {
+  flex: 1;
+}
+
+.contact-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.contact-label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.contact-req {
+  color: var(--accent-ivory);
+}
+
+.contact-input {
+  padding: 0 12px;
+  height: 38px;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.contact-textarea {
+  padding: 10px 12px;
+  height: auto;
+  min-height: 120px;
+  flex: 1;
+  border-radius: var(--radius-md);
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.contact-char-count {
+  font-size: 0.72rem;
+}
+
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.contact-submit {
+  width: 100%;
+}
+
+.contact-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-status {
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.contact-status.is-success {
+  color: var(--accent-ivory);
+}
+
+.contact-status.is-error {
+  color: #f4a4a4;
+}
+
+/* #20 Contact Success Celebration Spark */
+@keyframes contactSparkFly {
+  0% {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.2);
+  }
+}
+
+.contact-spark {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-ivory);
+  box-shadow: 0 0 8px rgba(245, 235, 210, 0.75);
+  pointer-events: none;
+  z-index: 90;
+  animation: contactSparkFly 680ms var(--ease-out) forwards;
+}
+
+/* #28 Contact Success Summary Card */
+.contact-done-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 4px;
+  animation: pageReveal 320ms var(--ease-out) both;
+}
+
+.contact-done-card[hidden] {
+  display: none;
+}
+
+.contact-done-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(245, 235, 210, 0.12);
+  border: 1px solid rgba(245, 235, 210, 0.35);
+  color: var(--accent-warm);
+}
+
+.contact-done-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contact-done-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.contact-done-sub {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.contact-done-meta {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-control);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-done-badge {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(245, 235, 210, 0.28);
+  background: rgba(245, 235, 210, 0.08);
+  color: var(--accent-warm);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.contact-done-snippet {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   Contact Page Enhancements (#1 Category Pills, #4 Validation & Char Bar)
+   ========================================================================== */
+.contact-category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.contact-cat-pill {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface-control);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.contact-cat-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-warm);
+}
+
+.contact-cat-pill.is-active {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg);
+}
+
+.contact-char-bar {
+  width: 100%;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.contact-char-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: rgba(245, 235, 210, 0.65);
+  transition: width 140ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+
+.contact-char-fill.is-warn {
+  background: #f5b971;
+}
+
+.contact-char-fill.is-limit {
+  background: #ff7b7b;
+}
+
+@keyframes contactFieldShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.contact-input.is-invalid,
+.contact-textarea.is-invalid {
+  border-color: rgba(255, 123, 123, 0.72);
+  box-shadow: 0 0 0 3px rgba(255, 123, 123, 0.14);
+  animation: contactFieldShake 240ms ease-in-out;
+}

@@ -218,10 +218,36 @@ if (fs.existsSync(readmePath)) {
   }
 }
 
-// 5. Verify styles.css brace balance & CSS custom property references
-const cssPath = path.join(ROOT, "styles.css");
-if (fs.existsSync(cssPath)) {
-  const cssRaw = fs.readFileSync(cssPath, "utf8");
+// 5. Verify styles.css and css/*.css brace balance & CSS custom property references
+const cssDir = path.join(ROOT, "css");
+const cssFiles = [
+  "styles.css",
+  ...(fs.existsSync(cssDir)
+    ? fs
+        .readdirSync(cssDir)
+        .filter((f) => f.endsWith(".css"))
+        .sort()
+        .map((f) => `css/${f}`)
+    : []),
+];
+const definedVars = new Set([
+  "--mx",
+  "--my",
+  "--dx",
+  "--dy",
+  "--pl-cover",
+  "--note-cover",
+  "--bar-delay",
+  "--carousel-ambient-rgb",
+  "--deck-glow-rgb",
+  "--brand-glow",
+]);
+const strippedCssByFile = [];
+
+for (const relCss of cssFiles) {
+  const fullCssPath = path.join(ROOT, relCss);
+  if (!fs.existsSync(fullCssPath)) continue;
+  const cssRaw = fs.readFileSync(fullCssPath, "utf8");
   const cssStripped = cssRaw.replace(/\/\*[\s\S]*?\*\//g, "");
   let depth = 0;
   let negativeDepth = false;
@@ -233,27 +259,14 @@ if (fs.existsSync(cssPath)) {
       if (depth < 0) negativeDepth = true;
     }
   }
-  check(!negativeDepth && depth === 0, `styles.css: unbalanced braces (depth=${depth})`);
-
-  const definedVars = new Set();
+  check(!negativeDepth && depth === 0, `${relCss}: unbalanced braces (depth=${depth})`);
   for (const vmMatch of cssStripped.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)) {
     definedVars.add(vmMatch[1]);
   }
-  // Allow dynamic JS-injected CSS variables
-  for (const dynamicVar of [
-    "--mx",
-    "--my",
-    "--dx",
-    "--dy",
-    "--pl-cover",
-    "--note-cover",
-    "--bar-delay",
-    "--carousel-ambient-rgb",
-    "--deck-glow-rgb",
-    "--brand-glow",
-  ]) {
-    definedVars.add(dynamicVar);
-  }
+  strippedCssByFile.push({ relCss, cssStripped });
+}
+
+for (const { relCss, cssStripped } of strippedCssByFile) {
   const missingVars = new Set();
   for (const useMatch of cssStripped.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)\s*\)/g)) {
     if (!definedVars.has(useMatch[1])) {
@@ -261,7 +274,7 @@ if (fs.existsSync(cssPath)) {
     }
   }
   for (const v of missingVars) {
-    check(false, `styles.css: undefined CSS custom property var(${v})`);
+    check(false, `${relCss}: undefined CSS custom property var(${v})`);
   }
 }
 

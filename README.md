@@ -53,17 +53,23 @@
 - `robots.txt` / `sitemap.xml` — 検索エンジン向けのクローラー案内と全 10 ページのサイトマップ（`sync-content.mjs` で自動更新）
 - `404.html` — Membrane デザイン準拠のカスタム 404 ページ
 - `scripts/check-site.mjs` — 全 HTML ページのナビ・重複 ID・ローカル参照・OGP・CSS 構文＆変数定義・`sw.js` プリキャッシュ・`data.js` 画像実在・任意外部リンク切れ（`--check-links`）を一括検証するチェックスクリプト
-- `styles.css` — Membrane カラー・タイポグラフィ・M3 レスポンシブブレイクポイントのスタイル
+- `styles.css` — Membrane カラー・タイポグラフィ・共通 UI・M3 レスポンシブブレイクポイントのベーススタイル
+- `css/` — ページ／機能別に分割した専用スタイルシート（各ページで必要なもののみ読み込み）
+  - `css/gallery-3d.css` — Gallery 3D モメンタムカルーセル専用スタイル
+  - `css/films-deck.css` — Films Fan-Stack Deck ビュー専用スタイル
+  - `css/world.css` — World（Visionaries リキッドガラスリング）専用スタイル
+  - `css/contact.css` — Contact フォーム強化 & Orbital Rhythm ミニゲーム専用スタイル
+  - `css/links.css` — Links グリッド・ブランドグロー・QR モーダル専用スタイル
 - `data.js` — プロフィール、SNS・配信リンク、Works、Note 記事、Films、Music、Gallery の設定データ
 - `js/` — 機能別に分割したフロントエンドスクリプト（各ページで必要なモジュールのみ読み込み）
-  - `js/core.js` — 共通ユーティリティ・`window.SONIDO` 名前空間・ヘッダー/フッター描画・モバイルドロワー・`Ctrl+K` コマンドパレット・画像エラーフォールバック・SW 更新通知・磁気ホバー
+  - `js/core.js` — 共通ユーティリティ（`prefersReducedMotion`・`createModalController`・`isModalOpen` 等）・`window.SONIDO` 名前空間・ヘッダー/フッター描画・モバイルドロワー・`Ctrl+K` コマンドパレット・画像エラーフォールバック・SW 更新通知・磁気ホバー
   - `js/membrane.js` — 50×30 コズミック時空メッシュヒーロー & サブページ軽量背景 Canvas
-  - `js/home-common.js` — About・Music プレイリスト・Links（QR モーダル／コピー）・Recent Updates・ホーム 6 タブ切替
-  - `js/works.js` — GitHub リポジトリ一覧・言語バー・検索・ソート
-  - `js/films.js` — Letterboxd 映画ログ（Grid / Fan-Stack Deck 切替・評価分布・フィルタ）
-  - `js/gallery.js` — ギャラリー（Grid / 3D モメンタムカルーセル・FLIP ライトボックス・無限スクロール）
-  - `js/notes.js` — Note 記事（List-Detail / Cards・検索ハイライト・パーマリンク）
-  - `js/contact.js` — お問い合わせフォーム & Orbital Rhythm ミニゲーム
+  - `js/home-common.js` — About・Music プレイリスト・Links（QR モーダル／コピー）・Recent Updates・ホーム World プレビュー・6 タブ切替
+  - `js/works.js` — GitHub リポジトリ一覧・詳細モーダル・言語バー・検索・ソート
+  - `js/films.js` / `js/films-deck.js` — Letterboxd 映画ログ一覧＆評価分布と Fan-Stack Deck コントローラー
+  - `js/gallery.js` / `js/gallery-3d.js` — ギャラリー一覧＆ライトボックスと 3D モメンタムカルーセル
+  - `js/notes.js` — Note 記事（List-Detail / Cards・検索ハイライト・タグ展開・パーマリンク）
+  - `js/contact.js` / `js/orbital-game.js` — お問い合わせフォームと Orbital Rhythm ミニゲーム
 - `manifest.webmanifest` — PWA / ホーム画面追加用の Web App Manifest
 - `sw.js` — Network-First 方式の軽量オフラインフォールバック用 Service Worker
 - `assets/icon.svg` / `assets/icon-mark.svg` — Sound Wave × "S" モノグラムのサイトアイコン（ファビコン用・ヘッダー透過マーク用）
