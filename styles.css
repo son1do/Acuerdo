@@ -5658,7 +5658,8 @@ button {
   visibility: visible;
 }
 
-body.is-drawer-open {
+body.is-drawer-open,
+body.is-modal-open {
   overflow: hidden;
 }
 

@@ -612,8 +612,15 @@
 
       const defaultShareUrl = "https://son1do.github.io/Acuerdo/links.html";
       let activeQrUrl = defaultShareUrl;
+      let qrCloseTimer = null;
+      let lastQrTrigger = null;
 
       const openQr = (url = defaultShareUrl, title = "Links QR Code") => {
+        if (qrCloseTimer) {
+          clearTimeout(qrCloseTimer);
+          qrCloseTimer = null;
+        }
+        lastQrTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         activeQrUrl = url;
         if (qrTitleEl) qrTitleEl.textContent = title;
         if (qrUrlEl) qrUrlEl.textContent = url;
@@ -624,9 +631,17 @@
       };
       const closeQr = () => {
         qrModal.classList.remove("is-open");
-        setTimeout(() => {
-          qrModal.hidden = true;
+        if (qrCloseTimer) clearTimeout(qrCloseTimer);
+        qrCloseTimer = setTimeout(() => {
+          qrCloseTimer = null;
+          if (!qrModal.classList.contains("is-open")) {
+            qrModal.hidden = true;
+          }
         }, 180);
+        if (lastQrTrigger && typeof lastQrTrigger.focus === "function") {
+          lastQrTrigger.focus();
+          lastQrTrigger = null;
+        }
       };
 
       if (isGridLinks) {

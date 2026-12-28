@@ -626,6 +626,7 @@
 
     window.addEventListener("keydown", (e) => {
       if (e.repeat) return;
+      if (S.isModalOpen && S.isModalOpen()) return;
       const isSpace = e.code === "Space" || e.key === " ";
       const isEnterRetry = e.code === "Enter" && state !== "playing";
       if (!isSpace && !isEnterRetry) return;

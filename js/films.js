@@ -915,6 +915,7 @@
 
       window.addEventListener("keydown", (e) => {
         if (!isActive) return;
+        if (S.isModalOpen && S.isModalOpen()) return;
         const tag = document.activeElement ? document.activeElement.tagName : "";
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
         if (e.key === "ArrowLeft") {

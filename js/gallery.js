@@ -1213,6 +1213,7 @@
     // Keyboard navigation when 3D carousel is active and lightbox is closed
     window.addEventListener("keydown", (e) => {
       if (!isActive || modalPaused) return;
+      if (S.isModalOpen && S.isModalOpen()) return;
       if (lightbox && !lightbox.hidden) return;
       const tag = document.activeElement ? document.activeElement.tagName : "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;

@@ -135,10 +135,23 @@
 
     requestAnimationFrame(update);
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(update).catch(() => {});
+      document.fonts.ready.then(() => requestAnimationFrame(update)).catch(() => {});
+    }
+    if (typeof ResizeObserver === "function") {
+      const ro = new ResizeObserver(() => requestAnimationFrame(update));
+      ro.observe(container);
     }
     window.addEventListener("resize", update, { passive: true });
     return update;
+  }
+
+  function isModalOpen() {
+    if (document.body && document.body.classList.contains("is-drawer-open")) return true;
+    return Boolean(
+      document.querySelector(
+        ".cmd-palette-overlay:not([hidden]), .work-modal-backdrop:not([hidden]), #links-qr-modal:not([hidden]), .lightbox-backdrop:not([hidden])"
+      )
+    );
   }
 
   /* --------------------------------------------------------------------------
@@ -179,6 +192,7 @@
     normalizeSearchText,
     syncQueryParams,
     attachTabIndicator,
+    isModalOpen,
     renderStarIcons,
   };
 

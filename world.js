@@ -682,7 +682,13 @@
   );
 
   function isOverlayModalOpen() {
-    return Boolean(document.querySelector(".cmd-palette-overlay:not([hidden])"));
+    if (window.SONIDO && typeof window.SONIDO.isModalOpen === "function") {
+      return window.SONIDO.isModalOpen();
+    }
+    return Boolean(
+      (document.body && document.body.classList.contains("is-drawer-open")) ||
+        document.querySelector(".cmd-palette-overlay:not([hidden])")
+    );
   }
 
   // Keyboard navigation (always active on dedicated World page when not in inputs or command palette)
