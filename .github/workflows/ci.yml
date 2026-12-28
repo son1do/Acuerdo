@@ -7,6 +7,9 @@ on:
   pull_request:
     branches:
       - main
+  schedule:
+    # Every Sunday 07:00 JST (Saturday 22:00 UTC)
+    - cron: "0 22 * * 6"
   workflow_dispatch:
 
 permissions:
@@ -40,3 +43,7 @@ jobs:
 
       - name: Run site integrity checks
         run: node scripts/check-site.mjs
+
+      - name: Check external links (scheduled / manual)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/check-site.mjs --check-links

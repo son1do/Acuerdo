@@ -20,14 +20,33 @@ for (const file of ALL_HTML) {
   if (!fs.existsSync(fullPath)) continue;
 
   const html = fs.readFileSync(fullPath, "utf8");
+  check(/<html[^>]+lang="ja"/i.test(html), `${file}: missing lang="ja"`);
   check(/<title>[^<]+<\/title>/.test(html), `${file}: missing <title>`);
   check(html.includes('./assets/icon.svg'), `${file}: missing ./assets/icon.svg`);
   check(html.includes('./manifest.webmanifest'), `${file}: missing ./manifest.webmanifest`);
   for (const href of REQUIRED_NAV) {
     check(html.includes(`href="${href}"`), `${file}: missing nav link ${href}`);
   }
+
+  // Check duplicate id attributes within the same HTML document
+  const seenIds = new Set();
+  for (const idMatch of html.matchAll(/\bid="([^"]+)"/g)) {
+    const idVal = idMatch[1];
+    check(!seenIds.has(idVal), `${file}: duplicate id="${idVal}"`);
+    seenIds.add(idVal);
+  }
+
+  // Check relative local asset references in script/link/img tags
+  for (const refMatch of html.matchAll(/(?:src|href)="\.\/([^"?#]+)"/g)) {
+    const rel = refMatch[1];
+    if (!rel) continue;
+    check(fs.existsSync(path.join(ROOT, rel)), `${file}: missing local reference ./${rel}`);
+  }
+
   if (PAGES.includes(file)) {
     check(html.includes('rel="canonical"'), `${file}: missing canonical link`);
+    check(html.includes('property="og:locale"'), `${file}: missing og:locale`);
+    check(html.includes('property="og:image:width"'), `${file}: missing og:image:width`);
     check(
       html.includes('property="og:image" content="https://'),
       `${file}: og:image must use an absolute https:// URL`
@@ -172,6 +191,120 @@ if (fs.existsSync(readmePath)) {
     check(fs.existsSync(path.join(ROOT, m[1])), `README.md: missing referenced image ./${m[1]}`);
   }
 }
+
+// 5. Verify styles.css brace balance & CSS custom property references
+const cssPath = path.join(ROOT, "styles.css");
+if (fs.existsSync(cssPath)) {
+  const cssRaw = fs.readFileSync(cssPath, "utf8");
+  const cssStripped = cssRaw.replace(/\/\*[\s\S]*?\*\//g, "");
+  let depth = 0;
+  let negativeDepth = false;
+  for (let i = 0; i < cssStripped.length; i++) {
+    const ch = cssStripped[i];
+    if (ch === "{") depth++;
+    else if (ch === "}") {
+      depth--;
+      if (depth < 0) negativeDepth = true;
+    }
+  }
+  check(!negativeDepth && depth === 0, `styles.css: unbalanced braces (depth=${depth})`);
+
+  const definedVars = new Set();
+  for (const vmMatch of cssStripped.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)) {
+    definedVars.add(vmMatch[1]);
+  }
+  // Allow dynamic JS-injected CSS variables
+  for (const dynamicVar of [
+    "--mx",
+    "--my",
+    "--dx",
+    "--dy",
+    "--pl-cover",
+    "--note-cover",
+    "--bar-delay",
+    "--carousel-ambient-rgb",
+    "--brand-glow",
+  ]) {
+    definedVars.add(dynamicVar);
+  }
+  const missingVars = new Set();
+  for (const useMatch of cssStripped.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)\s*\)/g)) {
+    if (!definedVars.has(useMatch[1])) {
+      missingVars.add(useMatch[1]);
+    }
+  }
+  for (const v of missingVars) {
+    check(false, `styles.css: undefined CSS custom property var(${v})`);
+  }
+}
+
+// 6. Verify Service Worker CORE_ASSETS exist
+const swPath = path.join(ROOT, "sw.js");
+if (fs.existsSync(swPath)) {
+  const swSrc = fs.readFileSync(swPath, "utf8");
+  const listMatch = swSrc.match(/CORE_ASSETS\s*=\s*\[([\s\S]*?)\]/);
+  if (listMatch) {
+    for (const entryMatch of listMatch[1].matchAll(/"\.\/([^"]*)"/g)) {
+      const rel = entryMatch[1];
+      if (!rel) continue; // "./"
+      check(fs.existsSync(path.join(ROOT, rel)), `sw.js: missing precached asset ./${rel}`);
+    }
+  }
+}
+
+// 7. Optional external link health check (--check-links)
+async function checkExternalLinks() {
+  if (!process.argv.includes("--check-links")) return;
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(dataPath, "utf8"), sandbox);
+  const data = sandbox.window.SONIDO_DATA || {};
+  const urls = new Set();
+  for (const list of [data.platforms || [], data.works || [], data.notes || []]) {
+    for (const item of list) {
+      if (item && typeof item.url === "string" && /^https?:\/\//i.test(item.url)) {
+        urls.add(item.url);
+      }
+    }
+  }
+
+  let checked = 0;
+  let warned = 0;
+  for (const url of urls) {
+    checked++;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      let res = await fetch(url, {
+        method: "HEAD",
+        redirect: "follow",
+        signal: ctrl.signal,
+        headers: { "User-Agent": "SonidoSiteCheck/1.0" },
+      });
+      if (res.status >= 400) {
+        res = await fetch(url, {
+          method: "GET",
+          redirect: "follow",
+          signal: ctrl.signal,
+          headers: { "User-Agent": "SonidoSiteCheck/1.0" },
+        });
+      }
+      if (res.status === 404 || res.status === 410) {
+        check(false, `Broken external link (HTTP ${res.status}): ${url}`);
+      } else if (res.status >= 400) {
+        warned++;
+        console.warn(`  [warn] External link returned HTTP ${res.status} (bot-protected?): ${url}`);
+      }
+    } catch (err) {
+      warned++;
+      console.warn(`  [warn] External link check skipped/timed out (${err.message}): ${url}`);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  console.log(`Checked ${checked} external links (${warned} warnings).`);
+}
+
+await checkExternalLinks();
 
 if (errors.length > 0) {
   console.error("Site check FAILED:");
