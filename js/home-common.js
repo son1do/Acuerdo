@@ -612,36 +612,18 @@
 
       const defaultShareUrl = "https://son1do.github.io/Acuerdo/links.html";
       let activeQrUrl = defaultShareUrl;
-      let qrCloseTimer = null;
-      let lastQrTrigger = null;
+      const qrModalCtrl = S.createModalController({
+        backdrop: qrModal,
+        closeBtn: qrCloseBtn,
+        lockScroll: true,
+      });
 
       const openQr = (url = defaultShareUrl, title = "Links QR Code") => {
-        if (qrCloseTimer) {
-          clearTimeout(qrCloseTimer);
-          qrCloseTimer = null;
-        }
-        lastQrTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         activeQrUrl = url;
         if (qrTitleEl) qrTitleEl.textContent = title;
         if (qrUrlEl) qrUrlEl.textContent = url;
         qrSvgHost.innerHTML = generateQrSvg(url);
-        qrModal.hidden = false;
-        requestAnimationFrame(() => qrModal.classList.add("is-open"));
-        if (qrCloseBtn) qrCloseBtn.focus();
-      };
-      const closeQr = () => {
-        qrModal.classList.remove("is-open");
-        if (qrCloseTimer) clearTimeout(qrCloseTimer);
-        qrCloseTimer = setTimeout(() => {
-          qrCloseTimer = null;
-          if (!qrModal.classList.contains("is-open")) {
-            qrModal.hidden = true;
-          }
-        }, 180);
-        if (lastQrTrigger && typeof lastQrTrigger.focus === "function") {
-          lastQrTrigger.focus();
-          lastQrTrigger = null;
-        }
+        qrModalCtrl.open();
       };
 
       if (isGridLinks) {
@@ -653,13 +635,6 @@
           if (url) openQr(url, title);
         });
       }
-      if (qrCloseBtn) qrCloseBtn.addEventListener("click", closeQr);
-      qrModal.addEventListener("click", (e) => {
-        if (e.target === qrModal) closeQr();
-      });
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !qrModal.hidden) closeQr();
-      });
       if (qrCopyBtn) {
         qrCopyBtn.addEventListener("click", async () => {
           try {

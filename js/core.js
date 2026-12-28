@@ -145,6 +145,60 @@
     return update;
   }
 
+  function prefersReducedMotion() {
+    return Boolean(
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function createModalController({ backdrop, closeBtn = null, lockScroll = true, closeDelay = 180 }) {
+    if (!backdrop) {
+      return { open() {}, close() {}, isOpen: () => false };
+    }
+    let closeTimer = null;
+    let lastTrigger = null;
+
+    function open() {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      lastTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      backdrop.hidden = false;
+      if (lockScroll && document.body) document.body.classList.add("is-modal-open");
+      requestAnimationFrame(() => backdrop.classList.add("is-open"));
+      if (closeBtn && typeof closeBtn.focus === "function") closeBtn.focus();
+    }
+
+    function close() {
+      backdrop.classList.remove("is-open");
+      if (lockScroll && document.body) document.body.classList.remove("is-modal-open");
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        closeTimer = null;
+        if (!backdrop.classList.contains("is-open")) backdrop.hidden = true;
+      }, closeDelay);
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus();
+        lastTrigger = null;
+      }
+    }
+
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) close();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !backdrop.hidden) close();
+    });
+
+    return {
+      open,
+      close,
+      isOpen: () => !backdrop.hidden && backdrop.classList.contains("is-open"),
+    };
+  }
+
   function isModalOpen() {
     if (document.body && document.body.classList.contains("is-drawer-open")) return true;
     return Boolean(
@@ -192,6 +246,8 @@
     normalizeSearchText,
     syncQueryParams,
     attachTabIndicator,
+    prefersReducedMotion,
+    createModalController,
     isModalOpen,
     renderStarIcons,
   };
@@ -320,7 +376,7 @@
      -------------------------------------------------------------------------- */
   function initScrollReveal() {
     if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      prefersReducedMotion() ||
       typeof IntersectionObserver === "undefined"
     ) {
       return;
@@ -357,7 +413,7 @@
      #23 Warm Ivory Cursor Spotlight on Cards (scoped to card containers)
      -------------------------------------------------------------------------- */
   function initCardSpotlights() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
     document.querySelectorAll(".works-grid, .platform-list").forEach((container) => {
       let pendingCard = null;
       let pendingX = 0;
@@ -878,7 +934,7 @@
      -------------------------------------------------------------------------- */
   function initMagneticElements() {
     if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      prefersReducedMotion() ||
       window.matchMedia("(pointer: coarse)").matches
     ) {
       return;

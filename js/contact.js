@@ -230,7 +230,7 @@
           }
         }
         // #20 Contact Success Celebration Sparks
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (!S.prefersReducedMotion()) {
           const rect = contactSubmit.getBoundingClientRect();
           const cx = rect.left + rect.width * 0.5;
           const cy = rect.top + rect.height * 0.5;

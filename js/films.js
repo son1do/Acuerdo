@@ -1090,7 +1090,7 @@
     });
 
     // #23 Films Poster 3D Micro-Tilt & Specular Glare
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!S.prefersReducedMotion()) {
       filmsGrid.addEventListener(
         "pointermove",
         (e) => {

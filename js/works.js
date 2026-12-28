@@ -245,31 +245,14 @@
     const mSpecs = modalBackdrop.querySelector("#work-modal-specs");
     const mActions = modalBackdrop.querySelector("#work-modal-actions");
     const mClose = modalBackdrop.querySelector(".work-modal-close");
-
-    let workCloseTimer = null;
-    let lastWorkTrigger = null;
-
-    function closeWorkModal() {
-      modalBackdrop.classList.remove("is-open");
-      document.body.classList.remove("is-modal-open");
-      if (workCloseTimer) clearTimeout(workCloseTimer);
-      workCloseTimer = setTimeout(() => {
-        workCloseTimer = null;
-        if (!modalBackdrop.classList.contains("is-open")) modalBackdrop.hidden = true;
-      }, 180);
-      if (lastWorkTrigger && typeof lastWorkTrigger.focus === "function") {
-        lastWorkTrigger.focus();
-        lastWorkTrigger = null;
-      }
-    }
+    const workModalCtrl = S.createModalController({
+      backdrop: modalBackdrop,
+      closeBtn: mClose,
+      lockScroll: true,
+    });
 
     function openWorkModal(work) {
       if (!work) return;
-      if (workCloseTimer) {
-        clearTimeout(workCloseTimer);
-        workCloseTimer = null;
-      }
-      lastWorkTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       if (mMeta) {
         mMeta.innerHTML = [
           `<span class="work-meta">${escapeHtml(work.category || work.language || "Repository")}</span>`,
@@ -313,10 +296,7 @@
             : "",
         ].join("");
       }
-      modalBackdrop.hidden = false;
-      document.body.classList.add("is-modal-open");
-      requestAnimationFrame(() => modalBackdrop.classList.add("is-open"));
-      if (mClose) mClose.focus();
+      workModalCtrl.open();
     }
 
     worksGrid.addEventListener("click", (e) => {
@@ -325,13 +305,6 @@
       const titleKey = btn.getAttribute("data-work-detail");
       const found = worksSource.find((w) => w.title === titleKey);
       if (found) openWorkModal(found);
-    });
-    if (mClose) mClose.addEventListener("click", closeWorkModal);
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) closeWorkModal();
-    });
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modalBackdrop.hidden) closeWorkModal();
     });
   }
 

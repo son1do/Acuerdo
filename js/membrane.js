@@ -12,7 +12,7 @@
 
     const heroSection = canvas.closest(".membrane-hero");
     const isHero = Boolean(heroSection);
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = window.SONIDO ? window.SONIDO.prefersReducedMotion() : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const COLS = isHero ? 50 : 24;
     const ROWS = isHero ? 30 : 14;

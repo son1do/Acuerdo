@@ -351,8 +351,7 @@
       .join("");
     const activeStripBtn = lightboxStrip.querySelector(".lightbox-strip-btn.is-active");
     if (activeStripBtn && typeof activeStripBtn.scrollIntoView === "function") {
-      const reduced =
-        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduced = S.prefersReducedMotion();
       requestAnimationFrame(() => {
         activeStripBtn.scrollIntoView({
           behavior: reduced ? "auto" : "smooth",
@@ -383,7 +382,7 @@
       sourceRect &&
       dialog &&
       typeof window.gsap !== "undefined" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      !S.prefersReducedMotion();
     requestAnimationFrame(() => {
       lightbox.classList.add("is-open");
       if (canFlip) {
@@ -445,7 +444,7 @@
     if (
       !lightboxImg ||
       typeof window.gsap === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      S.prefersReducedMotion()
     ) {
       return;
     }
