@@ -78,7 +78,7 @@
       for (let i = 0; i < targetLen; i++) {
         const src = rawWorlds[i % rawWorlds.length];
         out.push({
-          title: src.title || `World ${i + 1}`,
+          title: src.title || String(i + 1).padStart(2, "0"),
           caption: src.caption || "A scene from the archive",
           image: src.image,
           thumb: src.thumb || src.image,
@@ -95,15 +95,15 @@
     // Fallback preview scenes from existing screenshots until assets/worlds/ is populated
     const shots = Array.isArray(data.screenshots) ? data.screenshots : [];
     const fallbackNames = [
-      ["World 01", "Add images to assets/worlds/"],
-      ["World 02", "Add images to assets/worlds/"],
-      ["World 03", "Add images to assets/worlds/"],
-      ["World 04", "Add images to assets/worlds/"],
-      ["World 05", "Add images to assets/worlds/"],
-      ["World 06", "Add images to assets/worlds/"],
-      ["World 07", "Add images to assets/worlds/"],
-      ["World 08", "Add images to assets/worlds/"],
-      ["World 09", "Add images to assets/worlds/"],
+      ["01", "Add images to assets/worlds/"],
+      ["02", "Add images to assets/worlds/"],
+      ["03", "Add images to assets/worlds/"],
+      ["04", "Add images to assets/worlds/"],
+      ["05", "Add images to assets/worlds/"],
+      ["06", "Add images to assets/worlds/"],
+      ["07", "Add images to assets/worlds/"],
+      ["08", "Add images to assets/worlds/"],
+      ["09", "Add images to assets/worlds/"],
     ];
     if (shots.length === 0) {
       return fallbackNames.map(([title, caption], i) => ({

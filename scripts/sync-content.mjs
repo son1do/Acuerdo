@@ -1232,8 +1232,8 @@ function scanLocalWorlds(existingWorlds = []) {
 
     const vrcMatch = stem.match(/^VRChat_(\d{4})-(\d{2})-(\d{2})_/i);
     const defaultTitle = vrcMatch
-      ? `World ${String(idx + 1).padStart(2, "0")}`
-      : stem.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim() || `World ${String(idx + 1).padStart(2, "0")}`;
+      ? String(idx + 1).padStart(2, "0")
+      : stem.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim() || String(idx + 1).padStart(2, "0");
     const defaultCaption = vrcMatch
       ? `${vrcMatch[1]}.${vrcMatch[2]}.${vrcMatch[3]} · VRChat`
       : "A scene from the archive";
