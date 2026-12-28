@@ -1319,6 +1319,7 @@ button {
 }
 
 .films-hist-bar-btn {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1383,6 +1384,8 @@ button {
   width: 100%;
   border-radius: 4px 4px 0 0;
   background: rgba(245, 235, 210, 0.38);
+  transform-origin: bottom center;
+  animation: histBarGrow 540ms var(--ease-out) var(--bar-delay, 0ms) both;
   transition: background-color var(--duration-fast) var(--ease-out);
 }
 
@@ -3260,15 +3263,6 @@ button {
   max-height: 400px;
 }
 
-.spotify-embed {
-  width: 100%;
-  height: 580px;
-  border: 0;
-  border-radius: 12px;
-  display: block;
-  background-color: var(--bg);
-}
-
 .youtube-card {
   grid-column: 1 / -1;
 }
@@ -3468,16 +3462,6 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.youtube-embed {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 480px;
-  border: 0;
-  border-radius: 12px;
-  display: block;
-  background-color: var(--bg);
 }
 
 /* Contact Page 2-Column Layout + Orbital Rhythm Mini Game */
@@ -3685,8 +3669,7 @@ button {
   color: var(--accent-ivory);
 }
 
-.contact-input,
-.contact-select {
+.contact-input {
   padding: 0 12px;
   height: 38px;
   width: 100%;
@@ -4292,31 +4275,6 @@ button {
 .works-lang-segment[data-lang-tip]:focus-visible::after {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
-}
-
-/* #26 About Tag Pill Subtle Glow & Icon Micro-Motion */
-.about-tag-pill {
-  transition:
-    transform 180ms var(--ease-out),
-    border-color 180ms var(--ease-out),
-    background-color 180ms var(--ease-out),
-    box-shadow 180ms var(--ease-out);
-}
-
-.about-tag-pill:hover {
-  transform: translateY(-1px);
-  border-color: rgba(245, 235, 210, 0.32);
-  background-color: rgba(245, 235, 210, 0.06);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-}
-
-.about-tag-pill .env-gear-icon {
-  transition: transform 200ms var(--ease-out), color 200ms var(--ease-out);
-}
-
-.about-tag-pill:hover .env-gear-icon {
-  transform: scale(1.12);
-  color: var(--accent-warm);
 }
 
 /* #28 Contact Success Summary Card */
@@ -5993,10 +5951,6 @@ img.is-img-broken {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.films-hist-bar-btn {
-  position: relative;
-}
-
 .films-hist-tooltip {
   position: absolute;
   left: 50%;
@@ -6029,11 +5983,6 @@ img.is-img-broken {
   to {
     transform: scaleY(1);
   }
-}
-
-.films-hist-fill {
-  transform-origin: bottom center;
-  animation: histBarGrow 540ms var(--ease-out) var(--bar-delay, 0ms) both;
 }
 
 /* #23 Magnetic Hover, #24 Section Heading Reveal Hairline, #26 1px Edge Highlight */
