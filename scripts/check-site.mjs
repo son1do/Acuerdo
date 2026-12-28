@@ -153,9 +153,21 @@ if (fs.existsSync(dataPath)) {
   );
 }
 
-// 3. Verify core assets, manifest JSON validity, RSS feed, SW, and OGP image size (#15, #16, #17)
-for (const asset of ["assets/icon.svg", "assets/ogp.png", "manifest.webmanifest", ".nojekyll", "feed.xml", "sw.js"]) {
+// 3. Verify core assets, manifest JSON validity, RSS feed, sitemap, robots, SW, and OGP image size
+for (const asset of ["assets/icon.svg", "assets/ogp.png", "manifest.webmanifest", ".nojekyll", "feed.xml", "robots.txt", "sitemap.xml", "sw.js"]) {
   check(fs.existsSync(path.join(ROOT, asset)), `Missing core asset: ${asset}`);
+}
+
+const sitemapPath = path.join(ROOT, "sitemap.xml");
+if (fs.existsSync(sitemapPath)) {
+  const sitemapXml = fs.readFileSync(sitemapPath, "utf8");
+  check(sitemapXml.includes("<urlset "), "sitemap.xml: invalid XML structure");
+  for (const page of PAGES) {
+    const expectedLoc = page === "index.html"
+      ? "https://son1do.github.io/Acuerdo/"
+      : `https://son1do.github.io/Acuerdo/${page}`;
+    check(sitemapXml.includes(`<loc>${expectedLoc}</loc>`), `sitemap.xml: missing <loc>${expectedLoc}</loc>`);
+  }
 }
 
 const feedPath = path.join(ROOT, "feed.xml");

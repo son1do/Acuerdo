@@ -50,7 +50,7 @@ jobs:
 
       - name: Commit updated assets and data.js if changed
         run: |
-          git add -A data.js assets/screenshots/ assets/photos/ assets/thumbs/
+          git add -A data.js feed.xml sitemap.xml assets/screenshots/ assets/photos/ assets/art/ assets/worlds/ assets/thumbs/
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

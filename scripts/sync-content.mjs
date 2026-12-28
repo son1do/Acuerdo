@@ -1635,10 +1635,53 @@ function writeFeedIfChanged(data) {
   }
 }
 
+function generateSitemapXml(data) {
+  const siteUrl = "https://son1do.github.io/Acuerdo";
+  const lastmod = String((data.site && data.site.syncedAt) || "")
+    .replace(/\./g, "-")
+    .match(/^\d{4}-\d{2}-\d{2}$/)
+    ? String(data.site.syncedAt).replace(/\./g, "-")
+    : new Date().toISOString().slice(0, 10);
+  const routes = [
+    { path: "/", changefreq: "daily", priority: "1.0" },
+    { path: "/works.html", changefreq: "weekly", priority: "0.8" },
+    { path: "/notes.html", changefreq: "weekly", priority: "0.8" },
+    { path: "/films.html", changefreq: "weekly", priority: "0.8" },
+    { path: "/music.html", changefreq: "weekly", priority: "0.7" },
+    { path: "/gallery.html", changefreq: "weekly", priority: "0.8" },
+    { path: "/world.html", changefreq: "weekly", priority: "0.8" },
+    { path: "/links.html", changefreq: "monthly", priority: "0.6" },
+    { path: "/about.html", changefreq: "monthly", priority: "0.7" },
+    { path: "/contact.html", changefreq: "monthly", priority: "0.5" },
+  ];
+  const urls = routes
+    .map(
+      (r) => `  <url>
+    <loc>${siteUrl}${r.path}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${r.changefreq}</changefreq>
+    <priority>${r.priority}</priority>
+  </url>`
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+function writeSitemapIfChanged(data) {
+  const sitemapPath = path.join(ROOT_DIR, "sitemap.xml");
+  const nextXml = generateSitemapXml(data);
+  const prevXml = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, "utf8") : "";
+  if (nextXml !== prevXml) {
+    fs.writeFileSync(sitemapPath, nextXml, "utf8");
+    console.log("Updated sitemap.xml successfully.");
+  }
+}
+
   const nextContent = serializeDataJs(updated);
   const prevContent = fs.readFileSync(DATA_PATH, "utf8");
 
   writeFeedIfChanged(updated);
+  writeSitemapIfChanged(updated);
 
   if (nextContent === prevContent) {
     console.log("No changes detected in data.js.");

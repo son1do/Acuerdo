@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://son1do.github.io/Acuerdo/sitemap.xml
