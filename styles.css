@@ -6428,6 +6428,36 @@ img.is-img-broken {
   box-shadow: 0 0 8px rgba(251, 146, 60, 0.65);
 }
 
+/* #2/#3/#19 Interactive Note Hashtag Chips & Collapsible Bar */
+button.detail-tag-chip {
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+button.detail-tag-chip:hover {
+  color: var(--accent-ivory);
+  border-color: rgba(245, 235, 210, 0.36);
+  background: rgba(245, 235, 210, 0.08);
+  transform: translateY(-1px);
+}
+
+button.detail-tag-chip.is-active {
+  color: #08080a;
+  background: var(--accent-ivory);
+  border-color: var(--accent-ivory);
+  font-weight: 600;
+}
+
+.notes-tag-more-btn {
+  border-style: dashed;
+  color: var(--accent-ivory);
+}
+
 /* ==========================================================================
    Reduced Motion
    ========================================================================== */

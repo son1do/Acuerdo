@@ -223,7 +223,10 @@
       if (item._tags && item._tags.length > 0) {
         detailTagsEl.hidden = false;
         detailTagsEl.innerHTML = item._tags
-          .map((t) => `<span class="detail-tag-chip">${escapeHtml(t)}</span>`)
+          .map((t) => {
+            const active = currentNoteTag === t;
+            return `<button type="button" class="detail-tag-chip${active ? " is-active" : ""}" data-note-tag="${escapeHtml(t)}" aria-pressed="${active ? "true" : "false"}">#${escapeHtml(t)}</button>`;
+          })
           .join("");
       } else {
         detailTagsEl.hidden = true;
@@ -325,8 +328,11 @@
           const estChars = String(item.summary || "").length + String(item.title || "").length;
           const estMins = Math.max(2, Math.round(estChars / 45));
           const tagsHtml = (item._tags || [])
-            .slice(0, 3)
-            .map((t) => `<span class="detail-tag-chip">${escapeHtml(t)}</span>`)
+            .slice(0, 4)
+            .map((t) => {
+              const active = currentNoteTag === t;
+              return `<button type="button" class="detail-tag-chip${active ? " is-active" : ""}" data-note-tag="${escapeHtml(t)}" aria-pressed="${active ? "true" : "false"}">#${escapeHtml(t)}</button>`;
+            })
             .join("");
           return `
             <article class="surface-card note-grid-card">
@@ -434,8 +440,32 @@
     });
   }
 
+  let renderTagBar = null;
+
+  function selectNoteTag(nextTag) {
+    currentNoteTag = currentNoteTag === nextTag && nextTag !== "all" ? "all" : nextTag;
+    if (renderTagBar) renderTagBar();
+    renderNotes(searchInput ? searchInput.value : "");
+    syncNotesPageQuery();
+  }
+
+  if (detailTagsEl) {
+    detailTagsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-note-tag]");
+      if (!btn) return;
+      const tag = btn.getAttribute("data-note-tag");
+      if (tag) selectNoteTag(tag);
+    });
+  }
+
   if (notesCardsGrid) {
     notesCardsGrid.addEventListener("click", (e) => {
+      const tagBtn = e.target.closest("[data-note-tag]");
+      if (tagBtn) {
+        const tag = tagBtn.getAttribute("data-note-tag");
+        if (tag) selectNoteTag(tag);
+        return;
+      }
       const btn = e.target.closest("[data-open-note-detail]");
       if (!btn) return;
       const id = Number(btn.getAttribute("data-open-note-detail"));
@@ -453,7 +483,7 @@
   }
 
   if (isDedicatedNotesPage) {
-    // Tag filter pills (#5)
+    // Tag filter pills (#2 click-to-filter, #3 collapsible tag bar, #19 # prefix)
     if (notesTagsBar && indexedNotes.length > 0) {
       const tagCounts = new Map();
       indexedNotes.forEach((n) => {
@@ -462,27 +492,44 @@
         });
       });
       const sortedTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
+      const MAX_VISIBLE_TAGS = 10;
+      let tagsExpanded = false;
+
       if (sortedTags.length > 1) {
         notesTagsBar.hidden = false;
-        notesTagsBar.innerHTML = [
-          `<button type="button" class="notes-tag-pill is-active" data-note-tag="all" aria-pressed="true">すべて</button>`,
-          ...sortedTags.map(
-            ([tag, cnt]) =>
-              `<button type="button" class="notes-tag-pill" data-note-tag="${escapeHtml(tag)}" aria-pressed="false">${escapeHtml(tag)} <span>${cnt}</span></button>`
-          ),
-        ].join("");
+        renderTagBar = () => {
+          const activeIndex = sortedTags.findIndex(([t]) => t === currentNoteTag);
+          if (activeIndex >= MAX_VISIBLE_TAGS) tagsExpanded = true;
+          const visibleList = tagsExpanded ? sortedTags : sortedTags.slice(0, MAX_VISIBLE_TAGS);
+          const hiddenCount = sortedTags.length - visibleList.length;
+
+          notesTagsBar.innerHTML = [
+            `<button type="button" class="notes-tag-pill${currentNoteTag === "all" ? " is-active" : ""}" data-note-tag="all" aria-pressed="${currentNoteTag === "all" ? "true" : "false"}">すべて</button>`,
+            ...visibleList.map(([tag, cnt]) => {
+              const active = currentNoteTag === tag;
+              return `<button type="button" class="notes-tag-pill${active ? " is-active" : ""}" data-note-tag="${escapeHtml(tag)}" aria-pressed="${active ? "true" : "false"}">#${escapeHtml(tag)} <span>${cnt}</span></button>`;
+            }),
+            ...(sortedTags.length > MAX_VISIBLE_TAGS
+              ? [
+                  `<button type="button" class="notes-tag-pill notes-tag-more-btn" data-toggle-more-tags="1">${
+                    tagsExpanded ? "折りたたむ" : `＋すべて表示（残り ${hiddenCount}）`
+                  }</button>`,
+                ]
+              : []),
+          ].join("");
+        };
+        renderTagBar();
+
         notesTagsBar.addEventListener("click", (e) => {
+          const moreBtn = e.target.closest("[data-toggle-more-tags]");
+          if (moreBtn) {
+            tagsExpanded = !tagsExpanded;
+            renderTagBar();
+            return;
+          }
           const btn = e.target.closest("[data-note-tag]");
           if (!btn) return;
-          const nextTag = btn.getAttribute("data-note-tag") || "all";
-          currentNoteTag = currentNoteTag === nextTag && nextTag !== "all" ? "all" : nextTag;
-          notesTagsBar.querySelectorAll("[data-note-tag]").forEach((b) => {
-            const active = b.getAttribute("data-note-tag") === currentNoteTag;
-            b.classList.toggle("is-active", active);
-            b.setAttribute("aria-pressed", active ? "true" : "false");
-          });
-          renderNotes(searchInput ? searchInput.value : "");
-          syncNotesPageQuery();
+          selectNoteTag(btn.getAttribute("data-note-tag") || "all");
         });
       }
     }
@@ -552,16 +599,9 @@
       notesSortSelect.value = "oldest";
     }
     const tagParam = np.get("tag");
-    if (tagParam && notesTagsBar) {
-      const tagBtn = notesTagsBar.querySelector(`[data-note-tag="${CSS.escape(tagParam)}"]`);
-      if (tagBtn) {
-        currentNoteTag = tagParam;
-        notesTagsBar.querySelectorAll("[data-note-tag]").forEach((b) => {
-          const active = b === tagBtn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", active ? "true" : "false");
-        });
-      }
+    if (tagParam && indexedNotes.some((n) => (n._tags || []).includes(tagParam))) {
+      currentNoteTag = tagParam;
+      if (renderTagBar) renderTagBar();
     }
     const yearParam = np.get("year");
     if (yearParam && notesYearSelect && Array.from(notesYearSelect.options).some((o) => o.value === yearParam)) {
