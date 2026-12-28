@@ -6080,11 +6080,27 @@ img.is-img-broken {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.5);
+}
+
+.films-deck-top-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.films-deck-counter-pill {
+  min-width: 64px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .films-deck-star {
@@ -6262,7 +6278,7 @@ img.is-img-broken {
 
 .films-deck-detail {
   margin-top: 18px;
-  width: min(520px, 100%);
+  width: min(680px, 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -6308,15 +6324,18 @@ img.is-img-broken {
 }
 
 .films-deck-review {
-  margin: 4px 0 2px;
-  max-width: 460px;
-  font-size: 0.875rem;
-  line-height: 1.65;
+  margin: 8px 0 4px;
+  width: 100%;
+  max-width: 640px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+  line-height: 1.75;
   color: var(--text-secondary);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  text-align: left;
+  white-space: pre-line;
 }
 
 .films-deck-actions {
