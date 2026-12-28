@@ -6,6 +6,34 @@
     <description>Small artifacts of a wandering mind.</description>
     <language>ja</language>
     <item>
+      <title>[Work] Snipex</title>
+      <link>https://github.com/son1do/Snipex</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/Snipex:2026.12.28</guid>
+      <pubDate>Mon, 28 Dec 2026 03:00:00 GMT</pubDate>
+      <description>- 範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。</description>
+    </item>
+    <item>
+      <title>[Work] SpotifyPlayer</title>
+      <link>https://github.com/son1do/SpotifyPlayer</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/SpotifyPlayer:2026.12.28</guid>
+      <pubDate>Mon, 28 Dec 2026 03:00:00 GMT</pubDate>
+      <description>Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。</description>
+    </item>
+    <item>
+      <title>[Work] MultiTimeline</title>
+      <link>https://github.com/son1do/MultiTimeline</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/MultiTimeline:2026.12.28</guid>
+      <pubDate>Mon, 28 Dec 2026 03:00:00 GMT</pubDate>
+      <description>X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。</description>
+    </item>
+    <item>
+      <title>[Work] AIAssistant</title>
+      <link>https://github.com/son1do/AIAssistant</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/AIAssistant:2026.12.28</guid>
+      <pubDate>Mon, 28 Dec 2026 03:00:00 GMT</pubDate>
+      <description>Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。</description>
+    </item>
+    <item>
       <title>[Work] Acuerdo</title>
       <link>https://github.com/son1do/Acuerdo</link>
       <guid isPermaLink="false">work:https://github.com/son1do/Acuerdo:2026.12.28</guid>
@@ -13,39 +41,18 @@
       <description>Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。</description>
     </item>
     <item>
+      <title>[Note] ホール設計の歴史から学ぶ「室内音響設計」の基礎理論</title>
+      <link>https://note.com/sonido3/n/n099224dd8730</link>
+      <guid isPermaLink="false">note:https://note.com/sonido3/n/n099224dd8730</guid>
+      <pubDate>Mon, 28 Dec 2026 03:00:00 GMT</pubDate>
+      <description>こんにちは。今回は、コンサートホールやライブハウスなど「いい音のする空間」がどのように設計されてきたのか、 室内音響学の基礎理論 についてまとめてみます。 実は音響学は、物理学や建築学だけでなく、電気電子工学、心理学、生理学、音楽など、非常に多くの分野が交差する奥深い学問です。</description>
+    </item>
+    <item>
       <title>[Film] バックルームズ (Backrooms) ★★★½</title>
       <link>https://letterboxd.com/sonido3/film/backrooms-2026/</link>
       <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/backrooms-2026/</guid>
       <pubDate>Sun, 27 Dec 2026 03:00:00 GMT</pubDate>
       <description>家具店を営む主人公クラークとセラピストのメアリーが、自らの深層心理や過去の記憶が歪んで投影された空間へと向き合っていく。ジャンプスケアなどの単なるホラーというよりも、BackroomとStillLifeの醸し出す不気味な雰囲気のサイコホラーといった印象。正直全体を通して見て更に考察をみても内容が難解過ぎる、Backroomは迷い込んだ人の記憶を元に再構成された風景？</description>
-    </item>
-    <item>
-      <title>[Work] MultiTimeline</title>
-      <link>https://github.com/son1do/MultiTimeline</link>
-      <guid isPermaLink="false">work:https://github.com/son1do/MultiTimeline:2026.12.26</guid>
-      <pubDate>Sat, 26 Dec 2026 03:00:00 GMT</pubDate>
-      <description>X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。</description>
-    </item>
-    <item>
-      <title>[Work] Snipex</title>
-      <link>https://github.com/son1do/Snipex</link>
-      <guid isPermaLink="false">work:https://github.com/son1do/Snipex:2026.12.25</guid>
-      <pubDate>Fri, 25 Dec 2026 03:00:00 GMT</pubDate>
-      <description>- 範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。</description>
-    </item>
-    <item>
-      <title>[Work] SpotifyPlayer</title>
-      <link>https://github.com/son1do/SpotifyPlayer</link>
-      <guid isPermaLink="false">work:https://github.com/son1do/SpotifyPlayer:2026.12.25</guid>
-      <pubDate>Fri, 25 Dec 2026 03:00:00 GMT</pubDate>
-      <description>Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。</description>
-    </item>
-    <item>
-      <title>[Work] AIAssistant</title>
-      <link>https://github.com/son1do/AIAssistant</link>
-      <guid isPermaLink="false">work:https://github.com/son1do/AIAssistant:2026.12.24</guid>
-      <pubDate>Thu, 24 Dec 2026 03:00:00 GMT</pubDate>
-      <description>Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。</description>
     </item>
     <item>
       <title>[Work] StreamHub</title>
@@ -172,13 +179,6 @@
       <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/blue-giant/</guid>
       <pubDate>Mon, 26 Jan 2026 03:00:00 GMT</pubDate>
       <description>BLUE GIANT (Blue Giant) の視聴ログ</description>
-    </item>
-    <item>
-      <title>[Film] 山田くんとLv999の恋をする (My Love Story with Yamada-kun at Lv999) ★★★½</title>
-      <link>https://letterboxd.com/sonido3/film/my-love-story-with-yamada-kun-at-lv999-2025/</link>
-      <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/my-love-story-with-yamada-kun-at-lv999-2025/</guid>
-      <pubDate>Tue, 20 Jan 2026 03:00:00 GMT</pubDate>
-      <description>山田くんとLv999の恋をする (My Love Story with Yamada-kun at Lv999) の視聴ログ</description>
     </item>
   </channel>
 </rss>
