@@ -3098,6 +3098,20 @@ button {
   white-space: pre-line;
 }
 
+.about-policy-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 24px;
+}
+
+.about-policy-text {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
 .about-meta-list {
   margin: 18px 0 0;
   padding: 0;
