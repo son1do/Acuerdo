@@ -30,7 +30,9 @@ jobs:
 
       - name: Syntax-check JavaScript files
         run: |
-          node --check main.js
+          for f in js/*.js; do node --check "$f"; done
+          node --check world.js
+          node --check sw.js
           node --check data.js
           node --check scripts/sync-content.mjs
           node --check scripts/optimize-images.mjs
