@@ -186,7 +186,8 @@
                 class="film-poster"
                 src="${escapeHtml(f.poster)}"
                 alt="${escapeHtml(primaryTitle)} ポスター"
-                loading="lazy"
+                loading="${idx < 4 ? "eager" : "lazy"}"
+                ${idx < 4 ? 'fetchpriority="high"' : ""}
                 decoding="async"
               />`
           : `<div class="film-poster film-poster-fallback" aria-label="${escapeHtml(primaryTitle)}">
@@ -495,8 +496,32 @@
         }
       }
 
+      const detailWrap = document.getElementById("films-deck-detail");
+      const DECK_GLOW_PALETTE = [
+        "251, 146, 60",
+        "232, 121, 95",
+        "125, 168, 224",
+        "214, 178, 118",
+        "186, 134, 212",
+        "104, 184, 156",
+        "234, 154, 132",
+        "162, 178, 216",
+      ];
+
+      function pickFilmGlowRgb(film) {
+        const key = String((film && (film.title || film.titleJa)) || "film");
+        let hash = 0;
+        for (let i = 0; i < key.length; i++) {
+          hash = (hash * 31 + key.charCodeAt(i)) | 0;
+        }
+        return DECK_GLOW_PALETTE[Math.abs(hash) % DECK_GLOW_PALETTE.length];
+      }
+
+      let lastRenderedPos = NaN;
+
       function updateDetail(idx) {
         if (idx === centeredIndex || deckItems.length === 0) return;
+        const hadPrev = centeredIndex !== -1;
         centeredIndex = idx;
         const entry = deckItems[idx];
         if (!entry) return;
@@ -531,6 +556,14 @@
           const origTotal = sourceFilms.length;
           const origPos = (entry.sourceIdx % origTotal) + 1;
           counterEl.textContent = `${String(origPos).padStart(2, "0")} / ${String(origTotal).padStart(2, "0")}`;
+        }
+        if (filmsDeckStage) {
+          filmsDeckStage.style.setProperty("--deck-glow-rgb", pickFilmGlowRgb(f));
+        }
+        if (hadPrev && detailWrap && !reducedMotionQuery.matches) {
+          detailWrap.classList.remove("is-switching");
+          void detailWrap.offsetWidth;
+          detailWrap.classList.add("is-switching");
         }
       }
 
@@ -718,7 +751,16 @@
               }
             }
           }
-          updateCards(now);
+          // Skip DOM layout updates when completely idle (#1)
+          const needsUpdate =
+            isEntering ||
+            isDragging ||
+            velocity !== 0 ||
+            Math.abs(scrollPos - lastRenderedPos) > 0.0001;
+          if (needsUpdate) {
+            lastRenderedPos = scrollPos;
+            updateCards(now);
+          }
         }
         rafId = requestAnimationFrame(tick);
       }
@@ -795,6 +837,10 @@
           moveDrag(e.clientX, e.clientY, false);
         });
         window.addEventListener("mouseup", endDrag);
+        window.addEventListener("blur", endDrag);
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) endDrag();
+        });
 
         viewport.addEventListener(
           "touchstart",
@@ -822,7 +868,9 @@
             if (!isActive) return;
             const absX = Math.abs(e.deltaX);
             const absY = Math.abs(e.deltaY);
-            const delta = absX > absY ? e.deltaX : e.deltaY;
+            // Allow normal vertical page scrolling; capture horizontal wheel or Shift+Wheel (#28)
+            if (absX <= absY * 0.5 && !e.shiftKey) return;
+            const delta = absX > absY * 0.5 ? e.deltaX : e.deltaY;
             if (Math.abs(delta) > 2) {
               e.preventDefault();
               scrollPos += delta * 0.003;
@@ -832,9 +880,7 @@
           { passive: false }
         );
 
-        viewport.addEventListener("click", (e) => {
-          if (performance.now() < suppressClickUntil) return;
-          const card = e.target.closest(".films-deck-card");
+        function activateDeckCard(card) {
           if (!card) return;
           const idx = Number(card.dataset.deckIdx);
           if (Number.isNaN(idx)) return;
@@ -848,6 +894,19 @@
           } else {
             velocity = off * 0.24;
           }
+        }
+
+        viewport.addEventListener("click", (e) => {
+          if (performance.now() < suppressClickUntil) return;
+          activateDeckCard(e.target.closest(".films-deck-card"));
+        });
+
+        viewport.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          const card = e.target.closest(".films-deck-card");
+          if (!card) return;
+          e.preventDefault();
+          activateDeckCard(card);
         });
       }
 
@@ -870,7 +929,10 @@
       window.addEventListener(
         "resize",
         () => {
-          if (isActive) layoutMetrics();
+          if (isActive) {
+            layoutMetrics();
+            lastRenderedPos = NaN;
+          }
         },
         { passive: true }
       );
@@ -891,6 +953,7 @@
           centeredIndex = -1;
           lastLeftIdx = -1;
           lastRightIdx = -1;
+          lastRenderedPos = NaN;
           buildCards();
           if (isActive) {
             isEntering = !reducedMotionQuery.matches;
@@ -901,7 +964,10 @@
         activate() {
           const wasActive = isActive;
           isActive = true;
+          document.body.dataset.carousel3dActive = "1";
+          window.dispatchEvent(new Event("sonido:bg-pause-sync"));
           layoutMetrics();
+          lastRenderedPos = NaN;
           if (!wasActive) {
             isEntering = !reducedMotionQuery.matches;
             entranceStartAt = performance.now();
@@ -910,6 +976,8 @@
         },
         deactivate() {
           isActive = false;
+          delete document.body.dataset.carousel3dActive;
+          window.dispatchEvent(new Event("sonido:bg-pause-sync"));
           stopLoop();
         },
       };

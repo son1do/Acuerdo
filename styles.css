@@ -6091,10 +6091,11 @@ img.is-img-broken {
   border: 1px solid var(--border);
   background: radial-gradient(
     ellipse at center,
-    rgba(251, 146, 60, 0.11) 0%,
-    rgba(251, 146, 60, 0.04) 42%,
+    rgba(var(--deck-glow-rgb, 251, 146, 60), 0.13) 0%,
+    rgba(var(--deck-glow-rgb, 251, 146, 60), 0.045) 42%,
     rgba(16, 16, 19, 0.72) 82%
   );
+  transition: background 0.55s ease;
   overflow-x: clip;
   overflow-y: visible;
 }
@@ -6299,6 +6300,17 @@ img.is-img-broken {
   pointer-events: none;
 }
 
+@keyframes deckDetailSwap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .films-deck-detail {
   margin-top: 18px;
   width: min(680px, 100%);
@@ -6307,6 +6319,10 @@ img.is-img-broken {
   align-items: center;
   text-align: center;
   gap: 8px;
+}
+
+.films-deck-detail.is-switching {
+  animation: deckDetailSwap 220ms var(--ease-out) both;
 }
 
 .films-deck-meta {

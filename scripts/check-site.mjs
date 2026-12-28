@@ -235,6 +235,7 @@ if (fs.existsSync(cssPath)) {
     "--note-cover",
     "--bar-delay",
     "--carousel-ambient-rgb",
+    "--deck-glow-rgb",
     "--brand-glow",
   ]) {
     definedVars.add(dynamicVar);
