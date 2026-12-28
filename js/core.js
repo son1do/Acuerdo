@@ -453,6 +453,7 @@
     drawer.className = "mobile-drawer";
     drawer.setAttribute("aria-label", "モバイルナビゲーション");
     drawer.setAttribute("aria-hidden", "true");
+    drawer.inert = true;
 
     const linksHtml = Array.from(siteNav.querySelectorAll("a"))
       .map((a) => {
@@ -487,6 +488,7 @@
 
     function openDrawer() {
       backdrop.hidden = false;
+      drawer.inert = false;
       requestAnimationFrame(() => {
         backdrop.classList.add("is-open");
         drawer.classList.add("is-open");
@@ -500,6 +502,7 @@
       backdrop.classList.remove("is-open");
       drawer.classList.remove("is-open");
       drawer.setAttribute("aria-hidden", "true");
+      drawer.inert = true;
       toggleBtn.setAttribute("aria-expanded", "false");
       document.body.classList.remove("is-drawer-open");
       setTimeout(() => {
