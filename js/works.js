@@ -302,8 +302,9 @@
       }
       if (mActions) {
         const relHref = work.releaseTag ? (work.releaseUrl || `${work.url}/releases/latest`) : "";
+        const extIcon = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`;
         mActions.innerHTML = [
-          `<a class="button-primary" href="${escapeHtml(work.url)}" target="_blank" rel="noopener noreferrer"><span>GitHub で見る</span>${ICONS.arrowUpRight}</a>`,
+          `<a class="button-primary" href="${escapeHtml(work.url)}" target="_blank" rel="noopener noreferrer"><span>GitHub で見る</span>${extIcon}</a>`,
           work.homepage
             ? `<a class="button-secondary button-compact" href="${escapeHtml(work.homepage)}" target="_blank" rel="noopener noreferrer"><span>Live デモ ↗</span></a>`
             : "",

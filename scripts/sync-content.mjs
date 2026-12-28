@@ -188,6 +188,7 @@ function sanitizeRepoDescription(raw) {
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/[*_`]/g, "")
     .replace(/\s+/g, " ")
+    .replace(/^[-*+•・]\s+/, "")
     .trim();
 }
 

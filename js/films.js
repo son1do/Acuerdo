@@ -428,8 +428,8 @@
 
       function getCardSize() {
         const vw = window.innerWidth;
-        if (vw < 480) return 172;
-        if (vw < 640) return 196;
+        if (vw < 480) return 156;
+        if (vw < 640) return 186;
         if (vw < 768) return 224;
         if (vw < 1024) return 244;
         return CARD_SIZE_BASE;
@@ -463,15 +463,17 @@
       function layoutMetrics() {
         cardSize = getCardSize();
         cardHeight = Math.round(cardSize * CARD_ASPECT);
-        spread = cardSize * FAN_SPREAD;
-        if (viewport) {
-          viewport.style.height = `${cardHeight + 52}px`;
-        }
         const edgeScale = Math.max(0.5, 1 - EDGE_SLOT * SCALE_STEP);
         const edgeW = Math.round(cardSize * edgeScale);
         const edgeH = Math.round(cardHeight * edgeScale);
         const edgeR = Math.round(CARD_RADIUS * edgeScale);
         const edgeRot = FAN_ROTATION * EDGE_SLOT;
+        const availW = viewport ? viewport.clientWidth : window.innerWidth;
+        const maxFitSpread = availW > edgeW + 24 ? (availW - edgeW - 24) / (EDGE_SLOT * 2) : cardSize * FAN_SPREAD;
+        spread = Math.min(cardSize * FAN_SPREAD, Math.max(44, maxFitSpread));
+        if (viewport) {
+          viewport.style.height = `${cardHeight + 52}px`;
+        }
 
         const styleSlot = (el, sign) => {
           if (!el) return;
