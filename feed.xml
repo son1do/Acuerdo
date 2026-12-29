@@ -6,18 +6,25 @@
     <description>Small artifacts of a wandering mind.</description>
     <language>ja</language>
     <item>
-      <title>[Work] Snipex</title>
-      <link>https://github.com/son1do/Snipex</link>
-      <guid isPermaLink="false">work:https://github.com/son1do/Snipex:2026.12.29</guid>
-      <pubDate>Tue, 29 Dec 2026 03:00:00 GMT</pubDate>
-      <description>- 範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。</description>
-    </item>
-    <item>
       <title>[Work] SpotifyPlayer</title>
       <link>https://github.com/son1do/SpotifyPlayer</link>
       <guid isPermaLink="false">work:https://github.com/son1do/SpotifyPlayer:2026.12.29</guid>
       <pubDate>Tue, 29 Dec 2026 03:00:00 GMT</pubDate>
       <description>Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。</description>
+    </item>
+    <item>
+      <title>[Work] Acuerdo</title>
+      <link>https://github.com/son1do/Acuerdo</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/Acuerdo:2026.12.29</guid>
+      <pubDate>Tue, 29 Dec 2026 03:00:00 GMT</pubDate>
+      <description>Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。</description>
+    </item>
+    <item>
+      <title>[Work] Snipex</title>
+      <link>https://github.com/son1do/Snipex</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/Snipex:2026.12.29</guid>
+      <pubDate>Tue, 29 Dec 2026 03:00:00 GMT</pubDate>
+      <description>範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。</description>
     </item>
     <item>
       <title>[Work] MultiTimeline</title>
@@ -27,11 +34,11 @@
       <description>X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。</description>
     </item>
     <item>
-      <title>[Work] Acuerdo</title>
-      <link>https://github.com/son1do/Acuerdo</link>
-      <guid isPermaLink="false">work:https://github.com/son1do/Acuerdo:2026.12.28</guid>
-      <pubDate>Mon, 28 Dec 2026 03:00:00 GMT</pubDate>
-      <description>Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。</description>
+      <title>[Film] AnyMart ★★</title>
+      <link>https://letterboxd.com/sonido3/film/anymart/</link>
+      <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/anymart/</guid>
+      <pubDate>Tue, 29 Dec 2026 03:00:00 GMT</pubDate>
+      <description>久しぶりのホラー映画鑑賞、正統派ホラーというよりも不気味な感じのホラー。 24時間灯り続けるありふれたコンビニの日常が、新人が入ったことによるわずかな歪みをきっかけに静かに狂い始め、冷静でありながら少しずつ狂気が増していく 「僕たちは生きながらに死んでいる」</description>
     </item>
     <item>
       <title>[Work] AIAssistant</title>
@@ -172,13 +179,6 @@
       <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/roppongi-class/</guid>
       <pubDate>Tue, 10 Mar 2026 03:00:00 GMT</pubDate>
       <description>六本木クラス (Roppongi Class) の視聴ログ</description>
-    </item>
-    <item>
-      <title>[Film] BLUE GIANT (Blue Giant) ★★★★★</title>
-      <link>https://letterboxd.com/sonido3/film/blue-giant/</link>
-      <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/blue-giant/</guid>
-      <pubDate>Mon, 26 Jan 2026 03:00:00 GMT</pubDate>
-      <description>BLUE GIANT (Blue Giant) の視聴ログ</description>
     </item>
   </channel>
 </rss>
