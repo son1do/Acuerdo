@@ -241,6 +241,7 @@ const definedVars = new Set([
   "--bar-delay",
   "--carousel-ambient-rgb",
   "--deck-glow-rgb",
+  "--movie-glow-rgb",
   "--brand-glow",
 ]);
 const strippedCssByFile = [];

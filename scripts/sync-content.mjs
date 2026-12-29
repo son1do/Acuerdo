@@ -1784,6 +1784,17 @@ function generateRssFeed(data) {
     });
   });
 
+  (data.movies || []).forEach((m) => {
+    if (!m.publishedAt || !m.id) return;
+    entries.push({
+      date: m.publishedAt,
+      title: `[Movie] ${m.title}`,
+      link: `${siteUrl}movie.html?v=${encodeURIComponent(m.id)}`,
+      description: `${m.category || "Video"} · ${m.title}`,
+      guid: `movie:${m.id}`,
+    });
+  });
+
   entries.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   const top = entries.slice(0, 25);
 

@@ -16,8 +16,11 @@
   const nextBtn = document.getElementById("movie-next-btn");
   const copyBtn = document.getElementById("movie-copy-btn");
   const ytLink = document.getElementById("movie-yt-link");
+  const muteBtn = document.getElementById("movie-mute-btn");
   const volumeSlider = document.getElementById("movie-volume-slider");
   const volumeValueEl = document.getElementById("movie-volume-value");
+  const autoNextBtn = document.getElementById("movie-autonext-btn");
+  const wideBtn = document.getElementById("movie-wide-btn");
   const catPillsEl = document.getElementById("movie-cat-pills");
   const searchInput = document.getElementById("movie-search");
   const sortSelect = document.getElementById("movie-sort");
@@ -40,16 +43,22 @@
   let activeId = movies[0].id;
 
   const VOLUME_KEY = "sonido_movie_volume_v1";
+  const AUTONEXT_KEY = "sonido_movie_autonext_v1";
   const DEFAULT_VOLUME = 30;
   let currentVolume = DEFAULT_VOLUME;
+  let lastNonZeroVolume = DEFAULT_VOLUME;
+  let autoNextEnabled = false;
+  let isWideMode = false;
   try {
     const raw = localStorage.getItem(VOLUME_KEY);
     if (raw !== null && raw !== "") {
       const saved = Number(raw);
       if (Number.isFinite(saved) && saved >= 0 && saved <= 100) {
         currentVolume = saved;
+        if (saved > 0) lastNonZeroVolume = saved;
       }
     }
+    autoNextEnabled = localStorage.getItem(AUTONEXT_KEY) === "1";
   } catch {
     // Ignore storage errors
   }
@@ -95,11 +104,83 @@
     return ytApiPromise;
   }
 
+  function getVolumeIconSvg(vol) {
+    if (vol <= 0) {
+      return `<svg class="icon movie-volume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+    }
+    if (vol <= 50) {
+      return `<svg class="icon movie-volume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
+    }
+    return `<svg class="icon movie-volume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+  }
+
   function syncVolumeUI() {
     if (volumeSlider) volumeSlider.value = String(currentVolume);
     if (volumeValueEl) volumeValueEl.textContent = `${currentVolume}%`;
+    if (muteBtn) {
+      muteBtn.innerHTML = getVolumeIconSvg(currentVolume);
+      muteBtn.setAttribute("aria-label", currentVolume === 0 ? "ミュート解除 (M)" : "ミュート (M)");
+    }
   }
   syncVolumeUI();
+
+  function toggleMute() {
+    volumeLockUntil = performance.now() + 800;
+    if (currentVolume > 0) {
+      lastNonZeroVolume = currentVolume;
+      currentVolume = 0;
+    } else {
+      currentVolume = lastNonZeroVolume > 0 ? lastNonZeroVolume : DEFAULT_VOLUME;
+    }
+    syncVolumeUI();
+    applyPlayerVolume();
+    try {
+      localStorage.setItem(VOLUME_KEY, String(currentVolume));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  if (muteBtn) {
+    muteBtn.addEventListener("click", toggleMute);
+  }
+
+  function syncAutoNextUI() {
+    if (!autoNextBtn) return;
+    autoNextBtn.classList.toggle("is-active", autoNextEnabled);
+    autoNextBtn.setAttribute("aria-pressed", autoNextEnabled ? "true" : "false");
+  }
+  syncAutoNextUI();
+  if (autoNextBtn) {
+    autoNextBtn.addEventListener("click", () => {
+      autoNextEnabled = !autoNextEnabled;
+      syncAutoNextUI();
+      try {
+        localStorage.setItem(AUTONEXT_KEY, autoNextEnabled ? "1" : "0");
+      } catch {
+        // Ignore storage errors
+      }
+    });
+  }
+
+  if (wideBtn && theaterEl) {
+    wideBtn.addEventListener("click", () => {
+      isWideMode = !isWideMode;
+      theaterEl.classList.toggle("is-wide", isWideMode);
+      wideBtn.classList.toggle("is-active", isWideMode);
+      wideBtn.setAttribute("aria-pressed", isWideMode ? "true" : "false");
+    });
+  }
+
+  function pickMovieGlowRgb(video) {
+    const cat = String((video && video.category) || "").toLowerCase();
+    if (cat === "lol") return "125, 211, 252";
+    if (cat === "vrchat") return "216, 180, 254";
+    const t = String((video && video.title) || "");
+    if (/絶|竜詩|バハムート|アレキ/.test(t)) return "245, 200, 130";
+    if (/アルカディア|零式/.test(t)) return "165, 180, 252";
+    return "245, 235, 210";
+  }
 
   function applyPlayerVolume() {
     if (!ytPlayer || typeof ytPlayer.setVolume !== "function") return;
@@ -167,6 +248,7 @@
     volumeSlider.addEventListener("input", () => {
       volumeLockUntil = performance.now() + 800;
       currentVolume = Math.max(0, Math.min(100, Number(volumeSlider.value) || 0));
+      if (currentVolume > 0) lastNonZeroVolume = currentVolume;
       syncVolumeUI();
       applyPlayerVolume();
       try {
@@ -200,6 +282,9 @@
     }
     if (activeTitleEl) activeTitleEl.textContent = video.title || "";
     if (ytLink) ytLink.href = video.url || `https://www.youtube.com/watch?v=${video.id}`;
+    if (theaterEl) {
+      theaterEl.style.setProperty("--movie-glow-rgb", pickMovieGlowRgb(video));
+    }
 
     if (autoplay) {
       if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
@@ -237,6 +322,11 @@
                   }
                   ev.target.playVideo();
                   startVolumePoll();
+                },
+                onStateChange: (ev) => {
+                  if (autoNextEnabled && window.YT && ev.data === window.YT.PlayerState.ENDED) {
+                    stepVideo(1);
+                  }
                 },
               },
             });
@@ -329,7 +419,7 @@
                 loading="lazy"
                 decoding="async"
               />
-              <span class="movie-playing-pill"${playing ? "" : " hidden"}>Playing</span>
+              <span class="movie-playing-pill"${playing ? "" : " hidden"}><span class="movie-eq" aria-hidden="true"><i></i><i></i><i></i></span>Playing</span>
               <span class="movie-card-play" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 19 12 7 19 7 5" /></svg>
               </span>
@@ -393,6 +483,33 @@
 
   if (prevBtn) prevBtn.addEventListener("click", () => stepVideo(-1));
   if (nextBtn) nextBtn.addEventListener("click", () => stepVideo(1));
+
+  // #1 Keyboard shortcuts: ArrowLeft/Right, M mute, Space play/pause
+  window.addEventListener("keydown", (e) => {
+    if (S.isModalOpen && S.isModalOpen()) return;
+    const tag = document.activeElement ? document.activeElement.tagName : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      stepVideo(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      stepVideo(1);
+    } else if (e.key.toLowerCase() === "m") {
+      e.preventDefault();
+      toggleMute();
+    } else if (e.key === " " && tag !== "BUTTON" && tag !== "A") {
+      e.preventDefault();
+      if (ytPlayer && typeof ytPlayer.getPlayerState === "function" && window.YT) {
+        const st = ytPlayer.getPlayerState();
+        if (st === window.YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+        else ytPlayer.playVideo();
+      } else {
+        const active = movies.find((m) => m.id === activeId);
+        if (active) renderPlayer(active, true);
+      }
+    }
+  });
 
   let copyResetTimer = null;
   if (copyBtn) {

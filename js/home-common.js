@@ -711,6 +711,17 @@
       });
     }
 
+    (data.movies || []).slice(0, 4).forEach((m) => {
+      if (!m || !m.publishedAt || !m.id) return;
+      activityItems.push({
+        kind: "Movie",
+        title: m.title || "YouTube 動画",
+        date: m.publishedAt,
+        url: `./movie.html?v=${encodeURIComponent(m.id)}`,
+        external: false,
+      });
+    });
+
     activityItems.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     let currentActivityKind = "all";
     const activityFilterBtns = document.querySelectorAll("[data-activity-filter]");

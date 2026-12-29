@@ -3,11 +3,31 @@
    ========================================================================== */
 
 .movie-theater {
+  --movie-glow-rgb: 245, 235, 210;
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: 18px;
   border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse 72% 55% at 50% 24%, rgba(var(--movie-glow-rgb), 0.14) 0%, transparent 72%),
+    var(--surface-elevated);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    0 0 80px -24px rgba(var(--movie-glow-rgb), 0.24);
+  transition:
+    box-shadow 480ms var(--ease-out),
+    background 480ms var(--ease-out),
+    max-width 320ms var(--ease-out),
+    margin 320ms var(--ease-out);
+}
+
+.movie-theater.is-wide {
+  width: min(1440px, calc(100vw - 32px));
+  max-width: none;
+  margin-left: 50%;
+  transform: translateX(-50%);
 }
 
 .movie-player-frame {
@@ -142,10 +162,39 @@
   color: var(--text-muted);
 }
 
+.movie-mute-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-ivory);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.movie-mute-btn:hover {
+  background: rgba(245, 235, 210, 0.12);
+}
+
+.movie-mute-btn:active {
+  transform: scale(0.92);
+}
+
 .movie-volume-icon {
   width: 15px;
   height: 15px;
   flex-shrink: 0;
+  color: currentColor;
+}
+
+.movie-toggle-btn.is-active {
+  background: rgba(245, 235, 210, 0.16);
+  border-color: rgba(245, 235, 210, 0.45);
   color: var(--accent-ivory);
 }
 
@@ -309,7 +358,10 @@
   position: absolute;
   top: 10px;
   left: 10px;
-  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
   border-radius: var(--radius-full);
   background: rgba(245, 235, 210, 0.94);
   color: var(--bg);
@@ -317,6 +369,44 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.movie-playing-pill[hidden] {
+  display: none;
+}
+
+.movie-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.movie-eq i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: movieEqBounce 920ms ease-in-out infinite;
+}
+
+.movie-eq i:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+.movie-eq i:nth-child(3) {
+  animation-delay: 360ms;
+}
+
+@keyframes movieEqBounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
 }
 
 .movie-card-body {
