@@ -15,6 +15,10 @@ window.SONIDO_DATA = {
         "value": "aiko · 椿屋四重奏 · SchoolFoodPunishment · ZAZEN BOYS · tricot · サカナクション · 椎名林檎 · 藤井風 · supercell · 星野源 · 相対性理論 · 清竜人 · ペトロールズ · the cabs · österreich"
       },
       {
+        "label": "Movies",
+        "value": "言の葉の庭 · TENET · プロジェクト・ヘイル・メアリー"
+      },
+      {
         "label": "Games",
         "value": "Final Fantasy XIV · VRChat · League of Legends · Splatoon3 · Apex Legends · Eternal Return · Valorant · OverWatch · Goose Goose Duck · Street Fighter 6 · 鉄拳8"
       },
