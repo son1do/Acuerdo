@@ -28,13 +28,13 @@
 - **タイポグラフィ & ダークサーフェス**:
   - **Playfair Display**（見出し）× **Geist / Noto Sans JP**（本文・UI）の 2 系統タイポグラフィと、`#08080a` / `#101013` / `#141418` の落ち着いたダークサーフェス＋極薄ヘアライン
 - **Material 3 Canonical Layouts**:
-  - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane（6 タブ統合）・右に固定 Supporting Pane（Recent Updates 5 件・All / Work / Note / Film カテゴリ絞り込み付き）、Medium（〜959px）では 1 列スタックへ移行
-  - **ナビゲーション & 横断検索**: モバイル（〜768px）向けスライドドロワーナビ、および `Ctrl+K` / `⌘K` で全ページ・Works・Note・Films・World を横断検索＆即ジャンプできるコマンドパレットを搭載
+  - **Supporting Pane**: Expanded（960px〜）では左に Primary Pane（6 タブ統合）・右に固定 Supporting Pane（Recent Updates 5 件・All / Work / Note / Film / Movie カテゴリ絞り込み付き＋World ランダムプレビューカード）、Medium（〜959px）では 1 列スタックへ移行
+  - **ナビゲーション & 横断検索**: モバイル（〜768px）向けスライドドロワーナビ、および `Ctrl+K` / `⌘K` で全ページ・Works・Note・Films・Movie・World を横断検索＆即ジャンプできるコマンドパレットを搭載
   - **Tabbed Content & Feed / Editorial**: トップページの **Works / Note / Films / Music / Gallery / Links** をスライディングインジケーター付きタブ切り替え UI に統合（URL ハッシュと連動）。Works は GitHub の作成日・更新日・スター数・言語別内訳バー・URL クエリ同期に対応し、Films（Letterboxd）は RSS＋エクスポート CSV 統合による邦題・原題併記・視聴統計サマリー・SVG スター評価・割合ツールチップ＆伸長アニメ付き評価分布・レビューあり絞り込み＋レビュー全文展開に対応
   - **Gallery（Grid / 3D モメンタムカルーセル）**: 専用ギャラリーページ（`gallery.html`）では年別フィルタ・列数密度切替（2 / 3 / 4 列）・**Grid / 3D モメンタムカルーセル表示切替**（スプリング慣性物理・中央カード 3D ポインターチルト・Auto スクロール＆速度スライダー・`?view=3d&shot=N` URL 同期・FLIP 拡大＆モーダル同期スライド）・並び替え・差分追記の無限スクロール・ライトボックスを提供
   - **List-Detail**: Note 記事一覧から記事を選ぶと詳細ペインが即座に切り替わる構造＋日本語揺れ吸収・複数語 AND 検索・ハイライト表示・読了目安（一覧／カード／詳細）・記事リンクコピーボタン・モバイル選択時自動スクロール
-  - **ライトボックス & 共有 UX**: スワイプ送り・前後先読みプリロード・前後 5 枚フィルムストリップ・スライドショー自動再生（進行バー＆`Space` キー切替対応）・URL パーマリンク（`?photo=...`）＆リンクコピーボタン・サイト共通の画像読み込み失敗フォールバック＆ワンクリック再試行・フォーカストラップ＆復帰
-  - **OGP / PWA**: 専用 OGP 画像（`assets/ogp.png`, 1200×630）、各種メタタグ、`manifest.webmanifest`（ホーム画面追加対応）、オフライン表示バナー＆新バージョン更新通知トースト付き Service Worker を設定済み
+  - **ライトボックス & 共有 UX**: スワイプ送り・前後先読みプリロード・中央自動スムーズ追従フィルムストリップ（最大 11 枚）・スライドショー自動再生（進行バー＆`Space` キー切替対応）・URL パーマリンク（`?photo=...`）＆リンクコピーボタン・サイト共通の画像読み込み失敗フォールバック＆ワンクリック再試行・フォーカストラップ＆復帰
+  - **OGP / PWA / 高速遷移**: トップ＆全サブページ別の 1200×630 OGP 画像（`assets/ogp.png`・`assets/ogp/*.png`）、JSON-LD 構造化データ、`manifest.webmanifest`、Speculation Rules ホバープリレンダー、ヘッダー固定 View Transitions、オフライン表示バナー＆新バージョン更新通知トースト付き Service Worker を設定済み
 - **ビルド不要の静的構成**: HTML / CSS / JS のみで構成され、GitHub Pages 等にそのまま公開可能
 
 ## ファイル構成
@@ -44,15 +44,15 @@
 - `notes.html` — Note 記事（アイキャッチ自動表示・List / Cards 切替・Note 公式ハッシュタグ同期＆クリック連動折りたたみバー・並び替え・年別フィルタ・NEW バッジ・前後ナビ＆`?note=` パーマリンク・検索ハイライト）の専用ページ
 - `films.html` — Letterboxd 映画レビュー（邦題・原題併記・Grid / Fan-Stack Deck 表示切替・キーワード検索・SVG スター・評価分布ヒストグラム・統計カード連動フィルタ・視聴年＆レビューありフィルタ・全文展開・視聴日／評価／公開年ソート対応）の専用ページ
 - `music.html` — お気に入りの Spotify / YouTube プレイリストを曲リスト＆各サービスへのリンクカードでまとめた専用ページ（曲検索付き）
-- `movie.html` — YouTube（`@sonido333`）の動画アーカイブ＆埋め込みシアター専用ページ（RSS 自動同期・カテゴリ絞り込み・検索・前後切替・`?v=` パーマリンク対応）
+- `movie.html` — YouTube（`@sonido333`）の全動画アーカイブ＆埋め込みシアター専用ページ（RSS＋チャンネル全件自動同期・YouTube IFrame API による初期音量 30%＆双方向スライダー・ミュート切替・`Auto Next` 連続再生・ワイド表示・アンビエントグロー・キーボードショートカット・カテゴリ絞り込み・検索・`?v=` パーマリンク対応）
 - `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用のワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・Grid / 3D モメンタムカルーセル切替＆Auto 速度スライダー・シークバー・アンビエントグロー・並び替え・無限スクロール・スライドショー対応ライトボックス）
 - `world.html` — Snell の法則による物理屈折リキッドガラスリングで情景を巡るフルビューポート専用ページ（オンデマンド背景読み込み・オービット軌道線＆`01 / NN` カウンター・Auto 回転トグル＆`Space` 一時停止・フォーカル色光輪パルス・フルスクリーン拡大鑑賞モード対応）
 - `links.html` — SNS・GitHub・Note・YouTube・Twitch・Letterboxd・VRChat の全 9 アカウントを 3×3 カード（ブランドカラーホバー・サイト内ライブ件数バッジ・ハンドルコピー＆トースト通知・オフライン生成 QR コードモーダル付き）でまとめた専用リンクページ
 - `about.html` — プロフィール・Favorites・Environment をまとめた 2 カラム専用ページ
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（カテゴリ別 Embed 色分け・下書き自動保存・右カラムに難易度切替＆ランク付き「Orbital Rhythm」ミニゲーム）
-- `feed.xml` — Works・Note・Films の最新更新を自動生成する RSS 2.0 フィード
-- `robots.txt` / `sitemap.xml` — 検索エンジン向けのクローラー案内と全 10 ページのサイトマップ（`sync-content.mjs` で自動更新）
-- `404.html` — Membrane デザイン準拠のカスタム 404 ページ
+- `feed.xml` — Works・Note・Films・Movie の最新更新を自動生成する RSS 2.0 フィード
+- `robots.txt` / `sitemap.xml` — 検索エンジン向けのクローラー案内と全 11 ページのサイトマップ（`sync-content.mjs` で自動更新）
+- `404.html` — Membrane デザイン準拠のカスタム 404 ページ（ランダム遷移ボタン・コマンドパレット起動・全ページクイックリンク付き）
 - `scripts/check-site.mjs` — 全 HTML ページのナビ・重複 ID・ローカル参照・OGP・CSS 構文＆変数定義・`sw.js` プリキャッシュ・`data.js` 画像実在・任意外部リンク切れ（`--check-links`）を一括検証するチェックスクリプト
 - `styles.css` — Membrane カラー・タイポグラフィ・共通 UI・M3 レスポンシブブレイクポイントのベーススタイル
 - `css/` — ページ／機能別に分割した専用スタイルシート（各ページで必要なもののみ読み込み）
@@ -62,7 +62,7 @@
   - `css/contact.css` — Contact フォーム強化 & Orbital Rhythm ミニゲーム専用スタイル
   - `css/links.css` — Links グリッド・ブランドグロー・QR モーダル専用スタイル
   - `css/movie.css` — Movie 埋め込みシアター＆動画アーカイブ専用スタイル
-- `data.js` — プロフィール、SNS・配信リンク、Works、Note 記事、Films、Music、Gallery の設定データ
+- `data.js` — プロフィール、SNS・配信リンク、Works、Note 記事、Films、Music、Movie、Gallery、World の設定データ
 - `js/` — 機能別に分割したフロントエンドスクリプト（各ページで必要なモジュールのみ読み込み）
   - `js/core.js` — 共通ユーティリティ（`prefersReducedMotion`・`createModalController`・`isModalOpen` 等）・`window.SONIDO` 名前空間・ヘッダー/フッター描画・モバイルドロワー・`Ctrl+K` コマンドパレット・画像エラーフォールバック・SW 更新通知・磁気ホバー
   - `js/membrane.js` — 50×30 コズミック時空メッシュヒーロー & サブページ軽量背景 Canvas
@@ -74,7 +74,7 @@
   - `js/movie.js` — YouTube（`@sonido333`）動画シアター埋め込み再生・カテゴリフィルタ・検索・URL クエリ同期
   - `js/contact.js` / `js/orbital-game.js` — お問い合わせフォームと Orbital Rhythm ミニゲーム
 - `manifest.webmanifest` — PWA / ホーム画面追加用の Web App Manifest
-- `sw.js` — Stale-While-Revalidate 方式の高速キャッシュ & オフラインフォールバック用 Service Worker
+- `sw.js` — `data.js` 向け 400ms タイムアウト付き Network-First ＋ その他アセット向け Stale-While-Revalidate 方式の高速キャッシュ & オフラインフォールバック用 Service Worker
 - `assets/icon.svg` / `assets/icon-mark.svg` — Sound Wave × "S" モノグラムのサイトアイコン（ファビコン用・ヘッダー透過マーク用）
 - `assets/ogp.png` — SNS シェア用の 1200×630 OGP 画像
 - `assets/readme/` — `README.md` 掲載用のスクリーンショット画像（WebP）
@@ -87,9 +87,10 @@
 - `assets/worlds/` — `world.html`（Visionaries リキッドガラスリング）に表示する画像を配置するフォルダ（任意の `worlds.json` でタイトル・キャプション・フォーカス位置の個別指定も可能）
 - `assets/thumbs/` — ギャラリー一覧表示用の軽量サムネイル（幅 640px WebP）を格納するフォルダ
 - `assets/ogp/` — 各サブページ専用の 1200×630 OGP 画像（`scripts/generate-ogp.mjs` で自動生成）
+- `scripts/dev-server.mjs` / `scripts/uploader-ui.html` / `start-uploader.bat` — ローカルプレビューサーバー＆`127.0.0.1` 限定の Gallery Uploader Studio（最近の SS ピッカー・ドラッグ＆ドロップ・`Ctrl+V`・トリミング＆回転・公開済み管理・ワンクリック全同期＆Push・サーバー終了対応）
 - `scripts/generate-ogp.mjs` — `data.js` の件数とページごとのテーマカラーから 1200×630 のページ別 OGP 画像を一括生成するスクリプト
 - `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
-- `scripts/sync-content.mjs` — GitHub の Pinned リポジトリ、Note RSS、Letterboxd RSS（＋ `assets/letterboxd/` CSV 取り込み＆ポスター／邦題補完）、Spotify / YouTube プレイリスト、ローカル画像をスキャンして `data.js` を自動更新する同期スクリプト
+- `scripts/sync-content.mjs` — GitHub の Pinned／公開リポジトリ、Note RSS＆公式ハッシュタグ、Letterboxd RSS（＋ `assets/letterboxd/` CSV 取り込み＆ポスター／邦題補完）、YouTube（`@sonido333`）全動画、Spotify / YouTube プレイリスト、ローカル画像をスキャンして `data.js`・`feed.xml`・`sitemap.xml` を自動更新する同期スクリプト
 - `.github/workflows/ci.yml` — プッシュ／PR 時および毎週日曜 JST 07:00 に JS 構文チェック・HTML/CSS 品質検証・外部リンク切れチェックを自動実行する CI ワークフロー
 - `.github/workflows/sync-content.yml` — 毎日 JST 06:00・画像追加プッシュ時・手動実行で WebP 最適化＆サムネイル生成・`data.js` 同期・`check-site.mjs` による整合性検証を自動実行・コミットする GitHub Actions ワークフロー
 - `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に GitHub Pages へ自動デプロイするワークフロー
@@ -149,8 +150,8 @@ node scripts/sync-content.mjs
 node scripts/dev-server.mjs
 ```
 
-起動後、ブラウザで `http://127.0.0.1:8080/index.html` を開きます。  
-VS Code 内の組み込みブラウザで自動起動する場合は、初回のみ `Ctrl+Shift+P` → **`Tasks: Manage Automatic Tasks`** → **`Allow Automatic Tasks`** を許可しておくと、次回以降フォルダを開くだけでサーバー起動＋Simple Browser が自動で開きます。
+起動後、ブラウザで `http://127.0.0.1:8080/index.html`（およびローカル管理画面 `http://127.0.0.1:8080/__upload`）を開きます。  
+VS Code 内の組み込みブラウザで自動起動する場合は、初回のみ `Ctrl+Shift+P` → **`Tasks: Manage Automatic Tasks`** → **`Allow Automatic Tasks`** を許可しておくと、次回以降フォルダを開くだけでサーバー起動＋プレビューと Gallery Uploader が Simple Browser で自動で開きます。
 
 ## 公開方法（GitHub Pages）
 
