@@ -249,10 +249,52 @@
   }
 
 
+  function storageGet(key, fallback = null) {
+    try {
+      const val = localStorage.getItem(key);
+      return val === null ? fallback : val;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function storageSet(key, value) {
+    try {
+      localStorage.setItem(key, String(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function storageGetJson(key, fallback = null) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed !== null && typeof parsed === "object" ? parsed : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function storageSetJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   window.SONIDO = {
     data,
     ICONS,
     escapeHtml,
+    storageGet,
+    storageSet,
+    storageGetJson,
+    storageSetJson,
     copyTextWithFallback,
     normalizeSearchText,
     syncQueryParams,

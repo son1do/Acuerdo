@@ -58,11 +58,9 @@
     let best = 0;
 
     function loadBest() {
-      try {
-        best = Number(localStorage.getItem(DIFFICULTIES[difficulty].bestKey) || 0) || 0;
-      } catch {
-        best = 0;
-      }
+      const S = window.SONIDO;
+      const raw = S && S.storageGet ? S.storageGet(DIFFICULTIES[difficulty].bestKey, "0") : "0";
+      best = Number(raw || 0) || 0;
     }
     loadBest();
 
@@ -258,11 +256,8 @@
         score += pts;
         if (score > best) {
           best = score;
-          try {
-            localStorage.setItem(cfg.bestKey, String(best));
-          } catch {
-            // Ignore storage errors
-          }
+          const S = window.SONIDO;
+          if (S && S.storageSet) S.storageSet(cfg.bestKey, best);
         }
         direction *= -1;
         speed = Math.min(cfg.maxSpeed, cfg.baseSpeed + combo * cfg.speedStep);

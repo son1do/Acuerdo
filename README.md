@@ -60,8 +60,10 @@
 - `scripts/check-site.mjs` — 全 HTML ページのナビ・重複 ID・ローカル参照・OGP・CSS 構文＆変数定義・`sw.js` プリキャッシュ・`data.js` 画像実在・任意外部リンク切れ（`--check-links`）を一括検証するチェックスクリプト
 - `styles.css` — Membrane カラー・タイポグラフィ・共通 UI・M3 レスポンシブブレイクポイントのベーススタイル
 - `css/` — ページ／機能別に分割した専用スタイルシート（各ページで必要なもののみ読み込み）
+  - `css/works.css` — Works 強化スタイル（Pinned / リスト表示 / Topics / リリースバッジ / Active）
+  - `css/notes.css` — Note 強化スタイル（アイキャッチ / カード表示 / タグ展開 / 前後ナビ）
+  - `css/films.css` / `css/films-deck.css` — Films 一覧・評価分布と Fan-Stack Deck ビュー専用スタイル
   - `css/gallery-3d.css` — Gallery 3D モメンタムカルーセル専用スタイル
-  - `css/films-deck.css` — Films Fan-Stack Deck ビュー専用スタイル
   - `css/world.css` — World（Visionaries リキッドガラスリング）専用スタイル
   - `css/contact.css` — Contact フォーム強化 & Orbital Rhythm ミニゲーム専用スタイル
   - `css/links.css` — Links グリッド・ブランドグロー・QR モーダル専用スタイル
@@ -91,10 +93,10 @@
 - `assets/worlds/` — `world.html`（Visionaries リキッドガラスリング）に表示する画像を配置するフォルダ（任意の `worlds.json` でタイトル・キャプション・フォーカス位置の個別指定も可能）
 - `assets/thumbs/` — ギャラリー一覧表示用の軽量サムネイル（幅 640px WebP）を格納するフォルダ
 - `assets/ogp/` — 各サブページ専用の 1200×630 OGP 画像（`scripts/generate-ogp.mjs` で自動生成）
-- `scripts/dev-server.mjs` / `scripts/uploader-ui.html` / `scripts/studio-cms.js` / `start-uploader.bat` — ローカルプレビューサーバー＆`127.0.0.1` 限定の Local Studio（最近の SS ピッカー・ドラッグ＆ドロップ・`Ctrl+V`・トリミング＆回転・公開済み管理＆Art/World メタデータ事後編集・About / Links / Music / Films / Movie の CMS 直接編集・ワンクリック全同期＆Push・サーバー終了対応）
+- `scripts/dev-server.mjs` / `scripts/uploader-ui.html` / `scripts/studio.css` / `scripts/studio-uploader.js` / `scripts/studio-cms.js` / `start-uploader.bat` — ローカルプレビューサーバー＆`127.0.0.1` 限定の Local Studio（最近の SS ピッカー・ドラッグ＆ドロップ・`Ctrl+V`・トリミング＆回転・公開済み管理＆Art/World メタデータ事後編集・About / Links / Music / Films / Movie の CMS 直接編集・ワンクリック全同期＆Push・サーバー終了対応）
 - `scripts/generate-ogp.mjs` — `data.js` の件数とページごとのテーマカラーから 1200×630 のページ別 OGP 画像を一括生成するスクリプト
 - `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
-- `scripts/sync-content.mjs` — GitHub の Pinned／公開リポジトリ、Note RSS＆公式ハッシュタグ、Letterboxd RSS（＋ `assets/letterboxd/` CSV 取り込み＆ポスター／邦題補完）、YouTube（`@sonido333`）全動画、Spotify / YouTube プレイリスト、ローカル画像をスキャンして `data.js`・`feed.xml`・`sitemap.xml` を自動更新する同期スクリプト
+- `scripts/sync-content.mjs` / `scripts/sync/` — GitHub・Note・Letterboxd・YouTube・Spotify・ローカル画像スキャン・RSS/Sitemap/SW キャッシュ自動バンプを責務別モジュール（`common` / `github` / `notes` / `letterboxd` / `media` / `youtube-music` / `outputs`）で統合実行する同期スクリプト
 - `.github/workflows/ci.yml` — プッシュ／PR 時および毎週日曜 JST 07:00 に JS 構文チェック・HTML/CSS 品質検証・外部リンク切れチェックを自動実行する CI ワークフロー
 - `.github/workflows/sync-content.yml` — 毎日 JST 06:00・画像追加プッシュ時・手動実行で WebP 最適化＆サムネイル生成・`data.js` 同期・`check-site.mjs` による整合性検証を自動実行・コミットする GitHub Actions ワークフロー
 - `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に GitHub Pages へ自動デプロイするワークフロー

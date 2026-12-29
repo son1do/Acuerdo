@@ -3,7 +3,17 @@
 
   const S = window.SONIDO;
   if (!S) return;
-  const { data, escapeHtml, normalizeSearchText, copyTextWithFallback, syncQueryParams } = S;
+  const {
+    data,
+    escapeHtml,
+    normalizeSearchText,
+    copyTextWithFallback,
+    syncQueryParams,
+    storageGet,
+    storageSet,
+    storageGetJson,
+    storageSetJson,
+  } = S;
 
   const movies = Array.isArray(data.movies) ? data.movies : [];
   const theaterEl = document.getElementById("movie-theater");
@@ -58,26 +68,18 @@
   let resumeMap = {};
   let pendingStartSec = 0;
   let lastResumeSavedAt = 0;
-  try {
-    const raw = localStorage.getItem(VOLUME_KEY);
-    if (raw !== null && raw !== "") {
-      const saved = Number(raw);
-      if (Number.isFinite(saved) && saved >= 0 && saved <= 100) {
-        currentVolume = saved;
-        if (saved > 0) lastNonZeroVolume = saved;
-      }
+  const rawVol = storageGet(VOLUME_KEY);
+  if (rawVol !== null && rawVol !== "") {
+    const saved = Number(rawVol);
+    if (Number.isFinite(saved) && saved >= 0 && saved <= 100) {
+      currentVolume = saved;
+      if (saved > 0) lastNonZeroVolume = saved;
     }
-    const savedRate = Number(localStorage.getItem(RATE_KEY));
-    if (ALLOWED_RATES.includes(savedRate)) currentRate = savedRate;
-    const rawResume = localStorage.getItem(RESUME_KEY);
-    if (rawResume) {
-      const parsed = JSON.parse(rawResume);
-      if (parsed && typeof parsed === "object") resumeMap = parsed;
-    }
-    autoNextEnabled = localStorage.getItem(AUTONEXT_KEY) === "1";
-  } catch {
-    // Ignore storage errors
   }
+  const savedRate = Number(storageGet(RATE_KEY));
+  if (ALLOWED_RATES.includes(savedRate)) currentRate = savedRate;
+  resumeMap = storageGetJson(RESUME_KEY, {});
+  autoNextEnabled = storageGet(AUTONEXT_KEY) === "1";
 
   function formatTimeSec(sec) {
     const s = Math.max(0, Math.floor(Number(sec) || 0));
@@ -89,15 +91,11 @@
   }
 
   function saveResumeMap() {
-    try {
-      const entries = Object.entries(resumeMap)
-        .sort((a, b) => (b[1]?.u || 0) - (a[1]?.u || 0))
-        .slice(0, 30);
-      resumeMap = Object.fromEntries(entries);
-      localStorage.setItem(RESUME_KEY, JSON.stringify(resumeMap));
-    } catch {
-      // Ignore storage errors
-    }
+    const entries = Object.entries(resumeMap)
+      .sort((a, b) => (b[1]?.u || 0) - (a[1]?.u || 0))
+      .slice(0, 30);
+    resumeMap = Object.fromEntries(entries);
+    storageSetJson(RESUME_KEY, resumeMap);
   }
 
   function updateResumeButton(videoId) {
@@ -129,11 +127,7 @@
       if (!ALLOWED_RATES.includes(next)) return;
       currentRate = next;
       applyPlaybackRate();
-      try {
-        localStorage.setItem(RATE_KEY, String(currentRate));
-      } catch {
-        // Ignore storage errors
-      }
+      storageSet(RATE_KEY, currentRate);
     });
   }
 
@@ -218,11 +212,7 @@
     }
     syncVolumeUI();
     applyPlayerVolume();
-    try {
-      localStorage.setItem(VOLUME_KEY, String(currentVolume));
-    } catch {
-      // Ignore storage errors
-    }
+    storageSet(VOLUME_KEY, currentVolume);
   }
 
   if (muteBtn) {
@@ -239,11 +229,7 @@
     autoNextBtn.addEventListener("click", () => {
       autoNextEnabled = !autoNextEnabled;
       syncAutoNextUI();
-      try {
-        localStorage.setItem(AUTONEXT_KEY, autoNextEnabled ? "1" : "0");
-      } catch {
-        // Ignore storage errors
-      }
+      storageSet(AUTONEXT_KEY, autoNextEnabled ? "1" : "0");
     });
   }
 
@@ -291,11 +277,7 @@
         if (Number.isFinite(ytVol) && ytVol !== currentVolume) {
           currentVolume = Math.max(0, Math.min(100, ytVol));
           syncVolumeUI();
-          try {
-            localStorage.setItem(VOLUME_KEY, String(currentVolume));
-          } catch {
-            // Ignore storage errors
-          }
+          storageSet(VOLUME_KEY, currentVolume);
         }
         // Save playback progress every ~2s
         const now = performance.now();
@@ -356,11 +338,7 @@
       if (currentVolume > 0) lastNonZeroVolume = currentVolume;
       syncVolumeUI();
       applyPlayerVolume();
-      try {
-        localStorage.setItem(VOLUME_KEY, String(currentVolume));
-      } catch {
-        // Ignore storage errors
-      }
+      storageSet(VOLUME_KEY, currentVolume);
     });
   }
 
