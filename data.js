@@ -85,7 +85,7 @@ window.SONIDO_DATA = {
       {
         "title": "Playlist_sonido",
         "url": "https://open.spotify.com/playlist/3bqn2r9ltzOPVoQ72yjGZp",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
         "tracks": [
           {
             "title": "TOKYO VAMPIRE HOTEL",
@@ -497,7 +497,7 @@ window.SONIDO_DATA = {
       {
         "title": "変拍子",
         "url": "https://open.spotify.com/playlist/6e5gYIPVZmZukAvwrySwM7",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
         "tracks": [
           {
             "title": "Levitation 21",
@@ -1113,7 +1113,7 @@ window.SONIDO_DATA = {
     "copyright": "© 2026 Sonido/Acuerdo",
     "contactEndpoint": "https://sonido-contact-webhook.mktsonido.workers.dev",
     "cloudflareAnalyticsToken": "670153d9ab1849c8af3203e490c37c76",
-    "syncedAt": "2026.12.29"
+    "syncedAt": "2026.12.30"
   },
   "platforms": [
     {
@@ -1917,6 +1917,54 @@ window.SONIDO_DATA = {
     }
   ],
   "screenshots": [
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.29",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_22-02-22.261_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_22-02-22.261_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.29",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_22-15-17.295_1080x1920.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_22-15-17.295_1080x1920.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.29",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_22-56-32.888_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_22-56-32.888_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.29",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_23-01-54.650_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_23-01-54.650_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.29",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_23-06-14.611_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_23-06-14.611_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.29",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_23-10-46.758_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_23-10-46.758_1920x1080.webp"
+    },
     {
       "title": "",
       "game": "VRChat",
