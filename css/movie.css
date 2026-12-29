@@ -224,6 +224,38 @@
   color: var(--text-secondary);
 }
 
+.movie-rate-select {
+  height: 36px;
+  padding: 0 26px 0 11px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.movie-resume-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(245, 235, 210, 0.42);
+  background: rgba(245, 235, 210, 0.12);
+  color: var(--accent-ivory);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.movie-resume-pill:hover {
+  background: rgba(245, 235, 210, 0.22);
+  border-color: var(--accent-ivory);
+}
+
+.movie-resume-pill[hidden] {
+  display: none;
+}
+
 .movie-archive-section {
   display: flex;
   flex-direction: column;
@@ -314,7 +346,28 @@
 
 .movie-card.is-playing {
   border-color: var(--accent-ivory);
-  box-shadow: 0 0 0 1px rgba(245, 235, 210, 0.35), 0 14px 36px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(245, 235, 210, 0.38),
+    0 0 28px -8px rgba(245, 235, 210, 0.26),
+    0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+.movie-card.is-just-focused {
+  animation: movieCardHalo 900ms var(--ease-out);
+}
+
+@keyframes movieCardHalo {
+  0% {
+    box-shadow:
+      0 0 0 2px rgba(245, 235, 210, 0.72),
+      0 0 38px -4px rgba(245, 235, 210, 0.45);
+  }
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(245, 235, 210, 0.38),
+      0 0 28px -8px rgba(245, 235, 210, 0.26),
+      0 14px 36px rgba(0, 0, 0, 0.5);
+  }
 }
 
 .movie-card-media {

@@ -19,6 +19,8 @@
   const muteBtn = document.getElementById("movie-mute-btn");
   const volumeSlider = document.getElementById("movie-volume-slider");
   const volumeValueEl = document.getElementById("movie-volume-value");
+  const rateSelect = document.getElementById("movie-rate-select");
+  const resumeBtn = document.getElementById("movie-resume-btn");
   const autoNextBtn = document.getElementById("movie-autonext-btn");
   const wideBtn = document.getElementById("movie-wide-btn");
   const catPillsEl = document.getElementById("movie-cat-pills");
@@ -44,11 +46,18 @@
 
   const VOLUME_KEY = "sonido_movie_volume_v1";
   const AUTONEXT_KEY = "sonido_movie_autonext_v1";
+  const RATE_KEY = "sonido_movie_rate_v1";
+  const RESUME_KEY = "sonido_movie_resume_v1";
+  const ALLOWED_RATES = [0.75, 1, 1.25, 1.5, 2];
   const DEFAULT_VOLUME = 30;
   let currentVolume = DEFAULT_VOLUME;
   let lastNonZeroVolume = DEFAULT_VOLUME;
+  let currentRate = 1;
   let autoNextEnabled = false;
   let isWideMode = false;
+  let resumeMap = {};
+  let pendingStartSec = 0;
+  let lastResumeSavedAt = 0;
   try {
     const raw = localStorage.getItem(VOLUME_KEY);
     if (raw !== null && raw !== "") {
@@ -58,9 +67,84 @@
         if (saved > 0) lastNonZeroVolume = saved;
       }
     }
+    const savedRate = Number(localStorage.getItem(RATE_KEY));
+    if (ALLOWED_RATES.includes(savedRate)) currentRate = savedRate;
+    const rawResume = localStorage.getItem(RESUME_KEY);
+    if (rawResume) {
+      const parsed = JSON.parse(rawResume);
+      if (parsed && typeof parsed === "object") resumeMap = parsed;
+    }
     autoNextEnabled = localStorage.getItem(AUTONEXT_KEY) === "1";
   } catch {
     // Ignore storage errors
+  }
+
+  function formatTimeSec(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    return `${m}:${String(r).padStart(2, "0")}`;
+  }
+
+  function saveResumeMap() {
+    try {
+      const entries = Object.entries(resumeMap)
+        .sort((a, b) => (b[1]?.u || 0) - (a[1]?.u || 0))
+        .slice(0, 30);
+      resumeMap = Object.fromEntries(entries);
+      localStorage.setItem(RESUME_KEY, JSON.stringify(resumeMap));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function updateResumeButton(videoId) {
+    if (!resumeBtn) return;
+    const rec = resumeMap[videoId];
+    const sec = rec && Number.isFinite(rec.t) ? Math.floor(rec.t) : 0;
+    if (sec >= 5) {
+      resumeBtn.hidden = false;
+      const sp = resumeBtn.querySelector("span");
+      if (sp) sp.textContent = `続きから再生 (${formatTimeSec(sec)})`;
+    } else {
+      resumeBtn.hidden = true;
+    }
+  }
+
+  function applyPlaybackRate() {
+    if (!ytPlayer || typeof ytPlayer.setPlaybackRate !== "function") return;
+    try {
+      ytPlayer.setPlaybackRate(currentRate);
+    } catch {
+      // Ignore player state errors
+    }
+  }
+
+  if (rateSelect) {
+    rateSelect.value = String(currentRate);
+    rateSelect.addEventListener("change", () => {
+      const next = Number(rateSelect.value);
+      if (!ALLOWED_RATES.includes(next)) return;
+      currentRate = next;
+      applyPlaybackRate();
+      try {
+        localStorage.setItem(RATE_KEY, String(currentRate));
+      } catch {
+        // Ignore storage errors
+      }
+    });
+  }
+
+  if (resumeBtn) {
+    resumeBtn.addEventListener("click", () => {
+      const video = movies.find((m) => m.id === activeId);
+      const sec = resumeMap[activeId]?.t || 0;
+      if (video && sec >= 5) {
+        renderPlayer(video, true, true, sec);
+      }
+    });
   }
 
   let ytPlayer = null;
@@ -213,6 +297,27 @@
             // Ignore storage errors
           }
         }
+        // Save playback progress every ~2s
+        const now = performance.now();
+        if (
+          now - lastResumeSavedAt >= 2000 &&
+          typeof ytPlayer.getCurrentTime === "function" &&
+          typeof ytPlayer.getDuration === "function"
+        ) {
+          const cur = Number(ytPlayer.getCurrentTime());
+          const dur = Number(ytPlayer.getDuration());
+          if (Number.isFinite(cur) && Number.isFinite(dur) && dur > 15) {
+            lastResumeSavedAt = now;
+            if (cur >= 5 && dur - cur > 10) {
+              resumeMap[activeId] = { t: Math.floor(cur), u: Date.now() };
+              saveResumeMap();
+            } else if (dur - cur <= 10 && resumeMap[activeId]) {
+              delete resumeMap[activeId];
+              saveResumeMap();
+              updateResumeButton(activeId);
+            }
+          }
+        }
       } catch {
         // Ignore transient API errors
       }
@@ -271,9 +376,10 @@
     activeId = initVideoId;
   }
 
-  function renderPlayer(video, autoplay = false, syncUrl = true) {
+  function renderPlayer(video, autoplay = false, syncUrl = true, startSec = 0, opts = {}) {
     if (!video) return;
     activeId = video.id;
+    pendingStartSec = Math.max(0, Math.floor(Number(startSec) || 0));
     const idx = filteredList.findIndex((m) => m.id === video.id);
     if (activeCatEl) activeCatEl.textContent = video.category || "Video";
     if (activeDateEl) activeDateEl.textContent = video.publishedAt || "";
@@ -285,12 +391,15 @@
     if (theaterEl) {
       theaterEl.style.setProperty("--movie-glow-rgb", pickMovieGlowRgb(video));
     }
+    updateResumeButton(video.id);
 
     if (autoplay) {
+      if (resumeBtn && pendingStartSec > 0) resumeBtn.hidden = true;
       if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
         try {
-          ytPlayer.loadVideoById(video.id);
+          ytPlayer.loadVideoById({ videoId: video.id, startSeconds: pendingStartSec });
           applyPlayerVolume();
+          applyPlaybackRate();
         } catch {
           destroyPlayer();
         }
@@ -299,6 +408,7 @@
         destroyPlayer();
         playerFrame.innerHTML = `<div id="movie-yt-player"></div>`;
         const targetId = video.id;
+        const startAt = pendingStartSec;
         loadYouTubeIframeApi()
           .then((YT) => {
             if (activeId !== targetId) return;
@@ -311,6 +421,7 @@
                 autoplay: 1,
                 rel: 0,
                 modestbranding: 1,
+                ...(startAt > 0 ? { start: startAt } : {}),
               },
               events: {
                 onReady: (ev) => {
@@ -320,12 +431,23 @@
                     ev.target.unMute();
                     ev.target.setVolume(currentVolume);
                   }
+                  applyPlaybackRate();
                   ev.target.playVideo();
                   startVolumePoll();
                 },
                 onStateChange: (ev) => {
-                  if (autoNextEnabled && window.YT && ev.data === window.YT.PlayerState.ENDED) {
-                    stepVideo(1);
+                  if (window.YT && ev.data === window.YT.PlayerState.PLAYING) {
+                    applyPlaybackRate();
+                  }
+                  if (window.YT && ev.data === window.YT.PlayerState.ENDED) {
+                    if (resumeMap[activeId]) {
+                      delete resumeMap[activeId];
+                      saveResumeMap();
+                      updateResumeButton(activeId);
+                    }
+                    if (autoNextEnabled) {
+                      stepVideo(1);
+                    }
                   }
                 },
               },
@@ -356,13 +478,23 @@
     if (syncUrl) {
       syncQueryParams({ v: video.id });
     }
+    let activeCard = null;
     gridEl.querySelectorAll(".movie-card").forEach((card) => {
       const playing = card.getAttribute("data-video-id") === activeId;
       card.classList.toggle("is-playing", playing);
+      card.classList.remove("is-just-focused");
       card.setAttribute("aria-current", playing ? "true" : "false");
       const badge = card.querySelector(".movie-playing-pill");
       if (badge) badge.hidden = !playing;
+      if (playing) activeCard = card;
     });
+    if (opts.scrollActiveCard && activeCard) {
+      activeCard.classList.add("is-just-focused");
+      activeCard.scrollIntoView({
+        behavior: S.prefersReducedMotion() ? "auto" : "smooth",
+        block: "nearest",
+      });
+    }
   }
 
   function renderCategoryPills() {
@@ -444,7 +576,7 @@
     let idx = filteredList.findIndex((m) => m.id === activeId);
     if (idx < 0) idx = 0;
     const next = filteredList[(idx + delta + filteredList.length) % filteredList.length];
-    if (next) renderPlayer(next, true);
+    if (next) renderPlayer(next, true, true, 0, { scrollActiveCard: true });
   }
 
   gridEl.addEventListener("click", (e) => {

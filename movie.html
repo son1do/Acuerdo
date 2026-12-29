@@ -103,6 +103,9 @@
             <span class="work-meta" id="movie-active-cat"></span>
             <time class="film-date" id="movie-active-date"></time>
             <span class="metric-label" id="movie-active-index"></span>
+            <button type="button" class="movie-resume-pill" id="movie-resume-btn" hidden>
+              <span>続きから再生</span>
+            </button>
           </div>
           <h2 class="movie-theater-title" id="movie-active-title"></h2>
         </div>
@@ -132,6 +135,13 @@
             />
             <span class="movie-volume-value" id="movie-volume-value">30%</span>
           </div>
+          <select id="movie-rate-select" class="surface-select movie-rate-select" aria-label="再生速度" title="再生速度を切替">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
           <button
             type="button"
             class="button-secondary button-compact movie-toggle-btn"
