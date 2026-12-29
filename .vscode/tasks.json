@@ -29,10 +29,21 @@
       "label": "Auto Open Preview in VS Code",
       "dependsOn": ["Start Preview Server (8080)"],
       "type": "shell",
-      "command": "echo ${input:openSimpleBrowser}",
+      "command": "echo ${input:openSimpleBrowser}; echo ${input:openUploaderBrowser}",
       "runOptions": {
         "runOn": "folderOpen"
       },
+      "presentation": {
+        "reveal": "silent",
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Open Gallery Uploader (8080)",
+      "dependsOn": ["Start Preview Server (8080)"],
+      "type": "shell",
+      "command": "echo ${input:openUploaderBrowser}",
       "presentation": {
         "reveal": "silent",
         "close": true
@@ -46,6 +57,12 @@
       "type": "command",
       "command": "simpleBrowser.show",
       "args": "http://127.0.0.1:8080/index.html"
+    },
+    {
+      "id": "openUploaderBrowser",
+      "type": "command",
+      "command": "simpleBrowser.show",
+      "args": "http://127.0.0.1:8080/__upload"
     }
   ]
 }
