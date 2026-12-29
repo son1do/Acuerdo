@@ -900,6 +900,9 @@
           logBox.textContent = `${msg}\n\n${lines.join("\n")}`;
           playDoneChime();
           showToast(msg);
+          if (window.__STUDIO_CMS__ && !window.__STUDIO_CMS__.hasUnsavedChanges()) {
+            window.__STUDIO_CMS__.reload();
+          }
         } else {
           logBox.className = "log-box log-err";
           logBox.textContent = `エラー: ${data.error || "Note 記事の同期に失敗しました"}\n\n${lines.join("\n")}`;
@@ -930,6 +933,9 @@
           logBox.textContent = `${msg}\n\n${lines.join("\n")}`;
           playDoneChime();
           showToast(msg);
+          if (window.__STUDIO_CMS__ && !window.__STUDIO_CMS__.hasUnsavedChanges()) {
+            window.__STUDIO_CMS__.reload();
+          }
         } else {
           logBox.className = "log-box log-err";
           logBox.textContent = `エラー: ${data.error || "同期に失敗しました"}\n\n${lines.join("\n")}`;

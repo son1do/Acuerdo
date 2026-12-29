@@ -175,6 +175,9 @@
 
   async function syncSource(source, publish) {
     if (isSaving) return;
+    if (hasAnyDirty() && !window.confirm("未保存の編集があります。破棄して同期を実行しますか？")) {
+      return;
+    }
     isSaving = true;
     document.querySelectorAll("[data-cms-save], [data-cms-sync]").forEach((b) => {
       b.disabled = true;
@@ -230,7 +233,18 @@
 
   function bindDragReorder(container, resolveItem, onReorder) {
     let state = null;
+    let allowDrag = false;
+    container.addEventListener("pointerdown", (e) => {
+      allowDrag = Boolean(e.target && e.target.closest && e.target.closest(".cms-drag-handle"));
+    });
+    container.addEventListener("pointerup", () => {
+      allowDrag = false;
+    });
     container.addEventListener("dragstart", (e) => {
+      if (!allowDrag) {
+        e.preventDefault();
+        return;
+      }
       const info = resolveItem(e.target);
       if (!info) return;
       state = { group: info.group, fromIdx: info.idx };
@@ -1082,6 +1096,7 @@
 
   window.__STUDIO_CMS__ = {
     ensureLoaded: () => loadSiteData(false),
+    reload: () => loadSiteData(true),
     openMediaMeta,
     hasUnsavedChanges: hasAnyDirty,
   };

@@ -1307,6 +1307,20 @@ async function handleSyncSourceApi(req, res, useStream) {
   const responder = createStreamResponder(res, useStream);
   const logs = [];
   let current = null;
+  const feedPath = path.join(ROOT, "feed.xml");
+  const sitemapPath = path.join(ROOT, "sitemap.xml");
+  const prevFeed = fs.existsSync(feedPath) ? fs.readFileSync(feedPath, "utf8") : null;
+  const prevSitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, "utf8") : null;
+
+  const rollbackSyncOutputs = () => {
+    try {
+      if (current) writeSiteDataFile(current);
+      if (prevFeed !== null) fs.writeFileSync(feedPath, prevFeed, "utf8");
+      if (prevSitemap !== null) fs.writeFileSync(sitemapPath, prevSitemap, "utf8");
+    } catch {
+      // Ignore rollback errors
+    }
+  };
 
   try {
     responder.step("place", "skipped", "スキップ");
@@ -1373,7 +1387,7 @@ async function handleSyncSourceApi(req, res, useStream) {
     const checkRes = await runProcess(process.execPath, ["scripts/check-site.mjs"]);
     logs.push(`[check-site] ${checkRes.stdout || (checkRes.ok ? "OK" : checkRes.stderr)}`);
     if (!checkRes.ok) {
-      if (current) writeSiteDataFile(current);
+      rollbackSyncOutputs();
       responder.step("check", "error", "整合性チェック失敗（ロールバック）");
       responder.finish(400, { ok: false, error: "整合性チェックに失敗したため変更を元に戻しました。", logs });
       return;
@@ -1401,13 +1415,7 @@ async function handleSyncSourceApi(req, res, useStream) {
 
     responder.finish(200, { ok: true, source, count, hasChanged, pushed, logs });
   } catch (err) {
-    if (current) {
-      try {
-        writeSiteDataFile(current);
-      } catch {
-        // Ignore rollback error
-      }
-    }
+    rollbackSyncOutputs();
     logs.push(`[error] ${err.message}`);
     responder.finish(500, { ok: false, error: err.message, logs });
   } finally {
