@@ -51,6 +51,9 @@ function detectDefaultSources() {
     path.join(home, "OneDrive", "画像", "VRChat"),
   ]);
   const ff14 = pickExisting([
+    path.join(home, "OneDrive", "画像", "FF14"),
+    path.join(home, "OneDrive", "Pictures", "FF14"),
+    path.join(home, "Pictures", "FF14"),
     path.join(home, "Documents", "My Games", "FINAL FANTASY XIV - A Realm Reborn", "screenshots"),
     path.join(home, "OneDrive", "Documents", "My Games", "FINAL FANTASY XIV - A Realm Reborn", "screenshots"),
     path.join(home, "OneDrive", "ドキュメント", "My Games", "FINAL FANTASY XIV - A Realm Reborn", "screenshots"),
