@@ -727,12 +727,27 @@
     const activityFilterBtns = document.querySelectorAll("[data-activity-filter]");
 
     function renderRecentActivity() {
-      const filtered =
-        currentActivityKind === "all"
-          ? activityItems
-          : activityItems.filter((item) => item.kind === currentActivityKind);
-      recentActivityList.innerHTML = filtered
-        .slice(0, 5)
+      let visible;
+      if (currentActivityKind === "all") {
+        const balanced = [];
+        const overflow = [];
+        const perKind = new Map();
+        for (const item of activityItems) {
+          const cnt = perKind.get(item.kind) || 0;
+          if (cnt < 2 && balanced.length < 5) {
+            balanced.push(item);
+            perKind.set(item.kind, cnt + 1);
+          } else {
+            overflow.push(item);
+          }
+        }
+        visible = balanced.length >= 5 ? balanced : [...balanced, ...overflow].slice(0, 5);
+      } else {
+        visible = activityItems
+          .filter((item) => item.kind === currentActivityKind)
+          .slice(0, 5);
+      }
+      recentActivityList.innerHTML = visible
         .map((item) => {
           const extAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
           const dotClass = `activity-dot activity-dot-${item.kind.toLowerCase()}`;

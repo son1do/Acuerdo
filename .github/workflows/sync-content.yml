@@ -48,12 +48,18 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sync-content.mjs
 
+      - name: Refresh per-page OGP images if data.js changed
+        run: |
+          if ! git diff --quiet data.js; then
+            node scripts/generate-ogp.mjs || echo "Skipped OGP regeneration (browser unavailable)"
+          fi
+
       - name: Verify site integrity before committing
         run: node scripts/check-site.mjs
 
       - name: Commit updated assets and data.js if changed
         run: |
-          git add -A data.js feed.xml sitemap.xml assets/screenshots/ assets/photos/ assets/art/ assets/worlds/ assets/thumbs/
+          git add -A data.js feed.xml sitemap.xml assets/ogp/ assets/screenshots/ assets/photos/ assets/art/ assets/worlds/ assets/thumbs/
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

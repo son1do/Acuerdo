@@ -715,7 +715,7 @@
       <div class="cmd-palette-dialog" role="dialog" aria-modal="true" aria-label="サイト内クイック検索">
         <div class="cmd-palette-input-row">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="cmd-palette-input" name="cmd-palette-search" class="cmd-palette-input" placeholder="ページ・Works・Note・映画・World を検索..." autocomplete="off" spellcheck="false" />
+          <input type="search" id="cmd-palette-input" name="cmd-palette-search" class="cmd-palette-input" placeholder="ページ・Works・Note・映画・Movie・World を検索..." autocomplete="off" spellcheck="false" />
           <kbd class="cmd-esc-hint">ESC</kbd>
         </div>
         <div class="cmd-palette-list" role="listbox"></div>
@@ -782,17 +782,15 @@
     }
 
     inputEl.addEventListener("input", () => {
-      const q = inputEl.value.trim().toLowerCase();
-      if (!q) {
+      const tokens = normalizeSearchText(inputEl.value).trim().split(/\s+/).filter(Boolean);
+      if (tokens.length === 0) {
         filtered = items.slice(0, 12);
       } else {
         filtered = items
-          .filter(
-            (it) =>
-              it.title.toLowerCase().includes(q) ||
-              it.sub.toLowerCase().includes(q) ||
-              it.type.toLowerCase().includes(q)
-          )
+          .filter((it) => {
+            const hay = normalizeSearchText(`${it.title} ${it.sub} ${it.type}`);
+            return tokens.every((t) => hay.includes(t));
+          })
           .slice(0, 20);
       }
       activeIdx = 0;

@@ -396,6 +396,8 @@
 
     if (countEl) countEl.textContent = `${filteredList.length} 本`;
     if (emptyEl) emptyEl.hidden = filteredList.length > 0;
+    if (prevBtn) prevBtn.disabled = filteredList.length <= 1;
+    if (nextBtn) nextBtn.disabled = filteredList.length <= 1;
     if (activeIndexEl) {
       const activePos = filteredList.findIndex((m) => m.id === activeId);
       activeIndexEl.textContent = activePos >= 0 ? `${activePos + 1} / ${filteredList.length}` : "";
