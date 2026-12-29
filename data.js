@@ -1379,6 +1379,16 @@ window.SONIDO_DATA = {
   ],
   "films": [
     {
+      "title": "Welcome to the Village",
+      "year": "2025",
+      "rating": "1.5",
+      "ratingText": "★½",
+      "watchedDate": "2026.12.30",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/7/2/7/0/7/1272707-welcome-to-the-village-0-600-0-900-crop.jpg?v=2e3981f79d",
+      "review": "理想のスローライフを夢見て移住した若い夫婦が、善意を装った過干渉と閉鎖的な村社会の狂気にじわじわと絡め取られていく、息苦しくも恐ろしいヴィレッジ・スリラー。 ヒトコワの部類のホラー。幽霊や怪異よりもずっと生々しい「人間の同調圧力」の怖さ。笑顔で差し出されるお節介や、何気ない「ありがっさま」という方言の反復が、次第に逃げ場のない監視へと変貌していく空気づくりが秀逸です。鑑賞後もしばらく抜け出せない後味を残す作品です。",
+      "url": "https://letterboxd.com/sonido3/film/welcome-to-the-village/"
+    },
+    {
       "title": "AnyMart",
       "year": "2026",
       "rating": "2.0",

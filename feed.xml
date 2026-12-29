@@ -13,6 +13,13 @@
       <description>Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。</description>
     </item>
     <item>
+      <title>[Film] Welcome to the Village ★½</title>
+      <link>https://letterboxd.com/sonido3/film/welcome-to-the-village/</link>
+      <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/welcome-to-the-village/</guid>
+      <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
+      <description>理想のスローライフを夢見て移住した若い夫婦が、善意を装った過干渉と閉鎖的な村社会の狂気にじわじわと絡め取られていく、息苦しくも恐ろしいヴィレッジ・スリラー。 ヒトコワの部類のホラー。幽霊や怪異よりもずっと生々しい「人間の同調圧力」の怖さ。笑顔で差し出されるお節介や、何気ない「ありがっさま」という方言の反復が、次第に逃げ場のない監視へと変貌していく空気づくりが秀逸です。鑑賞後もしばらく抜け出せない後味を残す作品です。</description>
+    </item>
+    <item>
       <title>[Work] SpotifyPlayer</title>
       <link>https://github.com/son1do/SpotifyPlayer</link>
       <guid isPermaLink="false">work:https://github.com/son1do/SpotifyPlayer:2026.12.29</guid>
@@ -172,13 +179,6 @@
       <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/resident-evil-2026/</guid>
       <pubDate>Sat, 07 Nov 2026 03:00:00 GMT</pubDate>
       <description>等身大のバイオハザード バイオハザードの主人公といえば、格闘◯銃撃戦◯頭脳◯のイメージがあるが、これは運び屋の一般人 実際にゾンビに遭遇したとしたらこうなるよな～ を映画で良く表現してくれている 事前情報どおりジャンプスケアは多めで、映画館でみてよかったな～と思える作品 終盤まで結末が分からない、没入感高く楽しませてくれる映画</description>
-    </item>
-    <item>
-      <title>[Film] Tシャツが乾くまで (Until the T-Shirt Dries) ★★★★</title>
-      <link>https://letterboxd.com/sonido3/film/until-the-t-shirt-dries/</link>
-      <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/until-the-t-shirt-dries/</guid>
-      <pubDate>Sat, 07 Nov 2026 03:00:00 GMT</pubDate>
-      <description>身近な人に抱く わかりあえなさ を描くヒューマンドラマ 登場人物がそれぞれ抱える秘密、コインランドリーそしてバスの中で何があったのか、少しずつ解き明かされる Silentの監督と同じとのことでドラマ全体の雰囲気が似ていて、余韻を感じるような演出がされている 失踪癖については、身近にも同じように突然消えていった友人がいたので、本人の心理状態とか説明されていて、見てよかったと思った。 家族ってなんなんだろな、人付き合いって難しいな、他人の理解できない部分も受け入れてあげようと思った</description>
     </item>
   </channel>
 </rss>
