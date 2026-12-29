@@ -1968,6 +1968,14 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
+      "date": "2026.12.29",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_23-18-56.923_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_23-18-56.923_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.12.28",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-28_00-41-25.360_1920x1080.webp",
