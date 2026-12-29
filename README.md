@@ -9,11 +9,15 @@
 
 ## プレビュー
 
-| ホーム（6 タブ統合 & Recent Updates） | Gallery（3D モメンタムカルーセル & Auto 速度調整） |
+| ホーム（6 タブ統合・Recent Updates・World プレビュー） | Gallery（3D モメンタムカルーセル & Auto 速度調整） |
 | :---: | :---: |
 | ![ホームコンテンツ](./assets/readme/home-content.webp) | ![Gallery 3D カルーセル](./assets/readme/gallery-3d.webp) |
 
-| Films（Letterboxd 連携・邦題併記・レビューあり絞り込み） | Contact & Orbital Rhythm ミニゲーム |
+| World（物理屈折リキッドガラスリング） | Movie（YouTube 埋め込みシアター・音量同期） |
+| :---: | :---: |
+| ![World ページ](./assets/readme/world.webp) | ![Movie ページ](./assets/readme/movie.webp) |
+
+| Films（Letterboxd 連携・Fan-Stack Deck & 評価分布） | Contact & Orbital Rhythm ミニゲーム |
 | :---: | :---: |
 | ![Films ページ](./assets/readme/films.webp) | ![Contact ページ](./assets/readme/contact.webp) |
 
