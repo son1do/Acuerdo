@@ -23,6 +23,7 @@
       --ink-muted: rgba(255, 255, 255, 0.5);
       --ivory: #f5ebd2;
       --ok: #8be9b8;
+      --warn: #fb923c;
       --err: #f49a9a;
     }
     * { box-sizing: border-box; }
@@ -37,9 +38,9 @@
       line-height: 1.5;
     }
     .wrap {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 28px 24px 80px;
+      padding: 28px 24px 96px;
     }
     .topbar {
       display: flex;
@@ -86,25 +87,25 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 9px 16px;
+      gap: 7px;
+      padding: 8px 15px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
-      transition: background 160ms, border-color 160ms, transform 160ms, opacity 160ms;
+      transition: background 150ms, border-color 150ms, opacity 150ms;
     }
     .btn:hover:not(:disabled) {
       border-color: var(--border-strong);
       background: #1f1f27;
     }
     .btn:disabled {
-      opacity: 0.45;
+      opacity: 0.42;
       cursor: not-allowed;
     }
     .btn-primary {
@@ -117,23 +118,33 @@
       background: #fff7e4;
       border-color: #fff7e4;
     }
+    .btn-danger {
+      background: rgba(244, 154, 154, 0.14);
+      border-color: rgba(244, 154, 154, 0.45);
+      color: var(--err);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(244, 154, 154, 0.24);
+      border-color: var(--err);
+    }
     .mode-tabs {
       display: inline-flex;
+      flex-wrap: wrap;
       gap: 6px;
-      margin-top: 24px;
+      margin-top: 22px;
       padding: 5px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
     }
     .mode-tab {
-      padding: 8px 18px;
+      padding: 8px 17px;
       border-radius: 999px;
       border: 0;
       background: transparent;
       color: var(--ink-soft);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
       cursor: pointer;
       transition: background 160ms, color 160ms;
@@ -144,7 +155,7 @@
       font-weight: 600;
     }
     .panel {
-      margin-top: 20px;
+      margin-top: 18px;
       padding: 22px;
       border-radius: 18px;
       background: var(--surface);
@@ -156,24 +167,24 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
     .cat-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 7px;
+      margin-top: 8px;
     }
     .cat-pill {
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--ink-soft);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
-      transition: all 150ms;
+      transition: all 140ms;
     }
     .cat-pill.is-active {
       background: rgba(245, 235, 210, 0.16);
@@ -181,9 +192,22 @@
       color: var(--ivory);
       font-weight: 600;
     }
+    .search-input, .select-input {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .search-input:focus, .select-input:focus {
+      border-color: var(--border-strong);
+    }
     .dropzone {
-      margin-top: 18px;
-      padding: 44px 20px;
+      margin-top: 16px;
+      padding: 40px 20px;
       border: 1.5px dashed rgba(245, 235, 210, 0.3);
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.02);
@@ -195,18 +219,24 @@
       border-color: var(--ivory);
       background: rgba(245, 235, 210, 0.08);
     }
-    .dropzone-title {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--ink);
+    .dropzone-title { font-size: 0.98rem; font-weight: 500; }
+    .dropzone-sub { margin-top: 6px; font-size: 0.8rem; color: var(--ink-muted); }
+    .meta-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
-    .dropzone-sub {
-      margin-top: 6px;
-      font-size: 0.82rem;
-      color: var(--ink-muted);
+    .meta-box[hidden] { display: none; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
     }
     .thumb-grid {
-      margin-top: 18px;
+      margin-top: 16px;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 12px;
@@ -218,7 +248,7 @@
       border: 1.5px solid var(--border);
       background: var(--surface-2);
       cursor: pointer;
-      transition: border-color 150ms, transform 150ms;
+      transition: border-color 140ms, transform 140ms;
     }
     .thumb-card:hover {
       border-color: rgba(255, 255, 255, 0.28);
@@ -228,9 +258,7 @@
       border-color: var(--ivory);
       box-shadow: 0 0 0 2px rgba(245, 235, 210, 0.28);
     }
-    .thumb-card.is-imported {
-      opacity: 0.58;
-    }
+    .thumb-card.is-imported { opacity: 0.6; }
     .thumb-card img {
       display: block;
       width: 100%;
@@ -263,23 +291,56 @@
       left: 7px;
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(8, 8, 10, 0.78);
+      background: rgba(8, 8, 10, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 10px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ivory);
     }
+    .thumb-dup-tag {
+      position: absolute;
+      bottom: 52px;
+      left: 7px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(251, 146, 60, 0.22);
+      border: 1px solid rgba(251, 146, 60, 0.65);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--warn);
+    }
     .thumb-imported-tag {
       position: absolute;
-      top: 7px;
-      right: 7px;
+      bottom: 52px;
+      left: 7px;
       padding: 2px 7px;
       border-radius: 999px;
       background: rgba(139, 233, 184, 0.2);
       border: 1px solid rgba(139, 233, 184, 0.5);
       font-size: 10px;
       color: var(--ok);
+    }
+    .thumb-zoom {
+      position: absolute;
+      bottom: 52px;
+      right: 7px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(8, 8, 10, 0.82);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: opacity 140ms, border-color 140ms;
+    }
+    .thumb-zoom:hover {
+      opacity: 1;
+      border-color: var(--ivory);
     }
     .thumb-check {
       position: absolute;
@@ -288,7 +349,7 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
       background: rgba(8, 8, 10, 0.72);
       display: grid;
       place-items: center;
@@ -309,7 +370,7 @@
       height: 24px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(8, 8, 10, 0.8);
+      background: rgba(8, 8, 10, 0.82);
       color: #fff;
       cursor: pointer;
     }
@@ -323,16 +384,16 @@
     .config-box[hidden] { display: none; }
     .config-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 12px;
       margin-top: 10px;
     }
     .field label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--ink-soft);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .field input {
       width: 100%;
@@ -346,6 +407,12 @@
     }
     .status-dot-ok { color: var(--ok); }
     .status-dot-ng { color: var(--ink-muted); }
+    .load-more-wrap {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+    .load-more-wrap[hidden] { display: none; }
     .action-bar {
       position: sticky;
       bottom: 16px;
@@ -361,21 +428,74 @@
       flex-wrap: wrap;
       gap: 12px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+      z-index: 30;
     }
-    .action-summary {
-      font-size: 0.88rem;
-      color: var(--ink-soft);
-    }
-    .action-summary strong {
-      color: var(--ivory);
-    }
-    .action-btns {
-      display: flex;
+    .action-summary { font-size: 0.86rem; color: var(--ink-soft); }
+    .action-summary strong { color: var(--ivory); }
+    .action-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .action-btns[hidden], .field[hidden] { display: none; }
+
+    /* #8 Live Step Progress Bar */
+    .steps-bar {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
-      flex-wrap: wrap;
     }
+    .steps-bar[hidden] { display: none; }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      transition: all 180ms;
+    }
+    .step-item.is-running {
+      border-color: var(--ivory);
+      color: var(--ivory);
+      background: rgba(245, 235, 210, 0.08);
+    }
+    .step-item.is-done {
+      border-color: rgba(139, 233, 184, 0.45);
+      color: var(--ok);
+    }
+    .step-item.is-error {
+      border-color: rgba(244, 154, 154, 0.55);
+      color: var(--err);
+    }
+    .step-item.is-skipped {
+      opacity: 0.45;
+    }
+    .step-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid currentColor;
+      flex-shrink: 0;
+    }
+    .step-item.is-running .step-dot {
+      animation: spinPulse 1s linear infinite;
+    }
+    @keyframes spinPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
     .log-box {
-      margin-top: 20px;
+      margin-top: 14px;
       padding: 16px;
       border-radius: 14px;
       background: #0c0c10;
@@ -394,7 +514,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--ink-soft);
       cursor: pointer;
     }
@@ -404,32 +524,98 @@
       color: var(--ink-muted);
       font-size: 0.88rem;
     }
+
+    /* #1 Lightbox Fast Select Modal */
+    .preview-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 6, 8, 0.88);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .preview-backdrop[hidden] { display: none; }
+    .preview-dialog {
+      width: min(1040px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+    }
+    .preview-media {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #08080a;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .preview-media img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+    }
+    .preview-hint {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 300;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(20, 20, 26, 0.95);
+      border: 1px solid var(--border-strong);
+      color: var(--ivory);
+      font-size: 0.82rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .toast[hidden] { display: none; }
+    @media (max-width: 760px) {
+      .steps-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
       <div>
-        <h1 class="title">Gallery Uploader <span class="badge">Local Only</span></h1>
-        <p class="subtitle">ドラッグ＆ドロップまたはゲーム SS フォルダから選んで、WebP 最適化・同期・GitHub 公開まで 1 クリック。</p>
+        <h1 class="title">Gallery Uploader <span class="badge">Local Studio</span></h1>
+        <p class="subtitle">最近の SS ピッカー・ドラッグ＆ドロップ（Ctrl+V 貼り付け対応）・公開済み管理を 1 画面で。</p>
       </div>
       <div class="nav-links">
-        <a href="./gallery.html" class="btn" target="_blank">Gallery を開く ↗</a>
-        <a href="./world.html" class="btn" target="_blank">World を開く ↗</a>
+        <a href="./gallery.html" class="btn" target="_blank">Gallery ↗</a>
+        <a href="./world.html" class="btn" target="_blank">World ↗</a>
         <a href="./index.html" class="btn" target="_blank">Home ↗</a>
       </div>
     </header>
 
     <div class="mode-tabs" role="tablist">
       <button type="button" class="mode-tab is-active" data-mode="recent" role="tab" aria-selected="true">最近の SS ピッカー</button>
-      <button type="button" class="mode-tab" data-mode="drop" role="tab" aria-selected="false">ドラッグ＆ドロップ追加</button>
+      <button type="button" class="mode-tab" data-mode="drop" role="tab" aria-selected="false">ドラッグ＆ドロップ / Ctrl+V</button>
+      <button type="button" class="mode-tab" data-mode="manage" role="tab" aria-selected="false">公開済み管理（削除・移動）</button>
     </div>
 
     <!-- Mode 1: Recent Screenshots Picker -->
     <section class="panel" id="panel-recent">
       <div class="row">
         <div>
-          <div style="font-weight:600;font-size:0.95rem;">ゲーム SS フォルダから最近撮った画像を選択</div>
+          <div style="font-weight:600;font-size:0.94rem;">
+            ゲーム SS フォルダから選択 <span id="recent-count" style="color:var(--ink-muted);font-weight:400;font-size:0.8rem;"></span>
+          </div>
           <div class="cat-pills" id="source-filter-pills">
             <button type="button" class="cat-pill is-active" data-source="all">すべて</button>
             <button type="button" class="cat-pill" data-source="vrchat">VRChat</button>
@@ -439,9 +625,16 @@
           </div>
         </div>
         <div class="row">
+          <input type="search" id="recent-search" class="search-input" placeholder="ファイル名検索..." />
+          <select id="recent-period" class="select-input" aria-label="期間フィルタ">
+            <option value="all">全期間</option>
+            <option value="today">今日</option>
+            <option value="week">過去 7 日</option>
+            <option value="month">過去 30 日</option>
+          </select>
           <label class="toggle-label">
             <input type="checkbox" id="hide-imported" checked />
-            <span>未取り込みのみ表示</span>
+            <span>未取り込みのみ</span>
           </label>
           <button type="button" class="btn" id="btn-refresh-recent">再スキャン</button>
           <button type="button" class="btn" id="btn-toggle-config">フォルダ設定</button>
@@ -453,11 +646,11 @@
         <div class="config-grid">
           <div class="field">
             <label for="cfg-vrchat"><span>VRChat</span><span id="st-vrchat"></span></label>
-            <input type="text" id="cfg-vrchat" placeholder="C:\Users\...\Pictures\VRChat" />
+            <input type="text" id="cfg-vrchat" placeholder="C:\Users\...\OneDrive\画像\VRChat" />
           </div>
           <div class="field">
             <label for="cfg-ff14"><span>FF14</span><span id="st-ff14"></span></label>
-            <input type="text" id="cfg-ff14" placeholder="C:\Users\...\FINAL FANTASY XIV...\screenshots" />
+            <input type="text" id="cfg-ff14" placeholder="C:\Users\...\OneDrive\画像\FF14" />
           </div>
           <div class="field">
             <label for="cfg-bns"><span>BnS</span><span id="st-bns"></span></label>
@@ -469,12 +662,12 @@
           </div>
         </div>
         <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;">
-          <button type="button" class="btn btn-primary" id="btn-save-config">フォルダ設定を保存して再スキャン</button>
+          <button type="button" class="btn btn-primary" id="btn-save-config">保存して再スキャン</button>
         </div>
       </div>
 
-      <div style="margin-top:16px;">
-        <div style="font-size:0.8rem;color:var(--ink-muted);">追加先カテゴリ（「自動」なら VRChat→vrchat / FF14→ff14 に振り分け、World に送る場合は World を選択）</div>
+      <div style="margin-top:14px;">
+        <div style="font-size:0.78rem;color:var(--ink-muted);">追加先カテゴリ（クリックで選択・ダブルクリックまたは虫眼鏡で拡大確認）</div>
         <div class="cat-pills" id="recent-target-pills">
           <button type="button" class="cat-pill is-active" data-cat="auto">自動（元フォルダ準拠）</button>
           <button type="button" class="cat-pill" data-cat="vrchat">VRChat</button>
@@ -486,13 +679,34 @@
         </div>
       </div>
 
+      <div class="meta-box" id="recent-meta-box" hidden>
+        <div style="font-size:0.8rem;font-weight:600;color:var(--ivory);" id="recent-meta-heading">メタデータ（任意）</div>
+        <div class="meta-grid">
+          <div class="field" id="recent-meta-artist-wrap" hidden>
+            <label for="recent-meta-artist">作者名（Art）</label>
+            <input type="text" id="recent-meta-artist" placeholder="例: @artist_name" />
+          </div>
+          <div class="field">
+            <label for="recent-meta-title">タイトル（任意）</label>
+            <input type="text" id="recent-meta-title" placeholder="空欄なら連番または既定値" />
+          </div>
+          <div class="field">
+            <label for="recent-meta-caption">キャプション / メモ（任意）</label>
+            <input type="text" id="recent-meta-caption" placeholder="一言メモや場所など" />
+          </div>
+        </div>
+      </div>
+
       <div class="thumb-grid" id="recent-grid"></div>
-      <div class="empty-msg" id="recent-empty" hidden>対象フォルダに画像が見つかりませんでした。「フォルダ設定」から SS フォルダを指定してください。</div>
+      <div class="empty-msg" id="recent-empty" hidden>条件に一致する画像が見つかりませんでした。</div>
+      <div class="load-more-wrap" id="recent-more-wrap" hidden>
+        <button type="button" class="btn" id="btn-load-more">さらに読み込む</button>
+      </div>
     </section>
 
-    <!-- Mode 2: Drag & Drop Upload -->
+    <!-- Mode 2: Drag & Drop + Clipboard Paste -->
     <section class="panel" id="panel-drop" hidden>
-      <div style="font-weight:600;font-size:0.95rem;">追加先カテゴリを選択して画像をドロップ</div>
+      <div style="font-weight:600;font-size:0.94rem;">追加先カテゴリを選択して画像をドロップ（または Ctrl+V で貼り付け）</div>
       <div class="cat-pills" id="drop-target-pills">
         <button type="button" class="cat-pill is-active" data-cat="vrchat">VRChat</button>
         <button type="button" class="cat-pill" data-cat="ff14">FF14</button>
@@ -502,59 +716,201 @@
         <button type="button" class="cat-pill" data-cat="world">World</button>
       </div>
 
+      <div class="meta-box" id="drop-meta-box" hidden>
+        <div style="font-size:0.8rem;font-weight:600;color:var(--ivory);" id="drop-meta-heading">メタデータ（任意）</div>
+        <div class="meta-grid">
+          <div class="field" id="drop-meta-artist-wrap" hidden>
+            <label for="drop-meta-artist">作者名（Art）</label>
+            <input type="text" id="drop-meta-artist" placeholder="例: @artist_name" />
+          </div>
+          <div class="field">
+            <label for="drop-meta-title">タイトル（任意）</label>
+            <input type="text" id="drop-meta-title" placeholder="空欄なら連番または既定値" />
+          </div>
+          <div class="field">
+            <label for="drop-meta-caption">キャプション / メモ（任意）</label>
+            <input type="text" id="drop-meta-caption" placeholder="一言メモや場所など" />
+          </div>
+        </div>
+      </div>
+
       <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="画像をドロップまたはクリックして選択">
-        <div class="dropzone-title">ここに画像をドラッグ＆ドロップ（複数可）</div>
-        <div class="dropzone-sub">またはクリックしてファイルを選択 · PNG / JPG / WebP / GIF 対応</div>
+        <div class="dropzone-title">ここに画像をドラッグ＆ドロップ · または Ctrl+V でクリップボード画像を貼り付け</div>
+        <div class="dropzone-sub">クリックしてファイル選択も可 · PNG / JPG / WebP / GIF 対応 · 取り込み済みファイルは重複警告を表示</div>
         <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden />
       </div>
 
       <div class="thumb-grid" id="drop-grid"></div>
     </section>
 
+    <!-- Mode 3: Published Gallery Manager (#5) -->
+    <section class="panel" id="panel-manage" hidden>
+      <div class="row">
+        <div>
+          <div style="font-weight:600;font-size:0.94rem;">
+            公開済み画像の管理（削除・カテゴリ移動） <span id="manage-count" style="color:var(--ink-muted);font-weight:400;font-size:0.8rem;"></span>
+          </div>
+          <div class="cat-pills" id="manage-filter-pills">
+            <button type="button" class="cat-pill is-active" data-mcat="all">すべて</button>
+            <button type="button" class="cat-pill" data-mcat="vrchat">VRChat</button>
+            <button type="button" class="cat-pill" data-mcat="ff14">FF14</button>
+            <button type="button" class="cat-pill" data-mcat="bns">BnS</button>
+            <button type="button" class="cat-pill" data-mcat="photo">Photo</button>
+            <button type="button" class="cat-pill" data-mcat="art">Art</button>
+            <button type="button" class="cat-pill" data-mcat="world">World</button>
+          </div>
+        </div>
+        <div class="row">
+          <input type="search" id="manage-search" class="search-input" placeholder="ファイル名検索..." />
+          <button type="button" class="btn" id="btn-refresh-manage">再読み込み</button>
+        </div>
+      </div>
+
+      <div class="thumb-grid" id="manage-grid"></div>
+      <div class="empty-msg" id="manage-empty" hidden>該当する公開済み画像がありません。</div>
+    </section>
+
+    <!-- Sticky Action Bar -->
     <div class="action-bar">
       <div class="action-summary" id="action-summary">選択中: <strong>0 枚</strong></div>
-      <div class="action-btns">
+      <div class="action-btns" id="upload-action-btns">
         <button type="button" class="btn" id="btn-clear-selection" disabled>選択解除</button>
         <button type="button" class="btn" id="btn-sync-only" disabled>ローカルに追加＆同期</button>
         <button type="button" class="btn btn-primary" id="btn-publish" disabled>追加して公開（Git Push）</button>
       </div>
+      <div class="action-btns" id="manage-action-btns" hidden>
+        <button type="button" class="btn" id="btn-manage-clear" disabled>選択解除</button>
+        <select id="manage-move-target" class="select-input" aria-label="移動先カテゴリ">
+          <option value="vrchat">移動先: VRChat</option>
+          <option value="ff14">移動先: FF14</option>
+          <option value="bns">移動先: BnS</option>
+          <option value="photo">移動先: Photo</option>
+          <option value="art">移動先: Art</option>
+          <option value="world">移動先: World</option>
+        </select>
+        <button type="button" class="btn" id="btn-manage-move" disabled>移動して公開</button>
+        <button type="button" class="btn btn-danger" id="btn-manage-delete" disabled>削除して公開</button>
+      </div>
+    </div>
+
+    <!-- #8 Live 5-Step Progress Bar -->
+    <div class="steps-bar" id="steps-bar" hidden>
+      <div class="step-item" data-step="place"><span class="step-dot">1</span><span>ファイル処理</span></div>
+      <div class="step-item" data-step="optimize"><span class="step-dot">2</span><span>WebP最適化</span></div>
+      <div class="step-item" data-step="sync"><span class="step-dot">3</span><span>data.js同期</span></div>
+      <div class="step-item" data-step="check"><span class="step-dot">4</span><span>整合性検証</span></div>
+      <div class="step-item" data-step="git"><span class="step-dot">5</span><span>Git Push</span></div>
     </div>
 
     <pre class="log-box" id="log-box" hidden></pre>
   </div>
 
+  <!-- #1 Lightbox Fast Select Modal -->
+  <div class="preview-backdrop" id="preview-modal" role="dialog" aria-modal="true" hidden>
+    <div class="preview-dialog">
+      <div class="row">
+        <div>
+          <strong id="preview-name" style="font-size:0.92rem;"></strong>
+          <span id="preview-meta" style="margin-left:10px;font-size:0.78rem;color:var(--ink-muted);"></span>
+        </div>
+        <button type="button" class="btn" id="preview-close">閉じる (Esc)</button>
+      </div>
+      <div class="preview-media">
+        <img id="preview-img" alt="" />
+      </div>
+      <div class="row">
+        <span class="preview-hint">← / → で前後切替 · Space で採用トグル · Esc で閉じる</span>
+        <div class="row">
+          <button type="button" class="btn" id="preview-prev">← 前へ</button>
+          <button type="button" class="btn btn-primary" id="preview-select-btn">採用する (Space)</button>
+          <button type="button" class="btn" id="preview-next">次へ →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
   <script>
     (function () {
       let currentMode = "recent";
       let sourceFilter = "all";
+      let periodFilter = "all";
+      let recentQuery = "";
       let recentCategory = "auto";
       let dropCategory = "vrchat";
+      let manageCategory = "all";
+      let manageQuery = "";
+
       let recentItems = [];
+      let recentTotal = 0;
+      let recentHasMore = false;
       const selectedTokens = new Set();
-      let droppedFiles = []; // [{ name, dataUrl, size }]
+
+      let droppedFiles = []; // [{ name, dataUrl, size, isDuplicate }]
+      let existingBaseNames = new Set();
+
+      let publishedItems = [];
+      const selectedPublished = new Set();
+
+      let previewList = [];
+      let previewIndex = -1;
+      let previewMode = "recent"; // "recent" | "manage"
 
       const modeTabs = document.querySelectorAll(".mode-tab");
       const panelRecent = document.getElementById("panel-recent");
       const panelDrop = document.getElementById("panel-drop");
+      const panelManage = document.getElementById("panel-manage");
       const recentGrid = document.getElementById("recent-grid");
       const recentEmpty = document.getElementById("recent-empty");
+      const recentCount = document.getElementById("recent-count");
+      const recentMoreWrap = document.getElementById("recent-more-wrap");
+      const recentSearchEl = document.getElementById("recent-search");
+      const recentPeriodEl = document.getElementById("recent-period");
       const hideImportedEl = document.getElementById("hide-imported");
       const configBox = document.getElementById("config-box");
       const dropzone = document.getElementById("dropzone");
       const fileInput = document.getElementById("file-input");
       const dropGrid = document.getElementById("drop-grid");
+      const manageGrid = document.getElementById("manage-grid");
+      const manageEmpty = document.getElementById("manage-empty");
+      const manageCount = document.getElementById("manage-count");
+      const manageSearchEl = document.getElementById("manage-search");
       const actionSummary = document.getElementById("action-summary");
+      const uploadActionBtns = document.getElementById("upload-action-btns");
+      const manageActionBtns = document.getElementById("manage-action-btns");
       const btnClear = document.getElementById("btn-clear-selection");
       const btnSyncOnly = document.getElementById("btn-sync-only");
       const btnPublish = document.getElementById("btn-publish");
+      const btnManageClear = document.getElementById("btn-manage-clear");
+      const btnManageMove = document.getElementById("btn-manage-move");
+      const btnManageDelete = document.getElementById("btn-manage-delete");
+      const manageMoveTarget = document.getElementById("manage-move-target");
+      const stepsBar = document.getElementById("steps-bar");
       const logBox = document.getElementById("log-box");
+      const toastEl = document.getElementById("toast");
+
+      const previewModal = document.getElementById("preview-modal");
+      const previewImg = document.getElementById("preview-img");
+      const previewName = document.getElementById("preview-name");
+      const previewMeta = document.getElementById("preview-meta");
+      const previewSelectBtn = document.getElementById("preview-select-btn");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+      }
+
+      function stripExtLower(filename) {
+        return String(filename || "").replace(/\.[^.]+$/, "").toLowerCase();
+      }
 
       function formatDate(ms) {
         const d = new Date(ms);
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, "0");
-        const day = String(d.getDate()).padStart(2, "0");
-        return `${y}.${m}.${day}`;
+        return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
       }
 
       function formatSize(bytes) {
@@ -562,15 +918,49 @@
         return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
       }
 
-      function updateActionBar() {
-        const count = currentMode === "recent" ? selectedTokens.size : droppedFiles.length;
-        const cat = currentMode === "recent" ? recentCategory : dropCategory;
-        actionSummary.innerHTML = `選択中: <strong>${count} 枚</strong> · 追加先: <strong>${cat}</strong>`;
-        btnClear.disabled = count === 0;
-        btnSyncOnly.disabled = count === 0;
-        btnPublish.disabled = count === 0;
+      function syncMetaBoxes() {
+        const rBox = document.getElementById("recent-meta-box");
+        const rArt = document.getElementById("recent-meta-artist-wrap");
+        const rHead = document.getElementById("recent-meta-heading");
+        const showRecentMeta = recentCategory === "art" || recentCategory === "world";
+        rBox.hidden = !showRecentMeta;
+        rArt.hidden = recentCategory !== "art";
+        if (showRecentMeta) rHead.textContent = `${recentCategory.toUpperCase()} メタデータ（任意・選択画像に適用）`;
+
+        const dBox = document.getElementById("drop-meta-box");
+        const dArt = document.getElementById("drop-meta-artist-wrap");
+        const dHead = document.getElementById("drop-meta-heading");
+        const showDropMeta = dropCategory === "art" || dropCategory === "world";
+        dBox.hidden = !showDropMeta;
+        dArt.hidden = dropCategory !== "art";
+        if (showDropMeta) dHead.textContent = `${dropCategory.toUpperCase()} メタデータ（任意・ドロップ画像に適用）`;
       }
 
+      function updateActionBar() {
+        if (currentMode === "manage") {
+          uploadActionBtns.hidden = true;
+          manageActionBtns.hidden = false;
+          const cnt = selectedPublished.size;
+          actionSummary.innerHTML = `管理対象: <strong>${cnt} 枚</strong> 選択中`;
+          btnManageClear.disabled = cnt === 0;
+          btnManageMove.disabled = cnt === 0;
+          btnManageDelete.disabled = cnt === 0;
+        } else {
+          uploadActionBtns.hidden = false;
+          manageActionBtns.hidden = true;
+          const count = currentMode === "recent" ? selectedTokens.size : droppedFiles.length;
+          const cat = currentMode === "recent" ? recentCategory : dropCategory;
+          const dupCount = currentMode === "drop" ? droppedFiles.filter((f) => f.isDuplicate).length : 0;
+          actionSummary.innerHTML = `選択中: <strong>${count} 枚</strong> · 追加先: <strong>${cat}</strong>${
+            dupCount > 0 ? ` · <span style="color:var(--warn)">重複 ${dupCount} 件</span>` : ""
+          }`;
+          btnClear.disabled = count === 0;
+          btnSyncOnly.disabled = count === 0;
+          btnPublish.disabled = count === 0;
+        }
+      }
+
+      // Mode switch
       modeTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
           currentMode = tab.dataset.mode;
@@ -581,10 +971,15 @@
           });
           panelRecent.hidden = currentMode !== "recent";
           panelDrop.hidden = currentMode !== "drop";
+          panelManage.hidden = currentMode !== "manage";
+          if (currentMode === "manage" && publishedItems.length === 0) {
+            loadPublished();
+          }
           updateActionBar();
         });
       });
 
+      // Recent controls
       document.getElementById("source-filter-pills").addEventListener("click", (e) => {
         const btn = e.target.closest("[data-source]");
         if (!btn) return;
@@ -592,7 +987,7 @@
         document.querySelectorAll("#source-filter-pills .cat-pill").forEach((b) =>
           b.classList.toggle("is-active", b === btn)
         );
-        loadRecent();
+        loadRecent(false);
       });
 
       document.getElementById("recent-target-pills").addEventListener("click", (e) => {
@@ -602,6 +997,7 @@
         document.querySelectorAll("#recent-target-pills .cat-pill").forEach((b) =>
           b.classList.toggle("is-active", b === btn)
         );
+        syncMetaBoxes();
         updateActionBar();
       });
 
@@ -612,18 +1008,40 @@
         document.querySelectorAll("#drop-target-pills .cat-pill").forEach((b) =>
           b.classList.toggle("is-active", b === btn)
         );
-        updateActionBar();
+        syncMetaBoxes();
+        renderDropGrid();
       });
 
-      hideImportedEl.addEventListener("change", renderRecent);
+      recentPeriodEl.addEventListener("change", () => {
+        periodFilter = recentPeriodEl.value;
+        loadRecent(false);
+      });
 
+      let recentSearchTimer = null;
+      recentSearchEl.addEventListener("input", () => {
+        recentQuery = recentSearchEl.value;
+        if (recentSearchTimer) clearTimeout(recentSearchTimer);
+        recentSearchTimer = setTimeout(() => loadRecent(false), 180);
+      });
+
+      hideImportedEl.addEventListener("change", () => loadRecent(false));
+      document.getElementById("btn-refresh-recent").addEventListener("click", () => loadRecent(false));
+      document.getElementById("btn-load-more").addEventListener("click", () => loadRecent(true));
       document.getElementById("btn-toggle-config").addEventListener("click", () => {
         configBox.hidden = !configBox.hidden;
       });
 
-      document.getElementById("btn-refresh-recent").addEventListener("click", () => {
-        loadRecent();
-      });
+      async function loadExistingNames() {
+        const res = await fetch("/__api/existing-names");
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.names)) {
+          existingBaseNames = new Set(data.names);
+          droppedFiles.forEach((f) => {
+            f.isDuplicate = existingBaseNames.has(stripExtLower(f.name));
+          });
+          renderDropGrid();
+        }
+      }
 
       async function loadConfig() {
         const res = await fetch("/__api/config");
@@ -655,23 +1073,26 @@
         const data = await res.json();
         if (data.ok) {
           await loadConfig();
-          await loadRecent();
+          await loadRecent(false);
           configBox.hidden = true;
+          showToast("フォルダ設定を保存しました");
         }
       });
 
       function renderRecent() {
-        const hideImp = hideImportedEl.checked;
-        const list = hideImp ? recentItems.filter((it) => !it.imported) : recentItems;
-        recentEmpty.hidden = list.length > 0;
-        recentGrid.innerHTML = list
-          .map((it) => {
+        recentCount.textContent = `(${recentItems.length} / 全 ${recentTotal} 件)`;
+        recentEmpty.hidden = recentItems.length > 0;
+        recentMoreWrap.hidden = !recentHasMore;
+        recentGrid.innerHTML = recentItems
+          .map((it, idx) => {
             const sel = selectedTokens.has(it.token);
             return `
-              <div class="thumb-card${sel ? " is-selected" : ""}${it.imported ? " is-imported" : ""}" data-token="${it.token}">
+              <div class="thumb-card${sel ? " is-selected" : ""}${it.imported ? " is-imported" : ""}" data-token="${it.token}" data-idx="${idx}">
                 <img src="/__api/recent-thumb?token=${encodeURIComponent(it.token)}" alt="" loading="lazy" decoding="async" />
                 <span class="thumb-tag">${it.source}</span>
-                ${it.imported ? `<span class="thumb-imported-tag">済</span>` : `<span class="thumb-check">${sel ? "✓" : ""}</span>`}
+                ${it.imported ? `<span class="thumb-imported-tag">済</span>` : ""}
+                <span class="thumb-check">${sel ? "✓" : ""}</span>
+                <button type="button" class="thumb-zoom" data-zoom-recent="${idx}" title="拡大プレビュー" aria-label="拡大プレビュー">⤢</button>
                 <div class="thumb-meta">
                   <div class="thumb-name" title="${it.name}">${it.name}</div>
                   <div class="thumb-sub"><span>${formatDate(it.mtimeMs)}</span><span>${formatSize(it.size)}</span></div>
@@ -683,6 +1104,11 @@
       }
 
       recentGrid.addEventListener("click", (e) => {
+        const zoomBtn = e.target.closest("[data-zoom-recent]");
+        if (zoomBtn) {
+          openPreview("recent", Number(zoomBtn.dataset.zoomRecent));
+          return;
+        }
         const card = e.target.closest("[data-token]");
         if (!card) return;
         const token = card.dataset.token;
@@ -692,26 +1118,48 @@
         updateActionBar();
       });
 
-      async function loadRecent() {
-        const res = await fetch(`/__api/recent?source=${encodeURIComponent(sourceFilter)}&limit=80`);
+      recentGrid.addEventListener("dblclick", (e) => {
+        const card = e.target.closest("[data-idx]");
+        if (!card) return;
+        openPreview("recent", Number(card.dataset.idx));
+      });
+
+      async function loadRecent(append) {
+        const offset = append ? recentItems.length : 0;
+        const params = new URLSearchParams({
+          source: sourceFilter,
+          period: periodFilter,
+          q: recentQuery,
+          hideImported: hideImportedEl.checked ? "1" : "0",
+          offset: String(offset),
+          limit: "60",
+        });
+        const res = await fetch(`/__api/recent?${params.toString()}`);
         const data = await res.json();
         if (!data.ok) return;
-        recentItems = data.items || [];
-        const validSet = new Set(recentItems.map((it) => it.token));
-        for (const t of Array.from(selectedTokens)) {
-          if (!validSet.has(t)) selectedTokens.delete(t);
+        if (append) {
+          recentItems = [...recentItems, ...(data.items || [])];
+        } else {
+          recentItems = data.items || [];
+          const validSet = new Set(recentItems.map((it) => it.token));
+          for (const t of Array.from(selectedTokens)) {
+            if (!validSet.has(t)) selectedTokens.delete(t);
+          }
         }
+        recentTotal = data.total || 0;
+        recentHasMore = Boolean(data.hasMore);
         renderRecent();
         updateActionBar();
       }
 
-      // Drag & drop handling
+      // Mode 2: Drag & Drop + Clipboard Paste (#4, #7)
       function renderDropGrid() {
         dropGrid.innerHTML = droppedFiles
           .map(
             (f, idx) => `
               <div class="thumb-card is-selected">
                 <img src="${f.dataUrl}" alt="" />
+                ${f.isDuplicate ? `<span class="thumb-dup-tag">重複</span>` : ""}
                 <button type="button" class="thumb-remove" data-remove="${idx}" aria-label="削除">×</button>
                 <div class="thumb-meta">
                   <div class="thumb-name" title="${f.name}">${f.name}</div>
@@ -726,14 +1174,18 @@
 
       function addFiles(fileList) {
         const arr = Array.from(fileList || []).filter((f) => /^image\/(png|jpeg|webp|gif)$/.test(f.type));
+        let added = 0;
         arr.forEach((file) => {
+          added += 1;
           const reader = new FileReader();
           reader.onload = () => {
-            droppedFiles.push({ name: file.name, dataUrl: reader.result, size: file.size });
+            const isDuplicate = existingBaseNames.has(stripExtLower(file.name));
+            droppedFiles.push({ name: file.name, dataUrl: reader.result, size: file.size, isDuplicate });
             renderDropGrid();
           };
           reader.readAsDataURL(file);
         });
+        return added;
       }
 
       dropzone.addEventListener("click", () => fileInput.click());
@@ -764,6 +1216,273 @@
         renderDropGrid();
       });
 
+      // #4 Global Ctrl+V Clipboard Image Paste
+      window.addEventListener("paste", (e) => {
+        const activeTag = document.activeElement ? document.activeElement.tagName : "";
+        if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+        const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];
+        const imgItems = items.filter((it) => it.type && it.type.startsWith("image/"));
+        if (imgItems.length === 0) return;
+        e.preventDefault();
+        const now = new Date();
+        const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}_${String(now.getHours()).padStart(2, "0")}${String(now.getMinutes()).padStart(2, "0")}${String(now.getSeconds()).padStart(2, "0")}`;
+        const files = [];
+        imgItems.forEach((it, idx) => {
+          const blob = it.getAsFile();
+          if (!blob) return;
+          const ext = blob.type === "image/jpeg" ? "jpg" : blob.type === "image/webp" ? "webp" : "png";
+          const name = blob.name && blob.name !== "image.png" ? blob.name : `clipboard_${stamp}${idx > 0 ? "_" + idx : ""}.${ext}`;
+          files.push(new File([blob], name, { type: blob.type }));
+        });
+        if (files.length > 0) {
+          addFiles(files);
+          if (currentMode !== "drop") {
+            document.querySelector('.mode-tab[data-mode="drop"]').click();
+          }
+          showToast(`クリップボードから ${files.length} 枚を貼り付けました`);
+        }
+      });
+
+      // Mode 3: Published Media Manager (#5)
+      document.getElementById("manage-filter-pills").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mcat]");
+        if (!btn) return;
+        manageCategory = btn.dataset.mcat;
+        document.querySelectorAll("#manage-filter-pills .cat-pill").forEach((b) =>
+          b.classList.toggle("is-active", b === btn)
+        );
+        loadPublished();
+      });
+
+      let manageSearchTimer = null;
+      manageSearchEl.addEventListener("input", () => {
+        manageQuery = manageSearchEl.value;
+        if (manageSearchTimer) clearTimeout(manageSearchTimer);
+        manageSearchTimer = setTimeout(loadPublished, 180);
+      });
+      document.getElementById("btn-refresh-manage").addEventListener("click", loadPublished);
+
+      function renderPublished() {
+        manageCount.textContent = `(${publishedItems.length} 件)`;
+        manageEmpty.hidden = publishedItems.length > 0;
+        manageGrid.innerHTML = publishedItems
+          .map((it, idx) => {
+            const sel = selectedPublished.has(it.relPath);
+            return `
+              <div class="thumb-card${sel ? " is-selected" : ""}" data-rel="${it.relPath}" data-midx="${idx}">
+                <img src="./${it.thumbPath}" alt="" loading="lazy" decoding="async" />
+                <span class="thumb-tag">${it.category}</span>
+                <span class="thumb-check">${sel ? "✓" : ""}</span>
+                <button type="button" class="thumb-zoom" data-zoom-manage="${idx}" title="拡大プレビュー" aria-label="拡大プレビュー">⤢</button>
+                <div class="thumb-meta">
+                  <div class="thumb-name" title="${it.name}">${it.name}</div>
+                  <div class="thumb-sub"><span>${formatDate(it.mtimeMs)}</span><span>${formatSize(it.size)}</span></div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      manageGrid.addEventListener("click", (e) => {
+        const zoomBtn = e.target.closest("[data-zoom-manage]");
+        if (zoomBtn) {
+          openPreview("manage", Number(zoomBtn.dataset.zoomManage));
+          return;
+        }
+        const card = e.target.closest("[data-rel]");
+        if (!card) return;
+        const rel = card.dataset.rel;
+        if (selectedPublished.has(rel)) selectedPublished.delete(rel);
+        else selectedPublished.add(rel);
+        renderPublished();
+        updateActionBar();
+      });
+
+      manageGrid.addEventListener("dblclick", (e) => {
+        const card = e.target.closest("[data-midx]");
+        if (!card) return;
+        openPreview("manage", Number(card.dataset.midx));
+      });
+
+      async function loadPublished() {
+        const params = new URLSearchParams({ category: manageCategory, q: manageQuery });
+        const res = await fetch(`/__api/published?${params.toString()}`);
+        const data = await res.json();
+        if (!data.ok) return;
+        publishedItems = data.items || [];
+        const validSet = new Set(publishedItems.map((it) => it.relPath));
+        for (const r of Array.from(selectedPublished)) {
+          if (!validSet.has(r)) selectedPublished.delete(r);
+        }
+        renderPublished();
+        updateActionBar();
+      }
+
+      // #1 Lightbox Fast Select Modal
+      function renderPreviewModal() {
+        if (previewIndex < 0 || previewIndex >= previewList.length) return;
+        const it = previewList[previewIndex];
+        if (previewMode === "recent") {
+          previewImg.src = `/__api/recent-thumb?token=${encodeURIComponent(it.token)}`;
+          previewName.textContent = it.name;
+          previewMeta.textContent = `${previewIndex + 1} / ${previewList.length} · ${it.source.toUpperCase()} · ${formatDate(it.mtimeMs)} · ${formatSize(it.size)}`;
+          const sel = selectedTokens.has(it.token);
+          previewSelectBtn.textContent = sel ? "✓ 採用中（解除: Space）" : "採用する (Space)";
+          previewSelectBtn.className = sel ? "btn btn-primary" : "btn";
+        } else {
+          previewImg.src = `./${it.relPath}`;
+          previewName.textContent = it.name;
+          previewMeta.textContent = `${previewIndex + 1} / ${previewList.length} · ${it.category.toUpperCase()} · ${formatDate(it.mtimeMs)} · ${formatSize(it.size)}`;
+          const sel = selectedPublished.has(it.relPath);
+          previewSelectBtn.textContent = sel ? "✓ 選択中（解除: Space）" : "選択する (Space)";
+          previewSelectBtn.className = sel ? "btn btn-primary" : "btn";
+        }
+      }
+
+      function openPreview(mode, idx) {
+        previewMode = mode;
+        previewList = mode === "recent" ? recentItems : publishedItems;
+        if (idx < 0 || idx >= previewList.length) return;
+        previewIndex = idx;
+        renderPreviewModal();
+        previewModal.hidden = false;
+      }
+
+      function closePreview() {
+        previewModal.hidden = true;
+      }
+
+      function togglePreviewSelection() {
+        if (previewIndex < 0 || previewIndex >= previewList.length) return;
+        const it = previewList[previewIndex];
+        if (previewMode === "recent") {
+          if (selectedTokens.has(it.token)) selectedTokens.delete(it.token);
+          else selectedTokens.add(it.token);
+          renderRecent();
+        } else {
+          if (selectedPublished.has(it.relPath)) selectedPublished.delete(it.relPath);
+          else selectedPublished.add(it.relPath);
+          renderPublished();
+        }
+        renderPreviewModal();
+        updateActionBar();
+      }
+
+      document.getElementById("preview-close").addEventListener("click", closePreview);
+      document.getElementById("preview-prev").addEventListener("click", () => {
+        if (previewList.length === 0) return;
+        previewIndex = (previewIndex - 1 + previewList.length) % previewList.length;
+        renderPreviewModal();
+      });
+      document.getElementById("preview-next").addEventListener("click", () => {
+        if (previewList.length === 0) return;
+        previewIndex = (previewIndex + 1) % previewList.length;
+        renderPreviewModal();
+      });
+      previewSelectBtn.addEventListener("click", togglePreviewSelection);
+      previewModal.addEventListener("click", (e) => {
+        if (e.target === previewModal) closePreview();
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (previewModal.hidden) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closePreview();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          previewIndex = (previewIndex - 1 + previewList.length) % previewList.length;
+          renderPreviewModal();
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          previewIndex = (previewIndex + 1) % previewList.length;
+          renderPreviewModal();
+        } else if (e.key === " ") {
+          e.preventDefault();
+          togglePreviewSelection();
+        }
+      });
+
+      // #8 Live Step Progress Helpers
+      function resetSteps() {
+        stepsBar.hidden = false;
+        stepsBar.querySelectorAll(".step-item").forEach((el, idx) => {
+          el.className = "step-item";
+          const dot = el.querySelector(".step-dot");
+          if (dot) dot.textContent = String(idx + 1);
+        });
+      }
+
+      function updateStep(step, status) {
+        const el = stepsBar.querySelector(`[data-step="${step}"]`);
+        if (!el) return;
+        el.className = `step-item is-${status}`;
+        const dot = el.querySelector(".step-dot");
+        if (!dot) return;
+        if (status === "done") dot.textContent = "✓";
+        else if (status === "error") dot.textContent = "!";
+        else if (status === "running") dot.textContent = "⋯";
+        else if (status === "skipped") dot.textContent = "–";
+      }
+
+      async function postStream(url, payload) {
+        resetSteps();
+        logBox.hidden = false;
+        logBox.className = "log-box";
+        logBox.textContent = "処理を開始しました...\n";
+
+        const res = await fetch(`${url}?stream=1`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        const ct = res.headers.get("content-type") || "";
+        if (!ct.includes("application/x-ndjson") || !res.body) {
+          return await res.json();
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let finalPayload = null;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop() || "";
+          for (const line of lines) {
+            if (!line.trim()) continue;
+            try {
+              const ev = JSON.parse(line);
+              if (ev.type === "step") {
+                updateStep(ev.step, ev.status);
+                if (ev.message) {
+                  logBox.textContent += `[${ev.step}] ${ev.message}\n`;
+                  logBox.scrollTop = logBox.scrollHeight;
+                }
+              } else if (ev.type === "done") {
+                finalPayload = ev;
+              }
+            } catch {
+              // Ignore malformed line
+            }
+          }
+        }
+        return finalPayload || { ok: false, error: "応答が完了しませんでした。" };
+      }
+
+      function collectMeta(prefix) {
+        return {
+          artist: (document.getElementById(`${prefix}-meta-artist`)?.value || "").trim(),
+          title: (document.getElementById(`${prefix}-meta-title`)?.value || "").trim(),
+          caption: (document.getElementById(`${prefix}-meta-caption`)?.value || "").trim(),
+        };
+      }
+
       btnClear.addEventListener("click", () => {
         if (currentMode === "recent") {
           selectedTokens.clear();
@@ -775,28 +1494,34 @@
         updateActionBar();
       });
 
+      btnManageClear.addEventListener("click", () => {
+        selectedPublished.clear();
+        renderPublished();
+        updateActionBar();
+      });
+
       async function runUpload(publish) {
         btnClear.disabled = true;
         btnSyncOnly.disabled = true;
         btnPublish.disabled = true;
-        logBox.hidden = false;
-        logBox.className = "log-box";
-        logBox.textContent = publish
-          ? "処理中... (画像配置 → WebP最適化 → data.js同期 → 整合性チェック → git commit & push)"
-          : "処理中... (画像配置 → WebP最適化 → data.js同期 → 整合性チェック)";
 
         const payload =
           currentMode === "recent"
-            ? { category: recentCategory, publish, recentTokens: Array.from(selectedTokens) }
-            : { category: dropCategory, publish, files: droppedFiles };
+            ? {
+                category: recentCategory,
+                publish,
+                recentTokens: Array.from(selectedTokens),
+                meta: collectMeta("recent"),
+              }
+            : {
+                category: dropCategory,
+                publish,
+                files: droppedFiles.map(({ name, dataUrl }) => ({ name, dataUrl })),
+                meta: collectMeta("drop"),
+              };
 
         try {
-          const res = await fetch("/__api/upload", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-          });
-          const data = await res.json();
+          const data = await postStream("/__api/upload", payload);
           const lines = Array.isArray(data.logs) ? data.logs : [];
           if (data.ok) {
             logBox.className = "log-box log-ok";
@@ -804,13 +1529,62 @@
               ? `完了！${data.count} 枚を追加し、GitHub (origin/main) へ公開しました。`
               : `完了！${data.count} 枚をローカルに追加＆同期しました。`;
             logBox.textContent = `${summary}\n\n${lines.join("\n")}`;
+            showToast(summary);
             if (currentMode === "recent") {
               selectedTokens.clear();
-              await loadRecent();
+              await loadRecent(false);
             } else {
               droppedFiles = [];
               renderDropGrid();
             }
+            await loadExistingNames();
+            if (publishedItems.length > 0) await loadPublished();
+          } else {
+            logBox.className = "log-box log-err";
+            logBox.textContent = `エラー: ${data.error || "不明なエラー"}\n\n${lines.join("\n")}`;
+          }
+        } catch (err) {
+          logBox.className = "log-box log-err";
+          logBox.textContent = `通信エラー: ${err.message}`;
+        } finally {
+          updateActionBar();
+        }
+      }
+
+      async function runManage(action) {
+        const list = Array.from(selectedPublished);
+        if (list.length === 0) return;
+        const targetCat = manageMoveTarget.value;
+        const confirmMsg =
+          action === "delete"
+            ? `選択した ${list.length} 枚をギャラリーから削除し、サイトへ公開しますか？`
+            : `選択した ${list.length} 枚を「${targetCat}」へ移動し、サイトへ公開しますか？`;
+        if (!window.confirm(confirmMsg)) return;
+
+        btnManageClear.disabled = true;
+        btnManageMove.disabled = true;
+        btnManageDelete.disabled = true;
+
+        try {
+          const data = await postStream("/__api/manage", {
+            action,
+            items: list,
+            targetCategory: targetCat,
+            publish: true,
+          });
+          const lines = Array.isArray(data.logs) ? data.logs : [];
+          if (data.ok) {
+            logBox.className = "log-box log-ok";
+            const summary =
+              action === "delete"
+                ? `完了！${data.count} 枚を削除してサイトへ反映しました。`
+                : `完了！${data.count} 枚を ${targetCat} へ移動して反映しました。`;
+            logBox.textContent = `${summary}\n\n${lines.join("\n")}`;
+            showToast(summary);
+            selectedPublished.clear();
+            await loadPublished();
+            await loadExistingNames();
+            await loadRecent(false);
           } else {
             logBox.className = "log-box log-err";
             logBox.textContent = `エラー: ${data.error || "不明なエラー"}\n\n${lines.join("\n")}`;
@@ -825,8 +1599,11 @@
 
       btnSyncOnly.addEventListener("click", () => runUpload(false));
       btnPublish.addEventListener("click", () => runUpload(true));
+      btnManageMove.addEventListener("click", () => runManage("move"));
+      btnManageDelete.addEventListener("click", () => runManage("delete"));
 
-      loadConfig().then(loadRecent);
+      syncMetaBoxes();
+      Promise.all([loadConfig(), loadExistingNames()]).then(() => loadRecent(false));
     })();
   </script>
 </body>

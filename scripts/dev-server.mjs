@@ -37,6 +37,15 @@ const CATEGORY_DIRS = {
   world: path.join(ROOT, "assets", "worlds"),
 };
 
+const THUMB_SUBDIRS = {
+  ff14: path.join(ROOT, "assets", "thumbs", "screenshots", "ff14"),
+  vrchat: path.join(ROOT, "assets", "thumbs", "screenshots", "vrchat"),
+  bns: path.join(ROOT, "assets", "thumbs", "screenshots", "bns"),
+  photo: path.join(ROOT, "assets", "thumbs", "photos"),
+  art: path.join(ROOT, "assets", "thumbs", "art"),
+  world: path.join(ROOT, "assets", "thumbs", "worlds"),
+};
+
 // In-memory token -> absolute file path registry (prevents arbitrary local file reads)
 const recentTokenMap = new Map();
 let isProcessingJob = false;
@@ -145,9 +154,31 @@ function scanImagesRecursive(dir, maxDepth = 3, depth = 0, out = []) {
   return out;
 }
 
-function scanRecentScreenshots(sourceFilter = "all", limit = 60) {
+function getPeriodCutoffMs(period) {
+  const now = Date.now();
+  if (period === "today") {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+  }
+  if (period === "week") return now - 7 * 24 * 60 * 60 * 1000;
+  if (period === "month") return now - 30 * 24 * 60 * 60 * 1000;
+  return 0;
+}
+
+function scanRecentScreenshots({
+  sourceFilter = "all",
+  period = "all",
+  query = "",
+  hideImported = false,
+  offset = 0,
+  limit = 60,
+} = {}) {
   const cfg = loadConfig();
   const importedBases = collectExistingBasenames();
+  const cutoff = getPeriodCutoffMs(period);
+  const qLower = String(query || "").trim().toLowerCase();
+
   const sourceList = [
     { key: "vrchat", dir: cfg.sources.vrchat, defaultCategory: "vrchat" },
     { key: "ff14", dir: cfg.sources.ff14, defaultCategory: "ff14" },
@@ -155,32 +186,39 @@ function scanRecentScreenshots(sourceFilter = "all", limit = 60) {
     { key: "custom", dir: cfg.sources.custom, defaultCategory: "photo" },
   ];
 
-  const items = [];
+  const allItems = [];
   for (const src of sourceList) {
     if (sourceFilter !== "all" && sourceFilter !== src.key) continue;
     if (!src.dir || !fs.existsSync(src.dir)) continue;
     const found = scanImagesRecursive(src.dir, 3);
     for (const f of found) {
-      items.push({
+      if (cutoff > 0 && f.mtimeMs < cutoff) continue;
+      if (qLower && !f.name.toLowerCase().includes(qLower)) continue;
+      const baseLower = path.basename(f.name, f.ext).toLowerCase();
+      const imported = importedBases.has(baseLower);
+      if (hideImported && imported) continue;
+      allItems.push({
         ...f,
         source: src.key,
         defaultCategory: src.defaultCategory,
+        imported,
       });
     }
   }
 
-  items.sort((a, b) => b.mtimeMs - a.mtimeMs);
-  const sliced = items.slice(0, Math.max(1, Math.min(200, limit)));
+  allItems.sort((a, b) => b.mtimeMs - a.mtimeMs);
+  const safeOffset = Math.max(0, Number(offset) || 0);
+  const safeLimit = Math.max(1, Math.min(200, Number(limit) || 60));
+  const sliced = allItems.slice(safeOffset, safeOffset + safeLimit);
 
-  recentTokenMap.clear();
-  return sliced.map((it) => {
+  if (safeOffset === 0) recentTokenMap.clear();
+  const mapped = sliced.map((it) => {
     const token = crypto.createHash("sha1").update(it.fullPath).digest("hex").slice(0, 16);
     recentTokenMap.set(token, {
       fullPath: it.fullPath,
       name: it.name,
       defaultCategory: it.defaultCategory,
     });
-    const baseLower = path.basename(it.name, it.ext).toLowerCase();
     return {
       token,
       name: it.name,
@@ -188,9 +226,121 @@ function scanRecentScreenshots(sourceFilter = "all", limit = 60) {
       defaultCategory: it.defaultCategory,
       size: it.size,
       mtimeMs: it.mtimeMs,
-      imported: importedBases.has(baseLower),
+      imported: it.imported,
     };
   });
+
+  return {
+    items: mapped,
+    total: allItems.length,
+    hasMore: safeOffset + sliced.length < allItems.length,
+  };
+}
+
+function listPublishedMedia(categoryFilter = "all", query = "") {
+  const qLower = String(query || "").trim().toLowerCase();
+  const out = [];
+  for (const [cat, dir] of Object.entries(CATEGORY_DIRS)) {
+    if (categoryFilter !== "all" && categoryFilter !== cat) continue;
+    if (!fs.existsSync(dir)) continue;
+    let entries;
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const entry of entries) {
+      if (!entry.isFile()) continue;
+      const ext = path.extname(entry.name).toLowerCase();
+      if (!IMAGE_EXTS.has(ext)) continue;
+      if (qLower && !entry.name.toLowerCase().includes(qLower)) continue;
+      const full = path.join(dir, entry.name);
+      let st;
+      try {
+        st = fs.statSync(full);
+      } catch {
+        continue;
+      }
+      const rel = path.relative(ROOT, full).replace(/\\/g, "/");
+      const thumbDir = THUMB_SUBDIRS[cat];
+      const thumbCandidate = thumbDir ? path.join(thumbDir, `${path.parse(entry.name).name}.webp`) : "";
+      const thumbRel =
+        thumbCandidate && fs.existsSync(thumbCandidate)
+          ? path.relative(ROOT, thumbCandidate).replace(/\\/g, "/")
+          : rel;
+      out.push({
+        relPath: rel,
+        thumbPath: thumbRel,
+        category: cat,
+        name: entry.name,
+        size: st.size,
+        mtimeMs: st.mtimeMs,
+      });
+    }
+  }
+  out.sort((a, b) => b.mtimeMs - a.mtimeMs);
+  return out;
+}
+
+function appendMetadataOverride(category, savedRelPaths, meta) {
+  if (!meta || typeof meta !== "object") return;
+  const title = String(meta.title || "").trim();
+  const caption = String(meta.caption || "").trim();
+  const artist = String(meta.artist || "").trim();
+  if (!title && !caption && !artist) return;
+
+  if (category === "art" && (artist || title || caption)) {
+    const metaPath = path.join(CATEGORY_DIRS.art, "art.json");
+    let list = [];
+    if (fs.existsSync(metaPath)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+        if (Array.isArray(parsed)) list = parsed;
+      } catch {
+        list = [];
+      }
+    }
+    for (const rel of savedRelPaths) {
+      if (!rel.startsWith("assets/art/")) continue;
+      const stem = path.parse(path.basename(rel)).name;
+      const idx = list.findIndex((m) => m && path.parse(String(m.file || "")).name.toLowerCase() === stem.toLowerCase());
+      const rec = {
+        file: `${stem}.webp`,
+        ...(title ? { title } : {}),
+        ...(artist ? { artist } : {}),
+        ...(caption ? { caption } : {}),
+      };
+      if (idx >= 0) list[idx] = { ...list[idx], ...rec };
+      else list.push(rec);
+    }
+    fs.writeFileSync(metaPath, JSON.stringify(list, null, 2) + "\n", "utf8");
+  }
+
+  if (category === "world" && (title || caption)) {
+    const metaPath = path.join(CATEGORY_DIRS.world, "worlds.json");
+    let list = [];
+    if (fs.existsSync(metaPath)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+        if (Array.isArray(parsed)) list = parsed;
+      } catch {
+        list = [];
+      }
+    }
+    for (const rel of savedRelPaths) {
+      if (!rel.startsWith("assets/worlds/")) continue;
+      const stem = path.parse(path.basename(rel)).name;
+      const idx = list.findIndex((m) => m && path.parse(String(m.file || "")).name.toLowerCase() === stem.toLowerCase());
+      const rec = {
+        file: `${stem}.webp`,
+        ...(title ? { title } : {}),
+        ...(caption ? { caption } : {}),
+      };
+      if (idx >= 0) list[idx] = { ...list[idx], ...rec };
+      else list.push(rec);
+    }
+    fs.writeFileSync(metaPath, JSON.stringify(list, null, 2) + "\n", "utf8");
+  }
 }
 
 function sendJson(res, status, payload) {
@@ -200,6 +350,31 @@ function sendJson(res, status, payload) {
     "Cache-Control": "no-store",
   });
   res.end(body);
+}
+
+function createStreamResponder(res, useStream) {
+  if (useStream) {
+    res.writeHead(200, {
+      "Content-Type": "application/x-ndjson; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Accel-Buffering": "no",
+    });
+  }
+  return {
+    step(step, status, message = "") {
+      if (useStream) {
+        res.write(JSON.stringify({ type: "step", step, status, message }) + "\n");
+      }
+    },
+    finish(statusCode, payload) {
+      if (useStream) {
+        res.write(JSON.stringify({ type: "done", ...payload }) + "\n");
+        res.end();
+      } else {
+        sendJson(res, statusCode, payload);
+      }
+    },
+  };
 }
 
 function readJsonBody(req) {
@@ -219,7 +394,7 @@ function readJsonBody(req) {
       try {
         const text = Buffer.concat(chunks).toString("utf8");
         resolve(text ? JSON.parse(text) : {});
-      } catch (err) {
+      } catch {
         reject(new Error("Invalid JSON body"));
       }
     });
@@ -259,7 +434,83 @@ function runProcess(cmd, args) {
   });
 }
 
-async function handleUploadApi(req, res) {
+async function runSyncPipeline({ responder, logs, publish, commitMessage }) {
+  responder.step("optimize", "running", "WebP最適化＆サムネイル生成中...");
+  const optRes = await runProcess(process.execPath, ["scripts/optimize-images.mjs"]);
+  logs.push(`[optimize-images] ${optRes.stdout || (optRes.ok ? "OK" : optRes.stderr)}`);
+  if (!optRes.ok) {
+    responder.step("optimize", "error", "画像最適化に失敗");
+    return { ok: false, error: "画像最適化に失敗しました。", pushed: false };
+  }
+  responder.step("optimize", "done", "WebP最適化完了");
+
+  responder.step("sync", "running", "data.js / RSS / sitemap 同期中...");
+  const syncRes = await runProcess(process.execPath, ["scripts/sync-content.mjs"]);
+  logs.push(`[sync-content] ${syncRes.stdout || (syncRes.ok ? "OK" : syncRes.stderr)}`);
+  if (!syncRes.ok) {
+    responder.step("sync", "error", "コンテンツ同期に失敗");
+    return { ok: false, error: "コンテンツ同期に失敗しました。", pushed: false };
+  }
+  responder.step("sync", "done", "同期完了");
+
+  responder.step("check", "running", "サイト整合性チェック中...");
+  const checkRes = await runProcess(process.execPath, ["scripts/check-site.mjs"]);
+  logs.push(`[check-site] ${checkRes.stdout || (checkRes.ok ? "OK" : checkRes.stderr)}`);
+  if (!checkRes.ok) {
+    responder.step("check", "error", "整合性チェックに失敗");
+    return { ok: false, error: "サイト整合性チェックに失敗しました。", pushed: false };
+  }
+  responder.step("check", "done", "チェック通過");
+
+  let pushed = false;
+  if (publish) {
+    responder.step("git", "running", "Git commit & push 実行中...");
+    const addRes = await runProcess("git", [
+      "add",
+      "-A",
+      "data.js",
+      "feed.xml",
+      "sitemap.xml",
+      "assets/screenshots/",
+      "assets/photos/",
+      "assets/art/",
+      "assets/worlds/",
+      "assets/thumbs/",
+    ]);
+    if (!addRes.ok) {
+      logs.push(`[git add] ${addRes.stderr}`);
+      responder.step("git", "error", "git add 失敗");
+      return { ok: false, error: "git add に失敗しました。", pushed: false };
+    }
+
+    const diffRes = await runProcess("git", ["diff", "--cached", "--quiet"]);
+    if (diffRes.ok) {
+      logs.push("[git] コミット対象の変更がありませんでした。");
+      responder.step("git", "done", "変更なし");
+    } else {
+      const commitRes = await runProcess("git", ["commit", "-m", commitMessage]);
+      logs.push(`[git commit] ${commitRes.stdout || commitRes.stderr}`);
+      if (!commitRes.ok) {
+        responder.step("git", "error", "git commit 失敗");
+        return { ok: false, error: "git commit に失敗しました。", pushed: false };
+      }
+      const pushRes = await runProcess("git", ["push", "origin", "main"]);
+      logs.push(`[git push] ${pushRes.stdout || pushRes.stderr || "Pushed to origin/main"}`);
+      if (!pushRes.ok) {
+        responder.step("git", "error", "git push 失敗");
+        return { ok: false, error: "git push に失敗しました。", pushed: false };
+      }
+      pushed = true;
+      responder.step("git", "done", "公開完了");
+    }
+  } else {
+    responder.step("git", "skipped", "ローカルのみ");
+  }
+
+  return { ok: true, pushed };
+}
+
+async function handleUploadApi(req, res, useStream) {
   if (isProcessingJob) {
     sendJson(res, 409, { ok: false, error: "別の同期処理を実行中です。完了までお待ちください。" });
     return;
@@ -277,6 +528,7 @@ async function handleUploadApi(req, res) {
   const publish = Boolean(body.publish);
   const droppedFiles = Array.isArray(body.files) ? body.files : [];
   const recentTokens = Array.isArray(body.recentTokens) ? body.recentTokens : [];
+  const meta = body.meta && typeof body.meta === "object" ? body.meta : null;
 
   if (droppedFiles.length === 0 && recentTokens.length === 0) {
     sendJson(res, 400, { ok: false, error: "追加する画像が選択されていません。" });
@@ -288,11 +540,12 @@ async function handleUploadApi(req, res) {
   }
 
   isProcessingJob = true;
+  const responder = createStreamResponder(res, useStream);
   const logs = [];
   const savedFiles = [];
 
   try {
-    // 1. Save dropped files
+    responder.step("place", "running", "画像を配置中...");
     for (const f of droppedFiles) {
       const targetCat = category === "auto" ? "vrchat" : category;
       const targetDir = CATEGORY_DIRS[targetCat];
@@ -314,7 +567,6 @@ async function handleUploadApi(req, res) {
       savedFiles.push(path.relative(ROOT, destPath).replace(/\\/g, "/"));
     }
 
-    // 2. Copy selected recent SS files
     for (const token of recentTokens) {
       const entry = recentTokenMap.get(String(token));
       if (!entry || !fs.existsSync(entry.fullPath)) {
@@ -332,87 +584,168 @@ async function handleUploadApi(req, res) {
     }
 
     if (savedFiles.length === 0) {
-      sendJson(res, 400, { ok: false, error: "有効な画像ファイルを保存できませんでした。", logs });
+      responder.step("place", "error", "保存対象なし");
+      responder.finish(400, { ok: false, error: "有効な画像ファイルを保存できませんでした。", logs });
       return;
+    }
+
+    if (meta && (category === "art" || category === "world")) {
+      appendMetadataOverride(category, savedFiles, meta);
+      logs.push(`メタデータ (${category}) を保存しました。`);
     }
     logs.push(`画像 ${savedFiles.length} 件を配置しました: ${savedFiles.join(", ")}`);
+    responder.step("place", "done", `${savedFiles.length}件配置`);
 
-    // 3. Optimize images (WebP + thumbnails)
-    const optRes = await runProcess(process.execPath, ["scripts/optimize-images.mjs"]);
-    logs.push(`[optimize-images] ${optRes.stdout || (optRes.ok ? "OK" : optRes.stderr)}`);
-    if (!optRes.ok) {
-      sendJson(res, 500, { ok: false, error: "画像最適化に失敗しました。", logs, savedFiles });
+    const pipe = await runSyncPipeline({
+      responder,
+      logs,
+      publish,
+      commitMessage: `add ${savedFiles.length} gallery image${savedFiles.length > 1 ? "s" : ""}`,
+    });
+
+    if (!pipe.ok) {
+      responder.finish(500, { ok: false, error: pipe.error, logs, savedFiles });
       return;
     }
 
-    // 4. Sync content (data.js, feed.xml, sitemap.xml)
-    const syncRes = await runProcess(process.execPath, ["scripts/sync-content.mjs"]);
-    logs.push(`[sync-content] ${syncRes.stdout || (syncRes.ok ? "OK" : syncRes.stderr)}`);
-    if (!syncRes.ok) {
-      sendJson(res, 500, { ok: false, error: "コンテンツ同期に失敗しました。", logs, savedFiles });
-      return;
-    }
-
-    // 5. Verify site integrity
-    const checkRes = await runProcess(process.execPath, ["scripts/check-site.mjs"]);
-    logs.push(`[check-site] ${checkRes.stdout || (checkRes.ok ? "OK" : checkRes.stderr)}`);
-    if (!checkRes.ok) {
-      sendJson(res, 500, { ok: false, error: "サイト整合性チェックに失敗しました。", logs, savedFiles });
-      return;
-    }
-
-    // 6. Optional git commit & push
-    let pushed = false;
-    if (publish) {
-      const addRes = await runProcess("git", [
-        "add",
-        "-A",
-        "data.js",
-        "feed.xml",
-        "sitemap.xml",
-        "assets/screenshots/",
-        "assets/photos/",
-        "assets/art/",
-        "assets/worlds/",
-        "assets/thumbs/",
-      ]);
-      if (!addRes.ok) {
-        logs.push(`[git add] ${addRes.stderr}`);
-        sendJson(res, 500, { ok: false, error: "git add に失敗しました。", logs, savedFiles });
-        return;
-      }
-
-      const diffRes = await runProcess("git", ["diff", "--cached", "--quiet"]);
-      if (diffRes.ok) {
-        logs.push("[git] コミット対象の変更がありませんでした。");
-      } else {
-        const msg = `add ${savedFiles.length} gallery image${savedFiles.length > 1 ? "s" : ""}`;
-        const commitRes = await runProcess("git", ["commit", "-m", msg]);
-        logs.push(`[git commit] ${commitRes.stdout || commitRes.stderr}`);
-        if (!commitRes.ok) {
-          sendJson(res, 500, { ok: false, error: "git commit に失敗しました。", logs, savedFiles });
-          return;
-        }
-        const pushRes = await runProcess("git", ["push", "origin", "main"]);
-        logs.push(`[git push] ${pushRes.stdout || pushRes.stderr || "Pushed to origin/main"}`);
-        if (!pushRes.ok) {
-          sendJson(res, 500, { ok: false, error: "git push に失敗しました。", logs, savedFiles });
-          return;
-        }
-        pushed = true;
-      }
-    }
-
-    sendJson(res, 200, {
+    responder.finish(200, {
       ok: true,
       count: savedFiles.length,
       savedFiles,
-      pushed,
+      pushed: pipe.pushed,
       logs,
     });
   } catch (err) {
     logs.push(`[error] ${err.message}`);
-    sendJson(res, 500, { ok: false, error: err.message, logs });
+    responder.finish(500, { ok: false, error: err.message, logs });
+  } finally {
+    isProcessingJob = false;
+  }
+}
+
+function resolveAllowedAssetPath(relPath) {
+  const norm = String(relPath || "").replace(/\\/g, "/").replace(/^\.\//, "");
+  for (const [cat, dir] of Object.entries(CATEGORY_DIRS)) {
+    const abs = path.resolve(ROOT, norm);
+    const dirWithSep = dir.endsWith(path.sep) ? dir : dir + path.sep;
+    if (abs.startsWith(dirWithSep) && fs.existsSync(abs) && fs.statSync(abs).isFile()) {
+      const ext = path.extname(abs).toLowerCase();
+      if (IMAGE_EXTS.has(ext)) {
+        return { abs, cat, name: path.basename(abs) };
+      }
+    }
+  }
+  return null;
+}
+
+function removeAssociatedThumb(cat, filename) {
+  const thumbDir = THUMB_SUBDIRS[cat];
+  if (!thumbDir) return;
+  const thumbPath = path.join(thumbDir, `${path.parse(filename).name}.webp`);
+  if (fs.existsSync(thumbPath)) {
+    try {
+      fs.unlinkSync(thumbPath);
+    } catch {
+      // Ignore unlink error
+    }
+  }
+}
+
+async function handleManageApi(req, res, useStream) {
+  if (isProcessingJob) {
+    sendJson(res, 409, { ok: false, error: "別の同期処理を実行中です。完了までお待ちください。" });
+    return;
+  }
+
+  let body;
+  try {
+    body = await readJsonBody(req);
+  } catch (err) {
+    sendJson(res, 400, { ok: false, error: err.message });
+    return;
+  }
+
+  const action = String(body.action || "");
+  const items = Array.isArray(body.items) ? body.items : [];
+  const targetCategory = String(body.targetCategory || "");
+  const publish = Boolean(body.publish);
+
+  if (!["delete", "move"].includes(action) || items.length === 0) {
+    sendJson(res, 400, { ok: false, error: "操作または対象画像が不正です。" });
+    return;
+  }
+  if (action === "move" && !CATEGORY_DIRS[targetCategory]) {
+    sendJson(res, 400, { ok: false, error: `移動先カテゴリが不正です: ${targetCategory}` });
+    return;
+  }
+
+  isProcessingJob = true;
+  const responder = createStreamResponder(res, useStream);
+  const logs = [];
+  let affected = 0;
+
+  try {
+    responder.step("place", "running", action === "delete" ? "画像を削除中..." : `画像を ${targetCategory} へ移動中...`);
+    for (const rel of items) {
+      const resolved = resolveAllowedAssetPath(rel);
+      if (!resolved) {
+        logs.push(`スキップ（対象外）: ${rel}`);
+        continue;
+      }
+      if (action === "delete") {
+        fs.unlinkSync(resolved.abs);
+        removeAssociatedThumb(resolved.cat, resolved.name);
+        logs.push(`削除: ${rel}`);
+        affected += 1;
+      } else if (action === "move") {
+        if (resolved.cat === targetCategory) {
+          logs.push(`スキップ（同一カテゴリ）: ${rel}`);
+          continue;
+        }
+        const destDir = CATEGORY_DIRS[targetCategory];
+        fs.mkdirSync(destDir, { recursive: true });
+        const destPath = resolveUniquePath(destDir, resolved.name);
+        fs.renameSync(resolved.abs, destPath);
+        removeAssociatedThumb(resolved.cat, resolved.name);
+        logs.push(`移動: ${rel} -> ${path.relative(ROOT, destPath).replace(/\\/g, "/")}`);
+        affected += 1;
+      }
+    }
+
+    if (affected === 0) {
+      responder.step("place", "error", "処理対象なし");
+      responder.finish(400, { ok: false, error: "処理できる対象画像がありませんでした。", logs });
+      return;
+    }
+    responder.step("place", "done", `${affected}件処理`);
+
+    const commitMsg =
+      action === "delete"
+        ? `remove ${affected} gallery image${affected > 1 ? "s" : ""}`
+        : `move ${affected} gallery image${affected > 1 ? "s" : ""} to ${targetCategory}`;
+
+    const pipe = await runSyncPipeline({
+      responder,
+      logs,
+      publish,
+      commitMessage: commitMsg,
+    });
+
+    if (!pipe.ok) {
+      responder.finish(500, { ok: false, error: pipe.error, logs });
+      return;
+    }
+
+    responder.finish(200, {
+      ok: true,
+      count: affected,
+      action,
+      pushed: pipe.pushed,
+      logs,
+    });
+  } catch (err) {
+    logs.push(`[error] ${err.message}`);
+    responder.finish(500, { ok: false, error: err.message, logs });
   } finally {
     isProcessingJob = false;
   }
@@ -421,6 +754,7 @@ async function handleUploadApi(req, res) {
 const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url || "/", `http://${HOST}:${PORT}`);
   const reqPath = decodeURIComponent(urlObj.pathname);
+  const useStream = urlObj.searchParams.get("stream") === "1";
 
   // Local-only Uploader UI & APIs
   if (reqPath === "/__upload" || reqPath === "/__upload/") {
@@ -458,11 +792,29 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  if (reqPath === "/__api/existing-names" && req.method === "GET") {
+    sendJson(res, 200, { ok: true, names: Array.from(collectExistingBasenames()) });
+    return;
+  }
+
   if (reqPath === "/__api/recent" && req.method === "GET") {
-    const source = urlObj.searchParams.get("source") || "all";
-    const limit = Number(urlObj.searchParams.get("limit") || 60);
-    const items = scanRecentScreenshots(source, limit);
-    sendJson(res, 200, { ok: true, items });
+    const result = scanRecentScreenshots({
+      sourceFilter: urlObj.searchParams.get("source") || "all",
+      period: urlObj.searchParams.get("period") || "all",
+      query: urlObj.searchParams.get("q") || "",
+      hideImported: urlObj.searchParams.get("hideImported") === "1",
+      offset: Number(urlObj.searchParams.get("offset") || 0),
+      limit: Number(urlObj.searchParams.get("limit") || 60),
+    });
+    sendJson(res, 200, { ok: true, ...result });
+    return;
+  }
+
+  if (reqPath === "/__api/published" && req.method === "GET") {
+    const cat = urlObj.searchParams.get("category") || "all";
+    const q = urlObj.searchParams.get("q") || "";
+    const items = listPublishedMedia(cat, q);
+    sendJson(res, 200, { ok: true, items, total: items.length });
     return;
   }
 
@@ -484,7 +836,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (reqPath === "/__api/upload" && req.method === "POST") {
-    await handleUploadApi(req, res);
+    await handleUploadApi(req, res, useStream);
+    return;
+  }
+
+  if (reqPath === "/__api/manage" && req.method === "POST") {
+    await handleManageApi(req, res, useStream);
     return;
   }
 

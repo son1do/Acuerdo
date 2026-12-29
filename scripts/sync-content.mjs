@@ -1126,6 +1126,25 @@ function scanLocalArt(existingArt) {
   const dirPath = path.join(ROOT_DIR, "assets", "art");
   if (!fs.existsSync(dirPath)) return existingArt;
 
+  const metaOverrides = new Map();
+  const metaPath = path.join(dirPath, "art.json");
+  if (fs.existsSync(metaPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+      if (Array.isArray(parsed)) {
+        parsed.forEach((m) => {
+          if (m && m.file) {
+            const f = String(m.file).toLowerCase();
+            metaOverrides.set(f, m);
+            metaOverrides.set(path.parse(f).name, m);
+          }
+        });
+      }
+    } catch {
+      // Ignore invalid art.json
+    }
+  }
+
   const existingByImage = new Map(existingArt.map((a) => [a.image, a]));
   const existingByBase = new Map(
     existingArt.map((a) => [stripExtPath(a.image), a])
@@ -1155,21 +1174,25 @@ function scanLocalArt(existingArt) {
       stat.mtime
     );
 
+    const override =
+      metaOverrides.get(entry.name.toLowerCase()) ||
+      metaOverrides.get(path.parse(entry.name).name.toLowerCase()) ||
+      null;
     const item = existing
       ? {
-          title: existing.title || "",
+          title: (override && override.title) || existing.title || "",
           game: existing.game || "Art",
-          artist: existing.artist || "",
+          artist: (override && override.artist) || existing.artist || "",
           date: resolvedDate,
-          caption: existing.caption || "",
+          caption: (override && override.caption) || existing.caption || "",
           image: relPath,
         }
       : {
-          title: "",
+          title: (override && override.title) || "",
           game: "Art",
-          artist: "",
+          artist: (override && override.artist) || "",
           date: resolvedDate,
-          caption: "",
+          caption: (override && override.caption) || "",
           image: relPath,
         };
     if (!item.artist) delete item.artist;
@@ -1192,8 +1215,16 @@ function scanLocalWorlds(existingWorlds = []) {
       const parsed = JSON.parse(fs.readFileSync(metaPath, "utf8"));
       if (Array.isArray(parsed)) {
         parsed.forEach((m) => {
-          if (m && m.file) metaOverrides.set(String(m.file).toLowerCase(), m);
-          if (m && m.image) metaOverrides.set(path.basename(String(m.image)).toLowerCase(), m);
+          if (m && m.file) {
+            const f = String(m.file).toLowerCase();
+            metaOverrides.set(f, m);
+            metaOverrides.set(path.parse(f).name, m);
+          }
+          if (m && m.image) {
+            const b = path.basename(String(m.image)).toLowerCase();
+            metaOverrides.set(b, m);
+            metaOverrides.set(path.parse(b).name, m);
+          }
         });
       }
     } catch {
