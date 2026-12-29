@@ -9,6 +9,7 @@ const GITHUB_USER = process.env.GITHUB_USER || "son1do";
 const NOTE_ID = process.env.NOTE_ID || "sonido3";
 const LETTERBOXD_USER = process.env.LETTERBOXD_USER || "Sonido3";
 const YOUTUBE_CHANNEL_ID = process.env.YOUTUBE_CHANNEL_ID || "UCO-IT09I8v0uWT8fhXIvDpw";
+const YOUTUBE_HANDLE = process.env.YOUTUBE_HANDLE || "sonido333";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 
 const USER_AGENT = "Acuerdo-Sync/1.0";
@@ -1508,6 +1509,31 @@ function inferMovieCategory(title) {
   return "Video";
 }
 
+async function fetchYoutubeVideoMeta(videoId) {
+  try {
+    const res = await fetchWithTimeout(`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Accept-Language": "ja,en;q=0.9",
+        Cookie: "CONSENT=YES+cb.20210328-17-p0.en+FX+417",
+      },
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const titleMatch =
+      html.match(/<meta name="title" content="([^"]+)"/) ||
+      html.match(/<title>([\s\S]*?) - YouTube<\/title>/);
+    const dateMatch =
+      html.match(/"publishDate":"(\d{4}-\d{2}-\d{2})/) ||
+      html.match(/"uploadDate":"(\d{4}-\d{2}-\d{2})/);
+    const title = decodeHtmlEntities(titleMatch ? titleMatch[1].trim() : "");
+    const publishedAt = dateMatch ? dateMatch[1].replace(/-/g, ".") : "";
+    return { title, publishedAt };
+  } catch {
+    return null;
+  }
+}
+
 async function fetchYoutubeChannelVideos(existingMovies = []) {
   const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
   const res = await fetchWithTimeout(rssUrl, {
@@ -1540,6 +1566,40 @@ async function fetchYoutubeChannelVideos(existingMovies = []) {
       thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
       url: `https://www.youtube.com/watch?v=${id}`,
     });
+  }
+
+  // Also discover older videos beyond the 15-item RSS cap from the channel /videos page
+  try {
+    const chRes = await fetchWithTimeout(`https://www.youtube.com/@${YOUTUBE_HANDLE}/videos`, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Accept-Language": "ja,en;q=0.9",
+        Cookie: "CONSENT=YES+cb.20210328-17-p0.en+FX+417",
+      },
+    });
+    if (chRes.ok) {
+      const chHtml = await chRes.text();
+      const pageIds = Array.from(
+        new Set([...chHtml.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)].map((m) => m[1]))
+      );
+      for (const id of pageIds) {
+        if (byId.has(id) && byId.get(id).title && byId.get(id).publishedAt) continue;
+        const meta = await fetchYoutubeVideoMeta(id);
+        const prev = byId.get(id) || {};
+        const title = (meta && meta.title) || prev.title || id;
+        const publishedAt = (meta && meta.publishedAt) || prev.publishedAt || "";
+        byId.set(id, {
+          id,
+          title,
+          publishedAt,
+          category: prev.category || inferMovieCategory(title),
+          thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+          url: `https://www.youtube.com/watch?v=${id}`,
+        });
+      }
+    }
+  } catch {
+    // Non-fatal: RSS items are still preserved
   }
 
   return Array.from(byId.values()).sort((a, b) =>

@@ -57,22 +57,38 @@
   let ytPlayer = null;
   let ytApiPromise = null;
   let volumeSyncTimer = null;
+  let isDraggingVolume = false;
+  let volumeLockUntil = 0;
 
   function loadYouTubeIframeApi() {
     if (window.YT && typeof window.YT.Player === "function") {
       return Promise.resolve(window.YT);
     }
     if (ytApiPromise) return ytApiPromise;
-    ytApiPromise = new Promise((resolve) => {
+    ytApiPromise = new Promise((resolve, reject) => {
+      let settled = false;
+      const done = (val, isErr = false) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (isErr) {
+          ytApiPromise = null;
+          reject(val);
+        } else {
+          resolve(val);
+        }
+      };
+      const timer = setTimeout(() => done(new Error("YouTube API timeout"), true), 4000);
       const prev = window.onYouTubeIframeAPIReady;
       window.onYouTubeIframeAPIReady = () => {
         if (typeof prev === "function") prev();
-        resolve(window.YT);
+        done(window.YT);
       };
       if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
         const tag = document.createElement("script");
         tag.src = "https://www.youtube.com/iframe_api";
         tag.async = true;
+        tag.onerror = () => done(new Error("YouTube API load error"), true);
         document.head.appendChild(tag);
       }
     });
@@ -102,6 +118,7 @@
   function startVolumePoll() {
     if (volumeSyncTimer) clearInterval(volumeSyncTimer);
     volumeSyncTimer = setInterval(() => {
+      if (document.hidden || isDraggingVolume || performance.now() < volumeLockUntil) return;
       if (!ytPlayer || typeof ytPlayer.getVolume !== "function") return;
       try {
         const muted = typeof ytPlayer.isMuted === "function" && ytPlayer.isMuted();
@@ -137,7 +154,18 @@
   }
 
   if (volumeSlider) {
+    volumeSlider.addEventListener("pointerdown", () => {
+      isDraggingVolume = true;
+    });
+    const releaseDrag = () => {
+      isDraggingVolume = false;
+      volumeLockUntil = performance.now() + 800;
+    };
+    volumeSlider.addEventListener("pointerup", releaseDrag);
+    volumeSlider.addEventListener("pointercancel", releaseDrag);
+    volumeSlider.addEventListener("change", releaseDrag);
     volumeSlider.addEventListener("input", () => {
+      volumeLockUntil = performance.now() + 800;
       currentVolume = Math.max(0, Math.min(100, Number(volumeSlider.value) || 0));
       syncVolumeUI();
       applyPlayerVolume();
@@ -149,6 +177,11 @@
     });
   }
 
+  function renderFallbackIframe(video) {
+    const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0`;
+    playerFrame.innerHTML = `<iframe src="${embedUrl}" title="${escapeHtml(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  }
+
   // Read initial ?v= query param
   const initParams = new URLSearchParams(window.location.search);
   const initVideoId = (initParams.get("v") || "").trim();
@@ -156,7 +189,7 @@
     activeId = initVideoId;
   }
 
-  function renderPlayer(video, autoplay = false) {
+  function renderPlayer(video, autoplay = false, syncUrl = true) {
     if (!video) return;
     activeId = video.id;
     const idx = filteredList.findIndex((m) => m.id === video.id);
@@ -181,32 +214,36 @@
         destroyPlayer();
         playerFrame.innerHTML = `<div id="movie-yt-player"></div>`;
         const targetId = video.id;
-        loadYouTubeIframeApi().then((YT) => {
-          if (activeId !== targetId) return;
-          const hostEl = document.getElementById("movie-yt-player");
-          if (!hostEl) return;
-          ytPlayer = new YT.Player(hostEl, {
-            host: "https://www.youtube-nocookie.com",
-            videoId: targetId,
-            playerVars: {
-              autoplay: 1,
-              rel: 0,
-              modestbranding: 1,
-            },
-            events: {
-              onReady: (ev) => {
-                if (currentVolume === 0) {
-                  ev.target.mute();
-                } else {
-                  ev.target.unMute();
-                  ev.target.setVolume(currentVolume);
-                }
-                ev.target.playVideo();
-                startVolumePoll();
+        loadYouTubeIframeApi()
+          .then((YT) => {
+            if (activeId !== targetId) return;
+            const hostEl = document.getElementById("movie-yt-player");
+            if (!hostEl) return;
+            ytPlayer = new YT.Player(hostEl, {
+              host: "https://www.youtube-nocookie.com",
+              videoId: targetId,
+              playerVars: {
+                autoplay: 1,
+                rel: 0,
+                modestbranding: 1,
               },
-            },
+              events: {
+                onReady: (ev) => {
+                  if (currentVolume === 0) {
+                    ev.target.mute();
+                  } else {
+                    ev.target.unMute();
+                    ev.target.setVolume(currentVolume);
+                  }
+                  ev.target.playVideo();
+                  startVolumePoll();
+                },
+              },
+            });
+          })
+          .catch(() => {
+            if (activeId === targetId) renderFallbackIframe(video);
           });
-        });
       }
     } else {
       destroyPlayer();
@@ -226,7 +263,9 @@
       }
     }
 
-    syncQueryParams({ v: video.id });
+    if (syncUrl) {
+      syncQueryParams({ v: video.id });
+    }
     gridEl.querySelectorAll(".movie-card").forEach((card) => {
       const playing = card.getAttribute("data-video-id") === activeId;
       card.classList.toggle("is-playing", playing);
@@ -267,6 +306,10 @@
 
     if (countEl) countEl.textContent = `${filteredList.length} 本`;
     if (emptyEl) emptyEl.hidden = filteredList.length > 0;
+    if (activeIndexEl) {
+      const activePos = filteredList.findIndex((m) => m.id === activeId);
+      activeIndexEl.textContent = activePos >= 0 ? `${activePos + 1} / ${filteredList.length}` : "";
+    }
 
     gridEl.innerHTML = filteredList
       .map((m) => {
@@ -351,6 +394,7 @@
   if (prevBtn) prevBtn.addEventListener("click", () => stepVideo(-1));
   if (nextBtn) nextBtn.addEventListener("click", () => stepVideo(1));
 
+  let copyResetTimer = null;
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
       const active = movies.find((m) => m.id === activeId);
@@ -359,10 +403,11 @@
         await copyTextWithFallback(shareUrl);
         const span = copyBtn.querySelector("span");
         if (span) {
-          const orig = span.textContent;
           span.textContent = "コピーしました";
-          setTimeout(() => {
-            span.textContent = orig;
+          if (copyResetTimer) clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(() => {
+            copyResetTimer = null;
+            span.textContent = "リンクをコピー";
           }, 1600);
         }
       } catch {
@@ -374,5 +419,5 @@
   renderCategoryPills();
   renderGrid();
   const initialVideo = movies.find((m) => m.id === activeId) || movies[0];
-  renderPlayer(initialVideo, Boolean(initVideoId));
+  renderPlayer(initialVideo, Boolean(initVideoId), Boolean(initVideoId));
 })();

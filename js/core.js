@@ -690,6 +690,15 @@
       });
     });
 
+    (data.movies || []).forEach((m) => {
+      items.push({
+        type: "Movie",
+        title: m.title || "Movie",
+        sub: [m.category, m.publishedAt].filter(Boolean).join(" · "),
+        href: `./movie.html?v=${encodeURIComponent(m.id)}`,
+      });
+    });
+
     (data.worlds || []).forEach((w) => {
       items.push({
         type: "World",
@@ -936,7 +945,13 @@
       return;
     }
 
+    const SW_DISMISS_KEY = "sonido_sw_toast_dismissed";
     function showUpdateToast() {
+      try {
+        if (sessionStorage.getItem(SW_DISMISS_KEY) === "1") return;
+      } catch {
+        // Ignore storage errors
+      }
       if (document.querySelector(".sw-update-toast")) return;
       const toast = document.createElement("div");
       toast.className = "sw-update-toast";
@@ -949,7 +964,16 @@
       const reloadBtn = toast.querySelector(".sw-update-btn");
       const dismissBtn = toast.querySelector(".sw-update-dismiss");
       if (reloadBtn) reloadBtn.addEventListener("click", () => window.location.reload());
-      if (dismissBtn) dismissBtn.addEventListener("click", () => toast.remove());
+      if (dismissBtn) {
+        dismissBtn.addEventListener("click", () => {
+          try {
+            sessionStorage.setItem(SW_DISMISS_KEY, "1");
+          } catch {
+            // Ignore storage errors
+          }
+          toast.remove();
+        });
+      }
       document.body.appendChild(toast);
       requestAnimationFrame(() => toast.classList.add("is-visible"));
     }

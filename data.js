@@ -1886,6 +1886,30 @@ window.SONIDO_DATA = {
       "category": "FF14",
       "thumb": "https://i.ytimg.com/vi/JSO7Q_Uw_sQ/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=JSO7Q_Uw_sQ"
+    },
+    {
+      "id": "W7CfKi1-GP8",
+      "title": "FF14　機工城アレキサンダー起動編零式１層ノージャンプキル黒魔道士視点",
+      "publishedAt": "2015.10.17",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/W7CfKi1-GP8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=W7CfKi1-GP8"
+    },
+    {
+      "id": "HoI9B-l7sQI",
+      "title": "W5th【FF14】機工城アレキサンダー起動編零式４層【黒魔道士視点】",
+      "publishedAt": "2015.09.16",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/HoI9B-l7sQI/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=HoI9B-l7sQI"
+    },
+    {
+      "id": "UjSEXC0SzLk",
+      "title": "【FF14】機工城アレキサンダー起動編零式３層【黒魔道士視点】",
+      "publishedAt": "2015.09.06",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/UjSEXC0SzLk/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=UjSEXC0SzLk"
     }
   ],
   "screenshots": [
