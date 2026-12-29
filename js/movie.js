@@ -43,12 +43,40 @@
   const DEFAULT_VOLUME = 30;
   let currentVolume = DEFAULT_VOLUME;
   try {
-    const saved = Number(localStorage.getItem(VOLUME_KEY));
-    if (Number.isFinite(saved) && saved >= 0 && saved <= 100) {
-      currentVolume = saved;
+    const raw = localStorage.getItem(VOLUME_KEY);
+    if (raw !== null && raw !== "") {
+      const saved = Number(raw);
+      if (Number.isFinite(saved) && saved >= 0 && saved <= 100) {
+        currentVolume = saved;
+      }
     }
   } catch {
     // Ignore storage errors
+  }
+
+  let ytPlayer = null;
+  let ytApiPromise = null;
+  let volumeSyncTimer = null;
+
+  function loadYouTubeIframeApi() {
+    if (window.YT && typeof window.YT.Player === "function") {
+      return Promise.resolve(window.YT);
+    }
+    if (ytApiPromise) return ytApiPromise;
+    ytApiPromise = new Promise((resolve) => {
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof prev === "function") prev();
+        resolve(window.YT);
+      };
+      if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+    });
+    return ytApiPromise;
   }
 
   function syncVolumeUI() {
@@ -57,40 +85,56 @@
   }
   syncVolumeUI();
 
-  function sendPlayerCommand(func, args = []) {
-    const iframe = playerFrame.querySelector("iframe");
-    if (!iframe || !iframe.contentWindow) return;
-    try {
-      iframe.contentWindow.postMessage(
-        JSON.stringify({ event: "command", func, args }),
-        "https://www.youtube-nocookie.com"
-      );
-    } catch {
-      // Ignore cross-origin postMessage errors
-    }
-  }
-
   function applyPlayerVolume() {
-    if (currentVolume === 0) {
-      sendPlayerCommand("mute");
-    } else {
-      sendPlayerCommand("unMute");
-      sendPlayerCommand("setVolume", [currentVolume]);
-    }
-  }
-
-  window.addEventListener("message", (e) => {
-    if (e.origin !== "https://www.youtube-nocookie.com") return;
-    if (typeof e.data !== "string") return;
+    if (!ytPlayer || typeof ytPlayer.setVolume !== "function") return;
     try {
-      const msg = JSON.parse(e.data);
-      if (msg.event === "onReady" || msg.event === "initialDelivery") {
-        applyPlayerVolume();
+      if (currentVolume === 0) {
+        ytPlayer.mute();
+      } else {
+        if (typeof ytPlayer.unMute === "function") ytPlayer.unMute();
+        ytPlayer.setVolume(currentVolume);
       }
     } catch {
-      // Ignore non-JSON messages
+      // Ignore player state errors
     }
-  });
+  }
+
+  function startVolumePoll() {
+    if (volumeSyncTimer) clearInterval(volumeSyncTimer);
+    volumeSyncTimer = setInterval(() => {
+      if (!ytPlayer || typeof ytPlayer.getVolume !== "function") return;
+      try {
+        const muted = typeof ytPlayer.isMuted === "function" && ytPlayer.isMuted();
+        const ytVol = muted ? 0 : Math.round(Number(ytPlayer.getVolume()));
+        if (Number.isFinite(ytVol) && ytVol !== currentVolume) {
+          currentVolume = Math.max(0, Math.min(100, ytVol));
+          syncVolumeUI();
+          try {
+            localStorage.setItem(VOLUME_KEY, String(currentVolume));
+          } catch {
+            // Ignore storage errors
+          }
+        }
+      } catch {
+        // Ignore transient API errors
+      }
+    }, 500);
+  }
+
+  function destroyPlayer() {
+    if (volumeSyncTimer) {
+      clearInterval(volumeSyncTimer);
+      volumeSyncTimer = null;
+    }
+    if (ytPlayer && typeof ytPlayer.destroy === "function") {
+      try {
+        ytPlayer.destroy();
+      } catch {
+        // Ignore destroy errors
+      }
+    }
+    ytPlayer = null;
+  }
 
   if (volumeSlider) {
     volumeSlider.addEventListener("input", () => {
@@ -125,29 +169,47 @@
     if (ytLink) ytLink.href = video.url || `https://www.youtube.com/watch?v=${video.id}`;
 
     if (autoplay) {
-      const originParam =
-        window.location.origin && window.location.origin !== "null"
-          ? `&origin=${encodeURIComponent(window.location.origin)}`
-          : "";
-      const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0&enablejsapi=1${originParam}`;
-      playerFrame.innerHTML = `<iframe src="${embedUrl}" title="${escapeHtml(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-      const iframe = playerFrame.querySelector("iframe");
-      if (iframe) {
-        iframe.addEventListener("load", () => {
-          try {
-            iframe.contentWindow.postMessage(
-              JSON.stringify({ event: "listening", id: 1 }),
-              "https://www.youtube-nocookie.com"
-            );
-          } catch {
-            // Ignore
-          }
+      if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+        try {
+          ytPlayer.loadVideoById(video.id);
           applyPlayerVolume();
-          setTimeout(applyPlayerVolume, 400);
-          setTimeout(applyPlayerVolume, 1000);
+        } catch {
+          destroyPlayer();
+        }
+      }
+      if (!ytPlayer) {
+        destroyPlayer();
+        playerFrame.innerHTML = `<div id="movie-yt-player"></div>`;
+        const targetId = video.id;
+        loadYouTubeIframeApi().then((YT) => {
+          if (activeId !== targetId) return;
+          const hostEl = document.getElementById("movie-yt-player");
+          if (!hostEl) return;
+          ytPlayer = new YT.Player(hostEl, {
+            host: "https://www.youtube-nocookie.com",
+            videoId: targetId,
+            playerVars: {
+              autoplay: 1,
+              rel: 0,
+              modestbranding: 1,
+            },
+            events: {
+              onReady: (ev) => {
+                if (currentVolume === 0) {
+                  ev.target.mute();
+                } else {
+                  ev.target.unMute();
+                  ev.target.setVolume(currentVolume);
+                }
+                ev.target.playVideo();
+                startVolumePoll();
+              },
+            },
+          });
         });
       }
     } else {
+      destroyPlayer();
       const thumbUrl = video.thumb || `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/hqdefault.jpg`;
       playerFrame.innerHTML = `
         <button type="button" class="movie-facade-btn" id="movie-play-trigger" aria-label="${escapeHtml(video.title)} を再生">
