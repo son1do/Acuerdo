@@ -473,7 +473,7 @@
       const thumbUrl = video.thumb || `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/hqdefault.jpg`;
       playerFrame.innerHTML = `
         <button type="button" class="movie-facade-btn" id="movie-play-trigger" aria-label="${escapeHtml(video.title)} を再生">
-          <img class="movie-facade-img" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(video.title)}" />
+          <img class="movie-facade-img" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(video.title)}" width="1280" height="720" fetchpriority="high" decoding="async" />
           <span class="movie-facade-scrim" aria-hidden="true"></span>
           <span class="movie-play-badge" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 19 12 7 19 7 5" /></svg>

@@ -479,7 +479,8 @@
                 class="gallery-thumb"
                 src="${escapeHtml(shot.thumb || shot.image)}"
                 alt="${escapeHtml(shot.title || `${shot.game || "Gallery"} 画像`)}"
-                loading="lazy"
+                loading="${idx < 4 ? "eager" : "lazy"}"
+                ${idx < 4 ? 'fetchpriority="high"' : ""}
                 decoding="async"
               />
             </div>

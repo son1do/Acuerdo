@@ -55,7 +55,9 @@
 - `about.html` — プロフィール・Favorites・Environment をまとめた 2 カラム専用ページ
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（カテゴリ別 Embed 色分け・下書き自動保存・右カラムに難易度切替＆ランク付き「Orbital Rhythm」ミニゲーム）
 - `feed.xml` — Works・Note・Films・Movie の最新更新を自動生成する RSS 2.0 フィード
-- `robots.txt` / `sitemap.xml` — 検索エンジン向けのクローラー案内と全 11 ページのサイトマップ（`sync-content.mjs` で自動更新）
+- `robots.txt` / `sitemap.xml` / `llms.txt` / `humans.txt` / `.well-known/security.txt` — 検索エンジン・AI クローラー案内、全 11 ページサイトマップ、制作クレジット、セキュリティ連絡先
+- `favicon.ico` / `assets/icon.svg` / `assets/apple-touch-icon.png` / `assets/icon-192.png` / `assets/icon-512.png` — マルチデバイス＆PWA 対応アイコン一式
+- `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に公開用アセットのみ（`scripts/`・`worker/` 等を除外）を GitHub Pages へ自動デプロイするワークフロー
 - `404.html` — Membrane デザイン準拠のカスタム 404 ページ（ランダム遷移ボタン・コマンドパレット起動・全ページクイックリンク付き）
 - `scripts/check-site.mjs` — 全 HTML ページのナビ・重複 ID・ローカル参照・OGP・CSS 構文＆変数定義・`sw.js` プリキャッシュ・`data.js` 画像実在・任意外部リンク切れ（`--check-links`）を一括検証するチェックスクリプト
 - `styles.css` — Membrane カラー・タイポグラフィ・共通 UI・M3 レスポンシブブレイクポイントのベーススタイル

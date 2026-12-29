@@ -16,11 +16,11 @@
   --border-strong: rgba(255, 255, 255, 0.2);
   --border-warm: rgba(245, 235, 210, 0.28);
 
-  /* Foreground & Warm Ivory Accent (WCAG AA compliant on #08080a / #101013) */
+  /* Foreground & Warm Ivory Accent (WCAG AA >= 4.5:1 on #08080a / #101013) */
   --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.76);
-  --text-muted: rgba(255, 255, 255, 0.6);
-  --text-subtle: rgba(255, 255, 255, 0.54);
+  --text-secondary: rgba(255, 255, 255, 0.8);
+  --text-muted: rgba(255, 255, 255, 0.66);
+  --text-subtle: rgba(255, 255, 255, 0.58);
   --accent-ivory: #f5ebd2;
   --accent-warm: #f5ebd2;
   --accent-cool: #82828c;
@@ -4120,6 +4120,87 @@ img.is-img-loaded {
   opacity: 1;
   filter: blur(0);
   transition: opacity 280ms var(--ease-out), filter 320ms var(--ease-out);
+}
+
+/* ==========================================================================
+   #22 Skip Link, #23 Noscript Fallback, #25 EN Lead, #20 Print Styles
+   ========================================================================== */
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  background: var(--accent-ivory);
+  color: var(--bg);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  transition: top 160ms var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 14px;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.noscript-banner {
+  padding: 10px 16px;
+  background: #18181f;
+  border-bottom: 1px solid var(--border-warm);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.noscript-banner a {
+  color: var(--accent-ivory);
+  text-decoration: underline;
+}
+
+.about-en-lead {
+  margin: 0 0 14px;
+  font-size: var(--text-xs);
+  line-height: 1.65;
+  color: var(--text-subtle);
+  letter-spacing: 0.01em;
+}
+
+@media print {
+  .membrane-page-bg,
+  .membrane-canvas,
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .back-to-top,
+  .page-head-actions,
+  .orbital-game-card,
+  .hero-scroll-hairline {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .surface-card,
+  .surface-elevated,
+  .work-card {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: underline !important;
+  }
 }
 
 /* ==========================================================================
