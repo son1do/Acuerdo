@@ -75,9 +75,9 @@ export default {
       return jsonResponse({ ok: false, error: "Method not allowed." }, 405, corsHeaders);
     }
 
-    if (origin && !allowedOrigins.includes(origin)) {
+    if (!origin || !allowedOrigins.includes(origin)) {
       console.log(
-        JSON.stringify({ level: "warn", event: "origin_blocked", requestId, origin })
+        JSON.stringify({ level: "warn", event: "origin_blocked", requestId, origin: origin || "(empty)" })
       );
       return jsonResponse({ ok: false, error: "Origin not allowed." }, 403, corsHeaders);
     }

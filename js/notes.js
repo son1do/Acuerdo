@@ -397,7 +397,10 @@
         detailPanel &&
         window.matchMedia("(max-width: 720px)").matches
       ) {
-        detailPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        detailPanel.scrollIntoView({
+          behavior: S.prefersReducedMotion() ? "auto" : "smooth",
+          block: "nearest",
+        });
       }
     });
 

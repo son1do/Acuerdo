@@ -169,11 +169,14 @@
       if (btnSpan) btnSpan.textContent = "送信中...";
       setContactStatus("", "");
 
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
       try {
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ category, name, contact, message, website }),
+          ...(controller ? { signal: controller.signal } : {}),
         });
         const body = await res.json().catch(() => ({}));
         if (!res.ok || !body.ok) {
@@ -248,13 +251,17 @@
           }
         }
       } catch (err) {
+        const isTimeout = err && err.name === "AbortError";
         setContactStatus(
-          err instanceof Error && err.message
-            ? err.message
-            : "送信に失敗しました。時間をおいて再度お試しください。",
+          isTimeout
+            ? "送信がタイムアウトしました。通信環境をご確認のうえ再度お試しください。"
+            : err instanceof Error && err.message
+              ? err.message
+              : "送信に失敗しました。時間をおいて再度お試しください。",
           "is-error"
         );
       } finally {
+        if (timeoutId) clearTimeout(timeoutId);
         contactSubmit.disabled = false;
         if (btnSpan) btnSpan.textContent = "送信する";
       }

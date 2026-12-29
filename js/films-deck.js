@@ -372,44 +372,42 @@
     }
 
     function tick(now) {
-      if (!isActive || deckItems.length === 0) {
+      if (!isActive || deckItems.length === 0 || document.hidden) {
         rafId = null;
         return;
       }
       const dtNorm = lastFrameAt > 0 ? Math.min(2.2, Math.max(0.35, (now - lastFrameAt) / 16.6667)) : 1;
       lastFrameAt = now;
 
-      if (!document.hidden) {
-        if (!isDragging) {
-          scrollPos += velocity * dtNorm;
-          velocity *= Math.pow(FRICTION, dtNorm);
-          if (Math.abs(velocity) < 0.15) {
-            const nearest = Math.round(scrollPos);
-            const diff = nearest - scrollPos;
-            velocity += diff * SNAP_SPRING * dtNorm;
-            velocity *= Math.pow(SNAP_DAMPING, dtNorm);
-            if (Math.abs(velocity) < 0.0005) {
-              velocity = 0;
-              if (Math.abs(diff) < 0.01) scrollPos = nearest;
-            }
+      if (!isDragging) {
+        scrollPos += velocity * dtNorm;
+        velocity *= Math.pow(FRICTION, dtNorm);
+        if (Math.abs(velocity) < 0.15) {
+          const nearest = Math.round(scrollPos);
+          const diff = nearest - scrollPos;
+          velocity += diff * SNAP_SPRING * dtNorm;
+          velocity *= Math.pow(SNAP_DAMPING, dtNorm);
+          if (Math.abs(velocity) < 0.0005) {
+            velocity = 0;
+            if (Math.abs(diff) < 0.01) scrollPos = nearest;
           }
         }
-        // Skip DOM layout updates when completely idle (#1)
-        const needsUpdate =
-          isEntering ||
-          isDragging ||
-          velocity !== 0 ||
-          Math.abs(scrollPos - lastRenderedPos) > 0.0001;
-        if (needsUpdate) {
-          lastRenderedPos = scrollPos;
-          updateCards(now);
-        }
+      }
+      // Skip DOM layout updates when completely idle (#1)
+      const needsUpdate =
+        isEntering ||
+        isDragging ||
+        velocity !== 0 ||
+        Math.abs(scrollPos - lastRenderedPos) > 0.0001;
+      if (needsUpdate) {
+        lastRenderedPos = scrollPos;
+        updateCards(now);
       }
       rafId = requestAnimationFrame(tick);
     }
 
     function startLoop() {
-      if (rafId === null && isActive && deckItems.length > 0) {
+      if (rafId === null && isActive && deckItems.length > 0 && !document.hidden) {
         lastFrameAt = 0;
         rafId = requestAnimationFrame(tick);
       }
@@ -482,7 +480,12 @@
       window.addEventListener("mouseup", endDrag);
       window.addEventListener("blur", endDrag);
       document.addEventListener("visibilitychange", () => {
-        if (document.hidden) endDrag();
+        if (document.hidden) {
+          endDrag();
+          stopLoop();
+        } else {
+          startLoop();
+        }
       });
 
       viewport.addEventListener(
