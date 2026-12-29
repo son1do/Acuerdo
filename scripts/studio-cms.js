@@ -8,6 +8,7 @@
   const panelLinksMusic = document.getElementById("panel-links-music");
   const panelFilmsMovie = document.getElementById("panel-films-movie");
   const mediaMetaModal = document.getElementById("media-meta-modal");
+  const diffModal = document.getElementById("cms-diff-modal");
 
   const PLATFORM_IDS = [
     "x",
@@ -50,11 +51,24 @@
     return Object.values(dirty).some(Boolean);
   }
 
+  function syncTabDirtyDots() {
+    const map = {
+      about: dirty.about,
+      "links-music": dirty.links || dirty.music,
+      "films-movie": dirty.films || dirty.movies,
+    };
+    Object.entries(map).forEach(([mode, isDirty]) => {
+      const tab = document.querySelector(`.mode-tab[data-mode="${mode}"]`);
+      if (tab) tab.classList.toggle("is-dirty", Boolean(isDirty));
+    });
+  }
+
   function setDirty(key, flag) {
     if (!(key in dirty)) return;
     dirty[key] = Boolean(flag);
     const badge = document.querySelector(`[data-dirty-badge="${key}"]`);
     if (badge) badge.hidden = !dirty[key];
+    syncTabDirtyDots();
   }
 
   window.addEventListener("beforeunload", (e) => {
@@ -104,6 +118,7 @@
       Object.keys(dirty).forEach((k) => {
         dirty[k] = false;
       });
+      syncTabDirtyDots();
 
       if (!selectedFilmUrl && data.films.length > 0) {
         selectedFilmUrl = data.films[0].url;
@@ -159,11 +174,14 @@
   }
 
   /* ======================== 1. About / Site ======================== */
+  let dragState = null; // { group: 'fav'|'env'|'links'|'music', fromIdx: number }
+
   function renderKvRows(list, kind) {
     return list
       .map(
         (item, idx) => `
-        <div class="cms-kv-row" data-kv-kind="${kind}" data-kv-idx="${idx}">
+        <div class="cms-kv-row" draggable="true" data-kv-kind="${kind}" data-kv-idx="${idx}">
+          <span class="cms-drag-handle" title="ドラッグして並び替え" aria-hidden="true">⋮⋮</span>
           <input type="text" class="cms-input" data-kv-field="label" value="${escapeHtml(item.label)}" placeholder="ラベル (例: Music)" />
           <input type="text" class="cms-input" data-kv-field="value" value="${escapeHtml(item.value)}" placeholder="値 (「 · 」区切りでタグ表示)" />
           <div class="cms-row-btns">
@@ -175,6 +193,33 @@
       `
       )
       .join("");
+  }
+
+  function buildAboutPreviewHtml() {
+    if (!aboutDraft) return "";
+    const favRows = aboutDraft.aboutFavorites
+      .filter((r) => r.label)
+      .slice(0, 6)
+      .map((r) => {
+        const tags = String(r.value || "")
+          .split(/\s*[·・]\s*/)
+          .filter(Boolean)
+          .map((t) => `<span class="cms-preview-tag">${escapeHtml(t)}</span>`)
+          .join("");
+        return `<div class="cms-preview-kv"><span style="color:var(--ink-muted)">${escapeHtml(r.label)}</span><div class="cms-preview-tags">${tags || '<span style="color:var(--ink-muted)">—</span>'}</div></div>`;
+      })
+      .join("");
+    return `
+      <div class="cms-preview-kicker">Live Mini Preview · About</div>
+      <h3 class="cms-preview-title">${escapeHtml(aboutDraft.subtitle || "Subtitle")}</h3>
+      <p class="cms-preview-body">${escapeHtml(aboutDraft.about || "")}</p>
+      ${favRows}
+    `;
+  }
+
+  function updateAboutPreview() {
+    const el = document.getElementById("cms-about-preview");
+    if (el) el.innerHTML = buildAboutPreviewHtml();
   }
 
   function renderAboutPanel() {
@@ -218,7 +263,10 @@
         <div class="cms-kv-list">${renderKvRows(aboutDraft.aboutEnvironment, "env")}</div>
       </div>
 
+      <div class="cms-preview-card" id="cms-about-preview">${buildAboutPreviewHtml()}</div>
+
       <div class="cms-actions">
+        <button type="button" class="btn" data-cms-diff="about">差分を確認</button>
         <button type="button" class="btn" data-cms-save="about" data-publish="0">ローカルに保存</button>
         <button type="button" class="btn btn-primary" data-cms-save="about" data-publish="1">保存して公開（Git Push）</button>
       </div>
@@ -231,11 +279,13 @@
       if (e.target.id === "cms-site-subtitle") {
         aboutDraft.subtitle = e.target.value;
         setDirty("about", true);
+        updateAboutPreview();
         return;
       }
       if (e.target.id === "cms-site-about") {
         aboutDraft.about = e.target.value;
         setDirty("about", true);
+        updateAboutPreview();
         return;
       }
       const row = e.target.closest("[data-kv-kind]");
@@ -246,7 +296,44 @@
       if (list[idx] && field) {
         list[idx][field] = e.target.value;
         setDirty("about", true);
+        updateAboutPreview();
       }
+    });
+
+    panelAbout.addEventListener("dragstart", (e) => {
+      const row = e.target.closest("[data-kv-kind]");
+      if (!row) return;
+      dragState = { group: row.dataset.kvKind, fromIdx: Number(row.dataset.kvIdx) };
+      e.dataTransfer.effectAllowed = "move";
+    });
+    panelAbout.addEventListener("dragover", (e) => {
+      const row = e.target.closest("[data-kv-kind]");
+      if (!row || !dragState || dragState.group !== row.dataset.kvKind) return;
+      e.preventDefault();
+      row.classList.add("is-drag-over");
+    });
+    panelAbout.addEventListener("dragleave", (e) => {
+      const row = e.target.closest("[data-kv-kind]");
+      if (row) row.classList.remove("is-drag-over");
+    });
+    panelAbout.addEventListener("drop", (e) => {
+      const row = e.target.closest("[data-kv-kind]");
+      if (!row || !dragState || dragState.group !== row.dataset.kvKind || !aboutDraft) return;
+      e.preventDefault();
+      row.classList.remove("is-drag-over");
+      const toIdx = Number(row.dataset.kvIdx);
+      const fromIdx = dragState.fromIdx;
+      dragState = null;
+      if (fromIdx === toIdx) return;
+      const list = row.dataset.kvKind === "fav" ? aboutDraft.aboutFavorites : aboutDraft.aboutEnvironment;
+      const [moved] = list.splice(fromIdx, 1);
+      list.splice(toIdx, 0, moved);
+      setDirty("about", true);
+      renderAboutPanel();
+    });
+    panelAbout.addEventListener("dragend", () => {
+      dragState = null;
+      panelAbout.querySelectorAll(".is-drag-over").forEach((el) => el.classList.remove("is-drag-over"));
     });
 
     panelAbout.addEventListener("click", (e) => {
@@ -280,6 +367,11 @@
         renderAboutPanel();
         return;
       }
+      const diffBtn = e.target.closest('[data-cms-diff="about"]');
+      if (diffBtn) {
+        openDiffModal("about");
+        return;
+      }
       const saveBtn = e.target.closest('[data-cms-save="about"]');
       if (saveBtn && aboutDraft) {
         saveSection("about", aboutDraft, saveBtn.dataset.publish === "1");
@@ -297,10 +389,10 @@
           (id) => `<option value="${id}" ${p.id === id ? "selected" : ""}>${id}</option>`
         ).join("");
         return `
-          <div class="cms-card" data-link-idx="${idx}">
+          <div class="cms-card" draggable="true" data-link-idx="${idx}">
             <div class="cms-card-grid">
               <div class="field">
-                <label>アイコン種別</label>
+                <label><span><span class="cms-drag-handle" title="ドラッグして並び替え" aria-hidden="true">⋮⋮</span> アイコン種別</span></label>
                 <select class="select-input cms-select" data-link-field="id">${opts}</select>
               </div>
               <div class="field">
@@ -332,10 +424,10 @@
     const musicHtml = musicDraft
       .map(
         (pl, idx) => `
-        <div class="cms-card" data-music-idx="${idx}">
+        <div class="cms-card" draggable="true" data-music-idx="${idx}">
           <div class="cms-card-grid">
             <div class="field">
-              <label><span>プレイリスト名</span><span class="cms-pill">${pl.trackCount || 0} 曲同期済み</span></label>
+              <label><span><span class="cms-drag-handle" title="ドラッグして並び替え" aria-hidden="true">⋮⋮</span> プレイリスト名</span><span class="cms-pill">${pl.trackCount || 0} 曲同期済み</span></label>
               <input type="text" class="cms-input" data-music-field="title" value="${escapeHtml(pl.title)}" placeholder="プレイリスト名" />
             </div>
             <div class="field">
@@ -377,7 +469,9 @@
           <button type="button" class="btn cms-mini-btn" id="btn-add-link">＋ リンクを追加</button>
         </div>
         <div class="cms-card-list">${linksHtml}</div>
+        <div class="cms-preview-card" id="cms-links-preview">${buildLinksPreviewHtml()}</div>
         <div class="cms-actions">
+          <button type="button" class="btn" data-cms-diff="links">差分を確認</button>
           <button type="button" class="btn" data-cms-save="links" data-publish="0">Links をローカルに保存</button>
           <button type="button" class="btn btn-primary" data-cms-save="links" data-publish="1">Links を保存して公開</button>
         </div>
@@ -390,11 +484,33 @@
         </div>
         <div class="cms-card-list">${musicHtml}</div>
         <div class="cms-actions">
+          <button type="button" class="btn" data-cms-diff="music">差分を確認</button>
           <button type="button" class="btn" data-cms-save="music" data-publish="0">Music をローカルに保存</button>
           <button type="button" class="btn btn-primary" data-cms-save="music" data-publish="1">Music を保存して公開</button>
         </div>
       </div>
     `;
+  }
+
+  function buildLinksPreviewHtml() {
+    const cards = linksDraft
+      .filter((p) => p.name)
+      .map(
+        (p) => `
+        <div class="cms-preview-link-item">
+          <div style="font-size:0.8rem;font-weight:600;color:var(--ink);">${escapeHtml(p.name)}</div>
+          <div style="font-size:0.71rem;color:var(--ivory);opacity:0.82;">${escapeHtml(p.handle || "")}</div>
+          <div style="font-size:0.7rem;color:var(--ink-muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.description || "")}</div>
+        </div>
+      `
+      )
+      .join("");
+    return `<div class="cms-preview-kicker">Live Mini Preview · Links (${linksDraft.filter((p) => p.name).length})</div><div class="cms-preview-links">${cards}</div>`;
+  }
+
+  function updateLinksPreview() {
+    const el = document.getElementById("cms-links-preview");
+    if (el) el.innerHTML = buildLinksPreviewHtml();
   }
 
   if (panelLinksMusic) {
@@ -406,6 +522,7 @@
         if (linksDraft[idx] && field) {
           linksDraft[idx][field] = e.target.value;
           setDirty("links", true);
+          updateLinksPreview();
         }
         return;
       }
@@ -429,6 +546,71 @@
           setDirty("links", true);
         }
       }
+    });
+
+    panelLinksMusic.addEventListener("dragstart", (e) => {
+      const lCard = e.target.closest("[data-link-idx]");
+      if (lCard) {
+        dragState = { group: "links", fromIdx: Number(lCard.dataset.linkIdx) };
+        e.dataTransfer.effectAllowed = "move";
+        return;
+      }
+      const mCard = e.target.closest("[data-music-idx]");
+      if (mCard) {
+        dragState = { group: "music", fromIdx: Number(mCard.dataset.musicIdx) };
+        e.dataTransfer.effectAllowed = "move";
+      }
+    });
+    panelLinksMusic.addEventListener("dragover", (e) => {
+      const lCard = e.target.closest("[data-link-idx]");
+      if (lCard && dragState && dragState.group === "links") {
+        e.preventDefault();
+        lCard.classList.add("is-drag-over");
+        return;
+      }
+      const mCard = e.target.closest("[data-music-idx]");
+      if (mCard && dragState && dragState.group === "music") {
+        e.preventDefault();
+        mCard.classList.add("is-drag-over");
+      }
+    });
+    panelLinksMusic.addEventListener("dragleave", (e) => {
+      const card = e.target.closest("[data-link-idx], [data-music-idx]");
+      if (card) card.classList.remove("is-drag-over");
+    });
+    panelLinksMusic.addEventListener("drop", (e) => {
+      if (!dragState) return;
+      const lCard = e.target.closest("[data-link-idx]");
+      if (lCard && dragState.group === "links") {
+        e.preventDefault();
+        lCard.classList.remove("is-drag-over");
+        const toIdx = Number(lCard.dataset.linkIdx);
+        const fromIdx = dragState.fromIdx;
+        dragState = null;
+        if (fromIdx === toIdx) return;
+        const [moved] = linksDraft.splice(fromIdx, 1);
+        linksDraft.splice(toIdx, 0, moved);
+        setDirty("links", true);
+        renderLinksMusicPanel();
+        return;
+      }
+      const mCard = e.target.closest("[data-music-idx]");
+      if (mCard && dragState.group === "music") {
+        e.preventDefault();
+        mCard.classList.remove("is-drag-over");
+        const toIdx = Number(mCard.dataset.musicIdx);
+        const fromIdx = dragState.fromIdx;
+        dragState = null;
+        if (fromIdx === toIdx) return;
+        const [moved] = musicDraft.splice(fromIdx, 1);
+        musicDraft.splice(toIdx, 0, moved);
+        setDirty("music", true);
+        renderLinksMusicPanel();
+      }
+    });
+    panelLinksMusic.addEventListener("dragend", () => {
+      dragState = null;
+      panelLinksMusic.querySelectorAll(".is-drag-over").forEach((el) => el.classList.remove("is-drag-over"));
     });
 
     panelLinksMusic.addEventListener("click", (e) => {
@@ -464,6 +646,11 @@
         else if (act === "del") musicDraft.splice(idx, 1);
         setDirty("music", true);
         renderLinksMusicPanel();
+        return;
+      }
+      const diffBtn = e.target.closest("[data-cms-diff]");
+      if (diffBtn) {
+        openDiffModal(diffBtn.dataset.cmsDiff);
         return;
       }
       const saveBtn = e.target.closest("[data-cms-save]");
@@ -569,6 +756,7 @@
                 <textarea id="cms-film-review" class="cms-textarea" rows="5" placeholder="感想やメモを入力...">${escapeHtml(activeFilm.review || "")}</textarea>
               </div>
               <div class="cms-actions">
+                <button type="button" class="btn" data-cms-diff="films">差分を確認</button>
                 <button type="button" class="btn" data-cms-save="films" data-publish="0">ローカルに保存</button>
                 <button type="button" class="btn btn-primary" data-cms-save="films" data-publish="1">保存して公開</button>
               </div>
@@ -601,6 +789,7 @@
                 <datalist id="cms-movie-cats">${movieCatOpts}</datalist>
               </div>
               <div class="cms-actions">
+                <button type="button" class="btn" data-cms-diff="movies">差分を確認</button>
                 <button type="button" class="btn" data-cms-save="movies" data-publish="0">ローカルに保存</button>
                 <button type="button" class="btn btn-primary" data-cms-save="movies" data-publish="1">保存して公開</button>
               </div>
@@ -671,31 +860,19 @@
         }
         return;
       }
+      const diffBtn = e.target.closest("[data-cms-diff]");
+      if (diffBtn) {
+        openDiffModal(diffBtn.dataset.cmsDiff);
+        return;
+      }
       const saveBtn = e.target.closest("[data-cms-save]");
       if (saveBtn) {
         const sec = saveBtn.dataset.cmsSave;
         const pub = saveBtn.dataset.publish === "1";
         if (sec === "films" && selectedFilmUrl) {
-          saveSection(
-            "films",
-            {
-              url: selectedFilmUrl,
-              titleJa: document.getElementById("cms-film-titleja")?.value || "",
-              rating: document.getElementById("cms-film-rating")?.value || "",
-              review: document.getElementById("cms-film-review")?.value || "",
-            },
-            pub
-          );
+          saveSection("films", collectSectionPayload("films"), pub);
         } else if (sec === "movies" && selectedMovieId) {
-          saveSection(
-            "movies",
-            {
-              id: selectedMovieId,
-              title: document.getElementById("cms-movie-title")?.value || "",
-              category: document.getElementById("cms-movie-category")?.value || "",
-            },
-            pub
-          );
+          saveSection("movies", collectSectionPayload("movies"), pub);
         }
       }
     });
@@ -756,6 +933,117 @@
       if (!mediaMetaModal.hidden && e.key === "Escape") {
         e.preventDefault();
         closeMediaMeta();
+      }
+    });
+  }
+
+  /* ======================== 5. Change Diff Preview Modal (#11) ======================== */
+  let pendingDiffSection = null;
+
+  function collectSectionPayload(sec) {
+    if (sec === "about") return aboutDraft;
+    if (sec === "links") return { platforms: linksDraft };
+    if (sec === "music") return { playlists: musicDraft };
+    if (sec === "films") {
+      return {
+        url: selectedFilmUrl,
+        titleJa: document.getElementById("cms-film-titleja")?.value || "",
+        rating: document.getElementById("cms-film-rating")?.value || "",
+        review: document.getElementById("cms-film-review")?.value || "",
+      };
+    }
+    if (sec === "movies") {
+      return {
+        id: selectedMovieId,
+        title: document.getElementById("cms-movie-title")?.value || "",
+        category: document.getElementById("cms-movie-category")?.value || "",
+      };
+    }
+    return null;
+  }
+
+  function getBeforeSnapshot(sec) {
+    if (!siteData) return {};
+    if (sec === "about") {
+      return {
+        subtitle: siteData.site.subtitle || "",
+        about: siteData.site.about || "",
+        aboutFavorites: siteData.site.aboutFavorites || [],
+        aboutEnvironment: siteData.site.aboutEnvironment || [],
+      };
+    }
+    if (sec === "links") return { platforms: siteData.platforms || [] };
+    if (sec === "music") return { playlists: siteData.site.playlists || [] };
+    if (sec === "films") {
+      const f = (siteData.films || []).find((x) => x.url === selectedFilmUrl) || {};
+      return { url: f.url || "", titleJa: f.titleJa || "", rating: f.rating || "", review: f.review || "" };
+    }
+    if (sec === "movies") {
+      const m = (siteData.movies || []).find((x) => x.id === selectedMovieId) || {};
+      return { id: m.id || "", title: m.title || "", category: m.category || "" };
+    }
+    return {};
+  }
+
+  function openDiffModal(sec) {
+    if (!diffModal || !siteData) return;
+    pendingDiffSection = sec;
+    const beforeLines = JSON.stringify(getBeforeSnapshot(sec), null, 2).split("\n");
+    const afterLines = JSON.stringify(collectSectionPayload(sec), null, 2).split("\n");
+
+    const diffHtml = [];
+    let added = 0;
+    let removed = 0;
+    const maxLen = Math.max(beforeLines.length, afterLines.length);
+    for (let i = 0; i < maxLen; i += 1) {
+      const b = beforeLines[i];
+      const a = afterLines[i];
+      if (b === a) continue;
+      if (b !== undefined) {
+        removed += 1;
+        diffHtml.push(`<div class="cms-diff-line cms-diff-del">- ${escapeHtml(b)}</div>`);
+      }
+      if (a !== undefined) {
+        added += 1;
+        diffHtml.push(`<div class="cms-diff-line cms-diff-add">+ ${escapeHtml(a)}</div>`);
+      }
+    }
+
+    document.getElementById("diff-heading").textContent = `変更差分プレビュー · ${sec.toUpperCase()}`;
+    document.getElementById("diff-summary").textContent =
+      diffHtml.length === 0 ? "現在、保存済みデータとの差分はありません。" : `追加/更新 ${added} 行 · 削除/旧値 ${removed} 行`;
+    document.getElementById("diff-body").innerHTML =
+      diffHtml.length > 0
+        ? diffHtml.join("")
+        : '<div class="cms-diff-line cms-diff-ctx">変更点はありません。</div>';
+    diffModal.hidden = false;
+  }
+
+  function closeDiffModal() {
+    if (diffModal) diffModal.hidden = true;
+    pendingDiffSection = null;
+  }
+
+  if (diffModal) {
+    diffModal.addEventListener("click", (e) => {
+      if (e.target === diffModal || e.target.id === "diff-close") {
+        closeDiffModal();
+        return;
+      }
+      if (e.target.id === "diff-save-local" && pendingDiffSection) {
+        const sec = pendingDiffSection;
+        closeDiffModal();
+        saveSection(sec, collectSectionPayload(sec), false);
+      } else if (e.target.id === "diff-save-publish" && pendingDiffSection) {
+        const sec = pendingDiffSection;
+        closeDiffModal();
+        saveSection(sec, collectSectionPayload(sec), true);
+      }
+    });
+    window.addEventListener("keydown", (e) => {
+      if (!diffModal.hidden && e.key === "Escape") {
+        e.preventDefault();
+        closeDiffModal();
       }
     });
   }
