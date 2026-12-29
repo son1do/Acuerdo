@@ -1031,35 +1031,82 @@
     return {};
   }
 
+  function computeLineDiff(beforeLines, afterLines) {
+    const n = beforeLines.length;
+    const m = afterLines.length;
+    // Fallback to simple diff if extremely large
+    if (n * m > 250000) {
+      const out = [];
+      const maxLen = Math.max(n, m);
+      for (let i = 0; i < maxLen; i += 1) {
+        if (beforeLines[i] === afterLines[i]) continue;
+        if (beforeLines[i] !== undefined) out.push({ type: "del", text: beforeLines[i] });
+        if (afterLines[i] !== undefined) out.push({ type: "add", text: afterLines[i] });
+      }
+      return out;
+    }
+    const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i -= 1) {
+      for (let j = m - 1; j >= 0; j -= 1) {
+        if (beforeLines[i] === afterLines[j]) dp[i][j] = dp[i + 1][j + 1] + 1;
+        else dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
+      }
+    }
+    const ops = [];
+    let i = 0;
+    let j = 0;
+    while (i < n && j < m) {
+      if (beforeLines[i] === afterLines[j]) {
+        ops.push({ type: "ctx", text: beforeLines[i] });
+        i += 1;
+        j += 1;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        ops.push({ type: "del", text: beforeLines[i] });
+        i += 1;
+      } else {
+        ops.push({ type: "add", text: afterLines[j] });
+        j += 1;
+      }
+    }
+    while (i < n) ops.push({ type: "del", text: beforeLines[i++] });
+    while (j < m) ops.push({ type: "add", text: afterLines[j++] });
+    return ops;
+  }
+
   function openDiffModal(sec) {
     if (!diffModal || !siteData) return;
     pendingDiffSection = sec;
     const beforeLines = JSON.stringify(getBeforeSnapshot(sec), null, 2).split("\n");
     const afterLines = JSON.stringify(collectSectionPayload(sec), null, 2).split("\n");
+    const ops = computeLineDiff(beforeLines, afterLines);
 
     const diffHtml = [];
     let added = 0;
     let removed = 0;
-    const maxLen = Math.max(beforeLines.length, afterLines.length);
-    for (let i = 0; i < maxLen; i += 1) {
-      const b = beforeLines[i];
-      const a = afterLines[i];
-      if (b === a) continue;
-      if (b !== undefined) {
-        removed += 1;
-        diffHtml.push(`<div class="cms-diff-line cms-diff-del">- ${escapeHtml(b)}</div>`);
-      }
-      if (a !== undefined) {
+    ops.forEach((op, idx) => {
+      if (op.type === "add") {
         added += 1;
-        diffHtml.push(`<div class="cms-diff-line cms-diff-add">+ ${escapeHtml(a)}</div>`);
+        diffHtml.push(`<div class="cms-diff-line cms-diff-add">+ ${escapeHtml(op.text)}</div>`);
+      } else if (op.type === "del") {
+        removed += 1;
+        diffHtml.push(`<div class="cms-diff-line cms-diff-del">- ${escapeHtml(op.text)}</div>`);
+      } else {
+        const nearChange =
+          (ops[idx - 1] && ops[idx - 1].type !== "ctx") ||
+          (ops[idx + 1] && ops[idx + 1].type !== "ctx");
+        if (nearChange) {
+          diffHtml.push(`<div class="cms-diff-line cms-diff-ctx">  ${escapeHtml(op.text)}</div>`);
+        }
       }
-    }
+    });
 
     document.getElementById("diff-heading").textContent = `変更差分プレビュー · ${sec.toUpperCase()}`;
     document.getElementById("diff-summary").textContent =
-      diffHtml.length === 0 ? "現在、保存済みデータとの差分はありません。" : `追加/更新 ${added} 行 · 削除/旧値 ${removed} 行`;
+      added === 0 && removed === 0
+        ? "現在、保存済みデータとの差分はありません。"
+        : `追加 ${added} 行 · 削除 ${removed} 行`;
     document.getElementById("diff-body").innerHTML =
-      diffHtml.length > 0
+      added > 0 || removed > 0
         ? diffHtml.join("")
         : '<div class="cms-diff-line cms-diff-ctx">変更点はありません。</div>';
     diffModal.hidden = false;

@@ -949,6 +949,45 @@
     });
   }
 
+  // #10 Site Diagnostics (check-links) & OGP Regeneration
+  const btnCheckLinks = document.getElementById("btn-check-links");
+  const btnRefreshOgp = document.getElementById("btn-refresh-ogp");
+  async function runStudioTool(tool, publish, btnEl, label) {
+    if (!btnEl) return;
+    btnEl.disabled = true;
+    if (savingsBanner) savingsBanner.hidden = true;
+    try {
+      const data = await postStream("/__api/studio-tool", { tool, publish });
+      const lines = Array.isArray(data.logs) ? data.logs : [];
+      if (data.ok) {
+        logBox.className = "log-box log-ok";
+        const msg =
+          tool === "check-links"
+            ? "サイト診断＆外部リンク切れチェックに問題ありませんでした！"
+            : data.pushed
+              ? "全 11 ページの OGP 画像を再生成して GitHub へ公開しました！"
+              : "OGP 画像を再生成しました（差分なし）。";
+        logBox.textContent = `${msg}\n\n${lines.join("\n")}`;
+        playDoneChime();
+        showToast(msg);
+      } else {
+        logBox.className = "log-box log-err";
+        logBox.textContent = `エラー (${label}): ${data.error || "処理に失敗しました"}\n\n${lines.join("\n")}`;
+      }
+    } catch (err) {
+      logBox.className = "log-box log-err";
+      logBox.textContent = `通信エラー: ${err.message}`;
+    } finally {
+      btnEl.disabled = false;
+    }
+  }
+  if (btnCheckLinks) {
+    btnCheckLinks.addEventListener("click", () => runStudioTool("check-links", false, btnCheckLinks, "サイト診断"));
+  }
+  if (btnRefreshOgp) {
+    btnRefreshOgp.addEventListener("click", () => runStudioTool("generate-ogp", true, btnRefreshOgp, "OGP再生成"));
+  }
+
   // #8 Graceful Local Server Shutdown
   const btnShutdown = document.getElementById("btn-shutdown");
   if (btnShutdown) {
