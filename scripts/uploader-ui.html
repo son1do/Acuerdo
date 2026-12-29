@@ -570,6 +570,41 @@
       font-size: 0.76rem;
       color: var(--ink-muted);
     }
+    .crop-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .crop-toolbar[hidden] { display: none; }
+    .crop-canvas {
+      max-width: 100%;
+      max-height: 62vh;
+      cursor: crosshair;
+      display: block;
+      touch-action: none;
+    }
+    .crop-canvas[hidden], .preview-media img[hidden] { display: none; }
+    .savings-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(139, 233, 184, 0.09);
+      border: 1px solid rgba(139, 233, 184, 0.35);
+      color: var(--ok);
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .savings-banner[hidden] { display: none; }
     .toast {
       position: fixed;
       top: 18px;
@@ -597,9 +632,11 @@
         <p class="subtitle">最近の SS ピッカー・ドラッグ＆ドロップ（Ctrl+V 貼り付け対応）・公開済み管理を 1 画面で。</p>
       </div>
       <div class="nav-links">
+        <button type="button" class="btn" id="btn-sync-all" title="Films・Note・GitHub・Music を今すぐ最新同期して公開">全同期＆公開</button>
+        <button type="button" class="btn" id="btn-sound-toggle" aria-pressed="true" title="完了チャイム音のオン／オフ">🔔 通知音 ON</button>
         <a href="./gallery.html" class="btn" target="_blank">Gallery ↗</a>
         <a href="./world.html" class="btn" target="_blank">World ↗</a>
-        <a href="./index.html" class="btn" target="_blank">Home ↗</a>
+        <button type="button" class="btn btn-danger" id="btn-shutdown" title="ローカルサーバーを安全に停止">サーバー終了</button>
       </div>
     </header>
 
@@ -802,10 +839,11 @@
       <div class="step-item" data-step="git"><span class="step-dot">5</span><span>Git Push</span></div>
     </div>
 
+    <div class="savings-banner" id="savings-banner" hidden></div>
     <pre class="log-box" id="log-box" hidden></pre>
   </div>
 
-  <!-- #1 Lightbox Fast Select Modal -->
+  <!-- #1 Lightbox Fast Select + #5 Crop/Rotate Modal -->
   <div class="preview-backdrop" id="preview-modal" role="dialog" aria-modal="true" hidden>
     <div class="preview-dialog">
       <div class="row">
@@ -813,13 +851,31 @@
           <strong id="preview-name" style="font-size:0.92rem;"></strong>
           <span id="preview-meta" style="margin-left:10px;font-size:0.78rem;color:var(--ink-muted);"></span>
         </div>
-        <button type="button" class="btn" id="preview-close">閉じる (Esc)</button>
+        <div class="row">
+          <button type="button" class="btn" id="preview-crop-toggle">トリミング / 回転</button>
+          <button type="button" class="btn" id="preview-close">閉じる (Esc)</button>
+        </div>
+      </div>
+      <div class="crop-toolbar" id="crop-toolbar" hidden>
+        <div class="row">
+          <button type="button" class="btn" id="crop-rot-left">↺ 90°左</button>
+          <button type="button" class="btn" id="crop-rot-right">↻ 90°右</button>
+          <select id="crop-ratio" class="select-input" aria-label="切り抜き比率">
+            <option value="free">比率: 自由</option>
+            <option value="16:9">比率: 16:9</option>
+            <option value="4:3">比率: 4:3</option>
+            <option value="1:1">比率: 1:1</option>
+          </select>
+          <button type="button" class="btn" id="crop-reset">リセット</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="crop-apply">編集版をドロップ一覧へ追加</button>
       </div>
       <div class="preview-media">
         <img id="preview-img" alt="" />
+        <canvas id="crop-canvas" class="crop-canvas" hidden></canvas>
       </div>
       <div class="row">
-        <span class="preview-hint">← / → で前後切替 · Space で採用トグル · Esc で閉じる</span>
+        <span class="preview-hint" id="preview-hint">← / → で前後切替 · Space で採用トグル · Esc で閉じる</span>
         <div class="row">
           <button type="button" class="btn" id="preview-prev">← 前へ</button>
           <button type="button" class="btn btn-primary" id="preview-select-btn">採用する (Space)</button>
@@ -1529,6 +1585,8 @@
               ? `完了！${data.count} 枚を追加し、GitHub (origin/main) へ公開しました。`
               : `完了！${data.count} 枚をローカルに追加＆同期しました。`;
             logBox.textContent = `${summary}\n\n${lines.join("\n")}`;
+            showSavingsBanner(data.beforeBytes, data.afterBytes, data.savedPct, data.count);
+            playDoneChime();
             showToast(summary);
             if (currentMode === "recent") {
               selectedTokens.clear();
@@ -1580,6 +1638,7 @@
                 ? `完了！${data.count} 枚を削除してサイトへ反映しました。`
                 : `完了！${data.count} 枚を ${targetCat} へ移動して反映しました。`;
             logBox.textContent = `${summary}\n\n${lines.join("\n")}`;
+            playDoneChime();
             showToast(summary);
             selectedPublished.clear();
             await loadPublished();
@@ -1596,6 +1655,309 @@
           updateActionBar();
         }
       }
+
+      // #7 Sound Chime (Web Audio Cmaj9) & Compression Savings Summary
+      const SOUND_KEY = "sonido_uploader_sound_v1";
+      let soundEnabled = true;
+      try {
+        soundEnabled = localStorage.getItem(SOUND_KEY) !== "0";
+      } catch {}
+      const btnSoundToggle = document.getElementById("btn-sound-toggle");
+      const savingsBanner = document.getElementById("savings-banner");
+
+      function syncSoundBtn() {
+        if (!btnSoundToggle) return;
+        btnSoundToggle.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+        btnSoundToggle.textContent = soundEnabled ? "🔔 通知音 ON" : "🔕 通知音 OFF";
+      }
+      syncSoundBtn();
+      if (btnSoundToggle) {
+        btnSoundToggle.addEventListener("click", () => {
+          soundEnabled = !soundEnabled;
+          try {
+            localStorage.setItem(SOUND_KEY, soundEnabled ? "1" : "0");
+          } catch {}
+          syncSoundBtn();
+          if (soundEnabled) playDoneChime();
+        });
+      }
+
+      function playDoneChime() {
+        if (!soundEnabled) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        try {
+          const ac = new AC();
+          const notes = [523.25, 659.25, 783.99, 1174.66]; // C5, E5, G5, D6
+          notes.forEach((freq, i) => {
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = "sine";
+            const start = ac.currentTime + i * 0.065;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.06, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.45);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(start);
+            osc.stop(start + 0.48);
+          });
+          setTimeout(() => ac.close().catch(() => {}), 900);
+        } catch {}
+      }
+
+      function showSavingsBanner(beforeBytes, afterBytes, savedPct, count) {
+        if (!savingsBanner) return;
+        if (!beforeBytes || !afterBytes) {
+          savingsBanner.hidden = true;
+          return;
+        }
+        savingsBanner.hidden = false;
+        savingsBanner.innerHTML = `<span>WebP 最適化サマリー（${count} 枚）: <strong>${formatSize(beforeBytes)} → ${formatSize(afterBytes)}</strong></span><span><strong>-${savedPct}% 削減</strong></span>`;
+      }
+
+      // #6 Sync All External Content (Films / Note / GitHub / Music) & Publish
+      const btnSyncAll = document.getElementById("btn-sync-all");
+      if (btnSyncAll) {
+        btnSyncAll.addEventListener("click", async () => {
+          btnSyncAll.disabled = true;
+          if (savingsBanner) savingsBanner.hidden = true;
+          try {
+            const data = await postStream("/__api/sync-all", { publish: true });
+            const lines = Array.isArray(data.logs) ? data.logs : [];
+            if (data.ok) {
+              logBox.className = "log-box log-ok";
+              const msg = data.pushed
+                ? "全コンテンツ（Films / Note / GitHub / Music）を同期して公開しました！"
+                : "全コンテンツを同期しました（新しい更新はありませんでした）。";
+              logBox.textContent = `${msg}\n\n${lines.join("\n")}`;
+              playDoneChime();
+              showToast(msg);
+            } else {
+              logBox.className = "log-box log-err";
+              logBox.textContent = `エラー: ${data.error || "同期に失敗しました"}\n\n${lines.join("\n")}`;
+            }
+          } catch (err) {
+            logBox.className = "log-box log-err";
+            logBox.textContent = `通信エラー: ${err.message}`;
+          } finally {
+            btnSyncAll.disabled = false;
+          }
+        });
+      }
+
+      // #8 Graceful Local Server Shutdown
+      const btnShutdown = document.getElementById("btn-shutdown");
+      if (btnShutdown) {
+        btnShutdown.addEventListener("click", async () => {
+          if (!window.confirm("ローカルサーバー（127.0.0.1:8080）を終了しますか？")) return;
+          btnShutdown.disabled = true;
+          try {
+            const res = await fetch("/__api/shutdown", { method: "POST" });
+            const data = await res.json();
+            if (data.ok) {
+              document.body.innerHTML = `<div style="min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;color:#f5ebd2;font-family:Geist,'Noto Sans JP',sans-serif;"><div><h1 style="font-family:'Playfair Display',serif;margin:0 0 10px;">Server Stopped</h1><p style="color:rgba(255,255,255,.68);margin:0;">ローカルサーバーを安全に終了しました。このタブを閉じて構いません。</p></div></div>`;
+            } else {
+              showToast(data.error || "終了できませんでした");
+              btnShutdown.disabled = false;
+            }
+          } catch {
+            showToast("サーバーを終了しました");
+          }
+        });
+      }
+
+      // #5 Interactive Crop & 90-deg Rotate Editor in Preview Modal
+      const cropToggleBtn = document.getElementById("preview-crop-toggle");
+      const cropToolbar = document.getElementById("crop-toolbar");
+      const cropCanvas = document.getElementById("crop-canvas");
+      const cropCtx = cropCanvas.getContext("2d");
+      const cropRatioEl = document.getElementById("crop-ratio");
+      const previewHintEl = document.getElementById("preview-hint");
+
+      let cropMode = false;
+      let cropRot = 0; // 0, 90, 180, 270
+      let cropImage = null;
+      let cropRect = null; // { x, y, w, h } in canvas pixels
+      let cropDragStart = null;
+
+      function getRotatedDims() {
+        if (!cropImage) return { w: 1, h: 1 };
+        const swap = cropRot === 90 || cropRot === 270;
+        return {
+          w: swap ? cropImage.naturalHeight : cropImage.naturalWidth,
+          h: swap ? cropImage.naturalWidth : cropImage.naturalHeight,
+        };
+      }
+
+      function drawCropCanvas() {
+        if (!cropImage) return;
+        const { w: rw, h: rh } = getRotatedDims();
+        const maxW = 920;
+        const maxH = 480;
+        const scale = Math.min(1, maxW / rw, maxH / rh);
+        const cw = Math.max(1, Math.round(rw * scale));
+        const ch = Math.max(1, Math.round(rh * scale));
+        if (cropCanvas.width !== cw || cropCanvas.height !== ch) {
+          cropCanvas.width = cw;
+          cropCanvas.height = ch;
+        }
+        cropCtx.clearRect(0, 0, cw, ch);
+        cropCtx.save();
+        cropCtx.translate(cw / 2, ch / 2);
+        cropCtx.rotate((cropRot * Math.PI) / 180);
+        const drawW = cropRot === 90 || cropRot === 270 ? ch : cw;
+        const drawH = cropRot === 90 || cropRot === 270 ? cw : ch;
+        cropCtx.drawImage(cropImage, -drawW / 2, -drawH / 2, drawW, drawH);
+        cropCtx.restore();
+
+        if (cropRect && cropRect.w > 4 && cropRect.h > 4) {
+          cropCtx.save();
+          cropCtx.fillStyle = "rgba(0, 0, 0, 0.56)";
+          cropCtx.fillRect(0, 0, cw, ch);
+          cropCtx.clearRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+          cropCtx.beginPath();
+          cropCtx.rect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+          cropCtx.clip();
+          cropCtx.translate(cw / 2, ch / 2);
+          cropCtx.rotate((cropRot * Math.PI) / 180);
+          cropCtx.drawImage(cropImage, -drawW / 2, -drawH / 2, drawW, drawH);
+          cropCtx.restore();
+
+          cropCtx.strokeStyle = "#f5ebd2";
+          cropCtx.lineWidth = 2;
+          cropCtx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+        }
+      }
+
+      function setCropMode(active) {
+        cropMode = active;
+        cropToolbar.hidden = !active;
+        cropCanvas.hidden = !active;
+        previewImg.hidden = active;
+        cropToggleBtn.classList.toggle("btn-primary", active);
+        previewHintEl.textContent = active
+          ? "画像上をドラッグしてトリミング範囲を指定 · 90°回転してドロップ一覧へ追加"
+          : "← / → で前後切替 · Space で採用トグル · Esc で閉じる";
+        if (active) {
+          cropRot = 0;
+          cropRect = null;
+          const img = new Image();
+          img.onload = () => {
+            cropImage = img;
+            drawCropCanvas();
+          };
+          img.src = previewImg.src;
+        }
+      }
+
+      cropToggleBtn.addEventListener("click", () => setCropMode(!cropMode));
+      document.getElementById("preview-close").addEventListener("click", () => setCropMode(false));
+      document.getElementById("preview-prev").addEventListener("click", () => { if (cropMode) setCropMode(false); });
+      document.getElementById("preview-next").addEventListener("click", () => { if (cropMode) setCropMode(false); });
+
+      document.getElementById("crop-rot-left").addEventListener("click", () => {
+        cropRot = (cropRot + 270) % 360;
+        cropRect = null;
+        drawCropCanvas();
+      });
+      document.getElementById("crop-rot-right").addEventListener("click", () => {
+        cropRot = (cropRot + 90) % 360;
+        cropRect = null;
+        drawCropCanvas();
+      });
+      document.getElementById("crop-reset").addEventListener("click", () => {
+        cropRot = 0;
+        cropRect = null;
+        cropRatioEl.value = "free";
+        drawCropCanvas();
+      });
+
+      function getCanvasPoint(e) {
+        const rect = cropCanvas.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(cropCanvas.width, ((e.clientX - rect.left) / rect.width) * cropCanvas.width)),
+          y: Math.max(0, Math.min(cropCanvas.height, ((e.clientY - rect.top) / rect.height) * cropCanvas.height)),
+        };
+      }
+
+      cropCanvas.addEventListener("pointerdown", (e) => {
+        if (!cropMode) return;
+        cropCanvas.setPointerCapture(e.pointerId);
+        cropDragStart = getCanvasPoint(e);
+        cropRect = { x: cropDragStart.x, y: cropDragStart.y, w: 0, h: 0 };
+      });
+
+      cropCanvas.addEventListener("pointermove", (e) => {
+        if (!cropDragStart) return;
+        const pt = getCanvasPoint(e);
+        let dx = pt.x - cropDragStart.x;
+        let dy = pt.y - cropDragStart.y;
+        const ratioMap = { "16:9": 16 / 9, "4:3": 4 / 3, "1:1": 1 };
+        const r = ratioMap[cropRatioEl.value];
+        if (r) {
+          const signY = dy < 0 ? -1 : 1;
+          dy = (Math.abs(dx) / r) * signY;
+        }
+        const x = dx < 0 ? Math.max(0, cropDragStart.x + dx) : cropDragStart.x;
+        const y = dy < 0 ? Math.max(0, cropDragStart.y + dy) : cropDragStart.y;
+        const w = Math.min(cropCanvas.width - x, Math.abs(dx));
+        const h = Math.min(cropCanvas.height - y, Math.abs(dy));
+        cropRect = { x, y, w, h };
+        drawCropCanvas();
+      });
+
+      cropCanvas.addEventListener("pointerup", () => {
+        cropDragStart = null;
+      });
+
+      document.getElementById("crop-apply").addEventListener("click", () => {
+        if (!cropImage) return;
+        const { w: rw, h: rh } = getRotatedDims();
+        const fullCanvas = document.createElement("canvas");
+        fullCanvas.width = rw;
+        fullCanvas.height = rh;
+        const fctx = fullCanvas.getContext("2d");
+        fctx.translate(rw / 2, rh / 2);
+        fctx.rotate((cropRot * Math.PI) / 180);
+        fctx.drawImage(cropImage, -cropImage.naturalWidth / 2, -cropImage.naturalHeight / 2);
+
+        let sx = 0, sy = 0, sw = rw, sh = rh;
+        if (cropRect && cropRect.w > 8 && cropRect.h > 8) {
+          const rx = rw / cropCanvas.width;
+          const ry = rh / cropCanvas.height;
+          sx = Math.round(cropRect.x * rx);
+          sy = Math.round(cropRect.y * ry);
+          sw = Math.max(16, Math.round(cropRect.w * rx));
+          sh = Math.max(16, Math.round(cropRect.h * ry));
+        }
+
+        const outCanvas = document.createElement("canvas");
+        outCanvas.width = sw;
+        outCanvas.height = sh;
+        outCanvas.getContext("2d").drawImage(fullCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+
+        const dataUrl = outCanvas.toDataURL("image/png");
+        const srcItem = previewList[previewIndex];
+        const origName = (srcItem && srcItem.name) || "edited.png";
+        const stem = origName.replace(/\.[^.]+$/, "");
+        const editedName = `${stem}_edit.png`;
+        const approxBytes = Math.round((dataUrl.length * 3) / 4);
+        droppedFiles.push({
+          name: editedName,
+          dataUrl,
+          size: approxBytes,
+          isDuplicate: existingBaseNames.has(stripExtLower(editedName)),
+        });
+        setCropMode(false);
+        closePreview();
+        if (currentMode !== "drop") {
+          document.querySelector('.mode-tab[data-mode="drop"]').click();
+        }
+        renderDropGrid();
+        showToast(`編集版「${editedName}」をドロップ一覧に追加しました`);
+      });
 
       btnSyncOnly.addEventListener("click", () => runUpload(false));
       btnPublish.addEventListener("click", () => runUpload(true));

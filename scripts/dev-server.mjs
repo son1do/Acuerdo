@@ -543,6 +543,7 @@ async function handleUploadApi(req, res, useStream) {
   const responder = createStreamResponder(res, useStream);
   const logs = [];
   const savedFiles = [];
+  let beforeBytes = 0;
 
   try {
     responder.step("place", "running", "画像を配置中...");
@@ -561,6 +562,7 @@ async function handleUploadApi(req, res, useStream) {
         continue;
       }
       const buf = Buffer.from(dataUrl.slice(commaIdx + 1), "base64");
+      beforeBytes += buf.length;
       fs.mkdirSync(targetDir, { recursive: true });
       const destPath = resolveUniquePath(targetDir, safeName);
       fs.writeFileSync(destPath, buf);
@@ -580,6 +582,11 @@ async function handleUploadApi(req, res, useStream) {
       fs.mkdirSync(targetDir, { recursive: true });
       const destPath = resolveUniquePath(targetDir, safeName);
       fs.copyFileSync(entry.fullPath, destPath);
+      try {
+        beforeBytes += fs.statSync(destPath).size;
+      } catch {
+        // Ignore stat error
+      }
       savedFiles.push(path.relative(ROOT, destPath).replace(/\\/g, "/"));
     }
 
@@ -608,10 +615,32 @@ async function handleUploadApi(req, res, useStream) {
       return;
     }
 
+    let afterBytes = 0;
+    for (const rel of savedFiles) {
+      const absOrig = path.join(ROOT, rel);
+      const parsed = path.parse(absOrig);
+      const absWebp = path.join(parsed.dir, `${parsed.name}.webp`);
+      const target = fs.existsSync(absWebp) ? absWebp : absOrig;
+      if (fs.existsSync(target)) {
+        try {
+          afterBytes += fs.statSync(target).size;
+        } catch {
+          // Ignore stat error
+        }
+      }
+    }
+    const savedPct =
+      beforeBytes > 0 && afterBytes > 0
+        ? Math.max(0, Math.round((1 - afterBytes / beforeBytes) * 100))
+        : 0;
+
     responder.finish(200, {
       ok: true,
       count: savedFiles.length,
       savedFiles,
+      beforeBytes,
+      afterBytes,
+      savedPct,
       pushed: pipe.pushed,
       logs,
     });
@@ -842,6 +871,98 @@ const server = http.createServer(async (req, res) => {
 
   if (reqPath === "/__api/manage" && req.method === "POST") {
     await handleManageApi(req, res, useStream);
+    return;
+  }
+
+  if (reqPath === "/__api/sync-all" && req.method === "POST") {
+    if (isProcessingJob) {
+      sendJson(res, 409, { ok: false, error: "別の同期処理を実行中です。完了までお待ちください。" });
+      return;
+    }
+    let body = {};
+    try {
+      body = await readJsonBody(req);
+    } catch {
+      body = {};
+    }
+    const publish = body.publish !== false;
+    isProcessingJob = true;
+    const responder = createStreamResponder(res, useStream);
+    const logs = [];
+    try {
+      responder.step("place", "skipped", "スキップ");
+      responder.step("optimize", "skipped", "スキップ");
+
+      responder.step("sync", "running", "Films / Note / GitHub / Music 全同期中...");
+      const syncRes = await runProcess(process.execPath, ["scripts/sync-content.mjs"]);
+      logs.push(`[sync-content] ${syncRes.stdout || (syncRes.ok ? "OK" : syncRes.stderr)}`);
+      if (!syncRes.ok) {
+        responder.step("sync", "error", "同期に失敗");
+        responder.finish(500, { ok: false, error: "コンテンツ同期に失敗しました。", logs });
+        return;
+      }
+      responder.step("sync", "done", "同期完了");
+
+      responder.step("check", "running", "サイト整合性チェック中...");
+      const checkRes = await runProcess(process.execPath, ["scripts/check-site.mjs"]);
+      logs.push(`[check-site] ${checkRes.stdout || (checkRes.ok ? "OK" : checkRes.stderr)}`);
+      if (!checkRes.ok) {
+        responder.step("check", "error", "整合性チェックに失敗");
+        responder.finish(500, { ok: false, error: "サイト整合性チェックに失敗しました。", logs });
+        return;
+      }
+      responder.step("check", "done", "チェック通過");
+
+      let pushed = false;
+      if (publish) {
+        responder.step("git", "running", "Git commit & push 実行中...");
+        await runProcess("git", ["add", "-A", "data.js", "feed.xml", "sitemap.xml"]);
+        const diffRes = await runProcess("git", ["diff", "--cached", "--quiet"]);
+        if (diffRes.ok) {
+          logs.push("[git] 新しい更新はありませんでした（すでに最新です）。");
+          responder.step("git", "done", "最新");
+        } else {
+          const commitRes = await runProcess("git", ["commit", "-m", "sync external content via local studio"]);
+          logs.push(`[git commit] ${commitRes.stdout || commitRes.stderr}`);
+          if (!commitRes.ok) {
+            responder.step("git", "error", "git commit 失敗");
+            responder.finish(500, { ok: false, error: "git commit に失敗しました。", logs });
+            return;
+          }
+          const pushRes = await runProcess("git", ["push", "origin", "main"]);
+          logs.push(`[git push] ${pushRes.stdout || pushRes.stderr || "Pushed to origin/main"}`);
+          if (!pushRes.ok) {
+            responder.step("git", "error", "git push 失敗");
+            responder.finish(500, { ok: false, error: "git push に失敗しました。", logs });
+            return;
+          }
+          pushed = true;
+          responder.step("git", "done", "公開完了");
+        }
+      } else {
+        responder.step("git", "skipped", "ローカルのみ");
+      }
+
+      responder.finish(200, { ok: true, pushed, logs });
+    } catch (err) {
+      logs.push(`[error] ${err.message}`);
+      responder.finish(500, { ok: false, error: err.message, logs });
+    } finally {
+      isProcessingJob = false;
+    }
+    return;
+  }
+
+  if (reqPath === "/__api/shutdown" && req.method === "POST") {
+    if (isProcessingJob) {
+      sendJson(res, 409, { ok: false, error: "同期処理の実行中はサーバーを停止できません。" });
+      return;
+    }
+    sendJson(res, 200, { ok: true, message: "ローカルサーバーを停止しています..." });
+    setTimeout(() => {
+      server.close(() => process.exit(0));
+      setTimeout(() => process.exit(0), 600);
+    }, 220);
     return;
   }
 
