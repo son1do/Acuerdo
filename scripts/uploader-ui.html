@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Gallery Uploader | Sonido/Acuerdo</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: #111115;
+      --surface-2: #17171d;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(245, 235, 210, 0.34);
+      --ink: #ffffff;
+      --ink-soft: rgba(255, 255, 255, 0.72);
+      --ink-muted: rgba(255, 255, 255, 0.5);
+      --ivory: #f5ebd2;
+      --ok: #8be9b8;
+      --err: #f49a9a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 80% -10%, rgba(245, 235, 210, 0.08), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Geist", "Noto Sans JP", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .title {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--ivory);
+      font-family: "Geist", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 160ms, border-color 160ms, transform 160ms, opacity 160ms;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: #1f1f27;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--ivory);
+      color: #08080a;
+      border-color: var(--ivory);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #fff7e4;
+      border-color: #fff7e4;
+    }
+    .mode-tabs {
+      display: inline-flex;
+      gap: 6px;
+      margin-top: 24px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .mode-tab {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 160ms, color 160ms;
+    }
+    .mode-tab.is-active {
+      background: var(--ivory);
+      color: #08080a;
+      font-weight: 600;
+    }
+    .panel {
+      margin-top: 20px;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .panel[hidden] { display: none; }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .cat-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 150ms;
+    }
+    .cat-pill.is-active {
+      background: rgba(245, 235, 210, 0.16);
+      border-color: var(--ivory);
+      color: var(--ivory);
+      font-weight: 600;
+    }
+    .dropzone {
+      margin-top: 18px;
+      padding: 44px 20px;
+      border: 1.5px dashed rgba(245, 235, 210, 0.3);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms, background 180ms;
+    }
+    .dropzone.is-over {
+      border-color: var(--ivory);
+      background: rgba(245, 235, 210, 0.08);
+    }
+    .dropzone-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .dropzone-sub {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .thumb-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .thumb-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: border-color 150ms, transform 150ms;
+    }
+    .thumb-card:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+    }
+    .thumb-card.is-selected {
+      border-color: var(--ivory);
+      box-shadow: 0 0 0 2px rgba(245, 235, 210, 0.28);
+    }
+    .thumb-card.is-imported {
+      opacity: 0.58;
+    }
+    .thumb-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #08080a;
+    }
+    .thumb-meta {
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+    }
+    .thumb-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .thumb-sub {
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-muted);
+      font-size: 0.7rem;
+    }
+    .thumb-tag {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(8, 8, 10, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+    .thumb-imported-tag {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(139, 233, 184, 0.2);
+      border: 1px solid rgba(139, 233, 184, 0.5);
+      font-size: 10px;
+      color: var(--ok);
+    }
+    .thumb-check {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      background: rgba(8, 8, 10, 0.72);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: transparent;
+    }
+    .thumb-card.is-selected .thumb-check {
+      background: var(--ivory);
+      border-color: var(--ivory);
+      color: #08080a;
+      font-weight: 700;
+    }
+    .thumb-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(8, 8, 10, 0.8);
+      color: #fff;
+      cursor: pointer;
+    }
+    .config-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .config-box[hidden] { display: none; }
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+    }
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+    }
+    .status-dot-ok { color: var(--ok); }
+    .status-dot-ng { color: var(--ink-muted); }
+    .action-bar {
+      position: sticky;
+      bottom: 16px;
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(17, 17, 21, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+    }
+    .action-summary {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+    .action-summary strong {
+      color: var(--ivory);
+    }
+    .action-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .log-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #0c0c10;
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      white-space: pre-wrap;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .log-box[hidden] { display: none; }
+    .log-ok { color: var(--ok); }
+    .log-err { color: var(--err); }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .empty-msg {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <h1 class="title">Gallery Uploader <span class="badge">Local Only</span></h1>
+        <p class="subtitle">ドラッグ＆ドロップまたはゲーム SS フォルダから選んで、WebP 最適化・同期・GitHub 公開まで 1 クリック。</p>
+      </div>
+      <div class="nav-links">
+        <a href="./gallery.html" class="btn" target="_blank">Gallery を開く ↗</a>
+        <a href="./world.html" class="btn" target="_blank">World を開く ↗</a>
+        <a href="./index.html" class="btn" target="_blank">Home ↗</a>
+      </div>
+    </header>
+
+    <div class="mode-tabs" role="tablist">
+      <button type="button" class="mode-tab is-active" data-mode="recent" role="tab" aria-selected="true">最近の SS ピッカー</button>
+      <button type="button" class="mode-tab" data-mode="drop" role="tab" aria-selected="false">ドラッグ＆ドロップ追加</button>
+    </div>
+
+    <!-- Mode 1: Recent Screenshots Picker -->
+    <section class="panel" id="panel-recent">
+      <div class="row">
+        <div>
+          <div style="font-weight:600;font-size:0.95rem;">ゲーム SS フォルダから最近撮った画像を選択</div>
+          <div class="cat-pills" id="source-filter-pills">
+            <button type="button" class="cat-pill is-active" data-source="all">すべて</button>
+            <button type="button" class="cat-pill" data-source="vrchat">VRChat</button>
+            <button type="button" class="cat-pill" data-source="ff14">FF14</button>
+            <button type="button" class="cat-pill" data-source="bns">BnS</button>
+            <button type="button" class="cat-pill" data-source="custom">カスタム</button>
+          </div>
+        </div>
+        <div class="row">
+          <label class="toggle-label">
+            <input type="checkbox" id="hide-imported" checked />
+            <span>未取り込みのみ表示</span>
+          </label>
+          <button type="button" class="btn" id="btn-refresh-recent">再スキャン</button>
+          <button type="button" class="btn" id="btn-toggle-config">フォルダ設定</button>
+        </div>
+      </div>
+
+      <div class="config-box" id="config-box" hidden>
+        <div style="font-size:0.84rem;font-weight:600;color:var(--ivory);">スキャン対象フォルダ（ローカル専用 `.local-uploader.json` に保存）</div>
+        <div class="config-grid">
+          <div class="field">
+            <label for="cfg-vrchat"><span>VRChat</span><span id="st-vrchat"></span></label>
+            <input type="text" id="cfg-vrchat" placeholder="C:\Users\...\Pictures\VRChat" />
+          </div>
+          <div class="field">
+            <label for="cfg-ff14"><span>FF14</span><span id="st-ff14"></span></label>
+            <input type="text" id="cfg-ff14" placeholder="C:\Users\...\FINAL FANTASY XIV...\screenshots" />
+          </div>
+          <div class="field">
+            <label for="cfg-bns"><span>BnS</span><span id="st-bns"></span></label>
+            <input type="text" id="cfg-bns" placeholder="C:\Users\...\Pictures\BnS" />
+          </div>
+          <div class="field">
+            <label for="cfg-custom"><span>カスタムフォルダ（任意）</span><span id="st-custom"></span></label>
+            <input type="text" id="cfg-custom" placeholder="例: C:\Users\...\Desktop\SS" />
+          </div>
+        </div>
+        <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-primary" id="btn-save-config">フォルダ設定を保存して再スキャン</button>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div style="font-size:0.8rem;color:var(--ink-muted);">追加先カテゴリ（「自動」なら VRChat→vrchat / FF14→ff14 に振り分け、World に送る場合は World を選択）</div>
+        <div class="cat-pills" id="recent-target-pills">
+          <button type="button" class="cat-pill is-active" data-cat="auto">自動（元フォルダ準拠）</button>
+          <button type="button" class="cat-pill" data-cat="vrchat">VRChat</button>
+          <button type="button" class="cat-pill" data-cat="ff14">FF14</button>
+          <button type="button" class="cat-pill" data-cat="bns">BnS</button>
+          <button type="button" class="cat-pill" data-cat="photo">Photo</button>
+          <button type="button" class="cat-pill" data-cat="art">Art</button>
+          <button type="button" class="cat-pill" data-cat="world">World</button>
+        </div>
+      </div>
+
+      <div class="thumb-grid" id="recent-grid"></div>
+      <div class="empty-msg" id="recent-empty" hidden>対象フォルダに画像が見つかりませんでした。「フォルダ設定」から SS フォルダを指定してください。</div>
+    </section>
+
+    <!-- Mode 2: Drag & Drop Upload -->
+    <section class="panel" id="panel-drop" hidden>
+      <div style="font-weight:600;font-size:0.95rem;">追加先カテゴリを選択して画像をドロップ</div>
+      <div class="cat-pills" id="drop-target-pills">
+        <button type="button" class="cat-pill is-active" data-cat="vrchat">VRChat</button>
+        <button type="button" class="cat-pill" data-cat="ff14">FF14</button>
+        <button type="button" class="cat-pill" data-cat="bns">BnS</button>
+        <button type="button" class="cat-pill" data-cat="photo">Photo</button>
+        <button type="button" class="cat-pill" data-cat="art">Art</button>
+        <button type="button" class="cat-pill" data-cat="world">World</button>
+      </div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="画像をドロップまたはクリックして選択">
+        <div class="dropzone-title">ここに画像をドラッグ＆ドロップ（複数可）</div>
+        <div class="dropzone-sub">またはクリックしてファイルを選択 · PNG / JPG / WebP / GIF 対応</div>
+        <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden />
+      </div>
+
+      <div class="thumb-grid" id="drop-grid"></div>
+    </section>
+
+    <div class="action-bar">
+      <div class="action-summary" id="action-summary">選択中: <strong>0 枚</strong></div>
+      <div class="action-btns">
+        <button type="button" class="btn" id="btn-clear-selection" disabled>選択解除</button>
+        <button type="button" class="btn" id="btn-sync-only" disabled>ローカルに追加＆同期</button>
+        <button type="button" class="btn btn-primary" id="btn-publish" disabled>追加して公開（Git Push）</button>
+      </div>
+    </div>
+
+    <pre class="log-box" id="log-box" hidden></pre>
+  </div>
+
+  <script>
+    (function () {
+      let currentMode = "recent";
+      let sourceFilter = "all";
+      let recentCategory = "auto";
+      let dropCategory = "vrchat";
+      let recentItems = [];
+      const selectedTokens = new Set();
+      let droppedFiles = []; // [{ name, dataUrl, size }]
+
+      const modeTabs = document.querySelectorAll(".mode-tab");
+      const panelRecent = document.getElementById("panel-recent");
+      const panelDrop = document.getElementById("panel-drop");
+      const recentGrid = document.getElementById("recent-grid");
+      const recentEmpty = document.getElementById("recent-empty");
+      const hideImportedEl = document.getElementById("hide-imported");
+      const configBox = document.getElementById("config-box");
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("file-input");
+      const dropGrid = document.getElementById("drop-grid");
+      const actionSummary = document.getElementById("action-summary");
+      const btnClear = document.getElementById("btn-clear-selection");
+      const btnSyncOnly = document.getElementById("btn-sync-only");
+      const btnPublish = document.getElementById("btn-publish");
+      const logBox = document.getElementById("log-box");
+
+      function formatDate(ms) {
+        const d = new Date(ms);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}.${m}.${day}`;
+      }
+
+      function formatSize(bytes) {
+        if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      function updateActionBar() {
+        const count = currentMode === "recent" ? selectedTokens.size : droppedFiles.length;
+        const cat = currentMode === "recent" ? recentCategory : dropCategory;
+        actionSummary.innerHTML = `選択中: <strong>${count} 枚</strong> · 追加先: <strong>${cat}</strong>`;
+        btnClear.disabled = count === 0;
+        btnSyncOnly.disabled = count === 0;
+        btnPublish.disabled = count === 0;
+      }
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          currentMode = tab.dataset.mode;
+          modeTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          panelRecent.hidden = currentMode !== "recent";
+          panelDrop.hidden = currentMode !== "drop";
+          updateActionBar();
+        });
+      });
+
+      document.getElementById("source-filter-pills").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-source]");
+        if (!btn) return;
+        sourceFilter = btn.dataset.source;
+        document.querySelectorAll("#source-filter-pills .cat-pill").forEach((b) =>
+          b.classList.toggle("is-active", b === btn)
+        );
+        loadRecent();
+      });
+
+      document.getElementById("recent-target-pills").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cat]");
+        if (!btn) return;
+        recentCategory = btn.dataset.cat;
+        document.querySelectorAll("#recent-target-pills .cat-pill").forEach((b) =>
+          b.classList.toggle("is-active", b === btn)
+        );
+        updateActionBar();
+      });
+
+      document.getElementById("drop-target-pills").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cat]");
+        if (!btn) return;
+        dropCategory = btn.dataset.cat;
+        document.querySelectorAll("#drop-target-pills .cat-pill").forEach((b) =>
+          b.classList.toggle("is-active", b === btn)
+        );
+        updateActionBar();
+      });
+
+      hideImportedEl.addEventListener("change", renderRecent);
+
+      document.getElementById("btn-toggle-config").addEventListener("click", () => {
+        configBox.hidden = !configBox.hidden;
+      });
+
+      document.getElementById("btn-refresh-recent").addEventListener("click", () => {
+        loadRecent();
+      });
+
+      async function loadConfig() {
+        const res = await fetch("/__api/config");
+        const data = await res.json();
+        if (!data.ok) return;
+        for (const key of ["vrchat", "ff14", "bns", "custom"]) {
+          const inp = document.getElementById(`cfg-${key}`);
+          const st = document.getElementById(`st-${key}`);
+          if (inp) inp.value = data.sources[key] || "";
+          if (st) {
+            st.textContent = data.exists[key] ? "● 検出済み" : "未検出";
+            st.className = data.exists[key] ? "status-dot-ok" : "status-dot-ng";
+          }
+        }
+      }
+
+      document.getElementById("btn-save-config").addEventListener("click", async () => {
+        const sources = {
+          vrchat: document.getElementById("cfg-vrchat").value,
+          ff14: document.getElementById("cfg-ff14").value,
+          bns: document.getElementById("cfg-bns").value,
+          custom: document.getElementById("cfg-custom").value,
+        };
+        const res = await fetch("/__api/config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sources }),
+        });
+        const data = await res.json();
+        if (data.ok) {
+          await loadConfig();
+          await loadRecent();
+          configBox.hidden = true;
+        }
+      });
+
+      function renderRecent() {
+        const hideImp = hideImportedEl.checked;
+        const list = hideImp ? recentItems.filter((it) => !it.imported) : recentItems;
+        recentEmpty.hidden = list.length > 0;
+        recentGrid.innerHTML = list
+          .map((it) => {
+            const sel = selectedTokens.has(it.token);
+            return `
+              <div class="thumb-card${sel ? " is-selected" : ""}${it.imported ? " is-imported" : ""}" data-token="${it.token}">
+                <img src="/__api/recent-thumb?token=${encodeURIComponent(it.token)}" alt="" loading="lazy" decoding="async" />
+                <span class="thumb-tag">${it.source}</span>
+                ${it.imported ? `<span class="thumb-imported-tag">済</span>` : `<span class="thumb-check">${sel ? "✓" : ""}</span>`}
+                <div class="thumb-meta">
+                  <div class="thumb-name" title="${it.name}">${it.name}</div>
+                  <div class="thumb-sub"><span>${formatDate(it.mtimeMs)}</span><span>${formatSize(it.size)}</span></div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      recentGrid.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-token]");
+        if (!card) return;
+        const token = card.dataset.token;
+        if (selectedTokens.has(token)) selectedTokens.delete(token);
+        else selectedTokens.add(token);
+        renderRecent();
+        updateActionBar();
+      });
+
+      async function loadRecent() {
+        const res = await fetch(`/__api/recent?source=${encodeURIComponent(sourceFilter)}&limit=80`);
+        const data = await res.json();
+        if (!data.ok) return;
+        recentItems = data.items || [];
+        const validSet = new Set(recentItems.map((it) => it.token));
+        for (const t of Array.from(selectedTokens)) {
+          if (!validSet.has(t)) selectedTokens.delete(t);
+        }
+        renderRecent();
+        updateActionBar();
+      }
+
+      // Drag & drop handling
+      function renderDropGrid() {
+        dropGrid.innerHTML = droppedFiles
+          .map(
+            (f, idx) => `
+              <div class="thumb-card is-selected">
+                <img src="${f.dataUrl}" alt="" />
+                <button type="button" class="thumb-remove" data-remove="${idx}" aria-label="削除">×</button>
+                <div class="thumb-meta">
+                  <div class="thumb-name" title="${f.name}">${f.name}</div>
+                  <div class="thumb-sub"><span>${dropCategory}</span><span>${formatSize(f.size)}</span></div>
+                </div>
+              </div>
+            `
+          )
+          .join("");
+        updateActionBar();
+      }
+
+      function addFiles(fileList) {
+        const arr = Array.from(fileList || []).filter((f) => /^image\/(png|jpeg|webp|gif)$/.test(f.type));
+        arr.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            droppedFiles.push({ name: file.name, dataUrl: reader.result, size: file.size });
+            renderDropGrid();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      dropzone.addEventListener("click", () => fileInput.click());
+      dropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+      fileInput.addEventListener("change", () => {
+        addFiles(fileInput.files);
+        fileInput.value = "";
+      });
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("is-over");
+      });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("is-over"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("is-over");
+        addFiles(e.dataTransfer.files);
+      });
+      dropGrid.addEventListener("click", (e) => {
+        const rm = e.target.closest("[data-remove]");
+        if (!rm) return;
+        droppedFiles.splice(Number(rm.dataset.remove), 1);
+        renderDropGrid();
+      });
+
+      btnClear.addEventListener("click", () => {
+        if (currentMode === "recent") {
+          selectedTokens.clear();
+          renderRecent();
+        } else {
+          droppedFiles = [];
+          renderDropGrid();
+        }
+        updateActionBar();
+      });
+
+      async function runUpload(publish) {
+        btnClear.disabled = true;
+        btnSyncOnly.disabled = true;
+        btnPublish.disabled = true;
+        logBox.hidden = false;
+        logBox.className = "log-box";
+        logBox.textContent = publish
+          ? "処理中... (画像配置 → WebP最適化 → data.js同期 → 整合性チェック → git commit & push)"
+          : "処理中... (画像配置 → WebP最適化 → data.js同期 → 整合性チェック)";
+
+        const payload =
+          currentMode === "recent"
+            ? { category: recentCategory, publish, recentTokens: Array.from(selectedTokens) }
+            : { category: dropCategory, publish, files: droppedFiles };
+
+        try {
+          const res = await fetch("/__api/upload", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          const lines = Array.isArray(data.logs) ? data.logs : [];
+          if (data.ok) {
+            logBox.className = "log-box log-ok";
+            const summary = data.pushed
+              ? `完了！${data.count} 枚を追加し、GitHub (origin/main) へ公開しました。`
+              : `完了！${data.count} 枚をローカルに追加＆同期しました。`;
+            logBox.textContent = `${summary}\n\n${lines.join("\n")}`;
+            if (currentMode === "recent") {
+              selectedTokens.clear();
+              await loadRecent();
+            } else {
+              droppedFiles = [];
+              renderDropGrid();
+            }
+          } else {
+            logBox.className = "log-box log-err";
+            logBox.textContent = `エラー: ${data.error || "不明なエラー"}\n\n${lines.join("\n")}`;
+          }
+        } catch (err) {
+          logBox.className = "log-box log-err";
+          logBox.textContent = `通信エラー: ${err.message}`;
+        } finally {
+          updateActionBar();
+        }
+      }
+
+      btnSyncOnly.addEventListener("click", () => runUpload(false));
+      btnPublish.addEventListener("click", () => runUpload(true));
+
+      loadConfig().then(loadRecent);
+    })();
+  </script>
+</body>
+</html>

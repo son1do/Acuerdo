@@ -129,7 +129,10 @@ Discord Webhook URL をブラウザ側へ露出させないため、`worker/` �
 ### 画像・プロフィールデータの追加
 
 1. `platforms` / `site` は `data.js` を編集してください。
-2. 画像を追加したい場合は、ゲームスクショは `assets/screenshots/ff14/`・`assets/screenshots/vrchat/`・`assets/screenshots/bns/` へ、リアル写真は `assets/photos/` へ、イラストは `assets/art/` へ入れ、以下を実行すると WebP 最適化・サムネイル生成・`data.js` 反映まで一括で完了します。
+2. **ローカル専用 Gallery アップローダー（おすすめ）**: `start-uploader.bat` をダブルクリック（または `node scripts/dev-server.mjs` 起動後に `http://127.0.0.1:8080/__upload` を開く）すると、以下がブラウザ上で完結します（`127.0.0.1` 限定、本番非公開）。
+   - **最近の SS ピッカー**: PC の VRChat / FF14 / BnS 標準スクリーンショットフォルダから最近の画像を自動スキャンしてサムネイル表示（既に取り込み済みの画像には「済」バッジ）。選んで 1 クリックでコピー → WebP 最適化 → `data.js` 同期 → `git commit & push` まで自動実行。
+   - **ドラッグ＆ドロップ追加**: 任意の画像を複数ドロップしてカテゴリ選択するだけで同様に同期・公開。
+3. 手動で配置する場合は、ゲームスクショを `assets/screenshots/ff14/`・`assets/screenshots/vrchat/`・`assets/screenshots/bns/` へ、リアル写真を `assets/photos/` へ、イラストを `assets/art/` へ入れ、以下を実行します。
 
 ```powershell
 node scripts/optimize-images.mjs
