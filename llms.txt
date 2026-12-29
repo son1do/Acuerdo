@@ -1,0 +1,26 @@
+# Sonido/Acuerdo
+
+> Personal homepage and creative archive of Sonido (Sonido/Acuerdo).
+> Sonido (sound / resonance) & Acuerdo (chord / harmony) — a quiet digital archive of code, essays, film logs, music playlists, gameplay videos, screenshots, and VRChat worlds.
+
+## Live Site
+- Home: https://son1do.github.io/Acuerdo/
+- RSS Feed: https://son1do.github.io/Acuerdo/feed.xml
+- Sitemap: https://son1do.github.io/Acuerdo/sitemap.xml
+
+## Main Sections
+- [Works](https://son1do.github.io/Acuerdo/works.html): Public GitHub repositories, pinned projects, releases, and tech stacks.
+- [Note](https://son1do.github.io/Acuerdo/notes.html): Japanese articles and essays synced from Note (`@sonido3`).
+- [Films](https://son1do.github.io/Acuerdo/films.html): Film diary, ratings, and reviews synced from Letterboxd (`Sonido3`).
+- [Music](https://son1do.github.io/Acuerdo/music.html): Curated Spotify and YouTube playlists with track listings.
+- [Movie](https://son1do.github.io/Acuerdo/movie.html): Gameplay and clear videos embedded from YouTube (`@sonido333`).
+- [Gallery](https://son1do.github.io/Acuerdo/gallery.html): Screenshots (FF14, VRChat, Blade & Soul), photography, and commissioned art.
+- [World](https://son1do.github.io/Acuerdo/world.html): Interactive liquid-glass ring showcase of VRChat worlds and scenery.
+- [Links](https://son1do.github.io/Acuerdo/links.html): Official social and platform links (X, GitHub, Note, Bluesky, YouTube, Twitch, Letterboxd, VRChat).
+- [About](https://son1do.github.io/Acuerdo/about.html): Site philosophy, favorites (music, games, movies), hardware/audio environment, and privacy policy.
+- [Contact](https://son1do.github.io/Acuerdo/contact.html): Direct contact form backed by Cloudflare Workers.
+
+## Technical Notes
+- Static HTML / CSS / vanilla JavaScript site hosted on GitHub Pages.
+- Automated daily sync via GitHub Actions for GitHub, Note, Letterboxd, YouTube, Spotify, RSS, sitemap, and OGP images.
+- Cookie-free analytics via Cloudflare Web Analytics.

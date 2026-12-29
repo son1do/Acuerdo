@@ -40,6 +40,8 @@ const CORE_ASSETS = [
   "./data.js",
   "./assets/icon.svg",
   "./assets/icon-mark.svg",
+  "./assets/apple-touch-icon.png",
+  "./assets/icon-192.png",
   "./manifest.webmanifest",
 ];
 

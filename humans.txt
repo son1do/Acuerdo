@@ -1,0 +1,12 @@
+/* TEAM */
+Creator: Sonido (Sonido/Acuerdo)
+Site: https://son1do.github.io/Acuerdo/
+GitHub: https://github.com/son1do
+Location: Japan
+
+/* SITE */
+Standards: HTML5, CSS3, ES2022, PWA, RSS 2.0
+Design System: Membrane Interactive Mesh + Material 3 Canonical Layouts
+Typography: Playfair Display, Geist, Noto Sans JP
+Hosting: GitHub Pages + Cloudflare Workers
+Analytics: Cloudflare Web Analytics (cookie-free)
