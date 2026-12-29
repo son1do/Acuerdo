@@ -44,6 +44,7 @@
 - `notes.html` — Note 記事（アイキャッチ自動表示・List / Cards 切替・Note 公式ハッシュタグ同期＆クリック連動折りたたみバー・並び替え・年別フィルタ・NEW バッジ・前後ナビ＆`?note=` パーマリンク・検索ハイライト）の専用ページ
 - `films.html` — Letterboxd 映画レビュー（邦題・原題併記・Grid / Fan-Stack Deck 表示切替・キーワード検索・SVG スター・評価分布ヒストグラム・統計カード連動フィルタ・視聴年＆レビューありフィルタ・全文展開・視聴日／評価／公開年ソート対応）の専用ページ
 - `music.html` — お気に入りの Spotify / YouTube プレイリストを曲リスト＆各サービスへのリンクカードでまとめた専用ページ（曲検索付き）
+- `movie.html` — YouTube（`@sonido333`）の動画アーカイブ＆埋め込みシアター専用ページ（RSS 自動同期・カテゴリ絞り込み・検索・前後切替・`?v=` パーマリンク対応）
 - `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用のワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・Grid / 3D モメンタムカルーセル切替＆Auto 速度スライダー・シークバー・アンビエントグロー・並び替え・無限スクロール・スライドショー対応ライトボックス）
 - `world.html` — Snell の法則による物理屈折リキッドガラスリングで情景を巡るフルビューポート専用ページ（オンデマンド背景読み込み・オービット軌道線＆`01 / NN` カウンター・Auto 回転トグル＆`Space` 一時停止・フォーカル色光輪パルス・フルスクリーン拡大鑑賞モード対応）
 - `links.html` — SNS・GitHub・Note・YouTube・Twitch・Letterboxd・VRChat の全 9 アカウントを 3×3 カード（ブランドカラーホバー・サイト内ライブ件数バッジ・ハンドルコピー＆トースト通知・オフライン生成 QR コードモーダル付き）でまとめた専用リンクページ
@@ -60,6 +61,7 @@
   - `css/world.css` — World（Visionaries リキッドガラスリング）専用スタイル
   - `css/contact.css` — Contact フォーム強化 & Orbital Rhythm ミニゲーム専用スタイル
   - `css/links.css` — Links グリッド・ブランドグロー・QR モーダル専用スタイル
+  - `css/movie.css` — Movie 埋め込みシアター＆動画アーカイブ専用スタイル
 - `data.js` — プロフィール、SNS・配信リンク、Works、Note 記事、Films、Music、Gallery の設定データ
 - `js/` — 機能別に分割したフロントエンドスクリプト（各ページで必要なモジュールのみ読み込み）
   - `js/core.js` — 共通ユーティリティ（`prefersReducedMotion`・`createModalController`・`isModalOpen` 等）・`window.SONIDO` 名前空間・ヘッダー/フッター描画・モバイルドロワー・`Ctrl+K` コマンドパレット・画像エラーフォールバック・SW 更新通知・磁気ホバー
@@ -69,6 +71,7 @@
   - `js/films.js` / `js/films-deck.js` — Letterboxd 映画ログ一覧＆評価分布と Fan-Stack Deck コントローラー
   - `js/gallery.js` / `js/gallery-3d.js` — ギャラリー一覧＆ライトボックスと 3D モメンタムカルーセル
   - `js/notes.js` — Note 記事（List-Detail / Cards・検索ハイライト・タグ展開・パーマリンク）
+  - `js/movie.js` — YouTube（`@sonido333`）動画シアター埋め込み再生・カテゴリフィルタ・検索・URL クエリ同期
   - `js/contact.js` / `js/orbital-game.js` — お問い合わせフォームと Orbital Rhythm ミニゲーム
 - `manifest.webmanifest` — PWA / ホーム画面追加用の Web App Manifest
 - `sw.js` — Stale-While-Revalidate 方式の高速キャッシュ & オフラインフォールバック用 Service Worker

@@ -294,6 +294,15 @@ function main() {
       urlPath: "music.html",
     },
     {
+      slug: "movie",
+      title: "Movie",
+      eyebrow: "YouTube · @sonido333",
+      subtitle: "YouTube に投稿している FF14 クリア記録やゲームプレイ動画のシアターアーカイブ。",
+      metric: `${(data.movies || []).length} Videos`,
+      accent: "#f87171",
+      urlPath: "movie.html",
+    },
+    {
       slug: "gallery",
       title: "Gallery",
       eyebrow: "FF14 · VRChat · Art",

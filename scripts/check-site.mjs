@@ -3,9 +3,9 @@ import path from "node:path";
 import vm from "node:vm";
 
 const ROOT = process.cwd();
-const PAGES = ["index.html", "works.html", "notes.html", "films.html", "music.html", "gallery.html", "world.html", "links.html", "about.html", "contact.html"];
+const PAGES = ["index.html", "works.html", "notes.html", "films.html", "music.html", "movie.html", "gallery.html", "world.html", "links.html", "about.html", "contact.html"];
 const ALL_HTML = [...PAGES, "404.html"];
-const REQUIRED_NAV = ["./works.html", "./notes.html", "./films.html", "./music.html", "./gallery.html", "./world.html", "./links.html", "./about.html", "./contact.html"];
+const REQUIRED_NAV = ["./works.html", "./notes.html", "./films.html", "./music.html", "./movie.html", "./gallery.html", "./world.html", "./links.html", "./about.html", "./contact.html"];
 
 const errors = [];
 
@@ -140,6 +140,7 @@ if (fs.existsSync(dataPath)) {
     ["allWorks", data.allWorks || []],
     ["notes", data.notes || []],
     ["films", data.films || []],
+    ["movies", data.movies || []],
   ]) {
     for (const entry of list) {
       check(
@@ -193,7 +194,7 @@ if (fs.existsSync(ogpPath)) {
   check(ogpSize > 1000, `assets/ogp.png looks too small (${ogpSize} bytes)`);
 }
 
-for (const slug of ["works", "notes", "films", "music", "gallery", "world", "links", "about", "contact"]) {
+for (const slug of ["works", "notes", "films", "music", "movie", "gallery", "world", "links", "about", "contact"]) {
   const p = path.join(ROOT, "assets", "ogp", `${slug}.png`);
   check(fs.existsSync(p), `Missing per-page OGP image: assets/ogp/${slug}.png`);
   if (fs.existsSync(p)) {

@@ -8,6 +8,7 @@ const DATA_PATH = path.join(ROOT_DIR, "data.js");
 const GITHUB_USER = process.env.GITHUB_USER || "son1do";
 const NOTE_ID = process.env.NOTE_ID || "sonido3";
 const LETTERBOXD_USER = process.env.LETTERBOXD_USER || "Sonido3";
+const YOUTUBE_CHANNEL_ID = process.env.YOUTUBE_CHANNEL_ID || "UCO-IT09I8v0uWT8fhXIvDpw";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 
 const USER_AGENT = "Acuerdo-Sync/1.0";
@@ -1497,6 +1498,55 @@ window.SONIDO_DATA = ${JSON.stringify(data, null, 2)};
 `;
 }
 
+function inferMovieCategory(title) {
+  const t = String(title || "");
+  if (/(?:ff14|絶竜詩|絶バハムート|絶アレキ|零式|アルカディア|パンデモニウム|極[一-龥ァ-ヶー]+)/i.test(t)) {
+    return "FF14";
+  }
+  if (/(?:\blol\b|league of legends|scrim)/i.test(t)) return "LoL";
+  if (/(?:vrchat|\bvrc\b)/i.test(t)) return "VRChat";
+  return "Video";
+}
+
+async function fetchYoutubeChannelVideos(existingMovies = []) {
+  const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
+  const res = await fetchWithTimeout(rssUrl, {
+    headers: { "User-Agent": "Mozilla/5.0" },
+  });
+  if (!res.ok) {
+    throw new Error(`YouTube RSS request failed: HTTP ${res.status}`);
+  }
+  const xml = await res.text();
+  const byId = new Map();
+  (Array.isArray(existingMovies) ? existingMovies : []).forEach((m) => {
+    if (m && m.id) byId.set(m.id, { ...m });
+  });
+
+  const entryMatches = xml.match(/<entry>[\s\S]*?<\/entry>/g) || [];
+  for (const block of entryMatches) {
+    const idMatch = block.match(/<yt:videoId>([^<]+)<\/yt:videoId>/);
+    const titleMatch = block.match(/<title>([\s\S]*?)<\/title>/);
+    const pubMatch = block.match(/<published>([^<]+)<\/published>/);
+    if (!idMatch) continue;
+    const id = idMatch[1].trim();
+    const title = decodeHtmlEntities(titleMatch ? titleMatch[1].trim() : "");
+    const publishedAt = pubMatch ? formatDateJst(pubMatch[1].trim()) : "";
+    const prev = byId.get(id) || {};
+    byId.set(id, {
+      id,
+      title: title || prev.title || id,
+      publishedAt: publishedAt || prev.publishedAt || "",
+      category: prev.category || inferMovieCategory(title),
+      thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+      url: `https://www.youtube.com/watch?v=${id}`,
+    });
+  }
+
+  return Array.from(byId.values()).sort((a, b) =>
+    (b.publishedAt || "").localeCompare(a.publishedAt || "")
+  );
+}
+
 async function main() {
   const current = loadCurrentData();
   let nextWorks = current.works || [];
@@ -1558,6 +1608,17 @@ async function main() {
     process.exit(1);
   }
 
+  let nextMovies = Array.isArray(current.movies) ? current.movies : [];
+  try {
+    const fetchedMovies = await fetchYoutubeChannelVideos(nextMovies);
+    if (fetchedMovies.length > 0) {
+      nextMovies = fetchedMovies;
+      console.log(`Synced ${fetchedMovies.length} YouTube channel videos.`);
+    }
+  } catch (err) {
+    console.warn("Failed to sync YouTube channel RSS:", err.message);
+  }
+
   const nextScreenshots = scanLocalScreenshots(current.screenshots || []);
   const nextPhotos = scanLocalPhotos(current.photos || []);
   const nextArt = scanLocalArt(current.art || []);
@@ -1571,6 +1632,7 @@ async function main() {
     allWorks: nextAllWorks,
     notes: nextNotes,
     films: nextFilms,
+    movies: nextMovies,
     screenshots: nextScreenshots,
     photos: nextPhotos,
     art: nextArt,
@@ -1602,6 +1664,7 @@ async function main() {
     allWorks: nextAllWorks,
     notes: nextNotes,
     films: nextFilms,
+    movies: nextMovies,
     screenshots: nextScreenshots,
     photos: nextPhotos,
     art: nextArt,
@@ -1712,6 +1775,7 @@ function generateSitemapXml(data) {
     { path: "/notes.html", changefreq: "weekly", priority: "0.8" },
     { path: "/films.html", changefreq: "weekly", priority: "0.8" },
     { path: "/music.html", changefreq: "weekly", priority: "0.7" },
+    { path: "/movie.html", changefreq: "weekly", priority: "0.8" },
     { path: "/gallery.html", changefreq: "weekly", priority: "0.8" },
     { path: "/world.html", changefreq: "weekly", priority: "0.8" },
     { path: "/links.html", changefreq: "monthly", priority: "0.6" },

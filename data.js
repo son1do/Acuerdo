@@ -684,6 +684,13 @@ window.SONIDO_DATA = {
             "url": "https://www.youtube.com/watch?v=ptiK8U4WlSc&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
+            "id": "YB0eRwdZjMo",
+            "title": "椎名林檎 - 青春の瞬き",
+            "author": "椎名林檎",
+            "thumb": "https://i.ytimg.com/vi/YB0eRwdZjMo/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=YB0eRwdZjMo&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
             "id": "8kiL6vN_bsM",
             "title": "Cö shu Nie – 夢をみせて（Official Video）",
             "author": "Cö shu Nie",
@@ -705,11 +712,25 @@ window.SONIDO_DATA = {
             "url": "https://www.youtube.com/watch?v=D_Oyplmhhv0&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
+            "id": "Z2Qd4KJv7Ew",
+            "title": "österreich – 楽園の君 (Official Video) /  “東京喰種トーキョーグール:re” 最終章ED",
+            "author": "Sony Music (Japan)",
+            "thumb": "https://i.ytimg.com/vi/Z2Qd4KJv7Ew/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=Z2Qd4KJv7Ew&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
             "id": "W4TtTzSxqv8",
             "title": "tofubeats「ふめつのこころ」",
             "author": "Warner Music Japan",
             "thumb": "https://i.ytimg.com/vi/W4TtTzSxqv8/mqdefault.jpg",
             "url": "https://www.youtube.com/watch?v=W4TtTzSxqv8&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "OEPEuLuyyYo",
+            "title": "Rie fu「Life is Like a Boat」Official Music Video",
+            "author": "MUSIC Liverary",
+            "thumb": "https://i.ytimg.com/vi/OEPEuLuyyYo/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=OEPEuLuyyYo&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
             "id": "aqoeNOw4_uQ",
@@ -740,6 +761,13 @@ window.SONIDO_DATA = {
             "url": "https://www.youtube.com/watch?v=sS99NE4tmPQ&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
+            "id": "riOmQviqIh0",
+            "title": "椎名林檎 - 旬",
+            "author": "椎名林檎",
+            "thumb": "https://i.ytimg.com/vi/riOmQviqIh0/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=riOmQviqIh0&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
             "id": "wtG3NGjlPsk",
             "title": "ぼくのりりっくのぼうよみ - 「朝焼けと熱帯魚」ミュージックビデオ",
             "author": "Victor Entertainment",
@@ -766,6 +794,13 @@ window.SONIDO_DATA = {
             "author": "NotNicoAgain",
             "thumb": "https://i.ytimg.com/vi/ZtKoRJcdRBU/mqdefault.jpg",
             "url": "https://www.youtube.com/watch?v=ZtKoRJcdRBU&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "ylhs33fm4VE",
+            "title": "三月のパンタシア 『花に夕景』",
+            "author": "三月のパンタシア Official YouTube Channel",
+            "thumb": "https://i.ytimg.com/vi/ylhs33fm4VE/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=ylhs33fm4VE&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
             "id": "C2DFlAT0Nk0",
@@ -955,6 +990,13 @@ window.SONIDO_DATA = {
             "author": "aikoOfficial",
             "thumb": "https://i.ytimg.com/vi/_1XY4DemeH4/mqdefault.jpg",
             "url": "https://www.youtube.com/watch?v=_1XY4DemeH4&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "GvHmMv2JHDk",
+            "title": "椎名林檎 - ありあまる富",
+            "author": "椎名林檎",
+            "thumb": "https://i.ytimg.com/vi/GvHmMv2JHDk/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=GvHmMv2JHDk&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
             "id": "XLouH_6hrcY",
@@ -1309,7 +1351,7 @@ window.SONIDO_DATA = {
     {
       "title": "ホール設計の歴史から学ぶ「室内音響設計」の基礎理論",
       "date": "2026.12.28",
-      "summary": "こんにちは。今回は、コンサートホールやライブハウスなど「いい音のする空間」がどのように設計されてきたのか、 室内音響学の基礎理論 についてまとめてみます。 実は音響学は、物理学や建築学だけでなく、電気電子工学、心理学、生理学、音楽など、非常に多くの分野が交差する奥深い学問です。",
+      "summary": "※以前とある機会でざっくりホール設計の説明をする機会がありまして、資料化したものがあるので焼き増しですが載せておきます↓ 音響学は、物理学や建築学だけでなく、電気電子工学、心理学、生理学、音楽など、非常に多くの分野が交差する奥深い学問です。",
       "url": "https://note.com/sonido3/n/n099224dd8730",
       "thumbnail": "https://assets.st-note.com/production/uploads/images/357014898/rectangle_large_type_2_d77a40bda76592af62b72caec463cc8d.jpeg?width=800",
       "tags": [
@@ -1722,6 +1764,128 @@ window.SONIDO_DATA = {
       "review": "",
       "url": "https://boxd.it/pDmO",
       "titleJa": "ダーリン・イン・ザ・フランキス"
+    }
+  ],
+  "movies": [
+    {
+      "id": "JK7d27cuy0U",
+      "title": "20251219_FF14絶竜詩戦争",
+      "publishedAt": "2026.12.29",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/JK7d27cuy0U/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=JK7d27cuy0U"
+    },
+    {
+      "id": "9V3grdJpKiA",
+      "title": "20251120_絶バハムート初クリア",
+      "publishedAt": "2026.12.29",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/9V3grdJpKiA/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=9V3grdJpKiA"
+    },
+    {
+      "id": "Ghe_JJkR__I",
+      "title": "202601116_FF14アルカディアヘビー級３層初クリア",
+      "publishedAt": "2026.12.29",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/Ghe_JJkR__I/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Ghe_JJkR__I"
+    },
+    {
+      "id": "qNSQgBW2iAY",
+      "title": "20260106_FF14アルカディアヘビー級１層初クリア",
+      "publishedAt": "2026.12.29",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/qNSQgBW2iAY/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=qNSQgBW2iAY"
+    },
+    {
+      "id": "iJ823Uo5H2M",
+      "title": "20260109_FF14アルカディアヘビー級２層初クリア",
+      "publishedAt": "2026.12.29",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/iJ823Uo5H2M/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=iJ823Uo5H2M"
+    },
+    {
+      "id": "UHBOQkf34nc",
+      "title": "XCT LoL_Scrim",
+      "publishedAt": "2026.12.27",
+      "category": "LoL",
+      "thumb": "https://i.ytimg.com/vi/UHBOQkf34nc/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=UHBOQkf34nc"
+    },
+    {
+      "id": "A9hSN6zdpQg",
+      "title": "【FF14】万魔殿パンデモニウム零式辺獄編4層後半　初クリア 黒魔道士視点 通常回し縛り",
+      "publishedAt": "2022.01.11",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/A9hSN6zdpQg/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=A9hSN6zdpQg"
+    },
+    {
+      "id": "5RjtLY5C8i0",
+      "title": "【FF14】絶アレキサンダー討滅戦【召喚士視点】",
+      "publishedAt": "2019.12.13",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/5RjtLY5C8i0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=5RjtLY5C8i0"
+    },
+    {
+      "id": "Y1nhPAcD7V8",
+      "title": "【FF14】次元の狭間オメガ零式シグマ編４層後半【黒魔道士視点】",
+      "publishedAt": "2018.02.10",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/Y1nhPAcD7V8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Y1nhPAcD7V8"
+    },
+    {
+      "id": "KIyrqJ71EMw",
+      "title": "【ff14】極ニーズヘッグ征竜戦 黒魔道士視点 1080p",
+      "publishedAt": "2016.06.08",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/KIyrqJ71EMw/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=KIyrqJ71EMw"
+    },
+    {
+      "id": "8ySvgSBr_OI",
+      "title": "W8th【FF14】機工城アレキサンダー律動編零式４層【黒魔道士視点】 ※P1途中から",
+      "publishedAt": "2016.04.02",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/8ySvgSBr_OI/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=8ySvgSBr_OI"
+    },
+    {
+      "id": "SbjcZknoCHk",
+      "title": "【FF14】機工城アレキサンダー律動編零式３層【黒魔道士視点】",
+      "publishedAt": "2016.03.06",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/SbjcZknoCHk/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=SbjcZknoCHk"
+    },
+    {
+      "id": "6Mce3iN2j0k",
+      "title": "【FF14】機工城アレキサンダー律動編零式１層【黒魔道士視点】",
+      "publishedAt": "2016.03.02",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/6Mce3iN2j0k/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=6Mce3iN2j0k"
+    },
+    {
+      "id": "Jx2r52wu2l8",
+      "title": "【FF14】機工城アレキサンダー律動編零式２層【黒魔道士視点】",
+      "publishedAt": "2016.03.02",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/Jx2r52wu2l8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Jx2r52wu2l8"
+    },
+    {
+      "id": "JSO7Q_Uw_sQ",
+      "title": "【FF14】極魔神セフィロト討滅戦【黒魔道士視点】",
+      "publishedAt": "2016.02.25",
+      "category": "FF14",
+      "thumb": "https://i.ytimg.com/vi/JSO7Q_Uw_sQ/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=JSO7Q_Uw_sQ"
     }
   ],
   "screenshots": [
@@ -3338,16 +3502,16 @@ window.SONIDO_DATA = {
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
     },
     {
       "title": "",
