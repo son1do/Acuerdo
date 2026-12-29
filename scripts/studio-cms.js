@@ -167,7 +167,44 @@
       logBox.textContent = `通信エラー: ${err.message}`;
     } finally {
       isSaving = false;
-      document.querySelectorAll("[data-cms-save]").forEach((b) => {
+      document.querySelectorAll("[data-cms-save], [data-cms-sync]").forEach((b) => {
+        b.disabled = false;
+      });
+    }
+  }
+
+  async function syncSource(source, publish) {
+    if (isSaving) return;
+    isSaving = true;
+    document.querySelectorAll("[data-cms-save], [data-cms-sync]").forEach((b) => {
+      b.disabled = true;
+    });
+
+    try {
+      const data = await postStream("/__api/sync-source", { source, publish });
+      const lines = Array.isArray(data.logs) ? data.logs : [];
+      if (data.ok) {
+        logBox.className = "log-box log-ok";
+        const label = source.toUpperCase();
+        const msg = data.pushed
+          ? `完了！${label}（${data.count || 0} 件）を同期して GitHub へ公開しました。`
+          : data.hasChanged
+            ? `完了！${label}（${data.count || 0} 件）をローカルへ同期しました。`
+            : `${label} はすでに最新でした（変更なし）。`;
+        logBox.textContent = `${msg}\n\n${lines.join("\n")}`;
+        playDoneChime();
+        showToast(msg);
+        await loadSiteData(true);
+      } else {
+        logBox.className = "log-box log-err";
+        logBox.textContent = `エラー: ${data.error || "同期に失敗しました"}\n\n${lines.join("\n")}`;
+      }
+    } catch (err) {
+      logBox.className = "log-box log-err";
+      logBox.textContent = `通信エラー: ${err.message}`;
+    } finally {
+      isSaving = false;
+      document.querySelectorAll("[data-cms-save], [data-cms-sync]").forEach((b) => {
         b.disabled = false;
       });
     }
@@ -504,7 +541,11 @@
       <div class="cms-section">
         <div class="row" style="margin-bottom:10px;">
           <strong class="cms-sec-title">Music プレイリスト（${musicDraft.length} 件） <span class="cms-dirty-badge" data-dirty-badge="music" ${dirty.music ? "" : "hidden"}>未保存</span></strong>
-          <button type="button" class="btn cms-mini-btn" id="btn-add-music">＋ プレイリストを追加</button>
+          <div class="row">
+            <button type="button" class="btn cms-mini-btn" data-cms-sync="music" data-publish="0">曲を同期</button>
+            <button type="button" class="btn cms-mini-btn" data-cms-sync="music" data-publish="1">同期＆公開</button>
+            <button type="button" class="btn cms-mini-btn" id="btn-add-music">＋ プレイリストを追加</button>
+          </div>
         </div>
         <div class="cms-card-list">${musicHtml}</div>
         <div class="cms-actions">
@@ -621,6 +662,11 @@
         }
         return;
       }
+      const syncBtn = e.target.closest("[data-cms-sync]");
+      if (syncBtn) {
+        syncSource(syncBtn.dataset.cmsSync, syncBtn.dataset.publish === "1");
+        return;
+      }
       const diffBtn = e.target.closest("[data-cms-diff]");
       if (diffBtn) {
         openDiffModal(diffBtn.dataset.cmsDiff);
@@ -707,7 +753,11 @@
       <div class="cms-section">
         <div class="row" style="margin-bottom:10px;">
           <strong class="cms-sec-title">Films 編集（全 ${(siteData.films || []).length} 本 / 表示 ${filteredFilms.length} 本） <span class="cms-dirty-badge" data-dirty-badge="films" ${dirty.films ? "" : "hidden"}>未保存</span></strong>
-          <input type="search" id="cms-film-search" class="search-input" value="${escapeHtml(filmSearch)}" placeholder="映画タイトル・年を検索..." />
+          <div class="row">
+            <button type="button" class="btn cms-mini-btn" data-cms-sync="films" data-publish="0">Films を同期</button>
+            <button type="button" class="btn cms-mini-btn" data-cms-sync="films" data-publish="1">同期＆公開</button>
+            <input type="search" id="cms-film-search" class="search-input" value="${escapeHtml(filmSearch)}" placeholder="映画タイトル・年を検索..." />
+          </div>
         </div>
         <div class="cms-split">
           <div class="cms-list">${filmListHtml || '<div class="empty-msg">該当する映画がありません</div>'}</div>
@@ -743,7 +793,11 @@
       <div class="cms-section">
         <div class="row" style="margin-bottom:10px;">
           <strong class="cms-sec-title">Movie 編集（全 ${(siteData.movies || []).length} 本） <span class="cms-dirty-badge" data-dirty-badge="movies" ${dirty.movies ? "" : "hidden"}>未保存</span></strong>
-          <input type="search" id="cms-movie-search" class="search-input" value="${escapeHtml(movieSearch)}" placeholder="動画タイトル・カテゴリ検索..." />
+          <div class="row">
+            <button type="button" class="btn cms-mini-btn" data-cms-sync="movies" data-publish="0">Movie を同期</button>
+            <button type="button" class="btn cms-mini-btn" data-cms-sync="movies" data-publish="1">同期＆公開</button>
+            <input type="search" id="cms-movie-search" class="search-input" value="${escapeHtml(movieSearch)}" placeholder="動画タイトル・カテゴリ検索..." />
+          </div>
         </div>
         <div class="cms-split">
           <div class="cms-list">${movieListHtml || '<div class="empty-msg">該当する動画がありません</div>'}</div>
@@ -831,6 +885,11 @@
           selectedMovieId = mBtn.dataset.movieId;
           renderFilmsMoviePanel();
         }
+        return;
+      }
+      const syncBtn = e.target.closest("[data-cms-sync]");
+      if (syncBtn) {
+        syncSource(syncBtn.dataset.cmsSync, syncBtn.dataset.publish === "1");
         return;
       }
       const diffBtn = e.target.closest("[data-cms-diff]");

@@ -5,6 +5,12 @@ import path from "node:path";
 import vm from "node:vm";
 import crypto from "node:crypto";
 import { execFile } from "node:child_process";
+import { formatDateJst } from "./sync/common.mjs";
+import { fetchAllPublicRepos, fetchPinnedWorks } from "./sync/github.mjs";
+import { fetchNoteArticles } from "./sync/notes.mjs";
+import { fetchLetterboxdFilms } from "./sync/letterboxd.mjs";
+import { fetchYoutubeChannelVideos, syncYoutubePlaylistTracks } from "./sync/youtube-music.mjs";
+import { writeFeedIfChanged, writeSitemapIfChanged } from "./sync/outputs.mjs";
 
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = "127.0.0.1";
@@ -1269,8 +1275,153 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+async function handleSyncSourceApi(req, res, useStream) {
+  if (isProcessingJob) {
+    sendJson(res, 409, { ok: false, error: "別の同期処理を実行中です。完了までお待ちください。" });
+    return;
+  }
+
+  let body;
+  try {
+    body = await readJsonBody(req);
+  } catch (err) {
+    sendJson(res, 400, { ok: false, error: err.message });
+    return;
+  }
+
+  const source = String(body?.source || "").trim();
+  const publish = Boolean(body?.publish);
+  const LABELS = {
+    films: "Films (Letterboxd)",
+    movies: "Movie (YouTube)",
+    music: "Music (Playlists)",
+    notes: "Note 記事",
+    works: "Works (GitHub)",
+  };
+  if (!LABELS[source]) {
+    sendJson(res, 400, { ok: false, error: `不正な同期対象です: ${source}` });
+    return;
+  }
+
+  isProcessingJob = true;
+  const responder = createStreamResponder(res, useStream);
+  const logs = [];
+  let current = null;
+
+  try {
+    responder.step("place", "skipped", "スキップ");
+    responder.step("optimize", "skipped", "スキップ");
+    responder.step("sync", "running", `${LABELS[source]} を同期中...`);
+
+    current = loadSiteDataFile();
+    const next = JSON.parse(JSON.stringify(current));
+    let count = 0;
+
+    if (source === "films") {
+      const fetched = await fetchLetterboxdFilms(current.films || []);
+      if (fetched.length > 0) {
+        next.films = fetched;
+        count = fetched.length;
+        logs.push(`Letterboxd Films ${count} 本を同期しました。`);
+      } else {
+        logs.push("Letterboxd から映画を取得できなかったため既存データを維持しました。");
+      }
+    } else if (source === "movies") {
+      const fetched = await fetchYoutubeChannelVideos(current.movies || []);
+      if (fetched.length > 0) {
+        next.movies = fetched;
+        count = fetched.length;
+        logs.push(`YouTube Movie ${count} 本を同期しました。`);
+      } else {
+        logs.push("YouTube から動画を取得できなかったため既存データを維持しました。");
+      }
+    } else if (source === "music") {
+      const fetched = await syncYoutubePlaylistTracks(current.site?.spotifyPlaylists || []);
+      next.site.spotifyPlaylists = fetched;
+      count = fetched.length;
+      logs.push(`Music プレイリスト ${count} 件の曲リストを同期しました。`);
+    } else if (source === "notes") {
+      const fetched = await fetchNoteArticles(current.notes || []);
+      if (fetched.length > 0) {
+        next.notes = fetched;
+        count = fetched.length;
+        logs.push(`Note 記事 ${count} 件を同期しました。`);
+      }
+    } else if (source === "works") {
+      const pinned = await fetchPinnedWorks(current.works || []);
+      if (pinned.length > 0) next.works = pinned;
+      const allRepos = await fetchAllPublicRepos(current.allWorks || [], next.works || []);
+      if (allRepos.length > 0) next.allWorks = allRepos;
+      count = (next.allWorks || []).length;
+      logs.push(`GitHub Works ${count} 件を同期しました。`);
+    }
+
+    const prevComparable = JSON.parse(JSON.stringify(current));
+    const nextComparable = JSON.parse(JSON.stringify(next));
+    delete prevComparable.site?.syncedAt;
+    delete nextComparable.site?.syncedAt;
+    const hasChanged = JSON.stringify(prevComparable) !== JSON.stringify(nextComparable);
+    if (hasChanged) {
+      next.site.syncedAt = formatDateJst(new Date().toISOString());
+      writeSiteDataFile(next);
+      writeFeedIfChanged(next);
+      writeSitemapIfChanged(next);
+    }
+    responder.step("sync", "done", hasChanged ? `${count}件同期` : "最新（変更なし）");
+
+    responder.step("check", "running", "サイト整合性チェック中...");
+    const checkRes = await runProcess(process.execPath, ["scripts/check-site.mjs"]);
+    logs.push(`[check-site] ${checkRes.stdout || (checkRes.ok ? "OK" : checkRes.stderr)}`);
+    if (!checkRes.ok) {
+      if (current) writeSiteDataFile(current);
+      responder.step("check", "error", "整合性チェック失敗（ロールバック）");
+      responder.finish(400, { ok: false, error: "整合性チェックに失敗したため変更を元に戻しました。", logs });
+      return;
+    }
+    responder.step("check", "done", "チェック通過");
+
+    let pushed = false;
+    if (publish) {
+      const gitRes = await gitCommitAndPush({
+        paths: ["data.js", "feed.xml", "sitemap.xml"],
+        commitMessage: `sync ${source} via local studio`,
+        responder,
+        logs,
+        noChangeLabel: "最新",
+        noChangeLog: `[git] ${LABELS[source]} に新しい更新はありませんでした。`,
+      });
+      if (!gitRes.ok) {
+        responder.finish(500, { ok: false, error: gitRes.error, logs });
+        return;
+      }
+      pushed = gitRes.pushed;
+    } else {
+      responder.step("git", "skipped", "ローカルのみ");
+    }
+
+    responder.finish(200, { ok: true, source, count, hasChanged, pushed, logs });
+  } catch (err) {
+    if (current) {
+      try {
+        writeSiteDataFile(current);
+      } catch {
+        // Ignore rollback error
+      }
+    }
+    logs.push(`[error] ${err.message}`);
+    responder.finish(500, { ok: false, error: err.message, logs });
+  } finally {
+    isProcessingJob = false;
+  }
+}
+
   if (reqPath === "/__api/manage" && req.method === "POST") {
     await handleManageApi(req, res, useStream);
+    return;
+  }
+
+  if (reqPath === "/__api/sync-source" && req.method === "POST") {
+    await handleSyncSourceApi(req, res, useStream);
     return;
   }
 
