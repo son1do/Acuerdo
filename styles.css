@@ -1313,6 +1313,32 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* #20 Films Histogram Active Filter Reset Badge */
+.films-hist-active-chip {
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(245, 235, 210, 0.36);
+  background: rgba(245, 235, 210, 0.12);
+  color: var(--accent-ivory);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.films-hist-active-chip:hover {
+  background: rgba(245, 235, 210, 0.22);
+  border-color: var(--accent-ivory);
+}
+
+.films-hist-active-chip[hidden] {
+  display: none;
 }
 
 .films-hist-bars {
@@ -2047,7 +2073,7 @@ button {
   color: var(--bg);
 }
 
-/* #26 Smooth Lightbox Open/Close Transition + #21 Ambient Color Glow */
+/* #26 Smooth Lightbox Open/Close Transition + #22 Deep Focus Vignette Blur */
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
@@ -2056,13 +2082,10 @@ button {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgba(var(--ambient-rgb, 245, 235, 210), 0.14) 0%,
-    rgba(8, 8, 10, 0.92) 70%
-  );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(var(--ambient-rgb, 245, 235, 210), 0.16) 0%, rgba(6, 6, 8, 0.94) 68%, rgba(4, 4, 6, 0.98) 100%);
+  backdrop-filter: blur(20px) saturate(1.12);
+  -webkit-backdrop-filter: blur(20px) saturate(1.12);
   opacity: 0;
   transition: opacity 220ms var(--ease-out);
 }
@@ -3489,13 +3512,25 @@ button {
   overflow: visible;
 }
 
+/* #23 Works Language Bar Hover & Active Focus Polish */
 .works-lang-segment {
   position: relative;
+  transition: transform 160ms var(--ease-out), filter 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+
+.works-lang-track:hover .works-lang-segment:not(:hover):not(.is-active) {
+  opacity: 0.55;
+}
+
+.works-lang-segment:hover {
+  transform: scaleY(1.25);
+  filter: brightness(1.16);
 }
 
 .works-lang-segment.is-active {
+  transform: scaleY(1.25);
   filter: brightness(1.25);
-  box-shadow: 0 0 10px rgba(245, 235, 210, 0.35);
+  box-shadow: 0 0 12px rgba(245, 235, 210, 0.38);
 }
 
 .works-lang-segment[data-lang-tip]::after {
@@ -4726,6 +4761,44 @@ button.detail-tag-chip.is-active {
   width: 30px;
   height: 30px;
   flex-shrink: 0;
+}
+
+/* #21 World Preview Shuffle Spin & Crossfade */
+@keyframes worldShuffleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.world-preview-shuffle.is-spinning svg {
+  animation: worldShuffleSpin 420ms var(--ease-out);
+}
+
+.world-preview-img.is-fading {
+  opacity: 0.2;
+  transform: scale(1.03);
+}
+
+/* #24 Note Thumb Hover Parallax & #25 404 Shuffle Micro-Motion */
+.note-row-btn:hover .note-row-thumb,
+.note-card:hover .note-card-thumb {
+  transform: scale(1.04);
+}
+
+.note-row-thumb,
+.note-card-thumb {
+  transition: transform 320ms var(--ease-out);
+}
+
+.notfound-shuffle-icon {
+  transition: transform 260ms var(--ease-out);
+}
+
+.notfound-random-btn:hover .notfound-shuffle-icon {
+  transform: rotate(18deg) scale(1.08);
 }
 
 .world-preview-stage {

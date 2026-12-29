@@ -467,6 +467,12 @@
     .step-item.is-done {
       border-color: rgba(139, 233, 184, 0.45);
       color: var(--ok);
+      animation: stepPop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes stepPop {
+      0% { transform: scale(0.96); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
     }
     .step-item.is-error {
       border-color: rgba(244, 154, 154, 0.55);
@@ -599,10 +605,28 @@
       color: var(--ok);
       font-size: 0.84rem;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .savings-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+    }
+    .savings-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .savings-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8be9b8, #f5ebd2);
+      transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .savings-banner[hidden] { display: none; }
     .toast {
@@ -1743,8 +1767,9 @@
           savingsBanner.hidden = true;
           return;
         }
+        const remainPct = Math.max(4, Math.min(100, Math.round((afterBytes / beforeBytes) * 100)));
         savingsBanner.hidden = false;
-        savingsBanner.innerHTML = `<span>WebP 最適化サマリー（${count} 枚）: <strong>${formatSize(beforeBytes)} → ${formatSize(afterBytes)}</strong></span><span><strong>-${savedPct}% 削減</strong></span>`;
+        savingsBanner.innerHTML = `<div class="savings-row"><span>WebP 最適化サマリー（${count} 枚）: <strong>${formatSize(beforeBytes)} → ${formatSize(afterBytes)}</strong></span><span><strong>-${savedPct}% 削減</strong></span></div><div class="savings-track" aria-hidden="true"><div class="savings-fill" style="width:${remainPct}%"></div></div>`;
       }
 
       // #6 Sync All External Content (Films / Note / GitHub / Music) & Publish

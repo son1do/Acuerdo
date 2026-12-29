@@ -769,19 +769,30 @@
 
     let currentWorldIdx = Math.floor(Math.random() * worldsSource.length);
 
-    function renderWorldPreview(idx) {
+    function renderWorldPreview(idx, animate = false) {
       const item = worldsSource[idx];
       if (!item) return;
-      if (wImg) {
-        wImg.src = item.thumb || item.image || "";
-        wImg.alt = item.title ? `World ${item.title}` : "World preview";
+      const applyContent = () => {
+        if (wImg) {
+          wImg.src = item.thumb || item.image || "";
+          wImg.alt = item.title ? `World ${item.title}` : "World preview";
+        }
+        if (wTitle) wTitle.textContent = item.title || String(idx + 1).padStart(2, "0");
+        if (wCaption) wCaption.textContent = item.caption || "VRChat World Archive";
+        if (wCount) wCount.textContent = `${worldsSource.length} scenes · Liquid Glass Ring`;
+      };
+      if (animate && wImg && !S.prefersReducedMotion()) {
+        wImg.classList.add("is-fading");
+        setTimeout(() => {
+          applyContent();
+          requestAnimationFrame(() => wImg.classList.remove("is-fading"));
+        }, 140);
+      } else {
+        applyContent();
       }
-      if (wTitle) wTitle.textContent = item.title || String(idx + 1).padStart(2, "0");
-      if (wCaption) wCaption.textContent = item.caption || "VRChat World Archive";
-      if (wCount) wCount.textContent = `${worldsSource.length} scenes · Liquid Glass Ring`;
     }
 
-    renderWorldPreview(currentWorldIdx);
+    renderWorldPreview(currentWorldIdx, false);
     worldPreviewCard.hidden = false;
 
     if (wShuffle && worldsSource.length > 1) {
@@ -791,7 +802,10 @@
           nextIdx = Math.floor(Math.random() * worldsSource.length);
         }
         currentWorldIdx = nextIdx;
-        renderWorldPreview(currentWorldIdx);
+        wShuffle.classList.remove("is-spinning");
+        void wShuffle.offsetWidth;
+        wShuffle.classList.add("is-spinning");
+        renderWorldPreview(currentWorldIdx, true);
       });
     }
   }

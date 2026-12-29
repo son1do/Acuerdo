@@ -81,6 +81,15 @@
         btn.classList.toggle("is-active", active);
         btn.setAttribute("aria-pressed", active ? "true" : "false");
       });
+      const resetChip = filmsHistogram.querySelector("#films-hist-reset");
+      if (resetChip) {
+        if (currentFilmExactBucket) {
+          resetChip.hidden = false;
+          resetChip.textContent = `★${currentFilmExactBucket} のみ表示中 ×`;
+        } else {
+          resetChip.hidden = true;
+        }
+      }
     }
   }
 
@@ -297,6 +306,7 @@
     filmsHistogram.innerHTML = `
       <div class="films-hist-head">
         <span class="film-stat-label">評価分布 0.5–5.0（クリックで絞り込み）</span>
+        <button type="button" class="films-hist-active-chip" id="films-hist-reset" hidden></button>
       </div>
       <div class="films-hist-bars">
         ${buckets
@@ -325,6 +335,13 @@
       </div>
     `;
     filmsHistogram.addEventListener("click", (e) => {
+      if (e.target.closest("#films-hist-reset")) {
+        currentFilmExactBucket = "";
+        syncFilmsFilterControlsUI();
+        syncFilmsQuery();
+        renderFilms();
+        return;
+      }
       const btn = e.target.closest("[data-hist-bucket]");
       if (!btn) return;
       const bucket = btn.getAttribute("data-hist-bucket");

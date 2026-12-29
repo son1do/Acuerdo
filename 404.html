@@ -50,7 +50,16 @@
       </p>
       <div class="membrane-actions" data-reveal>
         <a href="./index.html" class="button-primary">ホームに戻る</a>
-        <button type="button" class="button-secondary" id="notfound-random-btn">ランダムなページへ</button>
+        <button type="button" class="button-secondary notfound-random-btn" id="notfound-random-btn">
+          <svg class="icon notfound-shuffle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8" />
+            <line x1="4" y1="20" x2="21" y2="3" />
+            <polyline points="21 16 21 21 16 21" />
+            <line x1="15" y1="15" x2="21" y2="21" />
+            <line x1="4" y1="4" x2="9" y2="9" />
+          </svg>
+          <span>ランダムなページへ</span>
+        </button>
         <button type="button" class="button-secondary" id="notfound-cmd-btn">検索を開く (Ctrl+K)</button>
       </div>
       <nav class="notfound-quick-links" aria-label="主要ページ" data-reveal>
