@@ -425,17 +425,19 @@
      -------------------------------------------------------------------------- */
   function initCardSpotlights() {
     if (prefersReducedMotion()) return;
-    document.querySelectorAll(".works-grid, .platform-list").forEach((container) => {
-      let pendingCard = null;
-      let pendingX = 0;
-      let pendingY = 0;
-      let rafScheduled = false;
-      container.addEventListener(
-        "pointermove",
-        (e) => {
-          const card = e.target.closest(".work-card, .platform-item");
-          if (!card) return;
-          pendingCard = card;
+    document
+      .querySelectorAll(".works-grid, .platform-list, .gallery-grid, .movie-grid, .films-grid")
+      .forEach((container) => {
+        let pendingCard = null;
+        let pendingX = 0;
+        let pendingY = 0;
+        let rafScheduled = false;
+        container.addEventListener(
+          "pointermove",
+          (e) => {
+            const card = e.target.closest(".work-card, .platform-item, .gallery-card, .movie-card, .film-card");
+            if (!card) return;
+            pendingCard = card;
           pendingX = e.clientX;
           pendingY = e.clientY;
           if (rafScheduled) return;
@@ -849,11 +851,48 @@
      #9 Unified Image Load Error Fallback with Retry
      -------------------------------------------------------------------------- */
   function initImageErrorFallback() {
+    const SHIMMER_SEL =
+      ".gallery-card img, .film-poster, .movie-card-thumb, .note-thumb, .note-card-thumb";
+
+    const markImageState = (img) => {
+      if (!img || img.tagName !== "IMG" || !img.matches(SHIMMER_SEL)) return;
+      const host = img.parentElement;
+      if (img.complete && img.naturalWidth > 0) {
+        img.classList.remove("is-img-loading");
+        img.classList.add("is-img-loaded");
+        if (host) host.classList.remove("is-media-shimmer");
+      } else {
+        img.classList.add("is-img-loading");
+        img.classList.remove("is-img-loaded");
+        if (host) host.classList.add("is-media-shimmer");
+      }
+    };
+
+    document.querySelectorAll(SHIMMER_SEL).forEach(markImageState);
+
+    if (typeof MutationObserver !== "undefined" && document.body) {
+      const mo = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          m.addedNodes.forEach((node) => {
+            if (!node || node.nodeType !== 1) return;
+            if (node.tagName === "IMG") markImageState(node);
+            else if (node.querySelectorAll) node.querySelectorAll(SHIMMER_SEL).forEach(markImageState);
+          });
+        }
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+
     document.addEventListener(
       "load",
       (e) => {
         const img = e.target;
         if (!img || img.tagName !== "IMG") return;
+        if (img.matches(SHIMMER_SEL)) {
+          img.classList.remove("is-img-loading");
+          img.classList.add("is-img-loaded");
+          if (img.parentElement) img.parentElement.classList.remove("is-media-shimmer");
+        }
         if (img.classList.contains("is-img-broken") || img.dataset.fallbackApplied === "1") {
           img.classList.remove("is-img-broken");
           img.dataset.fallbackApplied = "";

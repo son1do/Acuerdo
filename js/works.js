@@ -163,9 +163,10 @@
             ? `<button type="button" class="work-detail-trigger" data-work-detail="${escapeHtml(w.title)}">詳細</button>`
             : "";
 
+        const workLangAttr = escapeHtml(w.language || "Other");
         if (hasNestedInteractive) {
           return `
-            <article class="work-card${isPinnedAll ? " is-pinned-work" : ""}">
+            <article class="work-card${isPinnedAll ? " is-pinned-work" : ""}" data-work-lang="${workLangAttr}">
               <div class="work-card-main">
                 <div class="work-card-top">
                   <div class="work-meta-group">
@@ -193,7 +194,7 @@
         }
 
         return `
-          <a class="work-card${isPinnedAll ? " is-pinned-work" : ""}" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">
+          <a class="work-card${isPinnedAll ? " is-pinned-work" : ""}" data-work-lang="${workLangAttr}" href="${escapeHtml(w.url)}" target="_blank" rel="noopener noreferrer">
             <div class="work-card-main">
               <div class="work-card-top">
                 <div class="work-meta-group">
@@ -417,11 +418,40 @@
   }
 
   if (worksLangBar) {
+    const applyHoverLang = (lang) => {
+      if (!worksGrid) return;
+      if (lang) {
+        worksGrid.classList.add("is-lang-hovering");
+        worksGrid.querySelectorAll(".work-card").forEach((card) => {
+          card.classList.toggle("is-lang-match", card.getAttribute("data-work-lang") === lang);
+        });
+      } else {
+        worksGrid.classList.remove("is-lang-hovering");
+        worksGrid.querySelectorAll(".work-card.is-lang-match").forEach((card) => {
+          card.classList.remove("is-lang-match");
+        });
+      }
+    };
+
+    worksLangBar.addEventListener("pointerover", (e) => {
+      const btn = e.target.closest("[data-lang-pick]");
+      applyHoverLang(btn ? btn.getAttribute("data-lang-pick") : "");
+    });
+    worksLangBar.addEventListener("pointerleave", () => applyHoverLang(""));
+    worksLangBar.addEventListener("focusin", (e) => {
+      const btn = e.target.closest("[data-lang-pick]");
+      if (btn) applyHoverLang(btn.getAttribute("data-lang-pick") || "");
+    });
+    worksLangBar.addEventListener("focusout", (e) => {
+      if (!worksLangBar.contains(e.relatedTarget)) applyHoverLang("");
+    });
+
     worksLangBar.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-lang-pick]");
       if (!btn) return;
       const picked = btn.getAttribute("data-lang-pick");
       if (!picked) return;
+      applyHoverLang("");
       currentWorkLang = currentWorkLang === picked ? "all" : picked;
       if (worksLangFilter) worksLangFilter.value = currentWorkLang;
       syncWorksQuery();

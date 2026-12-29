@@ -469,16 +469,22 @@
       if (isTouch && touchAxis === null) {
         const dx0 = Math.abs(clientX - dragStartX);
         const dy0 = Math.abs(clientY - dragStartY);
-        if (dx0 < 8 && dy0 < 8) return false;
-        touchAxis = dx0 > dy0 * 1.2 ? "h" : "v";
+        if (dx0 < 6 && dy0 < 6) return false;
+        touchAxis = dx0 > dy0 * 1.05 ? "h" : "v";
+        if (touchAxis === "v") {
+          isDragging = false;
+          carouselViewport.classList.remove("is-dragging");
+          return false;
+        }
       }
       if (isTouch && touchAxis === "v") return false;
 
       const now = performance.now();
       const dt = Math.max(8, now - dragLastTime);
       const dx = clientX - dragLastX;
-      scrollX -= dx;
-      dragVelocity = (-dx / dt) * 16;
+      const gain = isTouch ? 1.22 : 1;
+      scrollX -= dx * gain;
+      dragVelocity = ((-dx * gain) / dt) * 16;
       dragTotalDist += Math.abs(dx);
       dragLastX = clientX;
       dragLastTime = now;

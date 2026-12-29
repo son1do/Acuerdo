@@ -857,8 +857,12 @@
   const updateContentIndicator = attachTabIndicator(contentTabBar, ".content-tab");
 
   if (contentTabs.length > 0 && contentPanels.length > 0) {
+    let lastTabIndex = 0;
     function activateContentTab(tabKey, shouldScroll) {
       if (!TAB_KEYS.includes(tabKey)) return;
+      const nextIndex = TAB_KEYS.indexOf(tabKey);
+      const slideDir = nextIndex === lastTabIndex ? 0 : nextIndex > lastTabIndex ? 1 : -1;
+      lastTabIndex = nextIndex;
       contentTabs.forEach((btn) => {
         const active = btn.getAttribute("data-content-tab") === tabKey;
         btn.classList.toggle("is-active", active);
@@ -868,6 +872,7 @@
         const active = panel.getAttribute("data-content-panel") === tabKey;
         panel.hidden = !active;
         if (active) {
+          panel.style.setProperty("--panel-slide-x", `${slideDir * 8}px`);
           panel.classList.remove("is-pending", "is-entering");
           void panel.offsetWidth;
           panel.classList.add("is-entering");
