@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -1903,11 +1904,41 @@ function writeSitemapIfChanged(data) {
   }
 }
 
+function writeSwVersionIfChanged() {
+  const swPath = path.join(ROOT_DIR, "sw.js");
+  if (!fs.existsSync(swPath)) return;
+  const swSrc = fs.readFileSync(swPath, "utf8");
+  const coreMatch = swSrc.match(/const CORE_ASSETS = \[([\s\S]*?)\];/);
+  if (!coreMatch) return;
+  const relPaths = [...coreMatch[1].matchAll(/"\.\/([^"]+)"/g)]
+    .map((m) => m[1])
+    .filter((p) => p && p !== "data.js");
+  const hash = crypto.createHash("sha256");
+  for (const rel of relPaths.sort()) {
+    const abs = path.join(ROOT_DIR, rel);
+    if (fs.existsSync(abs) && fs.statSync(abs).isFile()) {
+      hash.update(rel);
+      hash.update("\0");
+      hash.update(fs.readFileSync(abs));
+    }
+  }
+  const nextTag = `sonido-shell-${hash.digest("hex").slice(0, 8)}`;
+  const nextSrc = swSrc.replace(
+    /const SHELL_CACHE = "sonido-shell-[^"]+";/,
+    `const SHELL_CACHE = "${nextTag}";`
+  );
+  if (nextSrc !== swSrc) {
+    fs.writeFileSync(swPath, nextSrc, "utf8");
+    console.log(`Updated sw.js cache tag to ${nextTag}.`);
+  }
+}
+
   const nextContent = serializeDataJs(updated);
   const prevContent = fs.readFileSync(DATA_PATH, "utf8");
 
   writeFeedIfChanged(updated);
   writeSitemapIfChanged(updated);
+  writeSwVersionIfChanged();
 
   if (nextContent === prevContent) {
     console.log("No changes detected in data.js.");

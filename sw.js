@@ -1,4 +1,4 @@
-const SHELL_CACHE = "sonido-shell-v10";
+const SHELL_CACHE = "sonido-shell-v11";
 const MEDIA_CACHE = "sonido-media-v1";
 const MAX_MEDIA_ENTRIES = 60;
 const CORE_ASSETS = [
