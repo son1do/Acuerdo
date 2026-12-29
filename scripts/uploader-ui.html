@@ -539,6 +539,19 @@
       color: var(--ivory);
       font-size: 0.7rem;
     }
+    .cms-dirty-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(251, 146, 60, 0.18);
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      color: var(--warn);
+      font-size: 0.7rem;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+    .cms-dirty-badge[hidden] { display: none; }
     .cms-actions {
       margin-top: 14px;
       display: flex;
@@ -1397,7 +1410,7 @@
         };
         const res = await fetch("/__api/config", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "X-Studio-Request": "1" },
           body: JSON.stringify({ sources }),
         });
         const data = await res.json();
@@ -1791,7 +1804,7 @@
 
         const res = await fetch(`${url}?stream=1`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "X-Studio-Request": "1" },
           body: JSON.stringify(payload),
         });
 
@@ -2056,7 +2069,10 @@
           if (!window.confirm("ローカルサーバー（127.0.0.1:8080）を終了しますか？")) return;
           btnShutdown.disabled = true;
           try {
-            const res = await fetch("/__api/shutdown", { method: "POST" });
+            const res = await fetch("/__api/shutdown", {
+              method: "POST",
+              headers: { "X-Studio-Request": "1" },
+            });
             const data = await res.json();
             if (data.ok) {
               document.body.innerHTML = `<div style="min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;color:#f5ebd2;font-family:Geist,'Noto Sans JP',sans-serif;"><div><h1 style="font-family:'Playfair Display',serif;margin:0 0 10px;">Server Stopped</h1><p style="color:rgba(255,255,255,.68);margin:0;">ローカルサーバーを安全に終了しました。このタブを閉じて構いません。</p></div></div>`;

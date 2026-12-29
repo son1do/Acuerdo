@@ -292,14 +292,15 @@ function listPublishedMedia(categoryFilter = "all", query = "") {
   return out;
 }
 
-function appendMetadataOverride(category, savedRelPaths, meta) {
+function appendMetadataOverride(category, savedRelPaths, meta, options = {}) {
   if (!meta || typeof meta !== "object") return;
+  const allowClear = Boolean(options.allowClear);
   const title = String(meta.title || "").trim();
   const caption = String(meta.caption || "").trim();
   const artist = String(meta.artist || "").trim();
-  if (!title && !caption && !artist) return;
+  if (!allowClear && !title && !caption && !artist) return;
 
-  if (category === "art" && (artist || title || caption)) {
+  if (category === "art" && (allowClear || artist || title || caption)) {
     const metaPath = path.join(CATEGORY_DIRS.art, "art.json");
     let list = [];
     if (fs.existsSync(metaPath)) {
@@ -314,19 +315,27 @@ function appendMetadataOverride(category, savedRelPaths, meta) {
       if (!rel.startsWith("assets/art/")) continue;
       const stem = path.parse(path.basename(rel)).name;
       const idx = list.findIndex((m) => m && path.parse(String(m.file || "")).name.toLowerCase() === stem.toLowerCase());
-      const rec = {
-        file: `${stem}.webp`,
-        ...(title ? { title } : {}),
-        ...(artist ? { artist } : {}),
-        ...(caption ? { caption } : {}),
-      };
-      if (idx >= 0) list[idx] = { ...list[idx], ...rec };
-      else list.push(rec);
+      const base = idx >= 0 ? { ...list[idx], file: list[idx].file || `${stem}.webp` } : { file: `${stem}.webp` };
+      if (title) base.title = title;
+      else if (allowClear) delete base.title;
+      if (artist) base.artist = artist;
+      else if (allowClear) delete base.artist;
+      if (caption) base.caption = caption;
+      else if (allowClear) delete base.caption;
+
+      const hasExtraKeys = Object.keys(base).some((k) => k !== "file");
+      if (!hasExtraKeys) {
+        if (idx >= 0) list.splice(idx, 1);
+      } else if (idx >= 0) {
+        list[idx] = base;
+      } else {
+        list.push(base);
+      }
     }
     fs.writeFileSync(metaPath, JSON.stringify(list, null, 2) + "\n", "utf8");
   }
 
-  if (category === "world" && (title || caption)) {
+  if (category === "world" && (allowClear || title || caption)) {
     const metaPath = path.join(CATEGORY_DIRS.world, "worlds.json");
     let list = [];
     if (fs.existsSync(metaPath)) {
@@ -341,13 +350,20 @@ function appendMetadataOverride(category, savedRelPaths, meta) {
       if (!rel.startsWith("assets/worlds/")) continue;
       const stem = path.parse(path.basename(rel)).name;
       const idx = list.findIndex((m) => m && path.parse(String(m.file || "")).name.toLowerCase() === stem.toLowerCase());
-      const rec = {
-        file: `${stem}.webp`,
-        ...(title ? { title } : {}),
-        ...(caption ? { caption } : {}),
-      };
-      if (idx >= 0) list[idx] = { ...list[idx], ...rec };
-      else list.push(rec);
+      const base = idx >= 0 ? { ...list[idx], file: list[idx].file || `${stem}.webp` } : { file: `${stem}.webp` };
+      if (title) base.title = title;
+      else if (allowClear) delete base.title;
+      if (caption) base.caption = caption;
+      else if (allowClear) delete base.caption;
+
+      const hasExtraKeys = Object.keys(base).some((k) => k !== "file");
+      if (!hasExtraKeys) {
+        if (idx >= 0) list.splice(idx, 1);
+      } else if (idx >= 0) {
+        list[idx] = base;
+      } else {
+        list.push(base);
+      }
     }
     fs.writeFileSync(metaPath, JSON.stringify(list, null, 2) + "\n", "utf8");
   }
@@ -501,12 +517,14 @@ async function runSyncPipeline({ responder, logs, publish, commitMessage }) {
       const commitRes = await runProcess("git", ["commit", "-m", commitMessage]);
       logs.push(`[git commit] ${commitRes.stdout || commitRes.stderr}`);
       if (!commitRes.ok) {
+        await runProcess("git", ["reset"]);
         responder.step("git", "error", "git commit 失敗");
         return { ok: false, error: "git commit に失敗しました。", pushed: false };
       }
       const pullRes = await runProcess("git", ["pull", "--rebase", "--autostash", "origin", "main"]);
       if (!pullRes.ok) {
         logs.push(`[git pull --rebase] ${pullRes.stderr || pullRes.stdout}`);
+        await runProcess("git", ["rebase", "--abort"]);
         responder.step("git", "error", "git pull --rebase 失敗");
         return { ok: false, error: "リモートとの同期（git pull --rebase）に失敗しました。", pushed: false };
       }
@@ -803,8 +821,30 @@ function loadSiteDataFile() {
 }
 
 function writeSiteDataFile(nextData) {
-  const serialized = `window.SONIDO_DATA = ${JSON.stringify(nextData, null, 2)};\n`;
+  const serialized = `/**
+ * Sonido ホームページ設定ファイル
+ * URLやプロフィール、Noteの記事一覧はこのファイルを編集するだけで更新できます。
+ * works・notes・films は GitHub Actions (scripts/sync-content.mjs) により自動同期されます。
+ */
+window.SONIDO_DATA = ${JSON.stringify(nextData, null, 2)};
+`;
   fs.writeFileSync(DATA_PATH, serialized, "utf8");
+}
+
+function isValidStudioPost(req) {
+  if (req.headers["x-studio-request"] !== "1") return false;
+  const allowedOrigins = new Set([`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`]);
+  const origin = String(req.headers.origin || "");
+  if (origin) return allowedOrigins.has(origin);
+  const referer = String(req.headers.referer || "");
+  if (referer) {
+    try {
+      return allowedOrigins.has(new URL(referer).origin);
+    } catch {
+      return false;
+    }
+  }
+  return false;
 }
 
 function formatStarRating(ratingVal) {
@@ -840,10 +880,28 @@ async function handleSiteDataSave(req, res, useStream) {
   const responder = createStreamResponder(res, useStream);
   const logs = [];
   const gitPaths = ["data.js"];
+  let metaBackup = null;
 
+  const restoreBackups = (currentData) => {
+    try {
+      if (currentData) writeSiteDataFile(currentData);
+    } catch {
+      // Ignore rollback error
+    }
+    if (metaBackup) {
+      try {
+        if (metaBackup.exists) fs.writeFileSync(metaBackup.filePath, metaBackup.content, "utf8");
+        else if (fs.existsSync(metaBackup.filePath)) fs.unlinkSync(metaBackup.filePath);
+      } catch {
+        // Ignore meta rollback error
+      }
+    }
+  };
+
+  let current = null;
   try {
     responder.step("place", "running", `${section} データを書き込み中...`);
-    const current = loadSiteDataFile();
+    current = loadSiteDataFile();
     const next = JSON.parse(JSON.stringify(current));
 
     if (section === "about") {
@@ -927,6 +985,9 @@ async function handleSiteDataSave(req, res, useStream) {
         delete f.rating;
         f.ratingText = "";
       }
+      f.manualFields = Array.from(
+        new Set([...(Array.isArray(f.manualFields) ? f.manualFields : []), "titleJa", "rating", "review"])
+      );
       logs.push(`Films「${f.titleJa || f.title}」を更新しました。`);
     } else if (section === "movies") {
       const targetId = String(payload?.id || "").trim();
@@ -937,6 +998,9 @@ async function handleSiteDataSave(req, res, useStream) {
       const category = String(payload?.category || "").trim();
       if (title) m.title = title;
       if (category) m.category = category;
+      m.manualFields = Array.from(
+        new Set([...(Array.isArray(m.manualFields) ? m.manualFields : []), "title", "category"])
+      );
       logs.push(`Movie「${m.title}」(${m.category}) を更新しました。`);
     } else if (section === "media-meta") {
       const cat = String(payload?.category || "");
@@ -944,19 +1008,39 @@ async function handleSiteDataSave(req, res, useStream) {
       if (!["art", "world"].includes(cat) || !relPath) {
         throw new Error("Art または World の対象ファイルが不正です。");
       }
-      appendMetadataOverride(cat, [relPath], {
-        title: payload?.title || "",
-        artist: payload?.artist || "",
-        caption: payload?.caption || "",
-      });
+      const metaFilePath = path.join(CATEGORY_DIRS[cat], cat === "art" ? "art.json" : "worlds.json");
+      metaBackup = {
+        filePath: metaFilePath,
+        exists: fs.existsSync(metaFilePath),
+        content: fs.existsSync(metaFilePath) ? fs.readFileSync(metaFilePath, "utf8") : "",
+      };
+      appendMetadataOverride(
+        cat,
+        [relPath],
+        {
+          title: payload?.title || "",
+          artist: payload?.artist || "",
+          caption: payload?.caption || "",
+        },
+        { allowClear: true }
+      );
       const list = cat === "art" ? next.art || [] : next.worlds || [];
       const stem = path.parse(path.basename(relPath)).name.toLowerCase();
       const hit = list.find(
         (it) => path.parse(path.basename(String(it.image || ""))).name.toLowerCase() === stem
       );
       if (hit) {
-        if (payload?.title !== undefined) hit.title = String(payload.title).trim();
-        if (payload?.caption !== undefined) hit.caption = String(payload.caption).trim();
+        if (payload?.title !== undefined) {
+          const nextTitle = String(payload.title).trim();
+          if (nextTitle) hit.title = nextTitle;
+          else if (cat === "art") delete hit.title;
+          else hit.title = "";
+        }
+        if (payload?.caption !== undefined) {
+          const nextCap = String(payload.caption).trim();
+          if (nextCap) hit.caption = nextCap;
+          else delete hit.caption;
+        }
         if (cat === "art") {
           const artist = String(payload?.artist || "").trim();
           if (artist) hit.artist = artist;
@@ -976,7 +1060,7 @@ async function handleSiteDataSave(req, res, useStream) {
     const checkRes = await runProcess(process.execPath, ["scripts/check-site.mjs"]);
     logs.push(`[check-site] ${checkRes.stdout || (checkRes.ok ? "OK" : checkRes.stderr)}`);
     if (!checkRes.ok) {
-      writeSiteDataFile(current);
+      restoreBackups(current);
       responder.step("check", "error", "整合性チェック失敗（変更をロールバック）");
       responder.finish(400, { ok: false, error: "整合性チェックに失敗したため変更を元に戻しました。", logs });
       return;
@@ -995,6 +1079,7 @@ async function handleSiteDataSave(req, res, useStream) {
         const commitRes = await runProcess("git", ["commit", "-m", `update ${section} via local studio`]);
         logs.push(`[git commit] ${commitRes.stdout || commitRes.stderr}`);
         if (!commitRes.ok) {
+          await runProcess("git", ["reset"]);
           responder.step("git", "error", "git commit 失敗");
           responder.finish(500, { ok: false, error: "git commit に失敗しました。", logs });
           return;
@@ -1002,6 +1087,7 @@ async function handleSiteDataSave(req, res, useStream) {
         const pullRes = await runProcess("git", ["pull", "--rebase", "--autostash", "origin", "main"]);
         if (!pullRes.ok) {
           logs.push(`[git pull --rebase] ${pullRes.stderr || pullRes.stdout}`);
+          await runProcess("git", ["rebase", "--abort"]);
           responder.step("git", "error", "git pull --rebase 失敗");
           responder.finish(500, { ok: false, error: "リモートとの同期（git pull --rebase）に失敗しました。", logs });
           return;
@@ -1022,6 +1108,7 @@ async function handleSiteDataSave(req, res, useStream) {
 
     responder.finish(200, { ok: true, section, pushed, logs });
   } catch (err) {
+    restoreBackups(current);
     logs.push(`[error] ${err.message}`);
     responder.finish(500, { ok: false, error: err.message, logs });
   } finally {
@@ -1033,6 +1120,14 @@ const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url || "/", `http://${HOST}:${PORT}`);
   const reqPath = decodeURIComponent(urlObj.pathname);
   const useStream = urlObj.searchParams.get("stream") === "1";
+
+  // CSRF / Origin guard for all local studio POST endpoints
+  if (req.method === "POST" && reqPath.startsWith("/__api/")) {
+    if (!isValidStudioPost(req)) {
+      sendJson(res, 403, { ok: false, error: "Forbidden: 不正なオリジンまたはヘッダーからのリクエストです。" });
+      return;
+    }
+  }
 
   // Local-only Uploader UI & APIs
   if (reqPath === "/__upload" || reqPath === "/__upload/") {
@@ -1221,6 +1316,7 @@ const server = http.createServer(async (req, res) => {
           const commitRes = await runProcess("git", ["commit", "-m", "sync external content via local studio"]);
           logs.push(`[git commit] ${commitRes.stdout || commitRes.stderr}`);
           if (!commitRes.ok) {
+            await runProcess("git", ["reset"]);
             responder.step("git", "error", "git commit 失敗");
             responder.finish(500, { ok: false, error: "git commit に失敗しました。", logs });
             return;
@@ -1228,6 +1324,7 @@ const server = http.createServer(async (req, res) => {
           const pullRes = await runProcess("git", ["pull", "--rebase", "--autostash", "origin", "main"]);
           if (!pullRes.ok) {
             logs.push(`[git pull --rebase] ${pullRes.stderr || pullRes.stdout}`);
+            await runProcess("git", ["rebase", "--abort"]);
             responder.step("git", "error", "git pull --rebase 失敗");
             responder.finish(500, { ok: false, error: "リモートとの同期（git pull --rebase）に失敗しました。", logs });
             return;

@@ -38,6 +38,31 @@
   let isLoading = false;
   let isSaving = false;
 
+  const dirty = {
+    about: false,
+    links: false,
+    music: false,
+    films: false,
+    movies: false,
+  };
+
+  function hasAnyDirty() {
+    return Object.values(dirty).some(Boolean);
+  }
+
+  function setDirty(key, flag) {
+    if (!(key in dirty)) return;
+    dirty[key] = Boolean(flag);
+    const badge = document.querySelector(`[data-dirty-badge="${key}"]`);
+    if (badge) badge.hidden = !dirty[key];
+  }
+
+  window.addEventListener("beforeunload", (e) => {
+    if (!hasAnyDirty()) return;
+    e.preventDefault();
+    e.returnValue = "";
+  });
+
   // Editable copies
   let aboutDraft = null;
   let linksDraft = [];
@@ -76,6 +101,9 @@
       };
       linksDraft = clone(data.platforms || []);
       musicDraft = clone(data.site.playlists || []);
+      Object.keys(dirty).forEach((k) => {
+        dirty[k] = false;
+      });
 
       if (!selectedFilmUrl && data.films.length > 0) {
         selectedFilmUrl = data.films[0].url;
@@ -112,6 +140,7 @@
         logBox.textContent = `${msg}\n\n${lines.join("\n")}`;
         playDoneChime();
         showToast(msg);
+        if (section in dirty) setDirty(section, false);
         await loadSiteData(true);
         if (typeof onSuccess === "function") await onSuccess();
       } else {
@@ -153,7 +182,7 @@
     panelAbout.innerHTML = `
       <div class="row">
         <div>
-          <div style="font-weight:600;font-size:0.96rem;">About / Site 基本情報・Favorites・Environment</div>
+          <div style="font-weight:600;font-size:0.96rem;">About / Site 基本情報・Favorites・Environment <span class="cms-dirty-badge" data-dirty-badge="about" ${dirty.about ? "" : "hidden"}>未保存</span></div>
           <div class="cms-hint">Favorites や Environment の値は <code> · </code>（中黒）で区切るとサイト上でタグピル表示されます。</div>
         </div>
         <div class="row">
@@ -201,10 +230,12 @@
       if (!aboutDraft) return;
       if (e.target.id === "cms-site-subtitle") {
         aboutDraft.subtitle = e.target.value;
+        setDirty("about", true);
         return;
       }
       if (e.target.id === "cms-site-about") {
         aboutDraft.about = e.target.value;
+        setDirty("about", true);
         return;
       }
       const row = e.target.closest("[data-kv-kind]");
@@ -214,11 +245,13 @@
       const field = e.target.dataset.kvField;
       if (list[idx] && field) {
         list[idx][field] = e.target.value;
+        setDirty("about", true);
       }
     });
 
     panelAbout.addEventListener("click", (e) => {
       if (e.target.id === "btn-cms-reload-about") {
+        if (dirty.about && !window.confirm("About の未保存の変更を破棄して再読込しますか？")) return;
         loadSiteData(true);
         return;
       }
@@ -226,6 +259,7 @@
       if (addBtn && aboutDraft) {
         const list = addBtn.dataset.kvAdd === "fav" ? aboutDraft.aboutFavorites : aboutDraft.aboutEnvironment;
         list.push({ label: "", value: "" });
+        setDirty("about", true);
         renderAboutPanel();
         return;
       }
@@ -242,6 +276,7 @@
         } else if (act === "del") {
           list.splice(idx, 1);
         }
+        setDirty("about", true);
         renderAboutPanel();
         return;
       }
@@ -338,7 +373,7 @@
 
       <div class="cms-section">
         <div class="row" style="margin-bottom:10px;">
-          <strong class="cms-sec-title">SNS / 外部リンク（${linksDraft.length} 件）</strong>
+          <strong class="cms-sec-title">SNS / 外部リンク（${linksDraft.length} 件） <span class="cms-dirty-badge" data-dirty-badge="links" ${dirty.links ? "" : "hidden"}>未保存</span></strong>
           <button type="button" class="btn cms-mini-btn" id="btn-add-link">＋ リンクを追加</button>
         </div>
         <div class="cms-card-list">${linksHtml}</div>
@@ -350,7 +385,7 @@
 
       <div class="cms-section">
         <div class="row" style="margin-bottom:10px;">
-          <strong class="cms-sec-title">Music プレイリスト（${musicDraft.length} 件）</strong>
+          <strong class="cms-sec-title">Music プレイリスト（${musicDraft.length} 件） <span class="cms-dirty-badge" data-dirty-badge="music" ${dirty.music ? "" : "hidden"}>未保存</span></strong>
           <button type="button" class="btn cms-mini-btn" id="btn-add-music">＋ プレイリストを追加</button>
         </div>
         <div class="cms-card-list">${musicHtml}</div>
@@ -368,14 +403,20 @@
       if (lCard) {
         const idx = Number(lCard.dataset.linkIdx);
         const field = e.target.dataset.linkField;
-        if (linksDraft[idx] && field) linksDraft[idx][field] = e.target.value;
+        if (linksDraft[idx] && field) {
+          linksDraft[idx][field] = e.target.value;
+          setDirty("links", true);
+        }
         return;
       }
       const mCard = e.target.closest("[data-music-idx]");
       if (mCard) {
         const idx = Number(mCard.dataset.musicIdx);
         const field = e.target.dataset.musicField;
-        if (musicDraft[idx] && field) musicDraft[idx][field] = e.target.value;
+        if (musicDraft[idx] && field) {
+          musicDraft[idx][field] = e.target.value;
+          setDirty("music", true);
+        }
       }
     });
 
@@ -383,18 +424,23 @@
       const lCard = e.target.closest("[data-link-idx]");
       if (lCard && e.target.dataset.linkField === "id") {
         const idx = Number(lCard.dataset.linkIdx);
-        if (linksDraft[idx]) linksDraft[idx].id = e.target.value;
+        if (linksDraft[idx]) {
+          linksDraft[idx].id = e.target.value;
+          setDirty("links", true);
+        }
       }
     });
 
     panelLinksMusic.addEventListener("click", (e) => {
       if (e.target.id === "btn-add-link") {
         linksDraft.push({ id: "x", name: "", handle: "", description: "", url: "https://" });
+        setDirty("links", true);
         renderLinksMusicPanel();
         return;
       }
       if (e.target.id === "btn-add-music") {
         musicDraft.push({ title: "", url: "https://", cover: "", trackCount: 0 });
+        setDirty("music", true);
         renderLinksMusicPanel();
         return;
       }
@@ -405,6 +451,7 @@
         if (act === "up" && idx > 0) [linksDraft[idx - 1], linksDraft[idx]] = [linksDraft[idx], linksDraft[idx - 1]];
         else if (act === "down" && idx < linksDraft.length - 1) [linksDraft[idx + 1], linksDraft[idx]] = [linksDraft[idx], linksDraft[idx + 1]];
         else if (act === "del") linksDraft.splice(idx, 1);
+        setDirty("links", true);
         renderLinksMusicPanel();
         return;
       }
@@ -415,6 +462,7 @@
         if (act === "up" && idx > 0) [musicDraft[idx - 1], musicDraft[idx]] = [musicDraft[idx], musicDraft[idx - 1]];
         else if (act === "down" && idx < musicDraft.length - 1) [musicDraft[idx + 1], musicDraft[idx]] = [musicDraft[idx], musicDraft[idx + 1]];
         else if (act === "del") musicDraft.splice(idx, 1);
+        setDirty("music", true);
         renderLinksMusicPanel();
         return;
       }
@@ -498,7 +546,7 @@
 
       <div class="cms-section">
         <div class="row" style="margin-bottom:10px;">
-          <strong class="cms-sec-title">Films 編集（全 ${(siteData.films || []).length} 本 / 表示 ${filteredFilms.length} 本）</strong>
+          <strong class="cms-sec-title">Films 編集（全 ${(siteData.films || []).length} 本 / 表示 ${filteredFilms.length} 本） <span class="cms-dirty-badge" data-dirty-badge="films" ${dirty.films ? "" : "hidden"}>未保存</span></strong>
           <input type="search" id="cms-film-search" class="search-input" value="${escapeHtml(filmSearch)}" placeholder="映画タイトル・年を検索..." />
         </div>
         <div class="cms-split">
@@ -533,7 +581,7 @@
 
       <div class="cms-section">
         <div class="row" style="margin-bottom:10px;">
-          <strong class="cms-sec-title">Movie 編集（全 ${(siteData.movies || []).length} 本）</strong>
+          <strong class="cms-sec-title">Movie 編集（全 ${(siteData.movies || []).length} 本） <span class="cms-dirty-badge" data-dirty-badge="movies" ${dirty.movies ? "" : "hidden"}>未保存</span></strong>
           <input type="search" id="cms-movie-search" class="search-input" value="${escapeHtml(movieSearch)}" placeholder="動画タイトル・カテゴリ検索..." />
         </div>
         <div class="cms-split">
@@ -585,20 +633,42 @@
           nextInp.focus();
           if (typeof pos === "number") nextInp.setSelectionRange(pos, pos);
         }
+      } else if (["cms-film-titleja", "cms-film-review"].includes(e.target.id)) {
+        setDirty("films", true);
+      } else if (["cms-movie-title", "cms-movie-category"].includes(e.target.id)) {
+        setDirty("movies", true);
+      }
+    });
+
+    panelFilmsMovie.addEventListener("change", (e) => {
+      if (e.target.id === "cms-film-rating") {
+        setDirty("films", true);
       }
     });
 
     panelFilmsMovie.addEventListener("click", (e) => {
       const fBtn = e.target.closest("[data-film-url]");
       if (fBtn) {
-        selectedFilmUrl = fBtn.dataset.filmUrl;
-        renderFilmsMoviePanel();
+        if (fBtn.dataset.filmUrl !== selectedFilmUrl) {
+          if (dirty.films && !window.confirm("Films の未保存の変更があります。破棄して別の映画へ切り替えますか？")) {
+            return;
+          }
+          setDirty("films", false);
+          selectedFilmUrl = fBtn.dataset.filmUrl;
+          renderFilmsMoviePanel();
+        }
         return;
       }
       const mBtn = e.target.closest("[data-movie-id]");
       if (mBtn) {
-        selectedMovieId = mBtn.dataset.movieId;
-        renderFilmsMoviePanel();
+        if (mBtn.dataset.movieId !== selectedMovieId) {
+          if (dirty.movies && !window.confirm("Movie の未保存の変更があります。破棄して別の動画へ切り替えますか？")) {
+            return;
+          }
+          setDirty("movies", false);
+          selectedMovieId = mBtn.dataset.movieId;
+          renderFilmsMoviePanel();
+        }
         return;
       }
       const saveBtn = e.target.closest("[data-cms-save]");
@@ -693,5 +763,6 @@
   window.__STUDIO_CMS__ = {
     ensureLoaded: () => loadSiteData(false),
     openMediaMeta,
+    hasUnsavedChanges: hasAnyDirty,
   };
 })();

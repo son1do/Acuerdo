@@ -628,15 +628,24 @@ async function fetchLetterboxdFilms(existingFilms = []) {
       return;
     }
     const merged = { ...prev };
+    const prevManual = new Set(Array.isArray(prev.manualFields) ? prev.manualFields : []);
+    const incManual = new Set(Array.isArray(incoming.manualFields) ? incoming.manualFields : []);
     const pick = (a, b) => (preferIncoming ? a || b : b || a);
+    const pickProtected = (field, a, b) => {
+      if (prevManual.has(field) && !incManual.has(field)) return b;
+      return pick(a, b);
+    };
     merged.title = pick(incoming.title, prev.title);
-    merged.titleJa = pick(incoming.titleJa, prev.titleJa);
+    merged.titleJa = pickProtected("titleJa", incoming.titleJa, prev.titleJa);
     merged.year = pick(incoming.year, prev.year);
-    merged.rating = pick(incoming.rating, prev.rating);
+    merged.rating = pickProtected("rating", incoming.rating, prev.rating);
     merged.ratingText = formatStarRating(merged.rating);
     merged.watchedDate = pick(incoming.watchedDate, prev.watchedDate);
     merged.poster = pick(incoming.poster, prev.poster);
-    merged.review = pick(incoming.review, prev.review);
+    merged.review = pickProtected("review", incoming.review, prev.review);
+    const combinedManual = Array.from(new Set([...prevManual, ...incManual]));
+    if (combinedManual.length > 0) merged.manualFields = combinedManual;
+    else delete merged.manualFields;
     // Prefer canonical letterboxd.com URLs over short boxd.it links
     const prevIsCanonical = /letterboxd\.com\//.test(prev.url || "");
     const incIsCanonical = /letterboxd\.com\//.test(incoming.url || "");
@@ -1558,14 +1567,22 @@ async function fetchYoutubeChannelVideos(existingMovies = []) {
     const title = decodeHtmlEntities(titleMatch ? titleMatch[1].trim() : "");
     const publishedAt = pubMatch ? formatDateJst(pubMatch[1].trim()) : "";
     const prev = byId.get(id) || {};
-    byId.set(id, {
+    const prevManual = new Set(Array.isArray(prev.manualFields) ? prev.manualFields : []);
+    const nextTitle = prevManual.has("title") && prev.title ? prev.title : title || prev.title || id;
+    const nextCategory =
+      prevManual.has("category") && prev.category
+        ? prev.category
+        : prev.category || inferMovieCategory(nextTitle);
+    const movieRec = {
       id,
-      title: title || prev.title || id,
+      title: nextTitle,
       publishedAt: publishedAt || prev.publishedAt || "",
-      category: prev.category || inferMovieCategory(title),
+      category: nextCategory,
       thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
       url: `https://www.youtube.com/watch?v=${id}`,
-    });
+    };
+    if (prevManual.size > 0) movieRec.manualFields = Array.from(prevManual);
+    byId.set(id, movieRec);
   }
 
   // Also discover older videos beyond the 15-item RSS cap from the channel /videos page
@@ -1586,16 +1603,26 @@ async function fetchYoutubeChannelVideos(existingMovies = []) {
         if (byId.has(id) && byId.get(id).title && byId.get(id).publishedAt) continue;
         const meta = await fetchYoutubeVideoMeta(id);
         const prev = byId.get(id) || {};
-        const title = (meta && meta.title) || prev.title || id;
+        const prevManual = new Set(Array.isArray(prev.manualFields) ? prev.manualFields : []);
+        const title =
+          prevManual.has("title") && prev.title
+            ? prev.title
+            : (meta && meta.title) || prev.title || id;
         const publishedAt = (meta && meta.publishedAt) || prev.publishedAt || "";
-        byId.set(id, {
+        const category =
+          prevManual.has("category") && prev.category
+            ? prev.category
+            : prev.category || inferMovieCategory(title);
+        const movieRec = {
           id,
           title,
           publishedAt,
-          category: prev.category || inferMovieCategory(title),
+          category,
           thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
           url: `https://www.youtube.com/watch?v=${id}`,
-        });
+        };
+        if (prevManual.size > 0) movieRec.manualFields = Array.from(prevManual);
+        byId.set(id, movieRec);
       }
     }
   } catch {
