@@ -38,9 +38,11 @@ jobs:
           node --check sw.js
           node --check data.js
           node --check scripts/sync-content.mjs
+          for f in scripts/sync/*.mjs; do node --check "$f"; done
           node --check scripts/optimize-images.mjs
           node --check scripts/generate-ogp.mjs
           node --check scripts/dev-server.mjs
+          node --check scripts/studio-uploader.js
           node --check scripts/studio-cms.js
           node --check scripts/check-site.mjs
 

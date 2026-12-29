@@ -12,6 +12,8 @@ const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, "data.js");
 const CONFIG_PATH = path.join(ROOT, ".local-uploader.json");
 const UPLOADER_UI_PATH = path.join(ROOT, "scripts", "uploader-ui.html");
+const STUDIO_CSS_PATH = path.join(ROOT, "scripts", "studio.css");
+const STUDIO_UPLOADER_JS_PATH = path.join(ROOT, "scripts", "studio-uploader.js");
 const STUDIO_CMS_JS_PATH = path.join(ROOT, "scripts", "studio-cms.js");
 const MAX_BODY_BYTES = 120 * 1024 * 1024; // 120MB for multi-image drag & drop
 
@@ -292,6 +294,40 @@ function listPublishedMedia(categoryFilter = "all", query = "") {
   return out;
 }
 
+function updateMetadataJson({ metaPath, relPrefix, savedRelPaths, fields, allowClear }) {
+  let list = [];
+  if (fs.existsSync(metaPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+      if (Array.isArray(parsed)) list = parsed;
+    } catch {
+      list = [];
+    }
+  }
+  for (const rel of savedRelPaths) {
+    if (!rel.startsWith(relPrefix)) continue;
+    const stem = path.parse(path.basename(rel)).name;
+    const idx = list.findIndex(
+      (m) => m && path.parse(String(m.file || "")).name.toLowerCase() === stem.toLowerCase()
+    );
+    const base =
+      idx >= 0 ? { ...list[idx], file: list[idx].file || `${stem}.webp` } : { file: `${stem}.webp` };
+    for (const [key, val] of Object.entries(fields)) {
+      if (val) base[key] = val;
+      else if (allowClear) delete base[key];
+    }
+    const hasExtraKeys = Object.keys(base).some((k) => k !== "file");
+    if (!hasExtraKeys) {
+      if (idx >= 0) list.splice(idx, 1);
+    } else if (idx >= 0) {
+      list[idx] = base;
+    } else {
+      list.push(base);
+    }
+  }
+  fs.writeFileSync(metaPath, JSON.stringify(list, null, 2) + "\n", "utf8");
+}
+
 function appendMetadataOverride(category, savedRelPaths, meta, options = {}) {
   if (!meta || typeof meta !== "object") return;
   const allowClear = Boolean(options.allowClear);
@@ -301,71 +337,23 @@ function appendMetadataOverride(category, savedRelPaths, meta, options = {}) {
   if (!allowClear && !title && !caption && !artist) return;
 
   if (category === "art" && (allowClear || artist || title || caption)) {
-    const metaPath = path.join(CATEGORY_DIRS.art, "art.json");
-    let list = [];
-    if (fs.existsSync(metaPath)) {
-      try {
-        const parsed = JSON.parse(fs.readFileSync(metaPath, "utf8"));
-        if (Array.isArray(parsed)) list = parsed;
-      } catch {
-        list = [];
-      }
-    }
-    for (const rel of savedRelPaths) {
-      if (!rel.startsWith("assets/art/")) continue;
-      const stem = path.parse(path.basename(rel)).name;
-      const idx = list.findIndex((m) => m && path.parse(String(m.file || "")).name.toLowerCase() === stem.toLowerCase());
-      const base = idx >= 0 ? { ...list[idx], file: list[idx].file || `${stem}.webp` } : { file: `${stem}.webp` };
-      if (title) base.title = title;
-      else if (allowClear) delete base.title;
-      if (artist) base.artist = artist;
-      else if (allowClear) delete base.artist;
-      if (caption) base.caption = caption;
-      else if (allowClear) delete base.caption;
-
-      const hasExtraKeys = Object.keys(base).some((k) => k !== "file");
-      if (!hasExtraKeys) {
-        if (idx >= 0) list.splice(idx, 1);
-      } else if (idx >= 0) {
-        list[idx] = base;
-      } else {
-        list.push(base);
-      }
-    }
-    fs.writeFileSync(metaPath, JSON.stringify(list, null, 2) + "\n", "utf8");
+    updateMetadataJson({
+      metaPath: path.join(CATEGORY_DIRS.art, "art.json"),
+      relPrefix: "assets/art/",
+      savedRelPaths,
+      fields: { title, artist, caption },
+      allowClear,
+    });
   }
 
   if (category === "world" && (allowClear || title || caption)) {
-    const metaPath = path.join(CATEGORY_DIRS.world, "worlds.json");
-    let list = [];
-    if (fs.existsSync(metaPath)) {
-      try {
-        const parsed = JSON.parse(fs.readFileSync(metaPath, "utf8"));
-        if (Array.isArray(parsed)) list = parsed;
-      } catch {
-        list = [];
-      }
-    }
-    for (const rel of savedRelPaths) {
-      if (!rel.startsWith("assets/worlds/")) continue;
-      const stem = path.parse(path.basename(rel)).name;
-      const idx = list.findIndex((m) => m && path.parse(String(m.file || "")).name.toLowerCase() === stem.toLowerCase());
-      const base = idx >= 0 ? { ...list[idx], file: list[idx].file || `${stem}.webp` } : { file: `${stem}.webp` };
-      if (title) base.title = title;
-      else if (allowClear) delete base.title;
-      if (caption) base.caption = caption;
-      else if (allowClear) delete base.caption;
-
-      const hasExtraKeys = Object.keys(base).some((k) => k !== "file");
-      if (!hasExtraKeys) {
-        if (idx >= 0) list.splice(idx, 1);
-      } else if (idx >= 0) {
-        list[idx] = base;
-      } else {
-        list.push(base);
-      }
-    }
-    fs.writeFileSync(metaPath, JSON.stringify(list, null, 2) + "\n", "utf8");
+    updateMetadataJson({
+      metaPath: path.join(CATEGORY_DIRS.world, "worlds.json"),
+      relPrefix: "assets/worlds/",
+      savedRelPaths,
+      fields: { title, caption },
+      allowClear,
+    });
   }
 }
 
@@ -460,6 +448,56 @@ function runProcess(cmd, args) {
   });
 }
 
+async function gitCommitAndPush({
+  paths,
+  commitMessage,
+  responder,
+  logs,
+  noChangeLabel = "変更なし",
+  noChangeLog = "[git] コミット対象の変更がありませんでした。",
+}) {
+  responder.step("git", "running", "Git commit & push 実行中...");
+  const addRes = await runProcess("git", ["add", "-A", ...paths]);
+  if (!addRes.ok) {
+    logs.push(`[git add] ${addRes.stderr}`);
+    responder.step("git", "error", "git add 失敗");
+    return { ok: false, pushed: false, error: "git add に失敗しました。" };
+  }
+
+  const diffRes = await runProcess("git", ["diff", "--cached", "--quiet"]);
+  if (diffRes.ok) {
+    logs.push(noChangeLog);
+    responder.step("git", "done", noChangeLabel);
+    return { ok: true, pushed: false };
+  }
+
+  const commitRes = await runProcess("git", ["commit", "-m", commitMessage]);
+  logs.push(`[git commit] ${commitRes.stdout || commitRes.stderr}`);
+  if (!commitRes.ok) {
+    await runProcess("git", ["reset"]);
+    responder.step("git", "error", "git commit 失敗");
+    return { ok: false, pushed: false, error: "git commit に失敗しました。" };
+  }
+
+  const pullRes = await runProcess("git", ["pull", "--rebase", "--autostash", "origin", "main"]);
+  if (!pullRes.ok) {
+    logs.push(`[git pull --rebase] ${pullRes.stderr || pullRes.stdout}`);
+    await runProcess("git", ["rebase", "--abort"]);
+    responder.step("git", "error", "git pull --rebase 失敗");
+    return { ok: false, pushed: false, error: "リモートとの同期（git pull --rebase）に失敗しました。" };
+  }
+
+  const pushRes = await runProcess("git", ["push", "origin", "main"]);
+  logs.push(`[git push] ${pushRes.stdout || pushRes.stderr || "Pushed to origin/main"}`);
+  if (!pushRes.ok) {
+    responder.step("git", "error", "git push 失敗");
+    return { ok: false, pushed: false, error: "git push に失敗しました。" };
+  }
+
+  responder.step("git", "done", "公開完了");
+  return { ok: true, pushed: true };
+}
+
 async function runSyncPipeline({ responder, logs, publish, commitMessage }) {
   responder.step("optimize", "running", "WebP最適化＆サムネイル生成中...");
   const optRes = await runProcess(process.execPath, ["scripts/optimize-images.mjs"]);
@@ -490,53 +528,24 @@ async function runSyncPipeline({ responder, logs, publish, commitMessage }) {
 
   let pushed = false;
   if (publish) {
-    responder.step("git", "running", "Git commit & push 実行中...");
-    const addRes = await runProcess("git", [
-      "add",
-      "-A",
-      "data.js",
-      "feed.xml",
-      "sitemap.xml",
-      "assets/screenshots/",
-      "assets/photos/",
-      "assets/art/",
-      "assets/worlds/",
-      "assets/thumbs/",
-    ]);
-    if (!addRes.ok) {
-      logs.push(`[git add] ${addRes.stderr}`);
-      responder.step("git", "error", "git add 失敗");
-      return { ok: false, error: "git add に失敗しました。", pushed: false };
-    }
-
-    const diffRes = await runProcess("git", ["diff", "--cached", "--quiet"]);
-    if (diffRes.ok) {
-      logs.push("[git] コミット対象の変更がありませんでした。");
-      responder.step("git", "done", "変更なし");
-    } else {
-      const commitRes = await runProcess("git", ["commit", "-m", commitMessage]);
-      logs.push(`[git commit] ${commitRes.stdout || commitRes.stderr}`);
-      if (!commitRes.ok) {
-        await runProcess("git", ["reset"]);
-        responder.step("git", "error", "git commit 失敗");
-        return { ok: false, error: "git commit に失敗しました。", pushed: false };
-      }
-      const pullRes = await runProcess("git", ["pull", "--rebase", "--autostash", "origin", "main"]);
-      if (!pullRes.ok) {
-        logs.push(`[git pull --rebase] ${pullRes.stderr || pullRes.stdout}`);
-        await runProcess("git", ["rebase", "--abort"]);
-        responder.step("git", "error", "git pull --rebase 失敗");
-        return { ok: false, error: "リモートとの同期（git pull --rebase）に失敗しました。", pushed: false };
-      }
-      const pushRes = await runProcess("git", ["push", "origin", "main"]);
-      logs.push(`[git push] ${pushRes.stdout || pushRes.stderr || "Pushed to origin/main"}`);
-      if (!pushRes.ok) {
-        responder.step("git", "error", "git push 失敗");
-        return { ok: false, error: "git push に失敗しました。", pushed: false };
-      }
-      pushed = true;
-      responder.step("git", "done", "公開完了");
-    }
+    const gitRes = await gitCommitAndPush({
+      paths: [
+        "data.js",
+        "feed.xml",
+        "sitemap.xml",
+        "sw.js",
+        "assets/screenshots/",
+        "assets/photos/",
+        "assets/art/",
+        "assets/worlds/",
+        "assets/thumbs/",
+      ],
+      commitMessage,
+      responder,
+      logs,
+    });
+    if (!gitRes.ok) return gitRes;
+    pushed = gitRes.pushed;
   } else {
     responder.step("git", "skipped", "ローカルのみ");
   }
@@ -1069,39 +1078,17 @@ async function handleSiteDataSave(req, res, useStream) {
 
     let pushed = false;
     if (publish) {
-      responder.step("git", "running", "Git commit & push 実行中...");
-      await runProcess("git", ["add", "-A", ...gitPaths]);
-      const diffRes = await runProcess("git", ["diff", "--cached", "--quiet"]);
-      if (diffRes.ok) {
-        logs.push("[git] コミット対象の変更がありませんでした。");
-        responder.step("git", "done", "変更なし");
-      } else {
-        const commitRes = await runProcess("git", ["commit", "-m", `update ${section} via local studio`]);
-        logs.push(`[git commit] ${commitRes.stdout || commitRes.stderr}`);
-        if (!commitRes.ok) {
-          await runProcess("git", ["reset"]);
-          responder.step("git", "error", "git commit 失敗");
-          responder.finish(500, { ok: false, error: "git commit に失敗しました。", logs });
-          return;
-        }
-        const pullRes = await runProcess("git", ["pull", "--rebase", "--autostash", "origin", "main"]);
-        if (!pullRes.ok) {
-          logs.push(`[git pull --rebase] ${pullRes.stderr || pullRes.stdout}`);
-          await runProcess("git", ["rebase", "--abort"]);
-          responder.step("git", "error", "git pull --rebase 失敗");
-          responder.finish(500, { ok: false, error: "リモートとの同期（git pull --rebase）に失敗しました。", logs });
-          return;
-        }
-        const pushRes = await runProcess("git", ["push", "origin", "main"]);
-        logs.push(`[git push] ${pushRes.stdout || pushRes.stderr || "Pushed to origin/main"}`);
-        if (!pushRes.ok) {
-          responder.step("git", "error", "git push 失敗");
-          responder.finish(500, { ok: false, error: "git push に失敗しました。", logs });
-          return;
-        }
-        pushed = true;
-        responder.step("git", "done", "公開完了");
+      const gitRes = await gitCommitAndPush({
+        paths: gitPaths,
+        commitMessage: `update ${section} via local studio`,
+        responder,
+        logs,
+      });
+      if (!gitRes.ok) {
+        responder.finish(500, { ok: false, error: gitRes.error, logs });
+        return;
       }
+      pushed = gitRes.pushed;
     } else {
       responder.step("git", "skipped", "ローカルのみ");
     }
@@ -1138,6 +1125,28 @@ const server = http.createServer(async (req, res) => {
     }
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
     res.end(fs.readFileSync(UPLOADER_UI_PATH));
+    return;
+  }
+
+  if (reqPath === "/__studio.css") {
+    if (!fs.existsSync(STUDIO_CSS_PATH)) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Studio CSS not found");
+      return;
+    }
+    res.writeHead(200, { "Content-Type": "text/css; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(fs.readFileSync(STUDIO_CSS_PATH));
+    return;
+  }
+
+  if (reqPath === "/__studio-uploader.js") {
+    if (!fs.existsSync(STUDIO_UPLOADER_JS_PATH)) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Studio uploader script not found");
+      return;
+    }
+    res.writeHead(200, { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(fs.readFileSync(STUDIO_UPLOADER_JS_PATH));
     return;
   }
 
@@ -1306,39 +1315,19 @@ const server = http.createServer(async (req, res) => {
 
       let pushed = false;
       if (publish) {
-        responder.step("git", "running", "Git commit & push 実行中...");
-        await runProcess("git", ["add", "-A", "data.js", "feed.xml", "sitemap.xml"]);
-        const diffRes = await runProcess("git", ["diff", "--cached", "--quiet"]);
-        if (diffRes.ok) {
-          logs.push("[git] 新しい更新はありませんでした（すでに最新です）。");
-          responder.step("git", "done", "最新");
-        } else {
-          const commitRes = await runProcess("git", ["commit", "-m", "sync external content via local studio"]);
-          logs.push(`[git commit] ${commitRes.stdout || commitRes.stderr}`);
-          if (!commitRes.ok) {
-            await runProcess("git", ["reset"]);
-            responder.step("git", "error", "git commit 失敗");
-            responder.finish(500, { ok: false, error: "git commit に失敗しました。", logs });
-            return;
-          }
-          const pullRes = await runProcess("git", ["pull", "--rebase", "--autostash", "origin", "main"]);
-          if (!pullRes.ok) {
-            logs.push(`[git pull --rebase] ${pullRes.stderr || pullRes.stdout}`);
-            await runProcess("git", ["rebase", "--abort"]);
-            responder.step("git", "error", "git pull --rebase 失敗");
-            responder.finish(500, { ok: false, error: "リモートとの同期（git pull --rebase）に失敗しました。", logs });
-            return;
-          }
-          const pushRes = await runProcess("git", ["push", "origin", "main"]);
-          logs.push(`[git push] ${pushRes.stdout || pushRes.stderr || "Pushed to origin/main"}`);
-          if (!pushRes.ok) {
-            responder.step("git", "error", "git push 失敗");
-            responder.finish(500, { ok: false, error: "git push に失敗しました。", logs });
-            return;
-          }
-          pushed = true;
-          responder.step("git", "done", "公開完了");
+        const gitRes = await gitCommitAndPush({
+          paths: ["data.js", "feed.xml", "sitemap.xml", "sw.js"],
+          commitMessage: "sync external content via local studio",
+          responder,
+          logs,
+          noChangeLabel: "最新",
+          noChangeLog: "[git] 新しい更新はありませんでした（すでに最新です）。",
+        });
+        if (!gitRes.ok) {
+          responder.finish(500, { ok: false, error: gitRes.error, logs });
+          return;
         }
+        pushed = gitRes.pushed;
       } else {
         responder.step("git", "skipped", "ローカルのみ");
       }

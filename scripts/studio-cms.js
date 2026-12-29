@@ -173,8 +173,59 @@
     }
   }
 
+  /* ======================== Shared List & Drag Helpers ======================== */
+  function mutateListOrder(list, idx, act) {
+    if (!Array.isArray(list) || idx < 0 || idx >= list.length) return false;
+    if (act === "up" && idx > 0) {
+      [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
+      return true;
+    }
+    if (act === "down" && idx < list.length - 1) {
+      [list[idx + 1], list[idx]] = [list[idx], list[idx + 1]];
+      return true;
+    }
+    if (act === "del") {
+      list.splice(idx, 1);
+      return true;
+    }
+    return false;
+  }
+
+  function bindDragReorder(container, resolveItem, onReorder) {
+    let state = null;
+    container.addEventListener("dragstart", (e) => {
+      const info = resolveItem(e.target);
+      if (!info) return;
+      state = { group: info.group, fromIdx: info.idx };
+      e.dataTransfer.effectAllowed = "move";
+    });
+    container.addEventListener("dragover", (e) => {
+      const info = resolveItem(e.target);
+      if (!info || !state || state.group !== info.group) return;
+      e.preventDefault();
+      info.el.classList.add("is-drag-over");
+    });
+    container.addEventListener("dragleave", (e) => {
+      const info = resolveItem(e.target);
+      if (info) info.el.classList.remove("is-drag-over");
+    });
+    container.addEventListener("drop", (e) => {
+      const info = resolveItem(e.target);
+      if (!info || !state || state.group !== info.group) return;
+      e.preventDefault();
+      info.el.classList.remove("is-drag-over");
+      const fromIdx = state.fromIdx;
+      const toIdx = info.idx;
+      state = null;
+      if (fromIdx !== toIdx) onReorder(info.group, fromIdx, toIdx);
+    });
+    container.addEventListener("dragend", () => {
+      state = null;
+      container.querySelectorAll(".is-drag-over").forEach((el) => el.classList.remove("is-drag-over"));
+    });
+  }
+
   /* ======================== 1. About / Site ======================== */
-  let dragState = null; // { group: 'fav'|'env'|'links'|'music', fromIdx: number }
 
   function renderKvRows(list, kind) {
     return list
@@ -300,41 +351,21 @@
       }
     });
 
-    panelAbout.addEventListener("dragstart", (e) => {
-      const row = e.target.closest("[data-kv-kind]");
-      if (!row) return;
-      dragState = { group: row.dataset.kvKind, fromIdx: Number(row.dataset.kvIdx) };
-      e.dataTransfer.effectAllowed = "move";
-    });
-    panelAbout.addEventListener("dragover", (e) => {
-      const row = e.target.closest("[data-kv-kind]");
-      if (!row || !dragState || dragState.group !== row.dataset.kvKind) return;
-      e.preventDefault();
-      row.classList.add("is-drag-over");
-    });
-    panelAbout.addEventListener("dragleave", (e) => {
-      const row = e.target.closest("[data-kv-kind]");
-      if (row) row.classList.remove("is-drag-over");
-    });
-    panelAbout.addEventListener("drop", (e) => {
-      const row = e.target.closest("[data-kv-kind]");
-      if (!row || !dragState || dragState.group !== row.dataset.kvKind || !aboutDraft) return;
-      e.preventDefault();
-      row.classList.remove("is-drag-over");
-      const toIdx = Number(row.dataset.kvIdx);
-      const fromIdx = dragState.fromIdx;
-      dragState = null;
-      if (fromIdx === toIdx) return;
-      const list = row.dataset.kvKind === "fav" ? aboutDraft.aboutFavorites : aboutDraft.aboutEnvironment;
-      const [moved] = list.splice(fromIdx, 1);
-      list.splice(toIdx, 0, moved);
-      setDirty("about", true);
-      renderAboutPanel();
-    });
-    panelAbout.addEventListener("dragend", () => {
-      dragState = null;
-      panelAbout.querySelectorAll(".is-drag-over").forEach((el) => el.classList.remove("is-drag-over"));
-    });
+    bindDragReorder(
+      panelAbout,
+      (target) => {
+        const row = target.closest("[data-kv-kind]");
+        return row ? { el: row, group: row.dataset.kvKind, idx: Number(row.dataset.kvIdx) } : null;
+      },
+      (group, fromIdx, toIdx) => {
+        if (!aboutDraft) return;
+        const list = group === "fav" ? aboutDraft.aboutFavorites : aboutDraft.aboutEnvironment;
+        const [moved] = list.splice(fromIdx, 1);
+        list.splice(toIdx, 0, moved);
+        setDirty("about", true);
+        renderAboutPanel();
+      }
+    );
 
     panelAbout.addEventListener("click", (e) => {
       if (e.target.id === "btn-cms-reload-about") {
@@ -354,17 +385,10 @@
       if (actBtn && aboutDraft) {
         const row = actBtn.closest("[data-kv-kind]");
         const list = row.dataset.kvKind === "fav" ? aboutDraft.aboutFavorites : aboutDraft.aboutEnvironment;
-        const idx = Number(row.dataset.kvIdx);
-        const act = actBtn.dataset.kvAct;
-        if (act === "up" && idx > 0) {
-          [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
-        } else if (act === "down" && idx < list.length - 1) {
-          [list[idx + 1], list[idx]] = [list[idx], list[idx + 1]];
-        } else if (act === "del") {
-          list.splice(idx, 1);
+        if (mutateListOrder(list, Number(row.dataset.kvIdx), actBtn.dataset.kvAct)) {
+          setDirty("about", true);
+          renderAboutPanel();
         }
-        setDirty("about", true);
-        renderAboutPanel();
         return;
       }
       const diffBtn = e.target.closest('[data-cms-diff="about"]');
@@ -548,70 +572,23 @@
       }
     });
 
-    panelLinksMusic.addEventListener("dragstart", (e) => {
-      const lCard = e.target.closest("[data-link-idx]");
-      if (lCard) {
-        dragState = { group: "links", fromIdx: Number(lCard.dataset.linkIdx) };
-        e.dataTransfer.effectAllowed = "move";
-        return;
-      }
-      const mCard = e.target.closest("[data-music-idx]");
-      if (mCard) {
-        dragState = { group: "music", fromIdx: Number(mCard.dataset.musicIdx) };
-        e.dataTransfer.effectAllowed = "move";
-      }
-    });
-    panelLinksMusic.addEventListener("dragover", (e) => {
-      const lCard = e.target.closest("[data-link-idx]");
-      if (lCard && dragState && dragState.group === "links") {
-        e.preventDefault();
-        lCard.classList.add("is-drag-over");
-        return;
-      }
-      const mCard = e.target.closest("[data-music-idx]");
-      if (mCard && dragState && dragState.group === "music") {
-        e.preventDefault();
-        mCard.classList.add("is-drag-over");
-      }
-    });
-    panelLinksMusic.addEventListener("dragleave", (e) => {
-      const card = e.target.closest("[data-link-idx], [data-music-idx]");
-      if (card) card.classList.remove("is-drag-over");
-    });
-    panelLinksMusic.addEventListener("drop", (e) => {
-      if (!dragState) return;
-      const lCard = e.target.closest("[data-link-idx]");
-      if (lCard && dragState.group === "links") {
-        e.preventDefault();
-        lCard.classList.remove("is-drag-over");
-        const toIdx = Number(lCard.dataset.linkIdx);
-        const fromIdx = dragState.fromIdx;
-        dragState = null;
-        if (fromIdx === toIdx) return;
-        const [moved] = linksDraft.splice(fromIdx, 1);
-        linksDraft.splice(toIdx, 0, moved);
-        setDirty("links", true);
-        renderLinksMusicPanel();
-        return;
-      }
-      const mCard = e.target.closest("[data-music-idx]");
-      if (mCard && dragState.group === "music") {
-        e.preventDefault();
-        mCard.classList.remove("is-drag-over");
-        const toIdx = Number(mCard.dataset.musicIdx);
-        const fromIdx = dragState.fromIdx;
-        dragState = null;
-        if (fromIdx === toIdx) return;
-        const [moved] = musicDraft.splice(fromIdx, 1);
-        musicDraft.splice(toIdx, 0, moved);
-        setDirty("music", true);
+    bindDragReorder(
+      panelLinksMusic,
+      (target) => {
+        const lCard = target.closest("[data-link-idx]");
+        if (lCard) return { el: lCard, group: "links", idx: Number(lCard.dataset.linkIdx) };
+        const mCard = target.closest("[data-music-idx]");
+        if (mCard) return { el: mCard, group: "music", idx: Number(mCard.dataset.musicIdx) };
+        return null;
+      },
+      (group, fromIdx, toIdx) => {
+        const list = group === "links" ? linksDraft : musicDraft;
+        const [moved] = list.splice(fromIdx, 1);
+        list.splice(toIdx, 0, moved);
+        setDirty(group, true);
         renderLinksMusicPanel();
       }
-    });
-    panelLinksMusic.addEventListener("dragend", () => {
-      dragState = null;
-      panelLinksMusic.querySelectorAll(".is-drag-over").forEach((el) => el.classList.remove("is-drag-over"));
-    });
+    );
 
     panelLinksMusic.addEventListener("click", (e) => {
       if (e.target.id === "btn-add-link") {
@@ -629,23 +606,19 @@
       const lAct = e.target.closest("[data-link-act]");
       if (lAct) {
         const idx = Number(lAct.closest("[data-link-idx]").dataset.linkIdx);
-        const act = lAct.dataset.linkAct;
-        if (act === "up" && idx > 0) [linksDraft[idx - 1], linksDraft[idx]] = [linksDraft[idx], linksDraft[idx - 1]];
-        else if (act === "down" && idx < linksDraft.length - 1) [linksDraft[idx + 1], linksDraft[idx]] = [linksDraft[idx], linksDraft[idx + 1]];
-        else if (act === "del") linksDraft.splice(idx, 1);
-        setDirty("links", true);
-        renderLinksMusicPanel();
+        if (mutateListOrder(linksDraft, idx, lAct.dataset.linkAct)) {
+          setDirty("links", true);
+          renderLinksMusicPanel();
+        }
         return;
       }
       const mAct = e.target.closest("[data-music-act]");
       if (mAct) {
         const idx = Number(mAct.closest("[data-music-idx]").dataset.musicIdx);
-        const act = mAct.dataset.musicAct;
-        if (act === "up" && idx > 0) [musicDraft[idx - 1], musicDraft[idx]] = [musicDraft[idx], musicDraft[idx - 1]];
-        else if (act === "down" && idx < musicDraft.length - 1) [musicDraft[idx + 1], musicDraft[idx]] = [musicDraft[idx], musicDraft[idx + 1]];
-        else if (act === "del") musicDraft.splice(idx, 1);
-        setDirty("music", true);
-        renderLinksMusicPanel();
+        if (mutateListOrder(musicDraft, idx, mAct.dataset.musicAct)) {
+          setDirty("music", true);
+          renderLinksMusicPanel();
+        }
         return;
       }
       const diffBtn = e.target.closest("[data-cms-diff]");
