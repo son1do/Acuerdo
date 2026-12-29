@@ -793,15 +793,37 @@
 
   let bgWrapSettled = false;
   let lastWobbleAt = 0;
+  let rafId = null;
   const lastBgOp = scenes.map((_, i) => (i === 0 ? "1" : "0"));
   const lastBgHidden = scenes.map((_, i) => i !== 0);
   const lastImgOp = new Array(N).fill("");
   const lastRimOp = new Array(N).fill("");
   const lastDiscZ = new Array(N).fill("");
 
+  function startLoop() {
+    if (rafId === null && !document.hidden) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    } else {
+      startLoop();
+    }
+  });
+
   // Single rAF engine driving everything per frame
   function tick(now) {
-    if (!document.hidden && isInView) {
+    if (document.hidden) {
+      rafId = null;
+      return;
+    }
+    if (isInView) {
       // 1. Advance pos tween
       if (isTweening) {
         const elapsed = now - tweenStart;
@@ -948,8 +970,8 @@
       }
     }
 
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
   }
 
-  requestAnimationFrame(tick);
+  startLoop();
 })();
