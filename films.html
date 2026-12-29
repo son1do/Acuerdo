@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://*.workers.dev; object-src 'none'; base-uri 'self'" />
   <title>Films | Sonido/Acuerdo</title>
   <meta name="description" content="Sonido/Acuerdo の Letterboxd 映画視聴ログ＆レビュー一覧。0.5〜5.0 の評価分布や視聴年・レビュー有無で絞り込めます。" />
   <link rel="canonical" href="https://son1do.github.io/Acuerdo/films.html" />
@@ -22,20 +23,61 @@
   <meta name="twitter:image" content="https://son1do.github.io/Acuerdo/assets/ogp/films.png" />
   <meta name="twitter:image:alt" content="Films | Sonido/Acuerdo" />
   <meta name="theme-color" content="#08080a" />
+  <link rel="alternate" type="application/rss+xml" title="Sonido/Acuerdo RSS" href="./feed.xml" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="icon" href="./favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./css/films.css" />
   <link rel="stylesheet" href="./css/films-deck.css" />
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "url": "https://son1do.github.io/Acuerdo/films.html",
+        "name": "Films | Sonido/Acuerdo",
+        "description": "Letterboxd 映画視聴ログ＆レビュー",
+        "inLanguage": "ja",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Sonido/Acuerdo",
+          "url": "https://son1do.github.io/Acuerdo/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://son1do.github.io/Acuerdo/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Films",
+            "item": "https://son1do.github.io/Acuerdo/films.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-page-title="Films">
+  <a href="#top" class="skip-link">メインコンテンツへスキップ</a>
+  <noscript><div class="noscript-banner">JavaScript が無効になっています。一部コンテンツの表示には JavaScript が必要です — <a href="https://github.com/son1do" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://note.com/sonido3" target="_blank" rel="noopener noreferrer">Note</a> · <a href="https://www.youtube.com/@sonido333" target="_blank" rel="noopener noreferrer">YouTube</a> · <a href="https://x.com/mkt_sonido" target="_blank" rel="noopener noreferrer">X</a></div></noscript>
   <!-- Subtle Membrane Ambient Mesh -->
   <div class="membrane-page-bg" aria-hidden="true">
     <canvas id="membrane-canvas" class="membrane-canvas"></canvas>

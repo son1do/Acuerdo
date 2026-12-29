@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://*.workers.dev; object-src 'none'; base-uri 'self'" />
   <title>About | Sonido/Acuerdo</title>
   <meta name="description" content="Sonido/Acuerdo のプロフィール・好きな音楽やゲーム・食べ物（Favorites）・開発環境やオーディオ機材（Environment）をまとめています。" />
   <link rel="canonical" href="https://son1do.github.io/Acuerdo/about.html" />
@@ -22,12 +23,15 @@
   <meta name="twitter:image" content="https://son1do.github.io/Acuerdo/assets/ogp/about.png" />
   <meta name="twitter:image:alt" content="About | Sonido/Acuerdo" />
   <meta name="theme-color" content="#08080a" />
+  <link rel="alternate" type="application/rss+xml" title="Sonido/Acuerdo RSS" href="./feed.xml" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="icon" href="./favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
@@ -58,9 +62,11 @@
     }
   }
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" defer></script>
 </head>
 <body data-page-title="About">
+  <a href="#top" class="skip-link">メインコンテンツへスキップ</a>
+  <noscript><div class="noscript-banner">JavaScript が無効になっています。一部コンテンツの表示には JavaScript が必要です — <a href="https://github.com/son1do" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://note.com/sonido3" target="_blank" rel="noopener noreferrer">Note</a> · <a href="https://www.youtube.com/@sonido333" target="_blank" rel="noopener noreferrer">YouTube</a> · <a href="https://x.com/mkt_sonido" target="_blank" rel="noopener noreferrer">X</a></div></noscript>
   <!-- Subtle Membrane Ambient Mesh -->
   <div class="membrane-page-bg" aria-hidden="true">
     <canvas id="membrane-canvas" class="membrane-canvas"></canvas>
@@ -120,6 +126,9 @@
         <section class="surface-elevated about-page-card" id="about" aria-labelledby="about-profile-heading">
           <h2 class="pane-title" id="about-profile-heading">About This Site</h2>
           <p class="about-text" id="about-text"></p>
+          <p class="about-en-lead" lang="en">
+            Sonido (sound) &amp; Acuerdo (chord) — a quiet personal archive of code, essays, film logs, music, gameplay videos, and virtual worlds.
+          </p>
           <dl class="about-meta-list" id="about-meta-list"></dl>
           <svg class="about-wave-accent" viewBox="0 0 280 28" fill="none" aria-hidden="true">
             <path
@@ -157,6 +166,9 @@
       </p>
       <p class="about-policy-text">
         Contact フォームから送信された内容は Cloudflare Workers 経由で管理者（Discord）へ通知され、ご連絡への確認・返信以外の目的では使用しません。
+      </p>
+      <p class="about-policy-text">
+        Movie ページの動画再生には YouTube のプライバシー強化モード（<code>youtube-nocookie.com</code>）を使用しています。
       </p>
     </section>
   </main>
