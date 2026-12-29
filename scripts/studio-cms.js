@@ -253,7 +253,7 @@
       .slice(0, 6)
       .map((r) => {
         const tags = String(r.value || "")
-          .split(/\s*[·・]\s*/)
+          .split(/\s*·\s*/)
           .filter(Boolean)
           .map((t) => `<span class="cms-preview-tag">${escapeHtml(t)}</span>`)
           .join("");
