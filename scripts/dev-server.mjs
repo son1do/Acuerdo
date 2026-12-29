@@ -211,14 +211,18 @@ function scanRecentScreenshots({
   const safeLimit = Math.max(1, Math.min(200, Number(limit) || 60));
   const sliced = allItems.slice(safeOffset, safeOffset + safeLimit);
 
-  if (safeOffset === 0) recentTokenMap.clear();
   const mapped = sliced.map((it) => {
     const token = crypto.createHash("sha1").update(it.fullPath).digest("hex").slice(0, 16);
+    if (recentTokenMap.has(token)) recentTokenMap.delete(token);
     recentTokenMap.set(token, {
       fullPath: it.fullPath,
       name: it.name,
       defaultCategory: it.defaultCategory,
     });
+    while (recentTokenMap.size > 2000) {
+      const oldestKey = recentTokenMap.keys().next().value;
+      recentTokenMap.delete(oldestKey);
+    }
     return {
       token,
       name: it.name,
@@ -493,6 +497,12 @@ async function runSyncPipeline({ responder, logs, publish, commitMessage }) {
       if (!commitRes.ok) {
         responder.step("git", "error", "git commit 失敗");
         return { ok: false, error: "git commit に失敗しました。", pushed: false };
+      }
+      const pullRes = await runProcess("git", ["pull", "--rebase", "--autostash", "origin", "main"]);
+      if (!pullRes.ok) {
+        logs.push(`[git pull --rebase] ${pullRes.stderr || pullRes.stdout}`);
+        responder.step("git", "error", "git pull --rebase 失敗");
+        return { ok: false, error: "リモートとの同期（git pull --rebase）に失敗しました。", pushed: false };
       }
       const pushRes = await runProcess("git", ["push", "origin", "main"]);
       logs.push(`[git push] ${pushRes.stdout || pushRes.stderr || "Pushed to origin/main"}`);
@@ -927,6 +937,13 @@ const server = http.createServer(async (req, res) => {
           if (!commitRes.ok) {
             responder.step("git", "error", "git commit 失敗");
             responder.finish(500, { ok: false, error: "git commit に失敗しました。", logs });
+            return;
+          }
+          const pullRes = await runProcess("git", ["pull", "--rebase", "--autostash", "origin", "main"]);
+          if (!pullRes.ok) {
+            logs.push(`[git pull --rebase] ${pullRes.stderr || pullRes.stdout}`);
+            responder.step("git", "error", "git pull --rebase 失敗");
+            responder.finish(500, { ok: false, error: "リモートとの同期（git pull --rebase）に失敗しました。", logs });
             return;
           }
           const pushRes = await runProcess("git", ["push", "origin", "main"]);

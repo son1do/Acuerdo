@@ -172,11 +172,19 @@
 
     function close() {
       backdrop.classList.remove("is-open");
-      if (lockScroll && document.body) document.body.classList.remove("is-modal-open");
       if (closeTimer) clearTimeout(closeTimer);
       closeTimer = setTimeout(() => {
         closeTimer = null;
         if (!backdrop.classList.contains("is-open")) backdrop.hidden = true;
+        if (
+          lockScroll &&
+          document.body &&
+          !document.querySelector(
+            ".work-modal-backdrop:not([hidden]), #links-qr-modal:not([hidden]), .lightbox-backdrop:not([hidden])"
+          )
+        ) {
+          document.body.classList.remove("is-modal-open");
+        }
       }, closeDelay);
       if (lastTrigger && typeof lastTrigger.focus === "function") {
         lastTrigger.focus();
@@ -492,17 +500,15 @@
         prerender: [
           {
             where: {
-              and: [
-                { href_matches: "/*.html" },
-                { not: { href_matches: "/*world.html" } },
-              ],
+              selector_matches:
+                ".site-nav a[href$='.html']:not([href*='world.html']), .notfound-chip:not([href*='world.html'])",
             },
             eagerness: "moderate",
           },
         ],
         prefetch: [
           {
-            where: { href_matches: "/*world.html" },
+            where: { selector_matches: "a[href$='world.html']" },
             eagerness: "moderate",
           },
         ],

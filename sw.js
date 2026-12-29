@@ -1,4 +1,4 @@
-const SHELL_CACHE = "sonido-shell-v7";
+const SHELL_CACHE = "sonido-shell-v8";
 const MEDIA_CACHE = "sonido-media-v1";
 const MAX_MEDIA_ENTRIES = 60;
 const CORE_ASSETS = [
@@ -74,7 +74,45 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   const isMediaAsset = /\.(?:webp|png|jpe?g|gif|avif)$/i.test(url.pathname);
+  const isDataScript = /(?:^|\/)data\.js$/i.test(url.pathname);
   const targetCache = isMediaAsset ? MEDIA_CACHE : SHELL_CACHE;
+
+  // Fresh-first (400ms timeout fallback to cache) for data.js so newly synced Films/Notes appear on 1st load
+  if (isDataScript) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        const net = fetch(req)
+          .then((res) => {
+            if (res && res.ok && res.type === "basic") {
+              const copy = res.clone();
+              caches.open(SHELL_CACHE).then((c) => c.put(req, copy)).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => cached);
+
+        if (!cached) return net;
+        return new Promise((resolve) => {
+          let settled = false;
+          const timer = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              resolve(cached);
+            }
+          }, 400);
+          net.then((res) => {
+            clearTimeout(timer);
+            if (!settled) {
+              settled = true;
+              resolve(res || cached);
+            }
+          });
+          event.waitUntil(net);
+        });
+      })
+    );
+    return;
+  }
 
   // Stale-While-Revalidate: serve cached shell/assets immediately while refreshing in background
   event.respondWith(

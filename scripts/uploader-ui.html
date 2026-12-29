@@ -960,6 +960,22 @@
         toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
       }
 
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function encodeRelPath(rel) {
+        return String(rel || "")
+          .split("/")
+          .map((seg) => encodeURIComponent(seg))
+          .join("/");
+      }
+
       function stripExtLower(filename) {
         return String(filename || "").replace(/\.[^.]+$/, "").toLowerCase();
       }
@@ -1142,15 +1158,18 @@
         recentGrid.innerHTML = recentItems
           .map((it, idx) => {
             const sel = selectedTokens.has(it.token);
+            const safeName = escapeHtml(it.name);
+            const safeSource = escapeHtml(it.source);
+            const safeToken = escapeHtml(it.token);
             return `
-              <div class="thumb-card${sel ? " is-selected" : ""}${it.imported ? " is-imported" : ""}" data-token="${it.token}" data-idx="${idx}">
+              <div class="thumb-card${sel ? " is-selected" : ""}${it.imported ? " is-imported" : ""}" data-token="${safeToken}" data-idx="${idx}">
                 <img src="/__api/recent-thumb?token=${encodeURIComponent(it.token)}" alt="" loading="lazy" decoding="async" />
-                <span class="thumb-tag">${it.source}</span>
+                <span class="thumb-tag">${safeSource}</span>
                 ${it.imported ? `<span class="thumb-imported-tag">済</span>` : ""}
                 <span class="thumb-check">${sel ? "✓" : ""}</span>
                 <button type="button" class="thumb-zoom" data-zoom-recent="${idx}" title="拡大プレビュー" aria-label="拡大プレビュー">⤢</button>
                 <div class="thumb-meta">
-                  <div class="thumb-name" title="${it.name}">${it.name}</div>
+                  <div class="thumb-name" title="${safeName}">${safeName}</div>
                   <div class="thumb-sub"><span>${formatDate(it.mtimeMs)}</span><span>${formatSize(it.size)}</span></div>
                 </div>
               </div>
@@ -1212,17 +1231,21 @@
       function renderDropGrid() {
         dropGrid.innerHTML = droppedFiles
           .map(
-            (f, idx) => `
+            (f, idx) => {
+              const safeName = escapeHtml(f.name);
+              const safeCat = escapeHtml(dropCategory);
+              return `
               <div class="thumb-card is-selected">
-                <img src="${f.dataUrl}" alt="" />
+                <img src="${escapeHtml(f.dataUrl)}" alt="" />
                 ${f.isDuplicate ? `<span class="thumb-dup-tag">重複</span>` : ""}
                 <button type="button" class="thumb-remove" data-remove="${idx}" aria-label="削除">×</button>
                 <div class="thumb-meta">
-                  <div class="thumb-name" title="${f.name}">${f.name}</div>
-                  <div class="thumb-sub"><span>${dropCategory}</span><span>${formatSize(f.size)}</span></div>
+                  <div class="thumb-name" title="${safeName}">${safeName}</div>
+                  <div class="thumb-sub"><span>${safeCat}</span><span>${formatSize(f.size)}</span></div>
                 </div>
               </div>
-            `
+            `;
+            }
           )
           .join("");
         updateActionBar();
@@ -1324,14 +1347,17 @@
         manageGrid.innerHTML = publishedItems
           .map((it, idx) => {
             const sel = selectedPublished.has(it.relPath);
+            const safeRel = escapeHtml(it.relPath);
+            const safeCat = escapeHtml(it.category);
+            const safeName = escapeHtml(it.name);
             return `
-              <div class="thumb-card${sel ? " is-selected" : ""}" data-rel="${it.relPath}" data-midx="${idx}">
-                <img src="./${it.thumbPath}" alt="" loading="lazy" decoding="async" />
-                <span class="thumb-tag">${it.category}</span>
+              <div class="thumb-card${sel ? " is-selected" : ""}" data-rel="${safeRel}" data-midx="${idx}">
+                <img src="./${encodeRelPath(it.thumbPath)}" alt="" loading="lazy" decoding="async" />
+                <span class="thumb-tag">${safeCat}</span>
                 <span class="thumb-check">${sel ? "✓" : ""}</span>
                 <button type="button" class="thumb-zoom" data-zoom-manage="${idx}" title="拡大プレビュー" aria-label="拡大プレビュー">⤢</button>
                 <div class="thumb-meta">
-                  <div class="thumb-name" title="${it.name}">${it.name}</div>
+                  <div class="thumb-name" title="${safeName}">${safeName}</div>
                   <div class="thumb-sub"><span>${formatDate(it.mtimeMs)}</span><span>${formatSize(it.size)}</span></div>
                 </div>
               </div>
@@ -1387,7 +1413,7 @@
           previewSelectBtn.textContent = sel ? "✓ 採用中（解除: Space）" : "採用する (Space)";
           previewSelectBtn.className = sel ? "btn btn-primary" : "btn";
         } else {
-          previewImg.src = `./${it.relPath}`;
+          previewImg.src = `./${encodeRelPath(it.relPath)}`;
           previewName.textContent = it.name;
           previewMeta.textContent = `${previewIndex + 1} / ${previewList.length} · ${it.category.toUpperCase()} · ${formatDate(it.mtimeMs)} · ${formatSize(it.size)}`;
           const sel = selectedPublished.has(it.relPath);
@@ -1406,6 +1432,7 @@
       }
 
       function closePreview() {
+        if (cropMode) setCropMode(false);
         previewModal.hidden = true;
       }
 
@@ -1446,7 +1473,10 @@
         if (e.key === "Escape") {
           e.preventDefault();
           closePreview();
-        } else if (e.key === "ArrowLeft") {
+          return;
+        }
+        if (cropMode) return;
+        if (e.key === "ArrowLeft") {
           e.preventDefault();
           previewIndex = (previewIndex - 1 + previewList.length) % previewList.length;
           renderPreviewModal();
