@@ -883,6 +883,36 @@
     savingsBanner.innerHTML = `<div class="savings-row"><span>WebP 最適化サマリー（${count} 枚）: <strong>${formatSize(beforeBytes)} → ${formatSize(afterBytes)}</strong></span><span><strong>-${savedPct}% 削減</strong></span></div><div class="savings-track" aria-hidden="true"><div class="savings-fill" style="width:${remainPct}%"></div></div>`;
   }
 
+  // Sync Note articles only & Publish
+  const btnSyncNotes = document.getElementById("btn-sync-notes");
+  if (btnSyncNotes) {
+    btnSyncNotes.addEventListener("click", async () => {
+      btnSyncNotes.disabled = true;
+      if (savingsBanner) savingsBanner.hidden = true;
+      try {
+        const data = await postStream("/__api/sync-source", { source: "notes", publish: true });
+        const lines = Array.isArray(data.logs) ? data.logs : [];
+        if (data.ok) {
+          logBox.className = "log-box log-ok";
+          const msg = data.pushed
+            ? `Note 記事（${data.count || 0} 件）を同期して GitHub へ公開しました！`
+            : `Note 記事を同期しました（新しい更新はありませんでした）。`;
+          logBox.textContent = `${msg}\n\n${lines.join("\n")}`;
+          playDoneChime();
+          showToast(msg);
+        } else {
+          logBox.className = "log-box log-err";
+          logBox.textContent = `エラー: ${data.error || "Note 記事の同期に失敗しました"}\n\n${lines.join("\n")}`;
+        }
+      } catch (err) {
+        logBox.className = "log-box log-err";
+        logBox.textContent = `通信エラー: ${err.message}`;
+      } finally {
+        btnSyncNotes.disabled = false;
+      }
+    });
+  }
+
   // #6 Sync All External Content (Films / Note / GitHub / Music) & Publish
   const btnSyncAll = document.getElementById("btn-sync-all");
   if (btnSyncAll) {
