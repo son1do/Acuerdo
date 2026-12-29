@@ -1,4 +1,4 @@
-const SHELL_CACHE = "sonido-shell-v6";
+const SHELL_CACHE = "sonido-shell-v7";
 const MEDIA_CACHE = "sonido-media-v1";
 const MAX_MEDIA_ENTRIES = 60;
 const CORE_ASSETS = [
@@ -76,22 +76,30 @@ self.addEventListener("fetch", (event) => {
   const isMediaAsset = /\.(?:webp|png|jpe?g|gif|avif)$/i.test(url.pathname);
   const targetCache = isMediaAsset ? MEDIA_CACHE : SHELL_CACHE;
 
-  // Network-first so fresh deploys appear immediately, falling back to cache offline
+  // Stale-While-Revalidate: serve cached shell/assets immediately while refreshing in background
   event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.ok && res.type === "basic") {
-          const copy = res.clone();
-          caches
-            .open(targetCache)
-            .then((cache) => cache.put(req, copy))
-            .then(() => (isMediaAsset ? trimCache(MEDIA_CACHE, MAX_MEDIA_ENTRIES) : undefined))
-            .catch(() => {});
-        }
-        return res;
-      })
-      .catch(() =>
-        caches.match(req).then((cached) => cached || (req.mode === "navigate" ? caches.match("./index.html") : undefined))
-      )
+    caches.match(req).then((cached) => {
+      const networkFetch = fetch(req)
+        .then((res) => {
+          if (res && res.ok && res.type === "basic") {
+            const copy = res.clone();
+            caches
+              .open(targetCache)
+              .then((cache) => cache.put(req, copy))
+              .then(() => (isMediaAsset ? trimCache(MEDIA_CACHE, MAX_MEDIA_ENTRIES) : undefined))
+              .catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          cached || (req.mode === "navigate" ? caches.match("./index.html") : undefined)
+        );
+
+      if (cached) {
+        event.waitUntil(networkFetch);
+        return cached;
+      }
+      return networkFetch;
+    })
   );
 });

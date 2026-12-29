@@ -477,9 +477,40 @@
 
 
   /* --------------------------------------------------------------------------
-     #6 Nav Link Hover Prefetch
+     #6 Nav Link Hover Prefetch + Speculation Rules Prerender
      -------------------------------------------------------------------------- */
   function initNavPrefetch() {
+    if (
+      typeof HTMLScriptElement !== "undefined" &&
+      typeof HTMLScriptElement.supports === "function" &&
+      HTMLScriptElement.supports("speculationrules")
+    ) {
+      const rules = {
+        prerender: [
+          {
+            where: {
+              and: [
+                { href_matches: "/*.html" },
+                { not: { href_matches: "/*world.html" } },
+              ],
+            },
+            eagerness: "moderate",
+          },
+        ],
+        prefetch: [
+          {
+            where: { href_matches: "/*world.html" },
+            eagerness: "moderate",
+          },
+        ],
+      };
+      const specScript = document.createElement("script");
+      specScript.type = "speculationrules";
+      specScript.textContent = JSON.stringify(rules);
+      document.head.appendChild(specScript);
+      return;
+    }
+
     const prefetched = new Set();
     document.querySelectorAll('.site-nav a[href$=".html"]').forEach((link) => {
       link.addEventListener(

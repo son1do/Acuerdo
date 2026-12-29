@@ -71,7 +71,7 @@
   - `js/notes.js` — Note 記事（List-Detail / Cards・検索ハイライト・タグ展開・パーマリンク）
   - `js/contact.js` / `js/orbital-game.js` — お問い合わせフォームと Orbital Rhythm ミニゲーム
 - `manifest.webmanifest` — PWA / ホーム画面追加用の Web App Manifest
-- `sw.js` — Network-First 方式の軽量オフラインフォールバック用 Service Worker
+- `sw.js` — Stale-While-Revalidate 方式の高速キャッシュ & オフラインフォールバック用 Service Worker
 - `assets/icon.svg` / `assets/icon-mark.svg` — Sound Wave × "S" モノグラムのサイトアイコン（ファビコン用・ヘッダー透過マーク用）
 - `assets/ogp.png` — SNS シェア用の 1200×630 OGP 画像
 - `assets/readme/` — `README.md` 掲載用のスクリーンショット画像（WebP）
