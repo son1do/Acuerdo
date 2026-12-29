@@ -68,6 +68,9 @@ function detectDefaultSources() {
     path.join(home, "OneDrive", "ドキュメント", "My Games", "FINAL FANTASY XIV - A Realm Reborn", "screenshots"),
   ]);
   const bns = pickExisting([
+    path.join(home, "OneDrive", "画像", "BladeAndSouls"),
+    path.join(home, "OneDrive", "Pictures", "BladeAndSouls"),
+    path.join(home, "Pictures", "BladeAndSouls"),
     path.join(home, "Pictures", "BnS"),
     path.join(home, "OneDrive", "Pictures", "BnS"),
     path.join(home, "OneDrive", "画像", "BnS"),
