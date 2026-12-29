@@ -962,7 +962,11 @@
 
   window.addEventListener("keydown", (e) => {
     if (!lightbox || lightbox.hidden || !lightbox.classList.contains("is-open")) return;
-    if (e.key === "Escape") closeLightbox();
+    if (document.querySelector(".cmd-palette-overlay:not([hidden])")) return;
+    if (e.key === "Escape") {
+      e.stopImmediatePropagation();
+      closeLightbox();
+    }
     if (e.key === " " && document.activeElement && document.activeElement.tagName !== "BUTTON" && document.activeElement.tagName !== "A") {
       e.preventDefault();
       toggleSlideshow();

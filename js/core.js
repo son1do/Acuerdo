@@ -189,7 +189,10 @@
       if (e.target === backdrop) close();
     });
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !backdrop.hidden) close();
+      if (e.key !== "Escape" || backdrop.hidden) return;
+      if (document.querySelector(".cmd-palette-overlay:not([hidden])")) return;
+      e.stopImmediatePropagation();
+      close();
     });
 
     return {
@@ -624,9 +627,10 @@
       });
     }
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-        closeDrawer();
-      }
+      if (e.key !== "Escape" || !drawer.classList.contains("is-open")) return;
+      if (document.querySelector(".cmd-palette-overlay:not([hidden])")) return;
+      e.stopImmediatePropagation();
+      closeDrawer();
     });
   }
 
@@ -802,6 +806,7 @@
       if (overlay.hidden) return;
       if (e.key === "Escape") {
         e.preventDefault();
+        e.stopImmediatePropagation();
         closePalette();
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
