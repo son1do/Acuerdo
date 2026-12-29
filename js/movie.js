@@ -16,6 +16,8 @@
   const nextBtn = document.getElementById("movie-next-btn");
   const copyBtn = document.getElementById("movie-copy-btn");
   const ytLink = document.getElementById("movie-yt-link");
+  const volumeSlider = document.getElementById("movie-volume-slider");
+  const volumeValueEl = document.getElementById("movie-volume-value");
   const catPillsEl = document.getElementById("movie-cat-pills");
   const searchInput = document.getElementById("movie-search");
   const sortSelect = document.getElementById("movie-sort");
@@ -37,6 +39,72 @@
   let filteredList = [...movies];
   let activeId = movies[0].id;
 
+  const VOLUME_KEY = "sonido_movie_volume_v1";
+  const DEFAULT_VOLUME = 30;
+  let currentVolume = DEFAULT_VOLUME;
+  try {
+    const saved = Number(localStorage.getItem(VOLUME_KEY));
+    if (Number.isFinite(saved) && saved >= 0 && saved <= 100) {
+      currentVolume = saved;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+
+  function syncVolumeUI() {
+    if (volumeSlider) volumeSlider.value = String(currentVolume);
+    if (volumeValueEl) volumeValueEl.textContent = `${currentVolume}%`;
+  }
+  syncVolumeUI();
+
+  function sendPlayerCommand(func, args = []) {
+    const iframe = playerFrame.querySelector("iframe");
+    if (!iframe || !iframe.contentWindow) return;
+    try {
+      iframe.contentWindow.postMessage(
+        JSON.stringify({ event: "command", func, args }),
+        "https://www.youtube-nocookie.com"
+      );
+    } catch {
+      // Ignore cross-origin postMessage errors
+    }
+  }
+
+  function applyPlayerVolume() {
+    if (currentVolume === 0) {
+      sendPlayerCommand("mute");
+    } else {
+      sendPlayerCommand("unMute");
+      sendPlayerCommand("setVolume", [currentVolume]);
+    }
+  }
+
+  window.addEventListener("message", (e) => {
+    if (e.origin !== "https://www.youtube-nocookie.com") return;
+    if (typeof e.data !== "string") return;
+    try {
+      const msg = JSON.parse(e.data);
+      if (msg.event === "onReady" || msg.event === "initialDelivery") {
+        applyPlayerVolume();
+      }
+    } catch {
+      // Ignore non-JSON messages
+    }
+  });
+
+  if (volumeSlider) {
+    volumeSlider.addEventListener("input", () => {
+      currentVolume = Math.max(0, Math.min(100, Number(volumeSlider.value) || 0));
+      syncVolumeUI();
+      applyPlayerVolume();
+      try {
+        localStorage.setItem(VOLUME_KEY, String(currentVolume));
+      } catch {
+        // Ignore storage errors
+      }
+    });
+  }
+
   // Read initial ?v= query param
   const initParams = new URLSearchParams(window.location.search);
   const initVideoId = (initParams.get("v") || "").trim();
@@ -57,8 +125,28 @@
     if (ytLink) ytLink.href = video.url || `https://www.youtube.com/watch?v=${video.id}`;
 
     if (autoplay) {
-      const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0`;
+      const originParam =
+        window.location.origin && window.location.origin !== "null"
+          ? `&origin=${encodeURIComponent(window.location.origin)}`
+          : "";
+      const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0&enablejsapi=1${originParam}`;
       playerFrame.innerHTML = `<iframe src="${embedUrl}" title="${escapeHtml(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      const iframe = playerFrame.querySelector("iframe");
+      if (iframe) {
+        iframe.addEventListener("load", () => {
+          try {
+            iframe.contentWindow.postMessage(
+              JSON.stringify({ event: "listening", id: 1 }),
+              "https://www.youtube-nocookie.com"
+            );
+          } catch {
+            // Ignore
+          }
+          applyPlayerVolume();
+          setTimeout(applyPlayerVolume, 400);
+          setTimeout(applyPlayerVolume, 1000);
+        });
+      }
     } else {
       const thumbUrl = video.thumb || `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/hqdefault.jpg`;
       playerFrame.innerHTML = `
