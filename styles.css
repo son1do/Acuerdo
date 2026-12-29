@@ -264,7 +264,20 @@ button {
   color: var(--text-primary);
 }
 
-/* #19 Active Nav Underline Glow */
+/* #19 + #20 Active Nav Resonance Line & Dot Glow */
+.nav-link.is-current::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--accent-ivory);
+  box-shadow: 0 0 8px rgba(245, 235, 210, 0.85);
+}
+
 .nav-link.is-current::after {
   content: "";
   position: absolute;
@@ -434,19 +447,49 @@ button {
   background-color: var(--surface-hover);
 }
 
-/* #24 & #2 Clickable Hero Scroll Hairline (#13 overflow hidden) */
+/* #24 & #2 Clickable Hero Scroll Hairline + Orbit Dot */
 .hero-scroll-hairline {
   position: absolute;
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
   width: 28px;
-  height: 48px;
+  height: 52px;
   display: flex;
   justify-content: center;
   overflow: hidden;
   cursor: pointer;
   z-index: 3;
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+}
+
+.hero-scroll-hairline.is-scrolled {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+}
+
+.notfound-world-bg {
+  position: absolute;
+  inset: -24px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) saturate(1.1);
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.notfound-world-bg.is-ready {
+  opacity: 0.16;
+}
+
+.notfound-trivia {
+  margin: 0;
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--text-subtle);
 }
 
 .hero-scroll-hairline::before {

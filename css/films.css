@@ -120,6 +120,10 @@
   align-items: end;
 }
 
+.films-hist-bars:hover .films-hist-bar-btn:not(:hover):not(.is-active) {
+  opacity: 0.42;
+}
+
 .films-hist-bar-btn {
   position: relative;
   display: flex;

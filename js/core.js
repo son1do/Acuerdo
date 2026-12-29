@@ -385,10 +385,12 @@
       );
     };
 
+    const heroScrollCue = document.querySelector(".hero-scroll-hairline");
     const update = () => {
       rafPending = false;
       const y = window.scrollY;
       header.classList.toggle("is-scrolled", y > 24);
+      if (heroScrollCue) heroScrollCue.classList.toggle("is-scrolled", y > 40);
       const ratio = Math.min(1, Math.max(0, y / maxScroll));
       progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     };
@@ -912,17 +914,22 @@
 
     document.querySelectorAll(SHIMMER_SEL).forEach(markImageState);
 
-    if (typeof MutationObserver !== "undefined" && document.body) {
-      const mo = new MutationObserver((mutations) => {
-        for (const m of mutations) {
-          m.addedNodes.forEach((node) => {
-            if (!node || node.nodeType !== 1) return;
-            if (node.tagName === "IMG") markImageState(node);
-            else if (node.querySelectorAll) node.querySelectorAll(SHIMMER_SEL).forEach(markImageState);
-          });
-        }
-      });
-      mo.observe(document.body, { childList: true, subtree: true });
+    if (typeof MutationObserver !== "undefined") {
+      const observeTargets = document.querySelectorAll(
+        ".gallery-grid, .films-grid, .movie-grid, .notes-list, .notes-cards-grid"
+      );
+      if (observeTargets.length > 0) {
+        const mo = new MutationObserver((mutations) => {
+          for (const m of mutations) {
+            m.addedNodes.forEach((node) => {
+              if (!node || node.nodeType !== 1) return;
+              if (node.tagName === "IMG") markImageState(node);
+              else if (node.querySelectorAll) node.querySelectorAll(SHIMMER_SEL).forEach(markImageState);
+            });
+          }
+        });
+        observeTargets.forEach((el) => mo.observe(el, { childList: true, subtree: true }));
+      }
     }
 
     document.addEventListener(
@@ -1151,6 +1158,28 @@
   function initNotFoundActions() {
     const randomBtn = document.getElementById("notfound-random-btn");
     const cmdBtn = document.getElementById("notfound-cmd-btn");
+    const worldBg = document.getElementById("notfound-world-bg");
+    const triviaEl = document.getElementById("notfound-trivia");
+    if (worldBg && Array.isArray(data.worlds) && data.worlds.length > 0) {
+      const picked = data.worlds[Math.floor(Math.random() * data.worlds.length)];
+      if (picked && picked.image) {
+        worldBg.style.backgroundImage = `url("${encodeURI(picked.image)}")`;
+        worldBg.classList.add("is-ready");
+      }
+      if (triviaEl) {
+        const totalItems =
+          (data.allWorks || data.works || []).length +
+          (data.notes || []).length +
+          (data.films || []).length +
+          (data.movies || []).length +
+          (data.screenshots || []).length +
+          (data.photos || []).length +
+          (data.art || []).length +
+          (data.worlds || []).length;
+        triviaEl.textContent = `Archive · 現在 ${totalItems} 件の記録を収蔵中（背景: World ${picked.title || ""}）`;
+        triviaEl.hidden = false;
+      }
+    }
     if (randomBtn) {
       const targets = [
         "./works.html",

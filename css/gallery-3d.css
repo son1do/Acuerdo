@@ -242,6 +242,22 @@
   pointer-events: none;
 }
 
+.momentum-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glare-op, 0);
+  background: radial-gradient(
+    260px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(245, 235, 210, 0.16),
+    transparent 62%
+  );
+  transition: opacity 220ms var(--ease-out);
+  z-index: 2;
+}
+
 .momentum-tag {
   position: absolute;
   top: 14px;

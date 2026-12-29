@@ -28,6 +28,21 @@
   max-width: none;
   margin-left: 50%;
   transform: translateX(-50%);
+  position: relative;
+  z-index: 5;
+}
+
+body.movie-wide-active .site-header,
+body.movie-wide-active .gallery-page-hero,
+body.movie-wide-active .movie-archive-section {
+  opacity: 0.42;
+  transition: opacity 260ms var(--ease-out);
+}
+
+body.movie-wide-active .site-header:hover,
+body.movie-wide-active .gallery-page-hero:hover,
+body.movie-wide-active .movie-archive-section:hover {
+  opacity: 1;
 }
 
 @media (max-width: 960px) {

@@ -266,6 +266,7 @@
     wideBtn.addEventListener("click", () => {
       isWideMode = !isWideMode;
       theaterEl.classList.toggle("is-wide", isWideMode);
+      document.body.classList.toggle("movie-wide-active", isWideMode);
       wideBtn.classList.toggle("is-active", isWideMode);
       wideBtn.setAttribute("aria-pressed", isWideMode ? "true" : "false");
     });

@@ -409,6 +409,15 @@
 
         const finalScale = Math.max(0.45, depthScale * entranceScale);
         slot.el.style.transform = `translate3d(${visualPos.toFixed(2)}px, ${yOffset.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(${finalScale.toFixed(4)})`;
+        const isCenterGlare = absDist < 0.35 && !isDragging && (Math.abs(tiltY) > 0.02 || Math.abs(tiltX) > 0.02);
+        if (isCenterGlare) {
+          slot.el.style.setProperty("--glare-x", `${(50 + tiltY * 32).toFixed(1)}%`);
+          slot.el.style.setProperty("--glare-y", `${(50 - tiltX * 32).toFixed(1)}%`);
+          slot.el.style.setProperty("--glare-op", "1");
+        } else if (slot.lastGlare !== "0") {
+          slot.el.style.setProperty("--glare-op", "0");
+        }
+        slot.lastGlare = isCenterGlare ? "1" : "0";
 
         const opStr = opacity.toFixed(3);
         if (slot.lastOp !== opStr) {

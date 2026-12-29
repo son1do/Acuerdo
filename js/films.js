@@ -393,11 +393,14 @@
     });
   }
 
+  const FILMS_VIEW_KEY = "sonido_films_view_v1";
+
   filmsViewBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const nextView = btn.getAttribute("data-films-view") || "grid";
       if (nextView === currentFilmsView) return;
       currentFilmsView = nextView;
+      if (S.storageSet) S.storageSet(FILMS_VIEW_KEY, currentFilmsView);
       syncFilmsViewUI();
       syncFilmsQuery();
       renderFilms();
@@ -449,6 +452,9 @@
     }
     if (viewParam === "deck" && filmsDeckStage) {
       currentFilmsView = "deck";
+    } else if (!viewParam && filmsDeckStage && S.storageGet) {
+      const savedView = S.storageGet(FILMS_VIEW_KEY, "grid");
+      if (savedView === "deck") currentFilmsView = "deck";
     }
     syncFilmsViewUI();
     syncFilmsFilterControlsUI();
