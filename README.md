@@ -91,7 +91,7 @@
 - `assets/worlds/` — `world.html`（Visionaries リキッドガラスリング）に表示する画像を配置するフォルダ（任意の `worlds.json` でタイトル・キャプション・フォーカス位置の個別指定も可能）
 - `assets/thumbs/` — ギャラリー一覧表示用の軽量サムネイル（幅 640px WebP）を格納するフォルダ
 - `assets/ogp/` — 各サブページ専用の 1200×630 OGP 画像（`scripts/generate-ogp.mjs` で自動生成）
-- `scripts/dev-server.mjs` / `scripts/uploader-ui.html` / `start-uploader.bat` — ローカルプレビューサーバー＆`127.0.0.1` 限定の Gallery Uploader Studio（最近の SS ピッカー・ドラッグ＆ドロップ・`Ctrl+V`・トリミング＆回転・公開済み管理・ワンクリック全同期＆Push・サーバー終了対応）
+- `scripts/dev-server.mjs` / `scripts/uploader-ui.html` / `scripts/studio-cms.js` / `start-uploader.bat` — ローカルプレビューサーバー＆`127.0.0.1` 限定の Local Studio（最近の SS ピッカー・ドラッグ＆ドロップ・`Ctrl+V`・トリミング＆回転・公開済み管理＆Art/World メタデータ事後編集・About / Links / Music / Films / Movie の CMS 直接編集・ワンクリック全同期＆Push・サーバー終了対応）
 - `scripts/generate-ogp.mjs` — `data.js` の件数とページごとのテーマカラーから 1200×630 のページ別 OGP 画像を一括生成するスクリプト
 - `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
 - `scripts/sync-content.mjs` — GitHub の Pinned／公開リポジトリ、Note RSS＆公式ハッシュタグ、Letterboxd RSS（＋ `assets/letterboxd/` CSV 取り込み＆ポスター／邦題補完）、YouTube（`@sonido333`）全動画、Spotify / YouTube プレイリスト、ローカル画像をスキャンして `data.js`・`feed.xml`・`sitemap.xml` を自動更新する同期スクリプト
@@ -140,7 +140,7 @@ Discord Webhook URL をブラウザ側へ露出させないため、`worker/` �
 2. **ローカル専用 Gallery アップローダー（おすすめ）**: `start-uploader.bat` をダブルクリック（または `node scripts/dev-server.mjs` 起動後に `http://127.0.0.1:8080/__upload` を開く）すると、以下がブラウザ上で完結します（`127.0.0.1` 限定、本番非公開）。
    - **最近の SS ピッカー**: PC の VRChat / FF14 / BnS 標準スクリーンショットフォルダから最近の画像を自動スキャン（期間フィルタ・ファイル名検索・「さらに読み込む」・拡大プレビュー＆`←/→/Space` 高速セレクト・簡易トリミング＆90°回転対応）。選んで 1 クリックでコピー → WebP 最適化（容量削減サマリー＋完了チャイム音） → `data.js` 同期 → 整合性検証 → `git commit & push` をリアルタイム 5 ステップ進捗表示付きで自動実行。
    - **ドラッグ＆ドロップ / `Ctrl+V` 貼り付け**: 任意の画像ドロップまたはクリップボード貼り付け（重複警告・Art 作者名 / World タイトル＆キャプション入力対応）。
-   - **公開済み管理・全同期・サーバー停止**: 公開中画像の削除・カテゴリ移動、Films / Note / GitHub / Music のワンクリック全同期＆公開、ローカルサーバー終了ボタンに対応。
+   - **公開済み管理・CMS 編集・全同期・サーバー停止**: 公開中画像の削除・カテゴリ移動・Art / World メタデータの事後編集に加え、**About / Site・Links / Music・Films / Movie** の各コンテンツ編集（ローカル保存／Git Push 公開＋整合性チェック＆自動ロールバック）、Films / Note / GitHub / Music のワンクリック全同期＆公開、ローカルサーバー終了ボタンに対応。
 3. 手動で配置する場合は、ゲームスクショを `assets/screenshots/ff14/`・`assets/screenshots/vrchat/`・`assets/screenshots/bns/` へ、リアル写真を `assets/photos/` へ、イラストを `assets/art/` へ入れ、以下を実行します。
 
 ```powershell

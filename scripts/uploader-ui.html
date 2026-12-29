@@ -342,6 +342,28 @@
       opacity: 1;
       border-color: var(--ivory);
     }
+    .thumb-edit-meta {
+      position: absolute;
+      bottom: 52px;
+      right: 38px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 235, 210, 0.45);
+      background: rgba(8, 8, 10, 0.85);
+      color: var(--ivory);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      cursor: pointer;
+      opacity: 0.9;
+      transition: opacity 140ms, border-color 140ms, background 140ms;
+    }
+    .thumb-edit-meta:hover {
+      opacity: 1;
+      border-color: var(--ivory);
+      background: rgba(245, 235, 210, 0.2);
+    }
     .thumb-check {
       position: absolute;
       top: 7px;
@@ -433,7 +455,166 @@
     .action-summary { font-size: 0.86rem; color: var(--ink-soft); }
     .action-summary strong { color: var(--ivory); }
     .action-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .action-btns[hidden], .field[hidden] { display: none; }
+    .action-btns[hidden], .field[hidden], .action-bar[hidden] { display: none; }
+
+    /* Local CMS Studio Panels */
+    .cms-hint {
+      margin-top: 3px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .cms-section {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .cms-sec-title {
+      font-size: 0.88rem;
+      color: var(--ivory);
+    }
+    .cms-input, .cms-textarea, .cms-select {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .cms-input:focus, .cms-textarea:focus, .cms-select:focus {
+      border-color: var(--border-strong);
+    }
+    .cms-textarea {
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .cms-kv-list, .cms-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .cms-kv-row {
+      display: grid;
+      grid-template-columns: minmax(130px, 210px) 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .cms-row-btns {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .cms-mini-btn {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+    }
+    .cms-card {
+      padding: 12px;
+      border-radius: 11px;
+      background: rgba(8, 8, 10, 0.45);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cms-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+    .cms-card-foot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cms-pill {
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(245, 235, 210, 0.12);
+      color: var(--ivory);
+      font-size: 0.7rem;
+    }
+    .cms-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cms-split {
+      display: grid;
+      grid-template-columns: minmax(240px, 340px) 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .cms-list {
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-right: 4px;
+    }
+    .cms-list-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(8, 8, 10, 0.55);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 140ms, background 140ms;
+    }
+    .cms-list-item:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .cms-list-item.is-active {
+      border-color: var(--ivory);
+      background: rgba(245, 235, 210, 0.12);
+    }
+    .cms-list-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cms-list-sub {
+      margin-top: 2px;
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cms-editor-pane {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(8, 8, 10, 0.55);
+      border: 1px solid var(--border);
+    }
+    .cms-modal-dialog {
+      width: min(520px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+    @media (max-width: 760px) {
+      .cms-kv-row { grid-template-columns: 1fr; }
+      .cms-split { grid-template-columns: 1fr; }
+    }
 
     /* #8 Live Step Progress Bar */
     .steps-bar {
@@ -652,8 +833,8 @@
   <div class="wrap">
     <header class="topbar">
       <div>
-        <h1 class="title">Gallery Uploader <span class="badge">Local Studio</span></h1>
-        <p class="subtitle">最近の SS ピッカー・ドラッグ＆ドロップ（Ctrl+V 貼り付け対応）・公開済み管理を 1 画面で。</p>
+        <h1 class="title">Local Studio <span class="badge">CMS &amp; Uploader</span></h1>
+        <p class="subtitle">SS アップロード・公開済み管理に加え、About / Links / Music / Films / Movie をブラウザから直接編集・公開できます。</p>
       </div>
       <div class="nav-links">
         <button type="button" class="btn" id="btn-sync-all" title="Films・Note・GitHub・Music を今すぐ最新同期して公開">全同期＆公開</button>
@@ -667,7 +848,10 @@
     <div class="mode-tabs" role="tablist">
       <button type="button" class="mode-tab is-active" data-mode="recent" role="tab" aria-selected="true">最近の SS ピッカー</button>
       <button type="button" class="mode-tab" data-mode="drop" role="tab" aria-selected="false">ドラッグ＆ドロップ / Ctrl+V</button>
-      <button type="button" class="mode-tab" data-mode="manage" role="tab" aria-selected="false">公開済み管理（削除・移動）</button>
+      <button type="button" class="mode-tab" data-mode="manage" role="tab" aria-selected="false">公開済み管理</button>
+      <button type="button" class="mode-tab" data-mode="about" role="tab" aria-selected="false">About / Site 編集</button>
+      <button type="button" class="mode-tab" data-mode="links-music" role="tab" aria-selected="false">Links / Music 編集</button>
+      <button type="button" class="mode-tab" data-mode="films-movie" role="tab" aria-selected="false">Films / Movie 編集</button>
     </div>
 
     <!-- Mode 1: Recent Screenshots Picker -->
@@ -831,8 +1015,17 @@
       <div class="empty-msg" id="manage-empty" hidden>該当する公開済み画像がありません。</div>
     </section>
 
+    <!-- Mode 4: About / Site CMS -->
+    <section class="panel" id="panel-about" hidden></section>
+
+    <!-- Mode 5: Links / Music CMS -->
+    <section class="panel" id="panel-links-music" hidden></section>
+
+    <!-- Mode 6: Films / Movie CMS -->
+    <section class="panel" id="panel-films-movie" hidden></section>
+
     <!-- Sticky Action Bar -->
-    <div class="action-bar">
+    <div class="action-bar" id="action-bar">
       <div class="action-summary" id="action-summary">選択中: <strong>0 枚</strong></div>
       <div class="action-btns" id="upload-action-btns">
         <button type="button" class="btn" id="btn-clear-selection" disabled>選択解除</button>
@@ -909,6 +1102,35 @@
     </div>
   </div>
 
+  <!-- Published Art / World Metadata Editor Modal -->
+  <div class="preview-backdrop" id="media-meta-modal" role="dialog" aria-modal="true" hidden>
+    <div class="cms-modal-dialog">
+      <div class="row">
+        <div>
+          <strong id="mm-heading" style="font-size:0.94rem;color:var(--ivory);">メタデータ編集</strong>
+          <div id="mm-file" style="font-size:0.74rem;color:var(--ink-muted);margin-top:2px;"></div>
+        </div>
+        <button type="button" class="btn cms-mini-btn" id="mm-close">閉じる</button>
+      </div>
+      <div class="field" id="mm-artist-wrap" hidden>
+        <label for="mm-artist">作者名（Art）</label>
+        <input type="text" id="mm-artist" class="cms-input" placeholder="例: @artist_name" />
+      </div>
+      <div class="field">
+        <label for="mm-title">タイトル</label>
+        <input type="text" id="mm-title" class="cms-input" placeholder="作品名やワールド名" />
+      </div>
+      <div class="field">
+        <label for="mm-caption">キャプション / メモ</label>
+        <textarea id="mm-caption" class="cms-textarea" rows="3" placeholder="一言メモや撮影場所など"></textarea>
+      </div>
+      <div class="cms-actions">
+        <button type="button" class="btn" data-mm-save="0" data-cms-save="media-meta">ローカルに保存</button>
+        <button type="button" class="btn btn-primary" data-mm-save="1" data-cms-save="media-meta">保存して公開</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" hidden></div>
 
   <script>
@@ -941,6 +1163,10 @@
       const panelRecent = document.getElementById("panel-recent");
       const panelDrop = document.getElementById("panel-drop");
       const panelManage = document.getElementById("panel-manage");
+      const panelAbout = document.getElementById("panel-about");
+      const panelLinksMusic = document.getElementById("panel-links-music");
+      const panelFilmsMovie = document.getElementById("panel-films-movie");
+      const actionBar = document.getElementById("action-bar");
       const recentGrid = document.getElementById("recent-grid");
       const recentEmpty = document.getElementById("recent-empty");
       const recentCount = document.getElementById("recent-count");
@@ -1068,8 +1294,16 @@
           panelRecent.hidden = currentMode !== "recent";
           panelDrop.hidden = currentMode !== "drop";
           panelManage.hidden = currentMode !== "manage";
+          if (panelAbout) panelAbout.hidden = currentMode !== "about";
+          if (panelLinksMusic) panelLinksMusic.hidden = currentMode !== "links-music";
+          if (panelFilmsMovie) panelFilmsMovie.hidden = currentMode !== "films-movie";
+          const isCmsMode = ["about", "links-music", "films-movie"].includes(currentMode);
+          if (actionBar) actionBar.hidden = isCmsMode;
           if (currentMode === "manage" && publishedItems.length === 0) {
             loadPublished();
+          }
+          if (isCmsMode && window.__STUDIO_CMS__) {
+            window.__STUDIO_CMS__.ensureLoaded();
           }
           updateActionBar();
         });
@@ -1379,6 +1613,11 @@
                 <img src="./${encodeRelPath(it.thumbPath)}" alt="" loading="lazy" decoding="async" />
                 <span class="thumb-tag">${safeCat}</span>
                 <span class="thumb-check">${sel ? "✓" : ""}</span>
+                ${
+                  it.category === "art" || it.category === "world"
+                    ? `<button type="button" class="thumb-edit-meta" data-edit-meta="${idx}" title="メタデータ編集" aria-label="メタデータ編集">✎</button>`
+                    : ""
+                }
                 <button type="button" class="thumb-zoom" data-zoom-manage="${idx}" title="拡大プレビュー" aria-label="拡大プレビュー">⤢</button>
                 <div class="thumb-meta">
                   <div class="thumb-name" title="${safeName}">${safeName}</div>
@@ -1391,6 +1630,14 @@
       }
 
       manageGrid.addEventListener("click", (e) => {
+        const editMetaBtn = e.target.closest("[data-edit-meta]");
+        if (editMetaBtn) {
+          const item = publishedItems[Number(editMetaBtn.dataset.editMeta)];
+          if (item && window.__STUDIO_CMS__) {
+            window.__STUDIO_CMS__.openMediaMeta(item.category, item.relPath);
+          }
+          return;
+        }
         const zoomBtn = e.target.closest("[data-zoom-manage]");
         if (zoomBtn) {
           openPreview("manage", Number(zoomBtn.dataset.zoomManage));
@@ -2019,9 +2266,20 @@
       btnManageMove.addEventListener("click", () => runManage("move"));
       btnManageDelete.addEventListener("click", () => runManage("delete"));
 
+      window.__STUDIO_HOST__ = {
+        postStream,
+        showToast,
+        playDoneChime,
+        escapeHtml,
+        logBox,
+        loadPublished,
+        loadExistingNames,
+      };
+
       syncMetaBoxes();
       Promise.all([loadConfig(), loadExistingNames()]).then(() => loadRecent(false));
     })();
   </script>
+  <script src="/__studio-cms.js"></script>
 </body>
 </html>

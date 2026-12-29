@@ -2,14 +2,17 @@ import http from "node:http";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import vm from "node:vm";
 import crypto from "node:crypto";
 import { execFile } from "node:child_process";
 
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = "127.0.0.1";
 const ROOT = process.cwd();
+const DATA_PATH = path.join(ROOT, "data.js");
 const CONFIG_PATH = path.join(ROOT, ".local-uploader.json");
 const UPLOADER_UI_PATH = path.join(ROOT, "scripts", "uploader-ui.html");
+const STUDIO_CMS_JS_PATH = path.join(ROOT, "scripts", "studio-cms.js");
 const MAX_BODY_BYTES = 120 * 1024 * 1024; // 120MB for multi-image drag & drop
 
 const MIME = {
@@ -793,6 +796,239 @@ async function handleManageApi(req, res, useStream) {
   }
 }
 
+function loadSiteDataFile() {
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(DATA_PATH, "utf8"), sandbox);
+  return sandbox.window.SONIDO_DATA || {};
+}
+
+function writeSiteDataFile(nextData) {
+  const serialized = `window.SONIDO_DATA = ${JSON.stringify(nextData, null, 2)};\n`;
+  fs.writeFileSync(DATA_PATH, serialized, "utf8");
+}
+
+function formatStarRating(ratingVal) {
+  const num = Number(ratingVal);
+  if (!Number.isFinite(num) || num <= 0) return "";
+  const full = Math.floor(num);
+  const half = num - full >= 0.5 ? "½" : "";
+  return "★".repeat(Math.min(5, full)) + half;
+}
+
+async function handleSiteDataSave(req, res, useStream) {
+  if (isProcessingJob) {
+    sendJson(res, 409, { ok: false, error: "別の処理を実行中です。完了までお待ちください。" });
+    return;
+  }
+  let body;
+  try {
+    body = await readJsonBody(req);
+  } catch (err) {
+    sendJson(res, 400, { ok: false, error: err.message });
+    return;
+  }
+
+  const section = String(body.section || "");
+  const payload = body.payload;
+  const publish = Boolean(body.publish);
+  if (!["about", "links", "music", "films", "movies", "media-meta"].includes(section)) {
+    sendJson(res, 400, { ok: false, error: `不正なセクションです: ${section}` });
+    return;
+  }
+
+  isProcessingJob = true;
+  const responder = createStreamResponder(res, useStream);
+  const logs = [];
+  const gitPaths = ["data.js"];
+
+  try {
+    responder.step("place", "running", `${section} データを書き込み中...`);
+    const current = loadSiteDataFile();
+    const next = JSON.parse(JSON.stringify(current));
+
+    if (section === "about") {
+      if (typeof payload?.subtitle === "string") next.site.subtitle = payload.subtitle.trim();
+      if (typeof payload?.about === "string") next.site.about = payload.about.replace(/\r\n/g, "\n").trim();
+      if (Array.isArray(payload?.aboutFavorites)) {
+        next.site.aboutFavorites = payload.aboutFavorites
+          .map((r) => ({
+            label: String(r?.label || "").trim(),
+            value: String(r?.value || "").trim(),
+          }))
+          .filter((r) => r.label);
+      }
+      if (Array.isArray(payload?.aboutEnvironment)) {
+        next.site.aboutEnvironment = payload.aboutEnvironment
+          .map((r) => ({
+            label: String(r?.label || "").trim(),
+            value: String(r?.value || "").trim(),
+          }))
+          .filter((r) => r.label);
+      }
+      logs.push("About / Favorites / Environment を更新しました。");
+    } else if (section === "links") {
+      if (!Array.isArray(payload?.platforms)) {
+        throw new Error("platforms 配列が不正です。");
+      }
+      next.platforms = payload.platforms
+        .map((p) => ({
+          id: String(p?.id || "x").trim(),
+          name: String(p?.name || "").trim(),
+          handle: String(p?.handle || "").trim(),
+          description: String(p?.description || "").trim(),
+          url: String(p?.url || "").trim(),
+        }))
+        .filter((p) => p.name && /^https?:\/\//i.test(p.url));
+      logs.push(`Links (${next.platforms.length} 件) を更新しました。`);
+    } else if (section === "music") {
+      if (!Array.isArray(payload?.playlists)) {
+        throw new Error("playlists 配列が不正です。");
+      }
+      const existingByUrl = new Map(
+        (current.site?.spotifyPlaylists || []).map((pl) => [pl.url, pl])
+      );
+      next.site.spotifyPlaylists = payload.playlists
+        .map((pl) => {
+          const url = String(pl?.url || "").trim();
+          const prev = existingByUrl.get(url) || {};
+          return {
+            ...prev,
+            title: String(pl?.title || prev.title || "").trim(),
+            url,
+            ...(pl?.cover !== undefined
+              ? pl.cover.trim()
+                ? { cover: pl.cover.trim() }
+                : {}
+              : prev.cover
+                ? { cover: prev.cover }
+                : {}),
+            tracks: Array.isArray(prev.tracks) ? prev.tracks : [],
+          };
+        })
+        .filter((pl) => pl.title && /^https?:\/\//i.test(pl.url));
+      logs.push(`Music プレイリスト (${next.site.spotifyPlaylists.length} 件) を更新しました。`);
+    } else if (section === "films") {
+      const targetUrl = String(payload?.url || "").trim();
+      const targetIdx = (next.films || []).findIndex((f) => f.url === targetUrl);
+      if (targetIdx < 0) throw new Error("対象の映画が見つかりませんでした。");
+      const f = next.films[targetIdx];
+      const titleJa = String(payload?.titleJa || "").trim();
+      if (titleJa) f.titleJa = titleJa;
+      else delete f.titleJa;
+      const review = String(payload?.review || "").trim();
+      if (review) f.review = review;
+      else delete f.review;
+      const ratingRaw = String(payload?.rating ?? "").trim();
+      const ratingNum = Number(ratingRaw);
+      if (ratingRaw && Number.isFinite(ratingNum) && ratingNum > 0) {
+        f.rating = ratingNum.toFixed(1);
+        f.ratingText = formatStarRating(ratingNum);
+      } else if (payload?.rating === "") {
+        delete f.rating;
+        f.ratingText = "";
+      }
+      logs.push(`Films「${f.titleJa || f.title}」を更新しました。`);
+    } else if (section === "movies") {
+      const targetId = String(payload?.id || "").trim();
+      const targetIdx = (next.movies || []).findIndex((m) => m.id === targetId);
+      if (targetIdx < 0) throw new Error("対象の動画が見つかりませんでした。");
+      const m = next.movies[targetIdx];
+      const title = String(payload?.title || "").trim();
+      const category = String(payload?.category || "").trim();
+      if (title) m.title = title;
+      if (category) m.category = category;
+      logs.push(`Movie「${m.title}」(${m.category}) を更新しました。`);
+    } else if (section === "media-meta") {
+      const cat = String(payload?.category || "");
+      const relPath = String(payload?.relPath || "").replace(/^\.\//, "");
+      if (!["art", "world"].includes(cat) || !relPath) {
+        throw new Error("Art または World の対象ファイルが不正です。");
+      }
+      appendMetadataOverride(cat, [relPath], {
+        title: payload?.title || "",
+        artist: payload?.artist || "",
+        caption: payload?.caption || "",
+      });
+      const list = cat === "art" ? next.art || [] : next.worlds || [];
+      const stem = path.parse(path.basename(relPath)).name.toLowerCase();
+      const hit = list.find(
+        (it) => path.parse(path.basename(String(it.image || ""))).name.toLowerCase() === stem
+      );
+      if (hit) {
+        if (payload?.title !== undefined) hit.title = String(payload.title).trim();
+        if (payload?.caption !== undefined) hit.caption = String(payload.caption).trim();
+        if (cat === "art") {
+          const artist = String(payload?.artist || "").trim();
+          if (artist) hit.artist = artist;
+          else delete hit.artist;
+        }
+      }
+      gitPaths.push(cat === "art" ? "assets/art/art.json" : "assets/worlds/worlds.json");
+      logs.push(`${cat.toUpperCase()} メタデータ (${path.basename(relPath)}) を更新しました。`);
+    }
+
+    writeSiteDataFile(next);
+    responder.step("place", "done", "data.js 保存完了");
+    responder.step("optimize", "skipped", "スキップ");
+    responder.step("sync", "skipped", "スキップ");
+
+    responder.step("check", "running", "サイト整合性チェック中...");
+    const checkRes = await runProcess(process.execPath, ["scripts/check-site.mjs"]);
+    logs.push(`[check-site] ${checkRes.stdout || (checkRes.ok ? "OK" : checkRes.stderr)}`);
+    if (!checkRes.ok) {
+      writeSiteDataFile(current);
+      responder.step("check", "error", "整合性チェック失敗（変更をロールバック）");
+      responder.finish(400, { ok: false, error: "整合性チェックに失敗したため変更を元に戻しました。", logs });
+      return;
+    }
+    responder.step("check", "done", "チェック通過");
+
+    let pushed = false;
+    if (publish) {
+      responder.step("git", "running", "Git commit & push 実行中...");
+      await runProcess("git", ["add", "-A", ...gitPaths]);
+      const diffRes = await runProcess("git", ["diff", "--cached", "--quiet"]);
+      if (diffRes.ok) {
+        logs.push("[git] コミット対象の変更がありませんでした。");
+        responder.step("git", "done", "変更なし");
+      } else {
+        const commitRes = await runProcess("git", ["commit", "-m", `update ${section} via local studio`]);
+        logs.push(`[git commit] ${commitRes.stdout || commitRes.stderr}`);
+        if (!commitRes.ok) {
+          responder.step("git", "error", "git commit 失敗");
+          responder.finish(500, { ok: false, error: "git commit に失敗しました。", logs });
+          return;
+        }
+        const pullRes = await runProcess("git", ["pull", "--rebase", "--autostash", "origin", "main"]);
+        if (!pullRes.ok) {
+          logs.push(`[git pull --rebase] ${pullRes.stderr || pullRes.stdout}`);
+          responder.step("git", "error", "git pull --rebase 失敗");
+          responder.finish(500, { ok: false, error: "リモートとの同期（git pull --rebase）に失敗しました。", logs });
+          return;
+        }
+        const pushRes = await runProcess("git", ["push", "origin", "main"]);
+        logs.push(`[git push] ${pushRes.stdout || pushRes.stderr || "Pushed to origin/main"}`);
+        if (!pushRes.ok) {
+          responder.step("git", "error", "git push 失敗");
+          responder.finish(500, { ok: false, error: "git push に失敗しました。", logs });
+          return;
+        }
+        pushed = true;
+        responder.step("git", "done", "公開完了");
+      }
+    } else {
+      responder.step("git", "skipped", "ローカルのみ");
+    }
+
+    responder.finish(200, { ok: true, section, pushed, logs });
+  } catch (err) {
+    logs.push(`[error] ${err.message}`);
+    responder.finish(500, { ok: false, error: err.message, logs });
+  } finally {
+    isProcessingJob = false;
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url || "/", `http://${HOST}:${PORT}`);
   const reqPath = decodeURIComponent(urlObj.pathname);
@@ -808,6 +1044,53 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
     res.end(fs.readFileSync(UPLOADER_UI_PATH));
     return;
+  }
+
+  if (reqPath === "/__studio-cms.js") {
+    if (!fs.existsSync(STUDIO_CMS_JS_PATH)) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Studio CMS script not found");
+      return;
+    }
+    res.writeHead(200, { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(fs.readFileSync(STUDIO_CMS_JS_PATH));
+    return;
+  }
+
+  if (reqPath === "/__api/site-data") {
+    if (req.method === "GET") {
+      try {
+        const d = loadSiteDataFile();
+        sendJson(res, 200, {
+          ok: true,
+          site: {
+            name: d.site?.name || "",
+            subtitle: d.site?.subtitle || "",
+            about: d.site?.about || "",
+            aboutFavorites: Array.isArray(d.site?.aboutFavorites) ? d.site.aboutFavorites : [],
+            aboutEnvironment: Array.isArray(d.site?.aboutEnvironment) ? d.site.aboutEnvironment : [],
+            playlists: (d.site?.spotifyPlaylists || []).map((p) => ({
+              title: p.title || "",
+              url: p.url || "",
+              cover: p.cover || "",
+              trackCount: Array.isArray(p.tracks) ? p.tracks.length : 0,
+            })),
+          },
+          platforms: Array.isArray(d.platforms) ? d.platforms : [],
+          films: Array.isArray(d.films) ? d.films : [],
+          movies: Array.isArray(d.movies) ? d.movies : [],
+          art: Array.isArray(d.art) ? d.art : [],
+          worlds: Array.isArray(d.worlds) ? d.worlds : [],
+        });
+      } catch (err) {
+        sendJson(res, 500, { ok: false, error: err.message });
+      }
+      return;
+    }
+    if (req.method === "POST") {
+      await handleSiteDataSave(req, res, useStream);
+      return;
+    }
   }
 
   if (reqPath === "/__api/config") {
