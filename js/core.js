@@ -958,7 +958,9 @@
         const host = img.parentElement;
         if (!host) return;
         img.dataset.fallbackApplied = "1";
+        img.classList.remove("is-img-loading");
         img.classList.add("is-img-broken");
+        host.classList.remove("is-media-shimmer");
 
         if (host.querySelector(".img-error-fallback")) return;
         if (getComputedStyle(host).position === "static") {
