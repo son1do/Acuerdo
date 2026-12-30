@@ -55,7 +55,8 @@
 - `about.html` — プロフィール・Favorites・Environment をまとめた 2 カラム専用ページ
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（カテゴリ別 Embed 色分け・下書き自動保存・右カラムに難易度切替＆ランク付き「Orbital Rhythm」ミニゲーム）
 - `feed.xml` — Works・Note・Films・Movie の最新更新を自動生成する RSS 2.0 フィード
-- `robots.txt` / `sitemap.xml` / `llms.txt` / `humans.txt` / `.well-known/security.txt` — 検索エンジン・AI クローラー案内、全 11 ページサイトマップ、制作クレジット、セキュリティ連絡先
+- `robots.txt` / `sitemap.xml` / `opensearch.xml` / `llms.txt` / `humans.txt` / `.well-known/security.txt` — 検索エンジン・ブラウザ OpenSearch・AI クローラー案内、全 11 ページサイトマップ、制作クレジット、セキュリティ連絡先
+- `.github/dependabot.yml` / `.github/workflows/secret-scan.yml` — GitHub Actions の自動依存更新（毎日 09:00 JST・3 日クールダウン）と Gitleaks によるシークレット漏洩スキャン
 - `favicon.ico` / `assets/icon.svg` / `assets/apple-touch-icon.png` / `assets/icon-192.png` / `assets/icon-512.png` — マルチデバイス＆PWA 対応アイコン一式
 - `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に公開用アセットのみ（`scripts/`・`worker/` 等を除外）を GitHub Pages へ自動デプロイするワークフロー
 - `404.html` — Membrane デザイン準拠のカスタム 404 ページ（ランダム遷移ボタン・コマンドパレット起動・全ページクイックリンク付き）
@@ -102,7 +103,7 @@
 - `.github/workflows/ci.yml` — プッシュ／PR 時および毎週日曜 JST 07:00 に JS 構文チェック・HTML/CSS 品質検証・外部リンク切れチェックを自動実行する CI ワークフロー
 - `.github/workflows/sync-content.yml` — 毎日 JST 06:00・画像追加プッシュ時・手動実行で WebP 最適化＆サムネイル生成・`data.js` 同期・`check-site.mjs` による整合性検証を自動実行・コミットする GitHub Actions ワークフロー
 - `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に GitHub Pages へ自動デプロイするワークフロー
-- `worker/src/index.js` / `worker/wrangler.jsonc` — Contact フォームの送信を Discord Webhook へ安全に中継する Cloudflare Worker（シークレット隠蔽・CORS 制限・ハニーポット・IP レート制限付き）
+- `worker/src/index.js` / `worker/wrangler.jsonc` — Contact フォームの送信を Discord Webhook へ安全に中継する Cloudflare Worker（シークレット隠蔽・CORS 制限・ハニーポット・IP レート制限・任意 Cloudflare Turnstile 検証付き）
 
 ## GitHub Pin・Note 記事・Letterboxd・画像の自動同期
 

@@ -16,10 +16,59 @@
   const contactCharCount = document.getElementById("contact-char-count");
   const contactSubmit = document.getElementById("contact-submit");
   const contactStatus = document.getElementById("contact-status");
+  const contactTurnstile = document.getElementById("contact-turnstile");
 
   if (contactForm && contactName && contactMessage && contactSubmit && contactStatus) {
     const CONTACT_DRAFT_KEY = "sonido_contact_draft_v1";
     let lastSentAt = 0;
+    const turnstileSiteKey = String((site && site.turnstileSiteKey) || "").trim();
+    let turnstileWidgetId = null;
+    let turnstileToken = "";
+
+    const resetTurnstile = () => {
+      turnstileToken = "";
+      if (turnstileWidgetId !== null && window.turnstile && typeof window.turnstile.reset === "function") {
+        try {
+          window.turnstile.reset(turnstileWidgetId);
+        } catch {
+          // Ignore reset errors
+        }
+      }
+    };
+
+    if (turnstileSiteKey && contactTurnstile) {
+      contactTurnstile.hidden = false;
+      const renderTurnstileWidget = () => {
+        if (!window.turnstile || typeof window.turnstile.render !== "function" || turnstileWidgetId !== null) {
+          return;
+        }
+        turnstileWidgetId = window.turnstile.render(contactTurnstile, {
+          sitekey: turnstileSiteKey,
+          action: "contact",
+          theme: "dark",
+          callback: (token) => {
+            turnstileToken = token || "";
+          },
+          "expired-callback": () => {
+            turnstileToken = "";
+          },
+          "error-callback": () => {
+            turnstileToken = "";
+          },
+        });
+      };
+      if (window.turnstile) {
+        renderTurnstileWidget();
+      } else {
+        window.__onSonidoTurnstileLoad = renderTurnstileWidget;
+        const tsScript = document.createElement("script");
+        tsScript.src =
+          "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__onSonidoTurnstileLoad";
+        tsScript.async = true;
+        tsScript.defer = true;
+        document.head.appendChild(tsScript);
+      }
+    }
 
     const setContactStatus = (text, tone) => {
       contactStatus.textContent = text;
@@ -169,13 +218,25 @@
       if (btnSpan) btnSpan.textContent = "送信中...";
       setContactStatus("", "");
 
+      if (turnstileSiteKey && !turnstileToken) {
+        setContactStatus("ボット確認の完了を待ってから送信してください。", "is-error");
+        return;
+      }
+
       const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
       const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
       try {
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ category, name, contact, message, website }),
+          body: JSON.stringify({
+            category,
+            name,
+            contact,
+            message,
+            website,
+            ...(turnstileSiteKey ? { turnstileToken } : {}),
+          }),
           ...(controller ? { signal: controller.signal } : {}),
         });
         const body = await res.json().catch(() => ({}));
@@ -262,6 +323,7 @@
         );
       } finally {
         if (timeoutId) clearTimeout(timeoutId);
+        resetTurnstile();
         contactSubmit.disabled = false;
         if (btnSpan) btnSpan.textContent = "送信する";
       }

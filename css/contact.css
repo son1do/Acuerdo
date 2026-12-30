@@ -19,6 +19,15 @@
   flex-direction: column;
 }
 
+.contact-turnstile-wrap {
+  margin-top: 4px;
+  min-height: 65px;
+}
+
+.contact-turnstile-wrap[hidden] {
+  display: none;
+}
+
 .orbital-game-card {
   display: flex;
   flex-direction: column;

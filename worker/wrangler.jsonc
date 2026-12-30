@@ -10,6 +10,7 @@
     }
   },
   "vars": {
-    "ALLOWED_ORIGINS": "https://son1do.github.io,http://127.0.0.1:8080,http://localhost:8080"
+    "ALLOWED_ORIGINS": "https://son1do.github.io,http://127.0.0.1:8080,http://localhost:8080",
+    "TURNSTILE_HOSTNAMES": "son1do.github.io"
   }
 }

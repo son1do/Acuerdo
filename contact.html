@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://*.workers.dev; object-src 'none'; base-uri 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://www.youtube.com https://s.ytimg.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com; connect-src 'self' https://cloudflareinsights.com https://*.workers.dev; object-src 'none'; base-uri 'self'" />
   <title>Contact | Sonido/Acuerdo</title>
   <meta name="description" content="Sonido/Acuerdo へのメッセージ・制作のご相談フォームと、ちょっとしたミニゲーム（Orbital Rhythm）のページです。" />
   <link rel="canonical" href="https://son1do.github.io/Acuerdo/contact.html" />
@@ -24,7 +25,12 @@
   <meta name="twitter:image:alt" content="Contact | Sonido/Acuerdo" />
   <meta name="theme-color" content="#08080a" />
   <link rel="alternate" type="application/rss+xml" title="Sonido/Acuerdo RSS" href="./feed.xml" />
+  <link rel="search" type="application/opensearchdescription+xml" title="Sonido/Acuerdo" href="./opensearch.xml" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="me" href="https://github.com/son1do" />
+  <link rel="me" href="https://x.com/mkt_sonido" />
+  <link rel="me" href="https://bsky.app/profile/sonido3.bsky.social" />
+  <link rel="me" href="https://note.com/sonido3" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="icon" href="./favicon.ico" sizes="32x32" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
@@ -183,6 +189,7 @@
             <label for="contact-website">Website</label>
             <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
           </div>
+          <div class="contact-turnstile-wrap" id="contact-turnstile" hidden></div>
           <div class="contact-form-footer">
             <button type="submit" class="button-primary contact-submit" id="contact-submit">
               <span>送信する</span>

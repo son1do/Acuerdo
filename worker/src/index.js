@@ -145,6 +145,74 @@ export default {
       return jsonResponse({ ok: true }, 200, corsHeaders);
     }
 
+    // Optional Cloudflare Turnstile verification (active whenever TURNSTILE_SECRET is configured)
+    const turnstileSecret = (env.TURNSTILE_SECRET || "").trim();
+    if (turnstileSecret) {
+      const token =
+        typeof payload?.turnstileToken === "string"
+          ? payload.turnstileToken
+          : typeof payload?.["cf-turnstile-response"] === "string"
+            ? payload["cf-turnstile-response"]
+            : "";
+      const expectedHostnames = new Set(
+        (env.TURNSTILE_HOSTNAMES || "son1do.github.io")
+          .split(",")
+          .map((h) => h.trim())
+          .filter(Boolean)
+      );
+      if (token.length === 0 || token.length > 2048 || expectedHostnames.size === 0) {
+        return jsonResponse(
+          { ok: false, error: "認証トークンを確認できませんでした。もう一度お試しください。" },
+          403,
+          corsHeaders
+        );
+      }
+      let verifyResult;
+      try {
+        const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          signal: AbortSignal.timeout(10000),
+          body: new URLSearchParams({
+            secret: turnstileSecret,
+            response: token,
+            ...(clientIp ? { remoteip: clientIp } : {}),
+          }),
+        });
+        if (!verifyRes.ok) throw new Error(`siteverify ${verifyRes.status}`);
+        verifyResult = await verifyRes.json();
+      } catch (err) {
+        console.log(
+          JSON.stringify({ level: "warn", event: "turnstile_verify_error", requestId, message: String(err) })
+        );
+        return jsonResponse(
+          { ok: false, error: "ボット認証に失敗しました。時間をおいて再度お試しください。" },
+          403,
+          corsHeaders
+        );
+      }
+      if (
+        !verifyResult?.success ||
+        verifyResult.action !== "contact" ||
+        !expectedHostnames.has(verifyResult.hostname)
+      ) {
+        console.log(
+          JSON.stringify({
+            level: "warn",
+            event: "turnstile_rejected",
+            requestId,
+            hostname: verifyResult?.hostname || "",
+            action: verifyResult?.action || "",
+          })
+        );
+        return jsonResponse(
+          { ok: false, error: "ボット認証に失敗しました。ページを再読み込みしてお試しください。" },
+          403,
+          corsHeaders
+        );
+      }
+    }
+
     const category = sanitizeField(payload?.category, MAX_CATEGORY_LEN) || "ご感想・メッセージ";
     const name = sanitizeField(payload?.name, MAX_NAME_LEN);
     const contact = sanitizeField(payload?.contact, MAX_CONTACT_LEN);
