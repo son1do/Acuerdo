@@ -3,6 +3,14 @@
     {
       "title": "",
       "game": "VRChat",
+      "date": "2026.12.30",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-30_14-42-00.329_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-30_14-42-00.329_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.12.29",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_22-15-17.295_1080x1920.webp",
@@ -1661,16 +1669,16 @@
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
     },
     {
       "title": "",

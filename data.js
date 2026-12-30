@@ -497,7 +497,7 @@ window.SONIDO_DATA = {
       {
         "title": "変拍子",
         "url": "https://open.spotify.com/playlist/6e5gYIPVZmZukAvwrySwM7",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
         "tracks": [
           {
             "title": "Levitation 21",
@@ -688,6 +688,13 @@ window.SONIDO_DATA = {
             "url": "https://www.youtube.com/watch?v=ptiK8U4WlSc&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
+            "id": "YB0eRwdZjMo",
+            "title": "椎名林檎 - 青春の瞬き",
+            "author": "椎名林檎",
+            "thumb": "https://i.ytimg.com/vi/YB0eRwdZjMo/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=YB0eRwdZjMo&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
             "id": "8kiL6vN_bsM",
             "title": "Cö shu Nie – 夢をみせて（Official Video）",
             "author": "Cö shu Nie",
@@ -709,11 +716,25 @@ window.SONIDO_DATA = {
             "url": "https://www.youtube.com/watch?v=D_Oyplmhhv0&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
+            "id": "Z2Qd4KJv7Ew",
+            "title": "österreich – 楽園の君 (Official Video) /  “東京喰種トーキョーグール:re” 最終章ED",
+            "author": "Sony Music (Japan)",
+            "thumb": "https://i.ytimg.com/vi/Z2Qd4KJv7Ew/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=Z2Qd4KJv7Ew&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
             "id": "W4TtTzSxqv8",
             "title": "tofubeats「ふめつのこころ」",
             "author": "Warner Music Japan",
             "thumb": "https://i.ytimg.com/vi/W4TtTzSxqv8/mqdefault.jpg",
             "url": "https://www.youtube.com/watch?v=W4TtTzSxqv8&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "OEPEuLuyyYo",
+            "title": "Rie fu「Life is Like a Boat」Official Music Video",
+            "author": "MUSIC Liverary",
+            "thumb": "https://i.ytimg.com/vi/OEPEuLuyyYo/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=OEPEuLuyyYo&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
             "id": "aqoeNOw4_uQ",
@@ -744,6 +765,13 @@ window.SONIDO_DATA = {
             "url": "https://www.youtube.com/watch?v=sS99NE4tmPQ&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
+            "id": "riOmQviqIh0",
+            "title": "椎名林檎 - 旬",
+            "author": "椎名林檎",
+            "thumb": "https://i.ytimg.com/vi/riOmQviqIh0/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=riOmQviqIh0&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
             "id": "wtG3NGjlPsk",
             "title": "ぼくのりりっくのぼうよみ - 「朝焼けと熱帯魚」ミュージックビデオ",
             "author": "Victor Entertainment",
@@ -770,6 +798,13 @@ window.SONIDO_DATA = {
             "author": "NotNicoAgain",
             "thumb": "https://i.ytimg.com/vi/ZtKoRJcdRBU/mqdefault.jpg",
             "url": "https://www.youtube.com/watch?v=ZtKoRJcdRBU&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "ylhs33fm4VE",
+            "title": "三月のパンタシア 『花に夕景』",
+            "author": "三月のパンタシア Official YouTube Channel",
+            "thumb": "https://i.ytimg.com/vi/ylhs33fm4VE/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=ylhs33fm4VE&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
             "id": "C2DFlAT0Nk0",
@@ -959,6 +994,13 @@ window.SONIDO_DATA = {
             "author": "aikoOfficial",
             "thumb": "https://i.ytimg.com/vi/_1XY4DemeH4/mqdefault.jpg",
             "url": "https://www.youtube.com/watch?v=_1XY4DemeH4&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "GvHmMv2JHDk",
+            "title": "椎名林檎 - ありあまる富",
+            "author": "椎名林檎",
+            "thumb": "https://i.ytimg.com/vi/GvHmMv2JHDk/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=GvHmMv2JHDk&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
             "id": "XLouH_6hrcY",
@@ -1902,6 +1944,14 @@ window.SONIDO_DATA = {
     }
   ],
   "screenshots": [
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.30",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-30_14-42-00.329_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-30_14-42-00.329_1920x1080.webp"
+    },
     {
       "title": "",
       "game": "VRChat",
@@ -3563,16 +3613,16 @@ window.SONIDO_DATA = {
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
     },
     {
       "title": "",
