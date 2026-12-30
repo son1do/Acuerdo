@@ -4122,6 +4122,17 @@ img.is-img-loaded {
   transition: opacity 280ms var(--ease-out), filter 320ms var(--ease-out);
 }
 
+/* #16 Unified Keyboard Focus-Visible Ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid rgba(245, 235, 210, 0.85);
+  outline-offset: 2px;
+}
+
 /* ==========================================================================
    #22 Skip Link, #23 Noscript Fallback, #25 EN Lead, #20 Print Styles
    ========================================================================== */

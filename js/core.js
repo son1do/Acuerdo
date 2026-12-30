@@ -1216,7 +1216,21 @@
     }
   }
 
+  // #14 Fail-safe when external GSAP CDN is unavailable
+  function initGsapFallback() {
+    window.addEventListener("load", () => {
+      if (typeof window.gsap === "undefined") {
+        document.querySelectorAll("[data-reveal]").forEach((el) => {
+          el.style.opacity = "1";
+          el.style.transform = "none";
+          el.style.filter = "none";
+        });
+      }
+    });
+  }
+
   renderCoreChrome();
+  initGsapFallback();
   initHeaderScroll();
   initMobileNavDrawer();
   initCommandPalette();

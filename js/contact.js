@@ -213,15 +213,15 @@
         return;
       }
 
-      const btnSpan = contactSubmit.querySelector("span");
-      contactSubmit.disabled = true;
-      if (btnSpan) btnSpan.textContent = "送信中...";
-      setContactStatus("", "");
-
       if (turnstileSiteKey && !turnstileToken) {
         setContactStatus("ボット確認の完了を待ってから送信してください。", "is-error");
         return;
       }
+
+      const btnSpan = contactSubmit.querySelector("span");
+      contactSubmit.disabled = true;
+      if (btnSpan) btnSpan.textContent = "送信中...";
+      setContactStatus("", "");
 
       const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
       const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
