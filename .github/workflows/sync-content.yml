@@ -67,4 +67,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "sync content and optimize gallery images [skip ci]"
-          git push
+          git pull --rebase --autostash origin main || { git rebase --abort || true; exit 1; }
+          git push origin main
