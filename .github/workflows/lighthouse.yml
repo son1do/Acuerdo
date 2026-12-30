@@ -1,0 +1,61 @@
+name: Lighthouse Audit
+
+on:
+  schedule:
+    # Weekly Sunday 09:15 JST (Sunday 00:15 UTC)
+    - cron: "15 0 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Start local preview server and audit pages
+        run: |
+          node scripts/dev-server.mjs &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/index.html >/dev/null 2>&1; then break; fi
+            sleep 0.5
+          done
+          mkdir -p /tmp/lh-reports
+          for page in index.html movie.html about.html; do
+            echo "=== Auditing ${page} ==="
+            npx -y lighthouse "http://127.0.0.1:8080/${page}" \
+              --chrome-flags="--headless=new --no-sandbox --disable-gpu" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=json \
+              --output-path="/tmp/lh-reports/${page}.json" \
+              --quiet
+          done
+          node -e '
+            const fs = require("fs");
+            const summary = [];
+            for (const page of ["index.html", "movie.html", "about.html"]) {
+              const r = JSON.parse(fs.readFileSync(`/tmp/lh-reports/${page}.json`, "utf8"));
+              const c = r.categories;
+              const row = `${page}: Perf=${Math.round(c.performance.score*100)} A11y=${Math.round(c.accessibility.score*100)} BP=${Math.round(c["best-practices"].score*100)} SEO=${Math.round(c.seo.score*100)}`;
+              console.log(row);
+              summary.push(row);
+            }
+            if (process.env.GITHUB_STEP_SUMMARY) {
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "## Lighthouse Scores\n\n" + summary.map((s) => "- " + s).join("\n") + "\n");
+            }
+          '

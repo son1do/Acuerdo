@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   "./links.html",
   "./about.html",
   "./contact.html",
+  "./offline.html",
   "./styles.css",
   "./css/works.css",
   "./css/notes.css",
@@ -138,7 +139,7 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() =>
-          cached || (req.mode === "navigate" ? caches.match("./index.html") : undefined)
+          cached || (req.mode === "navigate" ? caches.match("./offline.html") || caches.match("./index.html") : undefined)
         );
 
       if (cached) {

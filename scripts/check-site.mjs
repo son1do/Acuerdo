@@ -39,6 +39,17 @@ for (const file of ALL_HTML) {
     seenIds.add(idVal);
   }
 
+  // #9 Verify every target="_blank" link has rel="noopener noreferrer"
+  for (const aMatch of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) {
+    const tag = aMatch[0];
+    const relM = tag.match(/\brel="([^"]+)"/i);
+    const relTokens = relM ? relM[1].toLowerCase().split(/\s+/) : [];
+    check(
+      relTokens.includes("noopener") && relTokens.includes("noreferrer"),
+      `${file}: target="_blank" link missing rel="noopener noreferrer": ${tag.slice(0, 90)}`
+    );
+  }
+
   // Check relative local asset references in script/link/img tags
   for (const refMatch of html.matchAll(/(?:src|href)="\.\/([^"?#]+)"/g)) {
     const rel = refMatch[1];
