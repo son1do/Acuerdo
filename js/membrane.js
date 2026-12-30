@@ -205,7 +205,9 @@
       const rect = canvas.parentElement.getBoundingClientRect();
       width = Math.max(1, Math.floor(rect.width));
       height = Math.max(1, Math.floor(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const S = window.SONIDO;
+      const maxDpr = S && S.isConstrainedNetwork && S.isConstrainedNetwork() ? 1 : 1.5;
+      dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
 
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);

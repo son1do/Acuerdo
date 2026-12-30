@@ -4122,6 +4122,37 @@ img.is-img-loaded {
   transition: opacity 280ms var(--ease-out), filter 320ms var(--ease-out);
 }
 
+.footer-rss-copy {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.notfound-suggest {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.notfound-suggest-link {
+  color: var(--accent-ivory);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+/* #8 Safe-Area Insets for notched / home-bar mobile viewports */
+.site-footer {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+.back-to-top {
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  right: calc(24px + env(safe-area-inset-right, 0px));
+}
+
 /* #16 Unified Keyboard Focus-Visible Ring */
 a:focus-visible,
 button:focus-visible,

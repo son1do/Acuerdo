@@ -261,6 +261,7 @@
 
   function preloadAdjacent(index) {
     if (currentShots.length < 2) return;
+    if (S.isConstrainedNetwork && S.isConstrainedNetwork()) return;
     const neighbors = [
       currentShots[(index + 1) % currentShots.length],
       currentShots[(index + 2) % currentShots.length],

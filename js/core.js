@@ -287,10 +287,17 @@
     }
   }
 
+  function isConstrainedNetwork() {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!conn) return false;
+    return Boolean(conn.saveData) || /^(?:slow-2g|2g)$/i.test(String(conn.effectiveType || ""));
+  }
+
   window.SONIDO = {
     data,
     ICONS,
     escapeHtml,
+    isConstrainedNetwork,
     storageGet,
     storageSet,
     storageGetJson,
@@ -352,8 +359,26 @@
           </svg>
           <span>RSS</span>
         </a>
+        <button type="button" class="footer-link footer-rss-copy" id="footer-rss-copy" title="RSS フィード URL をコピー">RSS URL コピー</button>
       `;
       footerLinks.innerHTML = platformHtml + rssLinkHtml;
+      const rssCopyBtn = document.getElementById("footer-rss-copy");
+      if (rssCopyBtn) {
+        let rssTimer = null;
+        rssCopyBtn.addEventListener("click", async () => {
+          const feedUrl = new URL("./feed.xml", window.location.href).href;
+          try {
+            await copyTextWithFallback(feedUrl);
+            rssCopyBtn.textContent = "コピー済み";
+            if (rssTimer) clearTimeout(rssTimer);
+            rssTimer = setTimeout(() => {
+              rssCopyBtn.textContent = "RSS URL コピー";
+            }, 1600);
+          } catch {
+            // Ignore clipboard errors
+          }
+        });
+      }
     }
 
     // List-Detail for Note Articles
@@ -1171,6 +1196,55 @@
     const cmdBtn = document.getElementById("notfound-cmd-btn");
     const worldBg = document.getElementById("notfound-world-bg");
     const triviaEl = document.getElementById("notfound-trivia");
+    const suggestEl = document.getElementById("notfound-suggest");
+    if (suggestEl) {
+      const ROUTES = [
+        { slug: "works", label: "Works", href: "./works.html" },
+        { slug: "notes", label: "Note", href: "./notes.html" },
+        { slug: "films", label: "Films", href: "./films.html" },
+        { slug: "music", label: "Music", href: "./music.html" },
+        { slug: "movie", label: "Movie", href: "./movie.html" },
+        { slug: "gallery", label: "Gallery", href: "./gallery.html" },
+        { slug: "world", label: "World", href: "./world.html" },
+        { slug: "links", label: "Links", href: "./links.html" },
+        { slug: "about", label: "About", href: "./about.html" },
+        { slug: "contact", label: "Contact", href: "./contact.html" },
+      ];
+      const seg = (window.location.pathname.split("/").filter(Boolean).pop() || "")
+        .replace(/\.html?$/i, "")
+        .toLowerCase();
+      if (seg && seg !== "404" && seg !== "acuerdo") {
+        const lev = (a, b) => {
+          const dp = Array.from({ length: a.length + 1 }, (_, i) => i);
+          for (let j = 1; j <= b.length; j += 1) {
+            let prev = dp[0];
+            dp[0] = j;
+            for (let i = 1; i <= a.length; i += 1) {
+              const tmp = dp[i];
+              dp[i] =
+                a[i - 1] === b[j - 1]
+                  ? prev
+                  : 1 + Math.min(prev, dp[i], dp[i - 1]);
+              prev = tmp;
+            }
+          }
+          return dp[a.length];
+        };
+        let best = null;
+        let bestDist = Infinity;
+        for (const r of ROUTES) {
+          const d = r.slug.includes(seg) || seg.includes(r.slug) ? 0.5 : lev(seg, r.slug);
+          if (d < bestDist) {
+            bestDist = d;
+            best = r;
+          }
+        }
+        if (best && bestDist <= 3) {
+          suggestEl.innerHTML = `もしかして <a href="${best.href}" class="notfound-suggest-link">${best.label}</a> をお探しですか？`;
+          suggestEl.hidden = false;
+        }
+      }
+    }
     if (worldBg && Array.isArray(data.worlds) && data.worlds.length > 0) {
       const picked = data.worlds[Math.floor(Math.random() * data.worlds.length)];
       if (picked && picked.image) {
