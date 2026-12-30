@@ -1076,6 +1076,8 @@ async function handleSiteDataSave(req, res, useStream) {
     }
 
     writeSiteDataFile(next);
+    writeSplitDataJsonIfChanged(next);
+    gitPaths.push("data/");
     responder.step("place", "done", "data.js 保存完了");
     responder.step("optimize", "skipped", "スキップ");
     responder.step("sync", "skipped", "スキップ");
