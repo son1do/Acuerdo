@@ -10,7 +10,7 @@ import { fetchAllPublicRepos, fetchPinnedWorks } from "./sync/github.mjs";
 import { fetchNoteArticles } from "./sync/notes.mjs";
 import { fetchLetterboxdFilms } from "./sync/letterboxd.mjs";
 import { fetchYoutubeChannelVideos, syncYoutubePlaylistTracks } from "./sync/youtube-music.mjs";
-import { writeFeedIfChanged, writeSitemapIfChanged } from "./sync/outputs.mjs";
+import { writeFeedIfChanged, writeSitemapIfChanged, writeSplitDataJsonIfChanged } from "./sync/outputs.mjs";
 
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = "127.0.0.1";
@@ -505,6 +505,14 @@ async function gitCommitAndPush({
 }
 
 async function runSyncPipeline({ responder, logs, publish, commitMessage }) {
+  if (publish) {
+    const prePull = await runProcess("git", ["pull", "--rebase", "--autostash", "origin", "main"]);
+    if (!prePull.ok) {
+      logs.push(`[git pre-pull] ${prePull.stderr || prePull.stdout}`);
+      await runProcess("git", ["rebase", "--abort"]);
+    }
+  }
+
   responder.step("optimize", "running", "WebP最適化＆サムネイル生成中...");
   const optRes = await runProcess(process.execPath, ["scripts/optimize-images.mjs"]);
   logs.push(`[optimize-images] ${optRes.stdout || (optRes.ok ? "OK" : optRes.stderr)}`);
@@ -537,6 +545,7 @@ async function runSyncPipeline({ responder, logs, publish, commitMessage }) {
     const gitRes = await gitCommitAndPush({
       paths: [
         "data.js",
+        "data/",
         "feed.xml",
         "sitemap.xml",
         "sw.js",
@@ -1214,6 +1223,7 @@ async function handleSyncSourceApi(req, res, useStream) {
       writeSiteDataFile(next);
       writeFeedIfChanged(next);
       writeSitemapIfChanged(next);
+      writeSplitDataJsonIfChanged(next);
     }
     responder.step("sync", "done", hasChanged ? `${count}件同期` : "最新（変更なし）");
 
@@ -1231,7 +1241,7 @@ async function handleSyncSourceApi(req, res, useStream) {
     let pushed = false;
     if (publish) {
       const gitRes = await gitCommitAndPush({
-        paths: ["data.js", "feed.xml", "sitemap.xml"],
+        paths: ["data.js", "data/", "feed.xml", "sitemap.xml"],
         commitMessage: `sync ${source} via local studio`,
         responder,
         logs,
@@ -1569,7 +1579,7 @@ const server = http.createServer(async (req, res) => {
       let pushed = false;
       if (publish) {
         const gitRes = await gitCommitAndPush({
-          paths: ["data.js", "feed.xml", "sitemap.xml", "sw.js"],
+          paths: ["data.js", "data/", "feed.xml", "sitemap.xml", "sw.js"],
           commitMessage: "sync external content via local studio",
           responder,
           logs,
