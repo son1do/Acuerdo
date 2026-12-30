@@ -39,6 +39,20 @@ for (const file of ALL_HTML) {
     seenIds.add(idVal);
   }
 
+  // #7 Heading hierarchy (single h1, no level jump > 1) and img alt attribute check
+  const hLevels = [...html.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
+  const h1Count = hLevels.filter((n) => n === 1).length;
+  check(h1Count === 1, `${file}: expected exactly 1 <h1>, found ${h1Count}`);
+  for (let i = 1; i < hLevels.length; i += 1) {
+    check(
+      hLevels[i] - hLevels[i - 1] <= 1,
+      `${file}: heading level jump from <h${hLevels[i - 1]}> to <h${hLevels[i]}>`
+    );
+  }
+  for (const imgMatch of html.matchAll(/<img\b[^>]*>/gi)) {
+    check(/\balt=/i.test(imgMatch[0]), `${file}: <img> missing alt attribute: ${imgMatch[0].slice(0, 80)}`);
+  }
+
   // #9 Verify every target="_blank" link has rel="noopener noreferrer"
   for (const aMatch of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) {
     const tag = aMatch[0];
@@ -386,6 +400,64 @@ async function checkExternalLinks() {
     }
   }
   console.log(`Checked ${checked} external links (${warned} warnings).`);
+}
+
+// #10 Performance budget guard (CSS / JS / individual image size limits)
+{
+  const cssSize = fs.statSync(path.join(ROOT, "styles.css")).size;
+  check(cssSize <= 200 * 1024, `Budget exceeded: styles.css is ${(cssSize / 1024).toFixed(1)} KB (limit 200 KB)`);
+  const jsDir = path.join(ROOT, "js");
+  if (fs.existsSync(jsDir)) {
+    for (const f of fs.readdirSync(jsDir)) {
+      if (!f.endsWith(".js")) continue;
+      const sz = fs.statSync(path.join(jsDir, f)).size;
+      check(sz <= 80 * 1024, `Budget exceeded: js/${f} is ${(sz / 1024).toFixed(1)} KB (limit 80 KB)`);
+    }
+  }
+  const walkImages = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) {
+        if (ent.name === "readme" || ent.name === "letterboxd") continue;
+        walkImages(full);
+      } else if (/\.(?:webp|png|jpe?g|gif|avif)$/i.test(ent.name)) {
+        const sz = fs.statSync(full).size;
+        check(
+          sz <= 2 * 1024 * 1024,
+          `Budget exceeded: ${path.relative(ROOT, full)} is ${(sz / (1024 * 1024)).toFixed(2)} MB (limit 2.00 MB)`
+        );
+      }
+    }
+  };
+  walkImages(path.join(ROOT, "assets"));
+}
+
+// #11 XML integrity checks (feed.xml, sitemap.xml, opensearch.xml)
+{
+  const xmlFiles = [
+    { file: "feed.xml", rootTag: "rss" },
+    { file: "sitemap.xml", rootTag: "urlset" },
+    { file: "opensearch.xml", rootTag: "OpenSearchDescription" },
+  ];
+  for (const { file, rootTag } of xmlFiles) {
+    const p = path.join(ROOT, file);
+    check(fs.existsSync(p), `Missing XML file: ${file}`);
+    if (!fs.existsSync(p)) continue;
+    const raw = fs.readFileSync(p, "utf8");
+    check(raw.startsWith("<?xml "), `${file}: missing XML declaration`);
+    check(raw.includes(`<${rootTag}`), `${file}: missing <${rootTag}> opening tag`);
+    check(raw.includes(`</${rootTag}>`), `${file}: missing </${rootTag}> closing tag`);
+    check(!/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/.test(raw), `${file}: unescaped '&' entity detected`);
+  }
+  const smPath = path.join(ROOT, "sitemap.xml");
+  if (fs.existsSync(smPath)) {
+    const sm = fs.readFileSync(smPath, "utf8");
+    for (const p of PAGES) {
+      const expectedLoc = p === "index.html" ? "https://son1do.github.io/Acuerdo/" : `https://son1do.github.io/Acuerdo/${p}`;
+      check(sm.includes(`<loc>${expectedLoc}</loc>`), `sitemap.xml: missing <loc>${expectedLoc}</loc>`);
+    }
+  }
 }
 
 await checkExternalLinks();
