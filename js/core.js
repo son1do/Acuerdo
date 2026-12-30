@@ -825,9 +825,40 @@
         .join("");
     }
 
+    let deferredInstallPrompt = null;
+    const installItem = {
+      type: "App",
+      title: "アプリとしてインストール（PWA）",
+      sub: "ホーム画面やデスクトップからアプリのように開けます",
+      action: async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice.catch(() => {});
+        deferredInstallPrompt = null;
+        const idx = items.indexOf(installItem);
+        if (idx >= 0) items.splice(idx, 1);
+      },
+    };
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!items.includes(installItem)) {
+        items.unshift(installItem);
+      }
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      const idx = items.indexOf(installItem);
+      if (idx >= 0) items.splice(idx, 1);
+    });
+
     function executeItem(item) {
       if (!item) return;
       closePalette();
+      if (typeof item.action === "function") {
+        item.action();
+        return;
+      }
       if (item.external) {
         window.open(item.href, "_blank", "noopener,noreferrer");
       } else {
@@ -887,8 +918,8 @@
       const initQ = (new URLSearchParams(window.location.search).get("q") || "").trim();
       if (initQ) {
         openPalette();
-        input.value = initQ;
-        renderResults(initQ);
+        inputEl.value = initQ;
+        inputEl.dispatchEvent(new Event("input"));
       }
     }
 

@@ -25,5 +25,31 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Gallery",
+      "short_name": "Gallery",
+      "description": "スクリーンショット・イラストギャラリーを開く",
+      "url": "./gallery.html"
+    },
+    {
+      "name": "Movie",
+      "short_name": "Movie",
+      "description": "YouTube 動画シアターを開く",
+      "url": "./movie.html"
+    },
+    {
+      "name": "Films",
+      "short_name": "Films",
+      "description": "Letterboxd 映画ログを開く",
+      "url": "./films.html"
+    },
+    {
+      "name": "World",
+      "short_name": "World",
+      "description": "VRChat ワールドリングを開く",
+      "url": "./world.html"
+    }
   ]
 }
