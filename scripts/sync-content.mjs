@@ -16,6 +16,7 @@ import {
 import {
   writeFeedIfChanged,
   writeSitemapIfChanged,
+  writeSplitDataJsonIfChanged,
   writeSwVersionIfChanged,
 } from "./sync/outputs.mjs";
 
@@ -148,6 +149,7 @@ async function main() {
 
   writeFeedIfChanged(updated);
   writeSitemapIfChanged(updated);
+  writeSplitDataJsonIfChanged(updated);
   writeSwVersionIfChanged();
 
   if (nextContent === prevContent) {

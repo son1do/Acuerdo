@@ -39,6 +39,7 @@ jobs:
           mkdir -p _site
           cp *.html *.css *.js *.xml *.txt manifest.webmanifest favicon.ico _site/
           cp -r css js assets .well-known _site/
+          if [ -d data ]; then cp -r data _site/; fi
           rm -rf _site/assets/readme _site/assets/letterboxd
 
       - name: Upload artifact

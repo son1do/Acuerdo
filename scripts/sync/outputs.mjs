@@ -148,6 +148,52 @@ export function writeSitemapIfChanged(data) {
   }
 }
 
+export function writeSplitDataJsonIfChanged(data) {
+  const outDir = path.join(ROOT_DIR, "data");
+  fs.mkdirSync(outDir, { recursive: true });
+  const payloads = {
+    "summary.json": {
+      name: data.site?.name || "Sonido/Acuerdo",
+      subtitle: data.site?.subtitle || "",
+      syncedAt: data.site?.syncedAt || "",
+      counts: {
+        works: (data.allWorks || data.works || []).length,
+        notes: (data.notes || []).length,
+        films: (data.films || []).length,
+        movies: (data.movies || []).length,
+        gallery:
+          (data.screenshots || []).length +
+          (data.photos || []).length +
+          (data.art || []).length,
+        worlds: (data.worlds || []).length,
+      },
+    },
+    "works.json": data.allWorks || data.works || [],
+    "notes.json": data.notes || [],
+    "films.json": data.films || [],
+    "movies.json": data.movies || [],
+    "gallery.json": {
+      screenshots: data.screenshots || [],
+      photos: data.photos || [],
+      art: data.art || [],
+      worlds: data.worlds || [],
+    },
+  };
+  let changed = 0;
+  for (const [name, obj] of Object.entries(payloads)) {
+    const filePath = path.join(outDir, name);
+    const next = JSON.stringify(obj, null, 2) + "\n";
+    const prev = fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
+    if (next !== prev) {
+      fs.writeFileSync(filePath, next, "utf8");
+      changed += 1;
+    }
+  }
+  if (changed > 0) {
+    console.log(`Updated ${changed} split JSON file(s) under data/.`);
+  }
+}
+
 export function writeSwVersionIfChanged() {
   const swPath = path.join(ROOT_DIR, "sw.js");
   if (!fs.existsSync(swPath)) return;

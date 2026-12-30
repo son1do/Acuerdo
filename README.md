@@ -56,10 +56,11 @@
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（カテゴリ別 Embed 色分け・下書き自動保存・右カラムに難易度切替＆ランク付き「Orbital Rhythm」ミニゲーム）
 - `feed.xml` — Works・Note・Films・Movie の最新更新を自動生成する RSS 2.0 フィード
 - `robots.txt` / `sitemap.xml` / `opensearch.xml` / `llms.txt` / `humans.txt` / `.well-known/security.txt` — 検索エンジン・ブラウザ OpenSearch・AI クローラー案内、全 11 ページサイトマップ、制作クレジット、セキュリティ連絡先
-- `.github/dependabot.yml` / `.github/workflows/secret-scan.yml` — GitHub Actions の自動依存更新（毎日 09:00 JST・3 日クールダウン）と Gitleaks によるシークレット漏洩スキャン
+- `.github/dependabot.yml` / `.github/workflows/secret-scan.yml` / `.github/workflows/lighthouse.yml` — GitHub Actions の自動依存更新（毎日 09:00 JST・3 日クールダウン）・Gitleaks シークレット漏洩スキャン・週次 Lighthouse 計測ワークフロー
 - `favicon.ico` / `assets/icon.svg` / `assets/apple-touch-icon.png` / `assets/icon-192.png` / `assets/icon-512.png` — マルチデバイス＆PWA 対応アイコン一式
 - `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に公開用アセットのみ（`scripts/`・`worker/` 等を除外）を GitHub Pages へ自動デプロイするワークフロー
-- `404.html` — Membrane デザイン準拠のカスタム 404 ページ（ランダム遷移ボタン・コマンドパレット起動・全ページクイックリンク付き）
+- `404.html` / `offline.html` — Membrane デザイン準拠のカスタム 404 ページ（ランダム遷移・コマンドパレット・ランダム World 背景＆アーカイブ豆知識）と専用オフラインフォールバックページ
+- `data/` — `sync-content.mjs` が並行生成するセクション別 JSON（`summary.json` / `works.json` / `notes.json` / `films.json` / `movies.json` / `gallery.json`）
 - `scripts/check-site.mjs` — 全 HTML ページのナビ・重複 ID・ローカル参照・OGP・CSS 構文＆変数定義・`sw.js` プリキャッシュ・`data.js` 画像実在・任意外部リンク切れ（`--check-links`）を一括検証するチェックスクリプト
 - `styles.css` — Membrane カラー・タイポグラフィ・共通 UI・M3 レスポンシブブレイクポイントのベーススタイル
 - `css/` — ページ／機能別に分割した専用スタイルシート（各ページで必要なもののみ読み込み）

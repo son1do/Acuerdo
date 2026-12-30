@@ -56,9 +56,37 @@ function runFfmpeg(inputPath, outputPath, maxWidth, quality) {
   );
 }
 
+function runFfmpegAvif(inputPath, outputPath, maxWidth) {
+  const scaleFilter = `scale='min(${maxWidth},iw)':-2`;
+  execFileSync(
+    "ffmpeg",
+    [
+      "-y",
+      "-loglevel",
+      "error",
+      "-i",
+      inputPath,
+      "-vf",
+      scaleFilter,
+      "-c:v",
+      "libaom-av1",
+      "-still-picture",
+      "1",
+      "-crf",
+      "32",
+      "-b:v",
+      "0",
+      outputPath,
+    ],
+    { stdio: "pipe" }
+  );
+}
+
 function main() {
+  const enableAvif = process.argv.includes("--avif");
   let convertedCount = 0;
   let thumbCount = 0;
+  let avifCount = 0;
   let bytesBefore = 0;
   let bytesAfter = 0;
 
@@ -116,6 +144,24 @@ function main() {
           fs.unlinkSync(tmpThumb);
         }
       }
+      // Optional AVIF variant for heavy World backgrounds (--avif)
+      if (enableAvif && group.src.endsWith(path.join("assets", "worlds"))) {
+        const avifPath = path.join(group.src, `${baseName}.avif`);
+        if (!fs.existsSync(avifPath)) {
+          const tmpAvif = `${avifPath}.tmp.avif`;
+          try {
+            runFfmpegAvif(activeFullPath, tmpAvif, 1920);
+            if (fs.existsSync(tmpAvif) && fs.statSync(tmpAvif).size > 0) {
+              fs.renameSync(tmpAvif, avifPath);
+              avifCount++;
+            } else if (fs.existsSync(tmpAvif)) {
+              fs.unlinkSync(tmpAvif);
+            }
+          } catch {
+            if (fs.existsSync(tmpAvif)) fs.unlinkSync(tmpAvif);
+          }
+        }
+      }
     }
 
     // Remove orphaned thumbnails
@@ -130,7 +176,7 @@ function main() {
   const mbBefore = (bytesBefore / (1024 * 1024)).toFixed(1);
   const mbAfter = (bytesAfter / (1024 * 1024)).toFixed(1);
   console.log(
-    `Optimized ${convertedCount} full images (${mbBefore} MB -> ${mbAfter} MB) and generated ${thumbCount} thumbnails.`
+    `Optimized ${convertedCount} full images (${mbBefore} MB -> ${mbAfter} MB), generated ${thumbCount} thumbnails${avifCount ? `, and ${avifCount} AVIF variants` : ""}.`
   );
 }
 
