@@ -61,7 +61,7 @@
 - `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に公開用アセットのみ（`scripts/`・`worker/` 等を除外）を GitHub Pages へ自動デプロイするワークフロー
 - `404.html` / `offline.html` — Membrane デザイン準拠のカスタム 404 ページ（ランダム遷移・コマンドパレット・ランダム World 背景＆アーカイブ豆知識）と専用オフラインフォールバックページ
 - `data/` — `sync-content.mjs` が並行生成するセクション別 JSON（`summary.json` / `works.json` / `notes.json` / `films.json` / `movies.json` / `gallery.json`）
-- `scripts/check-site.mjs` — 全 HTML ページのナビ・重複 ID・ローカル参照・OGP・CSS 構文＆変数定義・`sw.js` プリキャッシュ・`data.js` 画像実在・任意外部リンク切れ（`--check-links`）を一括検証するチェックスクリプト
+- `scripts/check-site.mjs` / `scripts/smoke-test.mjs` — 全 HTML のナビ・重複 ID・SEO メタ・見出し階層＆`alt`・`noopener`・パフォーマンスバジェット・XML 整合・CSS 構文・`sw.js` プリキャッシュ・任意外部リンク切れ検査、およびヘッドレスブラウザによる全 11 ページ Desktop/Mobile 自動スモークテスト
 - `styles.css` — Membrane カラー・タイポグラフィ・共通 UI・M3 レスポンシブブレイクポイントのベーススタイル
 - `css/` — ページ／機能別に分割した専用スタイルシート（各ページで必要なもののみ読み込み）
   - `css/works.css` — Works 強化スタイル（Pinned / リスト表示 / Topics / リリースバッジ / Active）
@@ -104,7 +104,7 @@
 - `.github/workflows/ci.yml` — プッシュ／PR 時および毎週日曜 JST 07:00 に JS 構文チェック・HTML/CSS 品質検証・外部リンク切れチェックを自動実行する CI ワークフロー
 - `.github/workflows/sync-content.yml` — 毎日 JST 06:00・画像追加プッシュ時・手動実行で WebP 最適化＆サムネイル生成・`data.js` 同期・`check-site.mjs` による整合性検証を自動実行・コミットする GitHub Actions ワークフロー
 - `.github/workflows/deploy-pages.yml` — `main` プッシュおよび自動同期完了時に GitHub Pages へ自動デプロイするワークフロー
-- `worker/src/index.js` / `worker/wrangler.jsonc` — Contact フォームの送信を Discord Webhook へ安全に中継する Cloudflare Worker（シークレット隠蔽・CORS 制限・ハニーポット・IP レート制限・任意 Cloudflare Turnstile 検証付き）
+- `worker/src/index.js` / `worker/wrangler.jsonc` — Contact フォームの送信を Discord Webhook へ安全に中継する Cloudflare Worker（`GET /health` 死活監視・シークレット隠蔽・CORS 制限・ハニーポット・IP レート制限・任意 Cloudflare Turnstile 検証付き）
 
 ## GitHub Pin・Note 記事・Letterboxd・画像の自動同期
 

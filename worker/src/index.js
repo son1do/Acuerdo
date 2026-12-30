@@ -64,6 +64,18 @@ export default {
     const allowedOrigins = parseAllowedOrigins(env);
     const corsHeaders = buildCorsHeaders(origin, allowedOrigins);
 
+    if (request.method === "GET" && new URL(request.url).pathname === "/health") {
+      return jsonResponse(
+        {
+          ok: true,
+          service: "sonido-contact-webhook",
+          turnstileEnabled: Boolean((env.TURNSTILE_SECRET || "").trim()),
+        },
+        200,
+        { "Cache-Control": "no-store" }
+      );
+    }
+
     if (request.method === "OPTIONS") {
       if (origin && !allowedOrigins.includes(origin)) {
         return jsonResponse({ ok: false, error: "Origin not allowed." }, 403, corsHeaders);
