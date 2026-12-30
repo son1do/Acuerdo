@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -54,5 +55,20 @@ jobs:
         run: node scripts/smoke-test.mjs
 
       - name: Check external links (scheduled / manual)
+        id: check-links
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
         run: node scripts/check-site.mjs --check-links
+
+      - name: Open issue on broken external links
+        if: steps.check-links.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXISTING=$(gh issue list --state open --search "Broken external links detected" --json number --jq 'length')
+          if [ "$EXISTING" -eq 0 ]; then
+            gh issue create \
+              --title "Broken external links detected in scheduled check" \
+              --body "Weekly external link check failed. Please inspect the workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          exit 1
