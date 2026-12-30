@@ -1,4 +1,4 @@
-const SHELL_CACHE = "sonido-shell-afdb7c7e";
+const SHELL_CACHE = "sonido-shell-v12";
 const MEDIA_CACHE = "sonido-media-v1";
 const MAX_MEDIA_ENTRIES = 60;
 const CORE_ASSETS = [
@@ -86,11 +86,11 @@ self.addEventListener("fetch", (event) => {
   const isDataScript = /(?:^|\/)data\.js$/i.test(url.pathname);
   const targetCache = isMediaAsset ? MEDIA_CACHE : SHELL_CACHE;
 
-  // Fresh-first (400ms timeout fallback to cache) for data.js so newly synced Films/Notes appear on 1st load
+  // Network-First (no-cache ETag revalidation + 2000ms timeout fallback) for data.js so newly synced content appears on 1st load
   if (isDataScript) {
     event.respondWith(
       caches.match(req).then((cached) => {
-        const net = fetch(req)
+        const net = fetch(req, { cache: "no-cache" })
           .then((res) => {
             if (res && res.ok && res.type === "basic") {
               const copy = res.clone();
@@ -108,7 +108,7 @@ self.addEventListener("fetch", (event) => {
               settled = true;
               resolve(cached);
             }
-          }, 400);
+          }, 2000);
           net.then((res) => {
             clearTimeout(timer);
             if (!settled) {

@@ -84,7 +84,7 @@
   - `js/movie.js` — YouTube（`@sonido333`）動画シアター埋め込み再生・カテゴリフィルタ・検索・URL クエリ同期
   - `js/contact.js` / `js/orbital-game.js` — お問い合わせフォームと Orbital Rhythm ミニゲーム
 - `manifest.webmanifest` — PWA / ホーム画面追加用の Web App Manifest
-- `sw.js` — `data.js` 向け 400ms タイムアウト付き Network-First ＋ その他アセット向け Stale-While-Revalidate 方式の高速キャッシュ & オフラインフォールバック用 Service Worker
+- `sw.js` — `data.js` 向け `no-cache`（ETag 再検証・2000ms タイムアウト）Network-First ＋ その他アセット向け Stale-While-Revalidate 方式の高速キャッシュ & オフラインフォールバック用 Service Worker
 - `assets/icon.svg` / `assets/icon-mark.svg` — Sound Wave × "S" モノグラムのサイトアイコン（ファビコン用・ヘッダー透過マーク用）
 - `assets/ogp.png` — SNS シェア用の 1200×630 OGP 画像
 - `assets/readme/` — `README.md` 掲載用のスクリーンショット画像（WebP）
