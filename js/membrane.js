@@ -803,7 +803,7 @@
         { opacity: 0 },
         { opacity: 1, duration: 2, ease: "power2.inOut" }
       );
-      const reveals = document.querySelectorAll("[data-reveal]");
+      const reveals = document.querySelectorAll("[data-reveal]:not([hidden])");
       if (reveals.length > 0) {
         window.gsap.fromTo(
           reveals,
