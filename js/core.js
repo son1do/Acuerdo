@@ -856,6 +856,17 @@
 
     window.addEventListener("sonido:open-cmd", openPalette);
 
+    // #2 OpenSearch (?q=...) auto-open Command Palette on home page
+    const isHomePage = /(?:^|\/)(?:index\.html)?$/.test(window.location.pathname);
+    if (isHomePage) {
+      const initQ = (new URLSearchParams(window.location.search).get("q") || "").trim();
+      if (initQ) {
+        openPalette();
+        input.value = initQ;
+        renderResults(initQ);
+      }
+    }
+
     window.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();

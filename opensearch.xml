@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>Sonido/Acuerdo</ShortName>
+  <Description>Sonido/Acuerdo の Works・Note・Films・Movie・World を横断検索</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="32" height="32" type="image/x-icon">https://son1do.github.io/Acuerdo/favicon.ico</Image>
+  <Url type="text/html" method="get" template="https://son1do.github.io/Acuerdo/index.html?q={searchTerms}" />
+</OpenSearchDescription>

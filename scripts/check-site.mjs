@@ -14,6 +14,9 @@ function check(cond, msg) {
 }
 
 // 1. Verify HTML consistency across all pages
+const seenTitles = new Map();
+const seenDescs = new Map();
+const seenCanonicals = new Map();
 for (const file of ALL_HTML) {
   const fullPath = path.join(ROOT, file);
   check(fs.existsSync(fullPath), `Missing HTML file: ${file}`);
@@ -51,6 +54,34 @@ for (const file of ALL_HTML) {
       html.includes('property="og:image" content="https://'),
       `${file}: og:image must use an absolute https:// URL`
     );
+
+    // #3 & #4 SEO title/description/canonical length, format & uniqueness checks
+    const titleM = html.match(/<title>([^<]+)<\/title>/);
+    const titleText = titleM ? titleM[1].trim() : "";
+    check(titleText.length > 0 && titleText.length <= 60, `${file}: <title> length should be 1..60 (got ${titleText.length})`);
+    if (titleText) {
+      check(!seenTitles.has(titleText), `${file}: duplicate <title> with ${seenTitles.get(titleText)}`);
+      seenTitles.set(titleText, file);
+    }
+
+    const descM = html.match(/<meta\s+name="description"\s+content="([^"]+)"\s*\/?>/i);
+    const descText = descM ? descM[1].trim() : "";
+    check(descText.length >= 20 && descText.length <= 160, `${file}: meta description length should be 20..160 (got ${descText.length})`);
+    if (descText) {
+      check(!seenDescs.has(descText), `${file}: duplicate meta description with ${seenDescs.get(descText)}`);
+      seenDescs.set(descText, file);
+    }
+
+    const canonM = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"\s*\/?>/i);
+    const canonUrl = canonM ? canonM[1].trim() : "";
+    check(
+      /^https:\/\/son1do\.github\.io\/Acuerdo\/[^?#]*$/.test(canonUrl),
+      `${file}: canonical URL must be query-free absolute URL (got "${canonUrl}")`
+    );
+    if (canonUrl) {
+      check(!seenCanonicals.has(canonUrl), `${file}: duplicate canonical URL with ${seenCanonicals.get(canonUrl)}`);
+      seenCanonicals.set(canonUrl, file);
+    }
   }
 }
 
