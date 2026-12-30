@@ -85,7 +85,7 @@ window.SONIDO_DATA = {
       {
         "title": "Playlist_sonido",
         "url": "https://open.spotify.com/playlist/3bqn2r9ltzOPVoQ72yjGZp",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
         "tracks": [
           {
             "title": "TOKYO VAMPIRE HOTEL",
@@ -497,7 +497,7 @@ window.SONIDO_DATA = {
       {
         "title": "変拍子",
         "url": "https://open.spotify.com/playlist/6e5gYIPVZmZukAvwrySwM7",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
         "tracks": [
           {
             "title": "Levitation 21",
@@ -1147,7 +1147,7 @@ window.SONIDO_DATA = {
       "description": "Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。",
       "stars": 0,
       "createdAt": "2026.11.27",
-      "updatedAt": "2026.12.28",
+      "updatedAt": "2026.12.30",
       "url": "https://github.com/son1do/AIAssistant"
     },
     {
@@ -1157,7 +1157,7 @@ window.SONIDO_DATA = {
       "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
       "stars": 0,
       "createdAt": "2026.12.12",
-      "updatedAt": "2026.12.29",
+      "updatedAt": "2026.12.30",
       "url": "https://github.com/son1do/SpotifyPlayer"
     },
     {
@@ -1167,7 +1167,7 @@ window.SONIDO_DATA = {
       "description": "X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。",
       "stars": 0,
       "createdAt": "2026.12.13",
-      "updatedAt": "2026.12.29",
+      "updatedAt": "2026.12.30",
       "url": "https://github.com/son1do/MultiTimeline"
     },
     {
@@ -1177,7 +1177,7 @@ window.SONIDO_DATA = {
       "description": "範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。",
       "stars": 0,
       "createdAt": "2026.12.16",
-      "updatedAt": "2026.12.29",
+      "updatedAt": "2026.12.30",
       "url": "https://github.com/son1do/Snipex"
     }
   ],
@@ -1196,20 +1196,6 @@ window.SONIDO_DATA = {
       "homepage": "https://son1do.github.io/Acuerdo/"
     },
     {
-      "title": "SpotifyPlayer",
-      "category": "Desktop App · Music",
-      "language": "TypeScript",
-      "stack": "TypeScript · Electron · React",
-      "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
-      "stars": 0,
-      "createdAt": "2026.12.12",
-      "updatedAt": "2026.12.29",
-      "pinned": true,
-      "url": "https://github.com/son1do/SpotifyPlayer",
-      "releaseTag": "v0.1.5",
-      "releaseUrl": "https://github.com/son1do/SpotifyPlayer/releases/tag/v0.1.5"
-    },
-    {
       "title": "Snipex",
       "category": "Project",
       "language": "Python",
@@ -1217,11 +1203,25 @@ window.SONIDO_DATA = {
       "description": "範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。",
       "stars": 0,
       "createdAt": "2026.12.16",
-      "updatedAt": "2026.12.29",
+      "updatedAt": "2026.12.30",
       "pinned": true,
       "url": "https://github.com/son1do/Snipex",
       "releaseTag": "v0.1.4",
       "releaseUrl": "https://github.com/son1do/Snipex/releases/tag/v0.1.4"
+    },
+    {
+      "title": "SpotifyPlayer",
+      "category": "Desktop App · Music",
+      "language": "TypeScript",
+      "stack": "TypeScript · Electron · React",
+      "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
+      "stars": 0,
+      "createdAt": "2026.12.12",
+      "updatedAt": "2026.12.30",
+      "pinned": true,
+      "url": "https://github.com/son1do/SpotifyPlayer",
+      "releaseTag": "v0.1.5",
+      "releaseUrl": "https://github.com/son1do/SpotifyPlayer/releases/tag/v0.1.5"
     },
     {
       "title": "MultiTimeline",
@@ -1231,7 +1231,7 @@ window.SONIDO_DATA = {
       "description": "X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。",
       "stars": 0,
       "createdAt": "2026.12.13",
-      "updatedAt": "2026.12.29",
+      "updatedAt": "2026.12.30",
       "pinned": true,
       "url": "https://github.com/son1do/MultiTimeline",
       "releaseTag": "v0.1.6",
@@ -1245,7 +1245,7 @@ window.SONIDO_DATA = {
       "description": "Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。",
       "stars": 0,
       "createdAt": "2026.11.27",
-      "updatedAt": "2026.12.28",
+      "updatedAt": "2026.12.30",
       "pinned": true,
       "url": "https://github.com/son1do/AIAssistant"
     },

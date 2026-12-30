@@ -13,6 +13,34 @@
       <description>Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。</description>
     </item>
     <item>
+      <title>[Work] Snipex</title>
+      <link>https://github.com/son1do/Snipex</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/Snipex:2026.12.30</guid>
+      <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
+      <description>範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。</description>
+    </item>
+    <item>
+      <title>[Work] SpotifyPlayer</title>
+      <link>https://github.com/son1do/SpotifyPlayer</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/SpotifyPlayer:2026.12.30</guid>
+      <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
+      <description>Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。</description>
+    </item>
+    <item>
+      <title>[Work] MultiTimeline</title>
+      <link>https://github.com/son1do/MultiTimeline</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/MultiTimeline:2026.12.30</guid>
+      <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
+      <description>X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。</description>
+    </item>
+    <item>
+      <title>[Work] AIAssistant</title>
+      <link>https://github.com/son1do/AIAssistant</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/AIAssistant:2026.12.30</guid>
+      <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
+      <description>Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。</description>
+    </item>
+    <item>
       <title>[Note] 【2026年ベストバイ】QOLが爆上がりした本当に買ってよかったもの10選</title>
       <link>https://note.com/sonido3/n/nac9ec3953e6c</link>
       <guid isPermaLink="false">note:https://note.com/sonido3/n/nac9ec3953e6c</guid>
@@ -25,27 +53,6 @@
       <guid isPermaLink="false">film:https://letterboxd.com/sonido3/film/welcome-to-the-village/</guid>
       <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
       <description>理想のスローライフを夢見て移住した若い夫婦が、善意を装った過干渉と閉鎖的な村社会の狂気にじわじわと絡め取られていく、息苦しくも恐ろしいヴィレッジ・スリラー。 ヒトコワの部類のホラー。幽霊や怪異よりもずっと生々しい「人間の同調圧力」の怖さ。笑顔で差し出されるお節介や、何気ない「ありがっさま」という方言の反復が、次第に逃げ場のない監視へと変貌していく空気づくりが秀逸です。鑑賞後もしばらく抜け出せない後味を残す作品です。</description>
-    </item>
-    <item>
-      <title>[Work] SpotifyPlayer</title>
-      <link>https://github.com/son1do/SpotifyPlayer</link>
-      <guid isPermaLink="false">work:https://github.com/son1do/SpotifyPlayer:2026.12.29</guid>
-      <pubDate>Tue, 29 Dec 2026 03:00:00 GMT</pubDate>
-      <description>Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。</description>
-    </item>
-    <item>
-      <title>[Work] Snipex</title>
-      <link>https://github.com/son1do/Snipex</link>
-      <guid isPermaLink="false">work:https://github.com/son1do/Snipex:2026.12.29</guid>
-      <pubDate>Tue, 29 Dec 2026 03:00:00 GMT</pubDate>
-      <description>範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。</description>
-    </item>
-    <item>
-      <title>[Work] MultiTimeline</title>
-      <link>https://github.com/son1do/MultiTimeline</link>
-      <guid isPermaLink="false">work:https://github.com/son1do/MultiTimeline:2026.12.29</guid>
-      <pubDate>Tue, 29 Dec 2026 03:00:00 GMT</pubDate>
-      <description>X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。</description>
     </item>
     <item>
       <title>[Film] AnyMart ★★</title>
@@ -88,13 +95,6 @@
       <guid isPermaLink="false">movie:iJ823Uo5H2M</guid>
       <pubDate>Tue, 29 Dec 2026 03:00:00 GMT</pubDate>
       <description>FF14 · 20260109_FF14アルカディアヘビー級２層初クリア</description>
-    </item>
-    <item>
-      <title>[Work] AIAssistant</title>
-      <link>https://github.com/son1do/AIAssistant</link>
-      <guid isPermaLink="false">work:https://github.com/son1do/AIAssistant:2026.12.28</guid>
-      <pubDate>Mon, 28 Dec 2026 03:00:00 GMT</pubDate>
-      <description>Discord 上で Google Gemini にメンションやスラッシュコマンドで問い合わせできる AI Bot。</description>
     </item>
     <item>
       <title>[Note] ホール設計の歴史から学ぶ「室内音響設計」の基礎理論</title>
