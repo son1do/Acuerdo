@@ -85,6 +85,16 @@ window.SONIDO_DATA = {
         "value": "Updating..."
       }
     ],
+    "aboutFf14": [
+      {
+        "label": "Name",
+        "value": "Sonido Noob"
+      },
+      {
+        "label": "MainJob",
+        "value": "黒魔道士"
+      }
+    ],
     "spotifyPlaylists": [
       {
         "title": "Playlist_sonido",
