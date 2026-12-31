@@ -45,6 +45,10 @@ window.SONIDO_DATA = {
         "value": "Oculus Quest3"
       },
       {
+        "label": "Avatar",
+        "value": "真央 · しなの · ルルネ · りりか · にゃもあ · さなしろ · ミルフィ · Nayu · 桔梗 · ムルル · トネール · 墨惺 · 真冬 · アッシュ"
+      },
+      {
         "label": "Audio I/F",
         "value": "RME Fireface UCX II"
       },
