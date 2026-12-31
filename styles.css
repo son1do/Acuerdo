@@ -2348,7 +2348,8 @@ button {
 }
 
 .about-profile-panel[hidden],
-.about-ff14-panel[hidden] {
+.about-ff14-panel[hidden],
+.about-vrchat-panel[hidden] {
   display: none;
 }
 
@@ -2361,7 +2362,12 @@ button {
   overflow: hidden;
 }
 
+.about-vrchat-panel {
+  padding: 28px;
+}
+
 .about-ff14-panel.is-entering,
+.about-vrchat-panel.is-entering,
 .about-profile-panel.is-entering {
   animation: panelReveal 240ms var(--ease-out);
 }

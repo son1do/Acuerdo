@@ -131,6 +131,7 @@
     <div class="about-tab-bar" role="tablist" aria-label="About セクション切替">
       <button type="button" class="about-tab is-active" id="about-tab-profile" role="tab" aria-selected="true" aria-controls="about-panel-profile" data-about-tab="profile">Profile</button>
       <button type="button" class="about-tab" id="about-tab-ff14" role="tab" aria-selected="false" aria-controls="about-panel-ff14" data-about-tab="ff14">FinalFantasy XIV</button>
+      <button type="button" class="about-tab" id="about-tab-vrchat" role="tab" aria-selected="false" aria-controls="about-panel-vrchat" data-about-tab="vrchat">VRChat</button>
     </div>
 
     <div class="about-profile-panel" id="about-panel-profile" role="tabpanel" aria-labelledby="about-tab-profile" data-about-panel="profile">
@@ -214,6 +215,29 @@
           </a>
           <a href="./movie.html" class="button-secondary button-compact">
             <span>クリア動画を見る (Movie)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="surface-elevated about-vrchat-panel" id="about-panel-vrchat" role="tabpanel" aria-labelledby="about-tab-vrchat" data-about-panel="vrchat" hidden>
+      <div class="about-ff14-info">
+        <p class="about-ff14-kicker">VRCHAT</p>
+        <h2 class="pane-title" id="about-vrchat-heading">VRChat</h2>
+        <p class="about-ff14-note">
+          VRChat で使用しているアバターのまとめです。スクリーンショットや巡ったワールドは Gallery / World ページに掲載しています。
+        </p>
+        <dl class="about-meta-list about-meta-list-plain" id="about-vrchat-list" hidden></dl>
+        <div class="about-ff14-actions">
+          <a href="./world.html" class="button-primary button-compact">
+            <span>World を見る</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+          <a href="./gallery.html" class="button-secondary button-compact">
+            <span>VRChat スクリーンショットを見る (Gallery)</span>
           </a>
         </div>
       </div>

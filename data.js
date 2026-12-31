@@ -45,10 +45,6 @@ window.SONIDO_DATA = {
         "value": "Oculus Quest3"
       },
       {
-        "label": "Avatar",
-        "value": "真央 · しなの · ルルネ · りりか · にゃもあ · さなしろ · ミルフィ · Nayu · 桔梗 · ムルル · トネール · 墨惺 · 真冬 · アッシュ"
-      },
-      {
         "label": "Audio I/F",
         "value": "RME Fireface UCX II"
       },
@@ -106,6 +102,12 @@ window.SONIDO_DATA = {
         "label": "Lodestone",
         "value": "Character Profile",
         "url": "https://jp.finalfantasyxiv.com/lodestone/character/6948468/"
+      }
+    ],
+    "aboutVrchat": [
+      {
+        "label": "Avatar",
+        "value": "真央 · しなの · ルルネ · りりか · にゃもあ · さなしろ · ミルフィ · Nayu · 桔梗 · ムルル · トネール · 墨惺 · 真冬 · アッシュ"
       }
     ],
     "spotifyPlaylists": [

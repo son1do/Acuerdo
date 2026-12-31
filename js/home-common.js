@@ -105,6 +105,7 @@
   renderMetaRows(document.getElementById("about-favorites-list"), site.aboutFavorites, true);
   renderMetaRows(document.getElementById("about-env-list"), site.aboutEnvironment, true);
   renderMetaRows(document.getElementById("about-ff14-list"), site.aboutFf14, true);
+  renderMetaRows(document.getElementById("about-vrchat-list"), site.aboutVrchat, true);
 
   // About Page Tabs (Profile / FF14) + Hash Sync
   const aboutTabBar = document.querySelector(".about-tab-bar");
