@@ -125,6 +125,11 @@ window.SONIDO_DATA = {
         "label": "Profile",
         "value": "VRChat Profile",
         "url": "https://vrchat.com/home/user/usr_403b9d58-71ee-4e90-9886-27171046a39a"
+      },
+      {
+        "label": "X",
+        "value": "@sonido_vrc",
+        "url": "https://x.com/sonido_vrc"
       }
     ],
     "spotifyPlaylists": [
