@@ -91,6 +91,10 @@ window.SONIDO_DATA = {
         "value": "Sonido Noob"
       },
       {
+        "label": "Server",
+        "value": "Kujata"
+      },
+      {
         "label": "MainJob",
         "value": "黒魔道士"
       }
