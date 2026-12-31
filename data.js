@@ -101,6 +101,11 @@ window.SONIDO_DATA = {
       {
         "label": "Started",
         "value": "patch 2.0"
+      },
+      {
+        "label": "Lodestone",
+        "value": "Character Profile",
+        "url": "https://jp.finalfantasyxiv.com/lodestone/character/6948468/"
       }
     ],
     "spotifyPlaylists": [
