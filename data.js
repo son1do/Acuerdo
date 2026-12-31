@@ -106,8 +106,17 @@ window.SONIDO_DATA = {
     ],
     "aboutVrchat": [
       {
+        "label": "Name",
+        "value": "sonido3"
+      },
+      {
         "label": "Avatar",
         "value": "真央 · しなの · ルルネ · りりか · にゃもあ · さなしろ · ミルフィ · Nayu · 桔梗 · ムルル · トネール · 墨惺 · 真冬 · アッシュ"
+      },
+      {
+        "label": "Profile",
+        "value": "VRChat Profile",
+        "url": "https://vrchat.com/home/user/usr_403b9d58-71ee-4e90-9886-27171046a39a"
       }
     ],
     "spotifyPlaylists": [
