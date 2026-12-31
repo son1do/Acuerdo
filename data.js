@@ -144,7 +144,7 @@ window.SONIDO_DATA = {
       {
         "title": "Playlist_sonido",
         "url": "https://open.spotify.com/playlist/3bqn2r9ltzOPVoQ72yjGZp",
-        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
+        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8421565ee16361706445adc370",
         "tracks": [
           {
             "title": "TOKYO VAMPIRE HOTEL",
@@ -556,7 +556,7 @@ window.SONIDO_DATA = {
       {
         "title": "変拍子",
         "url": "https://open.spotify.com/playlist/6e5gYIPVZmZukAvwrySwM7",
-        "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
+        "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84569c0f2ef52d0213c62845ce",
         "tracks": [
           {
             "title": "Levitation 21",
@@ -747,6 +747,13 @@ window.SONIDO_DATA = {
             "url": "https://www.youtube.com/watch?v=ptiK8U4WlSc&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
+            "id": "YB0eRwdZjMo",
+            "title": "椎名林檎 - 青春の瞬き",
+            "author": "椎名林檎",
+            "thumb": "https://i.ytimg.com/vi/YB0eRwdZjMo/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=YB0eRwdZjMo&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
             "id": "8kiL6vN_bsM",
             "title": "Cö shu Nie – 夢をみせて（Official Video）",
             "author": "Cö shu Nie",
@@ -768,11 +775,25 @@ window.SONIDO_DATA = {
             "url": "https://www.youtube.com/watch?v=D_Oyplmhhv0&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
+            "id": "Z2Qd4KJv7Ew",
+            "title": "österreich – 楽園の君 (Official Video) /  “東京喰種トーキョーグール:re” 最終章ED",
+            "author": "Sony Music (Japan)",
+            "thumb": "https://i.ytimg.com/vi/Z2Qd4KJv7Ew/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=Z2Qd4KJv7Ew&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
             "id": "W4TtTzSxqv8",
             "title": "tofubeats「ふめつのこころ」",
             "author": "Warner Music Japan",
             "thumb": "https://i.ytimg.com/vi/W4TtTzSxqv8/mqdefault.jpg",
             "url": "https://www.youtube.com/watch?v=W4TtTzSxqv8&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "OEPEuLuyyYo",
+            "title": "Rie fu「Life is Like a Boat」Official Music Video",
+            "author": "MUSIC Liverary",
+            "thumb": "https://i.ytimg.com/vi/OEPEuLuyyYo/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=OEPEuLuyyYo&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
             "id": "aqoeNOw4_uQ",
@@ -803,6 +824,13 @@ window.SONIDO_DATA = {
             "url": "https://www.youtube.com/watch?v=sS99NE4tmPQ&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
+            "id": "riOmQviqIh0",
+            "title": "椎名林檎 - 旬",
+            "author": "椎名林檎",
+            "thumb": "https://i.ytimg.com/vi/riOmQviqIh0/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=riOmQviqIh0&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
             "id": "wtG3NGjlPsk",
             "title": "ぼくのりりっくのぼうよみ - 「朝焼けと熱帯魚」ミュージックビデオ",
             "author": "Victor Entertainment",
@@ -829,6 +857,13 @@ window.SONIDO_DATA = {
             "author": "NotNicoAgain",
             "thumb": "https://i.ytimg.com/vi/ZtKoRJcdRBU/mqdefault.jpg",
             "url": "https://www.youtube.com/watch?v=ZtKoRJcdRBU&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
+            "id": "ylhs33fm4VE",
+            "title": "三月のパンタシア 『花に夕景』",
+            "author": "三月のパンタシア Official YouTube Channel",
+            "thumb": "https://i.ytimg.com/vi/ylhs33fm4VE/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=ylhs33fm4VE&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
             "id": "C2DFlAT0Nk0",
@@ -1020,6 +1055,13 @@ window.SONIDO_DATA = {
             "url": "https://www.youtube.com/watch?v=_1XY4DemeH4&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
           },
           {
+            "id": "GvHmMv2JHDk",
+            "title": "椎名林檎 - ありあまる富",
+            "author": "椎名林檎",
+            "thumb": "https://i.ytimg.com/vi/GvHmMv2JHDk/mqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=GvHmMv2JHDk&list=PLbIymgytHHw0LsDLu2tQbhSvdrQrp_FSM"
+          },
+          {
             "id": "XLouH_6hrcY",
             "title": "ジェニーハイ「華奢なリップ」feat.ちゃんみな",
             "author": "ジェニーハイ",
@@ -1131,7 +1173,7 @@ window.SONIDO_DATA = {
     "contactEndpoint": "https://sonido-contact-webhook.mktsonido.workers.dev",
     "turnstileSiteKey": "",
     "cloudflareAnalyticsToken": "670153d9ab1849c8af3203e490c37c76",
-    "syncedAt": "2026.12.31"
+    "syncedAt": "2027.01.01"
   },
   "platforms": [
     {
@@ -1216,7 +1258,7 @@ window.SONIDO_DATA = {
       "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
       "stars": 0,
       "createdAt": "2026.12.12",
-      "updatedAt": "2026.12.30",
+      "updatedAt": "2026.12.31",
       "url": "https://github.com/son1do/SpotifyPlayer"
     },
     {
@@ -1241,6 +1283,33 @@ window.SONIDO_DATA = {
     }
   ],
   "allWorks": [
+    {
+      "title": "Acuerdo",
+      "category": "JavaScript",
+      "language": "JavaScript",
+      "stack": "JavaScript",
+      "description": "Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。",
+      "stars": 0,
+      "createdAt": "2026.12.26",
+      "updatedAt": "2027.01.01",
+      "pinned": false,
+      "url": "https://github.com/son1do/Acuerdo",
+      "homepage": "https://son1do.github.io/Acuerdo/"
+    },
+    {
+      "title": "SpotifyPlayer",
+      "category": "Desktop App · Music",
+      "language": "TypeScript",
+      "stack": "TypeScript · Electron · React",
+      "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
+      "stars": 0,
+      "createdAt": "2026.12.12",
+      "updatedAt": "2026.12.31",
+      "pinned": true,
+      "url": "https://github.com/son1do/SpotifyPlayer",
+      "releaseTag": "v0.1.5",
+      "releaseUrl": "https://github.com/son1do/SpotifyPlayer/releases/tag/v0.1.5"
+    },
     {
       "title": "Snipex",
       "category": "Project",
@@ -1268,33 +1337,6 @@ window.SONIDO_DATA = {
       "url": "https://github.com/son1do/MultiTimeline",
       "releaseTag": "v0.1.6",
       "releaseUrl": "https://github.com/son1do/MultiTimeline/releases/tag/v0.1.6"
-    },
-    {
-      "title": "Acuerdo",
-      "category": "JavaScript",
-      "language": "JavaScript",
-      "stack": "JavaScript",
-      "description": "Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。",
-      "stars": 0,
-      "createdAt": "2026.12.26",
-      "updatedAt": "2026.12.31",
-      "pinned": false,
-      "url": "https://github.com/son1do/Acuerdo",
-      "homepage": "https://son1do.github.io/Acuerdo/"
-    },
-    {
-      "title": "SpotifyPlayer",
-      "category": "Desktop App · Music",
-      "language": "TypeScript",
-      "stack": "TypeScript · Electron · React",
-      "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
-      "stars": 0,
-      "createdAt": "2026.12.12",
-      "updatedAt": "2026.12.30",
-      "pinned": true,
-      "url": "https://github.com/son1do/SpotifyPlayer",
-      "releaseTag": "v0.1.5",
-      "releaseUrl": "https://github.com/son1do/SpotifyPlayer/releases/tag/v0.1.5"
     },
     {
       "title": "AIAssistant",
@@ -1964,6 +2006,30 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
+      "date": "2027.01.01",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2027-01-01_00-13-12.915_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2027-01-01_00-13-12.915_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2027.01.01",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2027-01-01_00-42-20.238_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2027-01-01_00-42-20.238_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2027.01.01",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2027-01-01_00-45-11.697_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2027-01-01_00-45-11.697_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.12.31",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_01-04-31.511_1920x1080.webp",
@@ -2000,6 +2066,46 @@ window.SONIDO_DATA = {
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_02-38-39.018_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_02-38-39.018_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.31",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_22-18-21.250_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_22-18-21.250_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.31",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_22-25-11.157_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_22-25-11.157_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.31",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_23-27-47.970_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_23-27-47.970_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.31",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_23-56-13.518_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_23-56-13.518_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.31",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_23-59-06.705_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_23-59-06.705_1920x1080.webp"
     },
     {
       "title": "",
@@ -3678,16 +3784,16 @@ window.SONIDO_DATA = {
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
     },
     {
       "title": "",

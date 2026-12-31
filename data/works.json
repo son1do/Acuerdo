@@ -1,5 +1,32 @@
 [
   {
+    "title": "Acuerdo",
+    "category": "JavaScript",
+    "language": "JavaScript",
+    "stack": "JavaScript",
+    "description": "Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。",
+    "stars": 0,
+    "createdAt": "2026.12.26",
+    "updatedAt": "2027.01.01",
+    "pinned": false,
+    "url": "https://github.com/son1do/Acuerdo",
+    "homepage": "https://son1do.github.io/Acuerdo/"
+  },
+  {
+    "title": "SpotifyPlayer",
+    "category": "Desktop App · Music",
+    "language": "TypeScript",
+    "stack": "TypeScript · Electron · React",
+    "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
+    "stars": 0,
+    "createdAt": "2026.12.12",
+    "updatedAt": "2026.12.31",
+    "pinned": true,
+    "url": "https://github.com/son1do/SpotifyPlayer",
+    "releaseTag": "v0.1.5",
+    "releaseUrl": "https://github.com/son1do/SpotifyPlayer/releases/tag/v0.1.5"
+  },
+  {
     "title": "Snipex",
     "category": "Project",
     "language": "Python",
@@ -26,33 +53,6 @@
     "url": "https://github.com/son1do/MultiTimeline",
     "releaseTag": "v0.1.6",
     "releaseUrl": "https://github.com/son1do/MultiTimeline/releases/tag/v0.1.6"
-  },
-  {
-    "title": "Acuerdo",
-    "category": "JavaScript",
-    "language": "JavaScript",
-    "stack": "JavaScript",
-    "description": "Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。",
-    "stars": 0,
-    "createdAt": "2026.12.26",
-    "updatedAt": "2026.12.31",
-    "pinned": false,
-    "url": "https://github.com/son1do/Acuerdo",
-    "homepage": "https://son1do.github.io/Acuerdo/"
-  },
-  {
-    "title": "SpotifyPlayer",
-    "category": "Desktop App · Music",
-    "language": "TypeScript",
-    "stack": "TypeScript · Electron · React",
-    "description": "Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。",
-    "stars": 0,
-    "createdAt": "2026.12.12",
-    "updatedAt": "2026.12.30",
-    "pinned": true,
-    "url": "https://github.com/son1do/SpotifyPlayer",
-    "releaseTag": "v0.1.5",
-    "releaseUrl": "https://github.com/son1do/SpotifyPlayer/releases/tag/v0.1.5"
   },
   {
     "title": "AIAssistant",
