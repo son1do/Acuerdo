@@ -2309,6 +2309,9 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   padding: 5px;
   margin-bottom: 22px;
   border-radius: var(--radius-full);
@@ -2316,9 +2319,15 @@ button {
   border: 1px solid var(--border);
 }
 
+.about-tab-bar::-webkit-scrollbar {
+  display: none;
+}
+
 .about-tab {
   position: relative;
   z-index: 1;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 8px 20px;
   border: 0;
   border-radius: var(--radius-full);
@@ -2559,6 +2568,13 @@ button {
 
   .about-ff14-character {
     max-height: 360px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-tab {
+    padding: 8px 14px;
+    font-size: 13px;
   }
 }
 

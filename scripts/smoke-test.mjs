@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import http from "node:http";
+import os from "node:os";
 import path from "node:path";
 import { spawn } from "node:child_process";
 
@@ -79,6 +80,7 @@ function startStaticServer() {
 
 function launchChrome(browserPath) {
   return new Promise((resolve, reject) => {
+    const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "sonido-smoke-"));
     const proc = spawn(
       browserPath,
       [
@@ -86,6 +88,7 @@ function launchChrome(browserPath) {
         "--disable-gpu",
         "--no-sandbox",
         "--disable-dev-shm-usage",
+        `--user-data-dir=${userDataDir}`,
         "--remote-debugging-port=0",
         "about:blank",
       ],
@@ -94,18 +97,20 @@ function launchChrome(browserPath) {
     let stderr = "";
     const timer = setTimeout(() => {
       proc.kill();
+      fs.rmSync(userDataDir, { recursive: true, force: true });
       reject(new Error(`Timed out waiting for DevTools WebSocket. stderr=${stderr}`));
-    }, 15000);
+    }, 30000);
     proc.stderr.on("data", (chunk) => {
       stderr += chunk.toString("utf8");
       const m = stderr.match(/DevTools listening on (ws:\/\/[^\s]+)/);
       if (m) {
         clearTimeout(timer);
-        resolve({ proc, wsUrl: m[1] });
+        resolve({ proc, wsUrl: m[1], userDataDir });
       }
     });
     proc.on("error", (err) => {
       clearTimeout(timer);
+      fs.rmSync(userDataDir, { recursive: true, force: true });
       reject(err);
     });
   });
@@ -152,7 +157,7 @@ async function main() {
 
   const { server, port } = await startStaticServer();
   const baseUrl = `http://127.0.0.1:${port}`;
-  const { proc, wsUrl } = await launchChrome(browser);
+  const { proc, wsUrl, userDataDir } = await launchChrome(browser);
 
   const ws = new WebSocket(wsUrl);
   await new Promise((resolve, reject) => {
@@ -171,12 +176,22 @@ async function main() {
     await cdp.send("Network.enable", {}, sessionId);
 
     let currentErrors = [];
+    let loadResolver = null;
+    cdp.on("Page.loadEventFired", () => {
+      if (loadResolver) {
+        const resolve = loadResolver;
+        loadResolver = null;
+        resolve();
+      }
+    });
     cdp.on("Runtime.exceptionThrown", (p) => {
       currentErrors.push(`JS exception: ${p.exceptionDetails?.text || "unknown"}`);
     });
     cdp.on("Runtime.consoleAPICalled", (p) => {
       if (p.type === "error") {
         const text = (p.args || []).map((a) => a.value ?? a.description ?? "").join(" ");
+        // Ignore transient third-party CDN/embed resource load noise; local 4xx/5xx are checked via Network.responseReceived
+        if (/Failed to load resource:/i.test(text) && !text.includes(baseUrl)) return;
         currentErrors.push(`console.error: ${text}`);
       }
     });
@@ -187,6 +202,22 @@ async function main() {
         currentErrors.push(`HTTP ${status}: ${url}`);
       }
     });
+
+    const navigateAndWait = async (url) => {
+      const loadPromise = new Promise((resolve) => {
+        const t = setTimeout(() => {
+          loadResolver = null;
+          resolve();
+        }, 10000);
+        loadResolver = () => {
+          clearTimeout(t);
+          resolve();
+        };
+      });
+      await cdp.send("Page.navigate", { url }, sessionId);
+      await loadPromise;
+      await new Promise((r) => setTimeout(r, 250));
+    };
 
     const viewports = [
       { label: "desktop", width: 1440, height: 900, mobile: false },
@@ -201,8 +232,7 @@ async function main() {
       );
       for (const page of PAGES) {
         currentErrors = [];
-        await cdp.send("Page.navigate", { url: `${baseUrl}/${page}` }, sessionId);
-        await new Promise((r) => setTimeout(r, 450));
+        await navigateAndWait(`${baseUrl}/${page}`);
 
         const evalRes = await cdp.send(
           "Runtime.evaluate",
@@ -225,6 +255,11 @@ async function main() {
     ws.close();
     proc.kill();
     server.close();
+    try {
+      fs.rmSync(userDataDir, { recursive: true, force: true });
+    } catch {
+      // ignore cleanup error on Windows if Chrome holds a lock briefly
+    }
   }
 
   if (failures.length > 0) {
