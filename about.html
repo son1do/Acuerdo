@@ -133,41 +133,56 @@
       <button type="button" class="about-tab" id="about-tab-ff14" role="tab" aria-selected="false" aria-controls="about-panel-ff14" data-about-tab="ff14">FinalFantasy XIV</button>
     </div>
 
-    <div class="about-layout" id="about-panel-profile" role="tabpanel" aria-labelledby="about-tab-profile" data-about-panel="profile">
-      <div class="about-side-stack">
-        <section class="surface-elevated about-page-card" id="about" aria-labelledby="about-profile-heading">
-          <h2 class="pane-title" id="about-profile-heading">About This Site</h2>
-          <p class="about-text" id="about-text"></p>
-          <p class="about-en-lead" lang="en">
-            Sonido (sound) &amp; Acuerdo (chord) — a quiet personal archive of code, essays, film logs, music, gameplay videos, and virtual worlds.
-          </p>
-          <dl class="about-meta-list" id="about-meta-list"></dl>
-          <svg class="about-wave-accent" viewBox="0 0 280 28" fill="none" aria-hidden="true">
-            <path
-              d="M 2 14 C 36 14, 52 3, 86 14 C 120 25, 138 3, 174 14 C 210 25, 228 6, 278 14"
-              stroke="url(#aboutWaveGrad)"
-              stroke-width="1.5"
-              stroke-linecap="round"
-            />
-            <defs>
-              <linearGradient id="aboutWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#82828c" stop-opacity="0.1"/>
-                <stop offset="50%" stop-color="#f5ebd2" stop-opacity="0.65"/>
-                <stop offset="100%" stop-color="#82828c" stop-opacity="0.1"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </section>
+    <div class="about-profile-panel" id="about-panel-profile" role="tabpanel" aria-labelledby="about-tab-profile" data-about-panel="profile">
+      <div class="about-layout">
+        <div class="about-side-stack">
+          <section class="surface-elevated about-page-card" id="about" aria-labelledby="about-profile-heading">
+            <h2 class="pane-title" id="about-profile-heading">About This Site</h2>
+            <p class="about-text" id="about-text"></p>
+            <p class="about-en-lead" lang="en">
+              Sonido (sound) &amp; Acuerdo (chord) — a quiet personal archive of code, essays, film logs, music, gameplay videos, and virtual worlds.
+            </p>
+            <dl class="about-meta-list" id="about-meta-list"></dl>
+            <svg class="about-wave-accent" viewBox="0 0 280 28" fill="none" aria-hidden="true">
+              <path
+                d="M 2 14 C 36 14, 52 3, 86 14 C 120 25, 138 3, 174 14 C 210 25, 228 6, 278 14"
+                stroke="url(#aboutWaveGrad)"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <defs>
+                <linearGradient id="aboutWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#82828c" stop-opacity="0.1"/>
+                  <stop offset="50%" stop-color="#f5ebd2" stop-opacity="0.65"/>
+                  <stop offset="100%" stop-color="#82828c" stop-opacity="0.1"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </section>
 
-        <section class="surface-elevated about-side-card" aria-labelledby="about-favorites-heading">
-          <h2 class="pane-title" id="about-favorites-heading">Favorites</h2>
-          <dl class="about-meta-list about-meta-list-plain" id="about-favorites-list"></dl>
+          <section class="surface-elevated about-side-card" aria-labelledby="about-favorites-heading">
+            <h2 class="pane-title" id="about-favorites-heading">Favorites</h2>
+            <dl class="about-meta-list about-meta-list-plain" id="about-favorites-list"></dl>
+          </section>
+        </div>
+
+        <section class="surface-elevated about-side-card" aria-labelledby="about-env-heading">
+          <h2 class="pane-title" id="about-env-heading">Environment</h2>
+          <dl class="about-meta-list about-meta-list-plain" id="about-env-list"></dl>
         </section>
       </div>
 
-      <section class="surface-elevated about-side-card" aria-labelledby="about-env-heading">
-        <h2 class="pane-title" id="about-env-heading">Environment</h2>
-        <dl class="about-meta-list about-meta-list-plain" id="about-env-list"></dl>
+      <section class="surface-card about-policy-card" aria-labelledby="about-policy-heading">
+        <h2 class="pane-title" id="about-policy-heading">Privacy &amp; Site Policy</h2>
+        <p class="about-policy-text">
+          本サイトでは、Cookie を使用しないプライバシー配慮型のアクセス解析（Cloudflare Web Analytics）を利用し、個人を特定しない匿名のアクセス統計のみを集計しています。
+        </p>
+        <p class="about-policy-text">
+          Contact フォームから送信された内容は Cloudflare Workers 経由で管理者（Discord）へ通知され、ご連絡への確認・返信以外の目的では使用しません。
+        </p>
+        <p class="about-policy-text">
+          Movie ページの動画再生には YouTube のプライバシー強化モード（<code>youtube-nocookie.com</code>）を使用しています。
+        </p>
       </section>
     </div>
 
@@ -202,19 +217,6 @@
           </a>
         </div>
       </div>
-    </section>
-
-    <section class="surface-card about-policy-card" aria-labelledby="about-policy-heading">
-      <h2 class="pane-title" id="about-policy-heading">Privacy &amp; Site Policy</h2>
-      <p class="about-policy-text">
-        本サイトでは、Cookie を使用しないプライバシー配慮型のアクセス解析（Cloudflare Web Analytics）を利用し、個人を特定しない匿名のアクセス統計のみを集計しています。
-      </p>
-      <p class="about-policy-text">
-        Contact フォームから送信された内容は Cloudflare Workers 経由で管理者（Discord）へ通知され、ご連絡への確認・返信以外の目的では使用しません。
-      </p>
-      <p class="about-policy-text">
-        Movie ページの動画再生には YouTube のプライバシー強化モード（<code>youtube-nocookie.com</code>）を使用しています。
-      </p>
     </section>
   </main>
 

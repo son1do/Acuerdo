@@ -2347,7 +2347,7 @@ button {
   align-items: start;
 }
 
-.about-layout[hidden],
+.about-profile-panel[hidden],
 .about-ff14-panel[hidden] {
   display: none;
 }
@@ -2362,7 +2362,7 @@ button {
 }
 
 .about-ff14-panel.is-entering,
-.about-layout.is-entering {
+.about-profile-panel.is-entering {
   animation: panelReveal 240ms var(--ease-out);
 }
 
