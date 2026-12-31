@@ -110,6 +110,14 @@ window.SONIDO_DATA = {
         "value": "sonido3"
       },
       {
+        "label": "Rank",
+        "value": "Trusted User"
+      },
+      {
+        "label": "Started",
+        "value": "2026/3/30"
+      },
+      {
         "label": "Avatar",
         "value": "真央 · しなの · ルルネ · りりか · にゃもあ · さなしろ · ミルフィ · Nayu · 桔梗 · ムルル · トネール · 墨惺 · 真冬 · アッシュ"
       },
