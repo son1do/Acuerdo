@@ -158,6 +158,42 @@
     activateAboutTab(queryTab || hashTab || "profile", false);
   }
 
+  // About VRChat Avatar Switcher
+  const vrchatMainImg = document.getElementById("about-vrchat-main-img");
+  const vrchatStage = document.getElementById("about-vrchat-stage");
+  const vrchatCounter = document.getElementById("about-vrchat-counter");
+  const vrchatThumbs = Array.from(document.querySelectorAll("[data-vrchat-avatar-idx]"));
+  if (vrchatMainImg && vrchatThumbs.length > 0) {
+    let activeVrchatIdx = 0;
+    const selectVrchatAvatar = (idx) => {
+      const nextIdx = ((idx % vrchatThumbs.length) + vrchatThumbs.length) % vrchatThumbs.length;
+      const btn = vrchatThumbs[nextIdx];
+      const src = btn ? btn.getAttribute("data-vrchat-avatar-src") : "";
+      if (!src) return;
+      activeVrchatIdx = nextIdx;
+      vrchatMainImg.classList.remove("is-switching");
+      void vrchatMainImg.offsetWidth;
+      vrchatMainImg.src = src;
+      vrchatMainImg.alt = `VRChat アバター ${nextIdx + 1}`;
+      vrchatMainImg.classList.add("is-switching");
+      if (vrchatCounter) {
+        vrchatCounter.textContent = `${String(nextIdx + 1).padStart(2, "0")} / ${String(vrchatThumbs.length).padStart(2, "0")}`;
+      }
+      vrchatThumbs.forEach((t, i) => {
+        const active = i === nextIdx;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    };
+
+    vrchatThumbs.forEach((btn, i) => {
+      btn.addEventListener("click", () => selectVrchatAvatar(i));
+    });
+    if (vrchatStage) {
+      vrchatStage.addEventListener("click", () => selectVrchatAvatar(activeVrchatIdx + 1));
+    }
+  }
+
   // Music Playlists Embed Section (#2 Chill search, #3 lazy mount in Home tab, #18 play overlay, #22 platform icons)
   const playlistsGrid = document.getElementById("music-playlists-grid");
   const musicTabPanel = playlistsGrid ? playlistsGrid.closest('[data-content-panel="music"]') : null;

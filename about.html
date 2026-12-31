@@ -221,6 +221,31 @@
     </section>
 
     <section class="surface-elevated about-vrchat-panel" id="about-panel-vrchat" role="tabpanel" aria-labelledby="about-tab-vrchat" data-about-panel="vrchat" hidden>
+      <div class="about-vrchat-showcase">
+        <div class="about-ff14-stage about-vrchat-stage" id="about-vrchat-stage" title="クリックで次のアバターを表示">
+          <div class="about-ff14-glow" aria-hidden="true"></div>
+          <img
+            src="./assets/about/vrchat-avatar-1.webp"
+            alt="VRChat アバター 1"
+            class="about-ff14-character about-vrchat-character"
+            id="about-vrchat-main-img"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="about-vrchat-counter" id="about-vrchat-counter" aria-live="polite">01 / 03</span>
+        </div>
+        <div class="about-avatar-thumbs" role="group" aria-label="VRChat アバター切替">
+          <button type="button" class="about-avatar-thumb is-active" data-vrchat-avatar-idx="0" data-vrchat-avatar-src="./assets/about/vrchat-avatar-1.webp" aria-label="VRChat アバター 1 を表示" aria-pressed="true">
+            <img src="./assets/about/vrchat-avatar-1.webp" alt="" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="1" data-vrchat-avatar-src="./assets/about/vrchat-avatar-2.webp" aria-label="VRChat アバター 2 を表示" aria-pressed="false">
+            <img src="./assets/about/vrchat-avatar-2.webp" alt="" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="2" data-vrchat-avatar-src="./assets/about/vrchat-avatar-3.webp" aria-label="VRChat アバター 3 を表示" aria-pressed="false">
+            <img src="./assets/about/vrchat-avatar-3.webp" alt="" loading="lazy" decoding="async" />
+          </button>
+        </div>
+      </div>
       <div class="about-ff14-info">
         <p class="about-ff14-kicker">VRCHAT</p>
         <h2 class="pane-title" id="about-vrchat-heading">VRChat</h2>

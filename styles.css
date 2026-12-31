@@ -2353,7 +2353,8 @@ button {
   display: none;
 }
 
-.about-ff14-panel {
+.about-ff14-panel,
+.about-vrchat-panel {
   display: grid;
   grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.05fr);
   gap: 32px;
@@ -2362,8 +2363,79 @@ button {
   overflow: hidden;
 }
 
-.about-vrchat-panel {
-  padding: 28px;
+.about-vrchat-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-vrchat-stage {
+  cursor: pointer;
+}
+
+.about-vrchat-character.is-switching {
+  animation: panelReveal 260ms var(--ease-out);
+}
+
+.about-vrchat-counter {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: rgba(8, 8, 10, 0.65);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.about-avatar-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.about-avatar-thumb {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 84px;
+  padding: 6px 6px 2px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(245, 235, 210, 0.04) 100%);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out), background 180ms var(--ease-out);
+}
+
+.about-avatar-thumb img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+  transition: transform 220ms var(--ease-out);
+}
+
+.about-avatar-thumb:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.about-avatar-thumb:hover img {
+  transform: scale(1.06);
+}
+
+.about-avatar-thumb.is-active {
+  border-color: rgba(245, 235, 210, 0.65);
+  background: radial-gradient(circle at 50% 60%, rgba(245, 235, 210, 0.16), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 0 0 1px rgba(245, 235, 210, 0.25);
 }
 
 .about-ff14-panel.is-entering,
@@ -2443,7 +2515,8 @@ button {
 }
 
 @media (max-width: 820px) {
-  .about-ff14-panel {
+  .about-ff14-panel,
+  .about-vrchat-panel {
     grid-template-columns: 1fr;
     padding: 20px;
     gap: 20px;
