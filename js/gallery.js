@@ -680,11 +680,18 @@
       filtered = filtered.filter((s) => (s.date || "").startsWith(currentYear));
     }
 
-    filtered.sort((a, b) =>
-      currentSort === "oldest"
-        ? (a.date || "").localeCompare(b.date || "")
-        : (b.date || "").localeCompare(a.date || "")
-    );
+    filtered.sort((a, b) => {
+      const keyA = a.takenAt || a.date || "";
+      const keyB = b.takenAt || b.date || "";
+      const cmp =
+        currentSort === "oldest"
+          ? keyA.localeCompare(keyB)
+          : keyB.localeCompare(keyA);
+      if (cmp !== 0) return cmp;
+      return currentSort === "oldest"
+        ? (a.image || "").localeCompare(b.image || "")
+        : (b.image || "").localeCompare(a.image || "");
+    });
 
     currentShots = filtered;
     visibleCount = INITIAL_VISIBLE;

@@ -2007,14 +2007,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2027.01.01",
+      "takenAt": "2027.01.01 00:45:11.697",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2027-01-01_00-13-12.915_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2027-01-01_00-13-12.915_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2027-01-01_00-45-11.697_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2027-01-01_00-45-11.697_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2027.01.01",
+      "takenAt": "2027.01.01 00:42:20.238",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2027-01-01_00-42-20.238_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2027-01-01_00-42-20.238_1920x1080.webp"
@@ -2023,78 +2025,25 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2027.01.01",
+      "takenAt": "2027.01.01 00:13:12.915",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2027-01-01_00-45-11.697_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2027-01-01_00-45-11.697_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2027-01-01_00-13-12.915_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2027-01-01_00-13-12.915_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.31",
+      "takenAt": "2026.12.31 23:59:06.705",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_01-04-31.511_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_01-04-31.511_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_23-59-06.705_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_23-59-06.705_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.31",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_02-23-04.093_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_02-23-04.093_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.31",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_02-27-40.180_2560x1440.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_02-27-40.180_2560x1440.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.31",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_02-28-39.222_2560x1440.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_02-28-39.222_2560x1440.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.31",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_02-38-39.018_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_02-38-39.018_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.31",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_22-18-21.250_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_22-18-21.250_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.31",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_22-25-11.157_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_22-25-11.157_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.31",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_23-27-47.970_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_23-27-47.970_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.31",
+      "takenAt": "2026.12.31 23:56:13.518",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_23-56-13.518_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_23-56-13.518_1920x1080.webp"
@@ -2103,14 +2052,79 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.31",
+      "takenAt": "2026.12.31 23:27:47.970",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_23-59-06.705_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_23-59-06.705_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_23-27-47.970_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_23-27-47.970_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.31",
+      "takenAt": "2026.12.31 22:25:11.157",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_22-25-11.157_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_22-25-11.157_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.31",
+      "takenAt": "2026.12.31 22:18:21.250",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_22-18-21.250_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_22-18-21.250_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.31",
+      "takenAt": "2026.12.31 02:38:39.018",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_02-38-39.018_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_02-38-39.018_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.31",
+      "takenAt": "2026.12.31 02:28:39.222",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_02-28-39.222_2560x1440.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_02-28-39.222_2560x1440.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.31",
+      "takenAt": "2026.12.31 02:27:40.180",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_02-27-40.180_2560x1440.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_02-27-40.180_2560x1440.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.31",
+      "takenAt": "2026.12.31 02:23:04.093",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_02-23-04.093_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_02-23-04.093_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.31",
+      "takenAt": "2026.12.31 01:04:31.511",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-31_01-04-31.511_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-31_01-04-31.511_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.30",
+      "takenAt": "2026.12.30 14:42:00.329",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-30_14-42-00.329_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-30_14-42-00.329_1920x1080.webp"
@@ -2119,38 +2133,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.29",
+      "takenAt": "2026.12.29 23:18:56.923",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_22-15-17.295_1080x1920.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_22-15-17.295_1080x1920.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_23-18-56.923_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_23-18-56.923_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.29",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_22-56-32.888_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_22-56-32.888_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.29",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_23-01-54.650_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_23-01-54.650_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.29",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_23-06-14.611_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_23-06-14.611_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.29",
+      "takenAt": "2026.12.29 23:10:46.758",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_23-10-46.758_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_23-10-46.758_1920x1080.webp"
@@ -2159,14 +2151,43 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.29",
+      "takenAt": "2026.12.29 23:06:14.611",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_23-18-56.923_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_23-18-56.923_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_23-06-14.611_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_23-06-14.611_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.29",
+      "takenAt": "2026.12.29 23:01:54.650",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_23-01-54.650_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_23-01-54.650_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.29",
+      "takenAt": "2026.12.29 22:56:32.888",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_22-56-32.888_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_22-56-32.888_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.29",
+      "takenAt": "2026.12.29 22:15:17.295",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-29_22-15-17.295_1080x1920.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-29_22-15-17.295_1080x1920.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.28",
+      "takenAt": "2026.12.28 00:41:25.360",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-28_00-41-25.360_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-28_00-41-25.360_1920x1080.webp"
@@ -2175,46 +2196,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.27",
+      "takenAt": "2026.12.27 23:40:07.704",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_15-59-29.400_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_15-59-29.400_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_23-40-07.704_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_23-40-07.704_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.27",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_16-05-32.239_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_16-05-32.239_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.27",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_16-11-38.965_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_16-11-38.965_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.27",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_16-15-57.921_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_16-15-57.921_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.27",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_22-04-40.369_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_22-04-40.369_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.27",
+      "takenAt": "2026.12.27 22:28:50.034",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_22-28-50.034_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_22-28-50.034_1920x1080.webp"
@@ -2223,70 +2214,70 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.27",
+      "takenAt": "2026.12.27 22:04:40.369",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_23-40-07.704_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_23-40-07.704_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_22-04-40.369_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_22-04-40.369_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.27",
+      "takenAt": "2026.12.27 16:15:57.921",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_16-15-57.921_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_16-15-57.921_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.27",
+      "takenAt": "2026.12.27 16:11:38.965",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_16-11-38.965_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_16-11-38.965_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.27",
+      "takenAt": "2026.12.27 16:05:32.239",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_16-05-32.239_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_16-05-32.239_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.27",
+      "takenAt": "2026.12.27 15:59:29.400",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-27_15-59-29.400_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-27_15-59-29.400_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.25",
+      "takenAt": "2026.12.25 23:46:59.715",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-25_23-46-59.715_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-25_23-46-59.715_1920x1080.webp"
     },
     {
       "title": "",
-      "game": "Final Fantasy XIV",
+      "game": "VRChat",
       "date": "2026.12.24",
+      "takenAt": "2026.12.24 23:33:57.664",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gemini_Generated_Image_c6d9e9b96badf8f9.webp",
-      "thumb": "./assets/thumbs/ff14/Gemini_Generated_Image_c6d9e9b96badf8f9.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_23-33-57.664_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_23-33-57.664_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.24",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_22-15-04.964_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_22-15-04.964_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.24",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_22-41-20.909_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_22-41-20.909_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.24",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_22-42-13.940_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_22-42-13.940_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.24",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_22-56-16.881_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_22-56-16.881_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.24",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_23-00-24.179_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_23-00-24.179_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.24",
+      "takenAt": "2026.12.24 23:22:00.550",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_23-22-00.550_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_23-22-00.550_1920x1080.webp"
@@ -2295,38 +2286,70 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.24",
+      "takenAt": "2026.12.24 23:00:24.179",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_23-33-57.664_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_23-33-57.664_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_23-00-24.179_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_23-00-24.179_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.24",
+      "takenAt": "2026.12.24 22:56:16.881",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_22-56-16.881_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_22-56-16.881_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.24",
+      "takenAt": "2026.12.24 22:42:13.940",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_22-42-13.940_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_22-42-13.940_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.24",
+      "takenAt": "2026.12.24 22:41:20.909",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_22-41-20.909_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_22-41-20.909_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.24",
+      "takenAt": "2026.12.24 22:15:04.964",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-24_22-15-04.964_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-24_22-15-04.964_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.12.24",
+      "takenAt": "2026.12.24 00:00:00.000",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/Gemini_Generated_Image_c6d9e9b96badf8f9.webp",
+      "thumb": "./assets/thumbs/ff14/Gemini_Generated_Image_c6d9e9b96badf8f9.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.23",
+      "takenAt": "2026.12.23 02:11:50.374",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_01-04-19.924_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-23_01-04-19.924_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_02-11-50.374_2048x1440_2.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-23_02-11-50.374_2048x1440_2.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.23",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_01-10-42.231_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-23_01-10-42.231_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.23",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_01-15-55.868_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-23_01-15-55.868_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.23",
+      "takenAt": "2026.12.23 01:22:23.477",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_01-22-23.477_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-23_01-22-23.477_1920x1080.webp"
@@ -2335,14 +2358,34 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.23",
+      "takenAt": "2026.12.23 01:15:55.868",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_02-11-50.374_2048x1440_2.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-23_02-11-50.374_2048x1440_2.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_01-15-55.868_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-23_01-15-55.868_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.23",
+      "takenAt": "2026.12.23 01:10:42.231",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_01-10-42.231_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-23_01-10-42.231_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.23",
+      "takenAt": "2026.12.23 01:04:19.924",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-23_01-04-19.924_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-23_01-04-19.924_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.21",
+      "takenAt": "2026.12.21 01:35:23.993",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-21_01-35-23.993_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-21_01-35-23.993_1920x1080.webp"
@@ -2351,38 +2394,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.20",
+      "takenAt": "2026.12.20 21:12:27.379",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_01-26-50.388_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-20_01-26-50.388_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_21-12-27.379_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-20_21-12-27.379_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.20",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_14-56-21.067_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-20_14-56-21.067_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.20",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_20-29-53.628_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-20_20-29-53.628_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.20",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_20-34-54.504_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-20_20-34-54.504_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.12.20",
+      "takenAt": "2026.12.20 21:01:28.390",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_21-01-28.390_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-20_21-01-28.390_1920x1080.webp"
@@ -2391,14 +2412,43 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.20",
+      "takenAt": "2026.12.20 20:34:54.504",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_21-12-27.379_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-20_21-12-27.379_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_20-34-54.504_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-20_20-34-54.504_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.20",
+      "takenAt": "2026.12.20 20:29:53.628",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_20-29-53.628_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-20_20-29-53.628_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.20",
+      "takenAt": "2026.12.20 14:56:21.067",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_14-56-21.067_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-20_14-56-21.067_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.12.20",
+      "takenAt": "2026.12.20 01:26:50.388",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-12-20_01-26-50.388_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-20_01-26-50.388_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.12.19",
+      "takenAt": "2026.12.19 23:40:52.970",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-12-19_23-40-52.970_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-12-19_23-40-52.970_1920x1080.webp"
@@ -2407,6 +2457,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.12.04",
+      "takenAt": "2026.12.04 02:33:28.039",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20261204_023328_039.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20261204_023328_039.webp"
@@ -2415,6 +2466,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.11.27",
+      "takenAt": "2026.11.27 00:31:56.347",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-11-27_00-31-56.347_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-11-27_00-31-56.347_1920x1080.webp"
@@ -2423,6 +2475,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.11.23",
+      "takenAt": "2026.11.23 23:36:24.987",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-11-23_23-36-24.987_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-11-23_23-36-24.987_1920x1080.webp"
@@ -2431,14 +2484,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.11.18",
+      "takenAt": "2026.11.18 02:39:37.034",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-11-18_02-28-00.141_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-11-18_02-28-00.141_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-11-18_02-39-37.034_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-11-18_02-39-37.034_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.11.18",
+      "takenAt": "2026.11.18 02:34:38.412",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-11-18_02-34-38.412_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-11-18_02-34-38.412_1920x1080.webp"
@@ -2447,14 +2502,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.11.18",
+      "takenAt": "2026.11.18 02:28:00.141",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-11-18_02-39-37.034_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-11-18_02-39-37.034_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-11-18_02-28-00.141_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-11-18_02-28-00.141_1920x1080.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.11.17",
+      "takenAt": "2026.11.17 07:08:58.936",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20261117_070858_936.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20261117_070858_936.webp"
@@ -2463,22 +2520,25 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.11.14",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-11-14_00-25-33.286_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-11-14_00-25-33.286_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.11.14",
+      "takenAt": "2026.11.14 00:42:44.041",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-11-14_00-42-44.041_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-11-14_00-42-44.041_1920x1080.webp"
     },
     {
       "title": "",
+      "game": "VRChat",
+      "date": "2026.11.14",
+      "takenAt": "2026.11.14 00:25:33.286",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-11-14_00-25-33.286_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-11-14_00-25-33.286_1920x1080.webp"
+    },
+    {
+      "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.11.10",
+      "takenAt": "2026.11.10 20:48:23.787",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20261110_204823_787.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20261110_204823_787.webp"
@@ -2487,6 +2547,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.10.29",
+      "takenAt": "2026.10.29 00:45:19.657",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20261029_004519_657.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20261029_004519_657.webp"
@@ -2495,6 +2556,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.10.07",
+      "takenAt": "2026.10.07 23:16:36.476",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-10-07_23-16-36.476_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-10-07_23-16-36.476_1920x1080.webp"
@@ -2503,6 +2565,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.10.05",
+      "takenAt": "2026.10.05 01:29:57.344",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-10-05_01-29-57.344_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-10-05_01-29-57.344_1920x1080.webp"
@@ -2511,6 +2574,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.09.27",
+      "takenAt": "2026.09.27 01:31:52.702",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-09-27_01-31-52.702_1080x1920.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-09-27_01-31-52.702_1080x1920.webp"
@@ -2519,14 +2583,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.09.21",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-09-21_06-09-00.787_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-09-21_06-09-00.787_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.09.21",
+      "takenAt": "2026.09.21 07:00:16.114",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-09-21_07-00-16.114_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-09-21_07-00-16.114_1920x1080.webp"
@@ -2534,7 +2591,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
+      "date": "2026.09.21",
+      "takenAt": "2026.09.21 06:09:00.787",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-09-21_06-09-00.787_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-09-21_06-09-00.787_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.09.19",
+      "takenAt": "2026.09.19 07:46:39.349",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-09-19_07-46-39.349_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-09-19_07-46-39.349_1920x1080.webp"
@@ -2543,6 +2610,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.09.17",
+      "takenAt": "2026.09.17 23:34:45.835",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20260917_233445_835.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20260917_233445_835.webp"
@@ -2551,6 +2619,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.09.16",
+      "takenAt": "2026.09.16 01:10:30.222",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-09-16_01-10-30.222_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-09-16_01-10-30.222_1920x1080.webp"
@@ -2559,14 +2628,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.09.13",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/38c012e7-9069-4d8c-b40d-310951912085.webp",
-      "thumb": "./assets/thumbs/vrchat/38c012e7-9069-4d8c-b40d-310951912085.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.09.13",
+      "takenAt": "2026.09.13 05:54:38.154",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-09-13_05-54-38.154_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-09-13_05-54-38.154_1920x1080.webp"
@@ -2574,7 +2636,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
+      "date": "2026.09.13",
+      "takenAt": "2026.09.13 00:00:00.000",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/38c012e7-9069-4d8c-b40d-310951912085.webp",
+      "thumb": "./assets/thumbs/vrchat/38c012e7-9069-4d8c-b40d-310951912085.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.09.12",
+      "takenAt": "2026.09.12 04:42:34.002",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-09-12_04-42-34.002_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-09-12_04-42-34.002_1920x1080.webp"
@@ -2583,6 +2655,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.09.05",
+      "takenAt": "2026.09.05 00:00:41.177",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-09-05_00-00-41.177_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-09-05_00-00-41.177_1920x1080.webp"
@@ -2591,6 +2664,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.09.04",
+      "takenAt": "2026.09.04 23:45:14.533",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-09-04_23-45-14.533_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-09-04_23-45-14.533_1920x1080.webp"
@@ -2599,38 +2673,43 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.08.14",
+      "takenAt": "2026.08.14 01:19:19.835",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-08-14_01-19-19.835_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-08-14_01-19-19.835_1920x1080.webp"
     },
     {
       "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.08.13",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/ffxiv_20260813_001034_750.webp",
-      "thumb": "./assets/thumbs/ff14/ffxiv_20260813_001034_750.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2026.08.13",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/ffxiv_20260813_001541_912.webp",
-      "thumb": "./assets/thumbs/ff14/ffxiv_20260813_001541_912.webp"
-    },
-    {
-      "title": "",
       "game": "VRChat",
       "date": "2026.08.13",
+      "takenAt": "2026.08.13 22:50:24.152",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-08-13_22-50-24.152_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-08-13_22-50-24.152_1920x1080.webp"
     },
     {
       "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.08.13",
+      "takenAt": "2026.08.13 00:15:41.912",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20260813_001541_912.webp",
+      "thumb": "./assets/thumbs/ff14/ffxiv_20260813_001541_912.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2026.08.13",
+      "takenAt": "2026.08.13 00:10:34.750",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20260813_001034_750.webp",
+      "thumb": "./assets/thumbs/ff14/ffxiv_20260813_001034_750.webp"
+    },
+    {
+      "title": "",
       "game": "VRChat",
       "date": "2026.08.06",
+      "takenAt": "2026.08.06 01:27:25.898",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-08-06_01-27-25.898_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-08-06_01-27-25.898_1920x1080.webp"
@@ -2639,6 +2718,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.07.30",
+      "takenAt": "2026.07.30 00:18:46.607",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-07-30_00-18-46.607_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-07-30_00-18-46.607_1920x1080.webp"
@@ -2647,14 +2727,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.07.29",
+      "takenAt": "2026.07.29 23:49:37.613",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-07-29_01-10-49.097_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-07-29_01-10-49.097_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-07-29_23-49-37.613_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-07-29_23-49-37.613_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.07.29",
+      "takenAt": "2026.07.29 23:41:42.528",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-07-29_23-41-42.528_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-07-29_23-41-42.528_1920x1080.webp"
@@ -2663,14 +2745,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.07.29",
+      "takenAt": "2026.07.29 01:10:49.097",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-07-29_23-49-37.613_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-07-29_23-49-37.613_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-07-29_01-10-49.097_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-07-29_01-10-49.097_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.07.18",
+      "takenAt": "2026.07.18 03:20:55.900",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-07-18_03-20-55.900_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-07-18_03-20-55.900_1920x1080.webp"
@@ -2679,14 +2763,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.07.07",
+      "takenAt": "2026.07.07 21:43:29.984",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-07-07_21-40-19.162_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-07-07_21-40-19.162_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-07-07_21-43-29.984_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-07-07_21-43-29.984_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.07.07",
+      "takenAt": "2026.07.07 21:41:18.561",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-07-07_21-41-18.561_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-07-07_21-41-18.561_1920x1080.webp"
@@ -2695,14 +2781,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.07.07",
+      "takenAt": "2026.07.07 21:40:19.162",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-07-07_21-43-29.984_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-07-07_21-43-29.984_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-07-07_21-40-19.162_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-07-07_21-40-19.162_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.06.11",
+      "takenAt": "2026.06.11 01:41:25.908",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-06-11_01-41-25.908_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-06-11_01-41-25.908_1920x1080.webp"
@@ -2711,6 +2799,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.06.09",
+      "takenAt": "2026.06.09 00:45:56.417",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-06-09_00-45-56.417_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-06-09_00-45-56.417_1920x1080.webp"
@@ -2719,14 +2808,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.06.08",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-06-08_01-20-20.018_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-06-08_01-20-20.018_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.06.08",
+      "takenAt": "2026.06.08 01:44:24.176",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-06-08_01-44-24.176_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-06-08_01-44-24.176_1920x1080.webp"
@@ -2734,7 +2816,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
+      "date": "2026.06.08",
+      "takenAt": "2026.06.08 01:20:20.018",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-06-08_01-20-20.018_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-06-08_01-20-20.018_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.06.04",
+      "takenAt": "2026.06.04 01:33:04.230",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-06-04_01-33-04.230_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-06-04_01-33-04.230_1920x1080.webp"
@@ -2743,6 +2835,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.06.02",
+      "takenAt": "2026.06.02 01:21:33.669",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-06-02_01-21-33.669_1080x1920.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-06-02_01-21-33.669_1080x1920.webp"
@@ -2751,14 +2844,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.06.01",
+      "takenAt": "2026.06.01 22:51:48.040",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-06-01_02-36-48.073_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-06-01_02-36-48.073_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-06-01_22-51-48.040_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-06-01_22-51-48.040_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.06.01",
+      "takenAt": "2026.06.01 22:37:24.043",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-06-01_22-37-24.043_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-06-01_22-37-24.043_1920x1080.webp"
@@ -2767,22 +2862,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.06.01",
+      "takenAt": "2026.06.01 02:36:48.073",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-06-01_22-51-48.040_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-06-01_22-51-48.040_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-06-01_02-36-48.073_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-06-01_02-36-48.073_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.28",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-28_03-16-22.854_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-28_03-16-22.854_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.28",
+      "takenAt": "2026.05.28 03:33:55.260",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-28_03-33-55.260_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-28_03-33-55.260_1920x1080.webp"
@@ -2790,79 +2879,26 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
-      "date": "2026.05.27",
+      "date": "2026.05.28",
+      "takenAt": "2026.05.28 03:16:22.854",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-00-51.301_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-00-51.301_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-28_03-16-22.854_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-28_03-16-22.854_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.27",
+      "takenAt": "2026.05.27 02:33:22.272",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-05-13.325_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-05-13.325_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_02-33-22.272_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_02-33-22.272_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.27",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-06-59.216_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-06-59.216_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.27",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-08-52.129_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-08-52.129_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.27",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-09-17.336_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-09-17.336_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.27",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-09-33.280_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-09-33.280_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.27",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-19-54.967_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-19-54.967_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.27",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-24-12.907_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-24-12.907_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.27",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_02-16-13.246_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_02-16-13.246_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.27",
+      "takenAt": "2026.05.27 02:32:59.726",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_02-32-59.726_1080x1920.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_02-32-59.726_1080x1920.webp"
@@ -2871,22 +2907,88 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.27",
+      "takenAt": "2026.05.27 02:16:13.246",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_02-33-22.272_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_02-33-22.272_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_02-16-13.246_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_02-16-13.246_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "takenAt": "2026.05.27 01:24:12.907",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-24-12.907_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-24-12.907_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "takenAt": "2026.05.27 01:19:54.967",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-19-54.967_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-19-54.967_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "takenAt": "2026.05.27 01:09:33.280",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-09-33.280_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-09-33.280_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "takenAt": "2026.05.27 01:09:17.336",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-09-17.336_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-09-17.336_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "takenAt": "2026.05.27 01:08:52.129",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-08-52.129_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-08-52.129_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "takenAt": "2026.05.27 01:06:59.216",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-06-59.216_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-06-59.216_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "takenAt": "2026.05.27 01:05:13.325",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-05-13.325_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-05-13.325_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.27",
+      "takenAt": "2026.05.27 01:00:51.301",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-27_01-00-51.301_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-27_01-00-51.301_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.25",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-25_00-41-09.226_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-25_00-41-09.226_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.25",
+      "takenAt": "2026.05.25 00:53:14.501",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-25_00-53-14.501_1080x1920.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-25_00-53-14.501_1080x1920.webp"
@@ -2894,7 +2996,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
+      "date": "2026.05.25",
+      "takenAt": "2026.05.25 00:41:09.226",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-25_00-41-09.226_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-25_00-41-09.226_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.05.22",
+      "takenAt": "2026.05.22 00:35:40.987",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-22_00-35-40.987_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-22_00-35-40.987_1920x1080.webp"
@@ -2903,14 +3015,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.18",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-18_23-44-38.649_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-18_23-44-38.649_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.18",
+      "takenAt": "2026.05.18 23:47:07.383",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-18_23-47-07.383_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-18_23-47-07.383_1920x1080.webp"
@@ -2918,15 +3023,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
-      "date": "2026.05.17",
+      "date": "2026.05.18",
+      "takenAt": "2026.05.18 23:44:38.649",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-17_16-55-21.901_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-17_16-55-21.901_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-18_23-44-38.649_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-18_23-44-38.649_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.17",
+      "takenAt": "2026.05.17 17:11:24.314",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-17_17-11-24.314_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-17_17-11-24.314_1920x1080.webp"
@@ -2934,7 +3041,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
+      "date": "2026.05.17",
+      "takenAt": "2026.05.17 16:55:21.901",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-17_16-55-21.901_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-17_16-55-21.901_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.05.15",
+      "takenAt": "2026.05.15 01:59:39.573",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-15_01-59-39.573_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-15_01-59-39.573_1920x1080.webp"
@@ -2943,6 +3060,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.14",
+      "takenAt": "2026.05.14 02:23:39.986",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-14_02-23-39.986_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-14_02-23-39.986_1920x1080.webp"
@@ -2951,30 +3069,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.12",
+      "takenAt": "2026.05.12 02:19:30.520",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-14-12.775_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-12_02-14-12.775_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-19-30.520_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-12_02-19-30.520_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.12",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-15-07.869_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-12_02-15-07.869_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.12",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-17-41.945_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-12_02-17-41.945_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.12",
+      "takenAt": "2026.05.12 02:18:31.333",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-18-31.333_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-12_02-18-31.333_1920x1080.webp"
@@ -2983,38 +3087,43 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.12",
+      "takenAt": "2026.05.12 02:17:41.945",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-19-30.520_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-12_02-19-30.520_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-17-41.945_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-12_02-17-41.945_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.12",
+      "takenAt": "2026.05.12 02:15:07.869",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-15-07.869_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-12_02-15-07.869_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.12",
+      "takenAt": "2026.05.12 02:14:12.775",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-12_02-14-12.775_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-12_02-14-12.775_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.10",
+      "takenAt": "2026.05.10 23:27:36.948",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_16-59-08.921_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-10_16-59-08.921_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_23-27-36.948_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-10_23-27-36.948_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.10",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_17-37-33.453_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-10_17-37-33.453_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.10",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_19-30-20.635_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-10_19-30-20.635_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.10",
+      "takenAt": "2026.05.10 20:45:53.162",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_20-45-53.162_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-10_20-45-53.162_1920x1080.webp"
@@ -3023,46 +3132,43 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.10",
+      "takenAt": "2026.05.10 19:30:20.635",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_23-27-36.948_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-10_23-27-36.948_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_19-30-20.635_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-10_19-30-20.635_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.10",
+      "takenAt": "2026.05.10 17:37:33.453",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_17-37-33.453_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-10_17-37-33.453_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.10",
+      "takenAt": "2026.05.10 16:59:08.921",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-10_16-59-08.921_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-10_16-59-08.921_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.09",
+      "takenAt": "2026.05.09 02:52:35.382",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_01-34-48.496_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-09_01-34-48.496_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_02-52-35.382_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-09_02-52-35.382_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.09",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_01-42-53.846_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-09_01-42-53.846_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.09",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_02-06-02.510_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-09_02-06-02.510_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.09",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_02-29-08.306_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-09_02-29-08.306_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.09",
+      "takenAt": "2026.05.09 02:43:14.576",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_02-43-14.576_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-09_02-43-14.576_1920x1080.webp"
@@ -3071,14 +3177,43 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.09",
+      "takenAt": "2026.05.09 02:29:08.306",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_02-52-35.382_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-09_02-52-35.382_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_02-29-08.306_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-09_02-29-08.306_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.09",
+      "takenAt": "2026.05.09 02:06:02.510",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_02-06-02.510_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-09_02-06-02.510_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.09",
+      "takenAt": "2026.05.09 01:42:53.846",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_01-42-53.846_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-09_01-42-53.846_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.05.09",
+      "takenAt": "2026.05.09 01:34:48.496",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-09_01-34-48.496_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-09_01-34-48.496_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.08",
+      "takenAt": "2026.05.08 23:25:41.702",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-08_23-25-41.702_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-08_23-25-41.702_1920x1080.webp"
@@ -3087,14 +3222,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.07",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-07_20-52-52.047_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-07_20-52-52.047_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.05.07",
+      "takenAt": "2026.05.07 20:57:13.142",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-07_20-57-13.142_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-07_20-57-13.142_1920x1080.webp"
@@ -3102,7 +3230,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
+      "date": "2026.05.07",
+      "takenAt": "2026.05.07 20:52:52.047",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-07_20-52-52.047_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-07_20-52-52.047_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.05.06",
+      "takenAt": "2026.05.06 04:02:04.453",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-06_04-02-04.453_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-06_04-02-04.453_1920x1080.webp"
@@ -3111,14 +3249,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.05",
+      "takenAt": "2026.05.05 03:51:21.420",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-05_03-31-14.167_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-05_03-31-14.167_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-05_03-51-21.420_1080x1920.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-05_03-51-21.420_1080x1920.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.05",
+      "takenAt": "2026.05.05 03:40:46.439",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-05_03-40-46.439_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-05_03-40-46.439_1920x1080.webp"
@@ -3127,14 +3267,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.05",
+      "takenAt": "2026.05.05 03:31:14.167",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-05_03-51-21.420_1080x1920.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-05_03-51-21.420_1080x1920.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-05_03-31-14.167_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-05_03-31-14.167_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.03",
+      "takenAt": "2026.05.03 03:20:55.986",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-03_03-20-55.986_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-03_03-20-55.986_1920x1080.webp"
@@ -3143,14 +3285,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.02",
+      "takenAt": "2026.05.02 04:08:30.580",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-02_02-59-40.524_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-02_02-59-40.524_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-02_04-08-30.580_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-02_04-08-30.580_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.02",
+      "takenAt": "2026.05.02 03:29:51.374",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-02_03-29-51.374_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-02_03-29-51.374_1920x1080.webp"
@@ -3159,14 +3303,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.02",
+      "takenAt": "2026.05.02 02:59:40.524",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-05-02_04-08-30.580_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-02_04-08-30.580_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-05-02_02-59-40.524_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-02_02-59-40.524_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.05.01",
+      "takenAt": "2026.05.01 00:36:38.227",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-05-01_00-36-38.227_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-05-01_00-36-38.227_1920x1080.webp"
@@ -3175,22 +3321,25 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.30",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-30_03-43-52.574_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-30_03-43-52.574_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.30",
+      "takenAt": "2026.04.30 22:58:09.369",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-30_22-58-09.369_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-30_22-58-09.369_1920x1080.webp"
     },
     {
       "title": "",
+      "game": "VRChat",
+      "date": "2026.04.30",
+      "takenAt": "2026.04.30 03:43:52.574",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-30_03-43-52.574_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-30_03-43-52.574_1920x1080.webp"
+    },
+    {
+      "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.04.29",
+      "takenAt": "2026.04.29 23:04:40.545",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20260429_230440_545.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20260429_230440_545.webp"
@@ -3199,38 +3348,43 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.27",
+      "takenAt": "2026.04.27 01:53:30.525",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-27_01-53-30.525_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-27_01-53-30.525_1920x1080.webp"
     },
     {
       "title": "",
-      "game": "Final Fantasy XIV",
+      "game": "VRChat",
       "date": "2026.04.26",
+      "takenAt": "2026.04.26 23:32:16.432",
       "caption": "",
-      "image": "./assets/screenshots/ff14/ffxiv_20260426_174310_101.webp",
-      "thumb": "./assets/thumbs/ff14/ffxiv_20260426_174310_101.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-26_23-32-16.432_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-26_23-32-16.432_1920x1080.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2026.04.26",
+      "takenAt": "2026.04.26 18:01:41.077",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20260426_180141_077.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20260426_180141_077.webp"
     },
     {
       "title": "",
-      "game": "VRChat",
+      "game": "Final Fantasy XIV",
       "date": "2026.04.26",
+      "takenAt": "2026.04.26 17:43:10.101",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-26_00-13-18.307_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-26_00-13-18.307_1920x1080.webp"
+      "image": "./assets/screenshots/ff14/ffxiv_20260426_174310_101.webp",
+      "thumb": "./assets/thumbs/ff14/ffxiv_20260426_174310_101.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.26",
+      "takenAt": "2026.04.26 01:31:33.128",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-26_01-31-33.128_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-26_01-31-33.128_1920x1080.webp"
@@ -3239,14 +3393,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.26",
+      "takenAt": "2026.04.26 00:13:18.307",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-26_23-32-16.432_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-26_23-32-16.432_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-26_00-13-18.307_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-26_00-13-18.307_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.25",
+      "takenAt": "2026.04.25 23:54:31.050",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-25_23-54-31.050_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-25_23-54-31.050_1920x1080.webp"
@@ -3255,14 +3411,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.24",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-24_01-00-43.699_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-24_01-00-43.699_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.24",
+      "takenAt": "2026.04.24 01:52:42.650",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-24_01-52-42.650_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-24_01-52-42.650_1920x1080.webp"
@@ -3270,31 +3419,26 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
-      "date": "2026.04.23",
+      "date": "2026.04.24",
+      "takenAt": "2026.04.24 01:00:43.699",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_00-33-45.844_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-23_00-33-45.844_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-24_01-00-43.699_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-24_01-00-43.699_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.23",
+      "takenAt": "2026.04.23 01:48:30.791",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_01-03-41.953_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-23_01-03-41.953_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_01-48-30.791_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-23_01-48-30.791_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.23",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_01-28-37.888_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-23_01-28-37.888_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.23",
+      "takenAt": "2026.04.23 01:32:27.847",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_01-32-27.847_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-23_01-32-27.847_1920x1080.webp"
@@ -3303,22 +3447,34 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.23",
+      "takenAt": "2026.04.23 01:28:37.888",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_01-48-30.791_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-23_01-48-30.791_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_01-28-37.888_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-23_01-28-37.888_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.23",
+      "takenAt": "2026.04.23 01:03:41.953",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_01-03-41.953_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-23_01-03-41.953_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.23",
+      "takenAt": "2026.04.23 00:33:45.844",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-23_00-33-45.844_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-23_00-33-45.844_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.22",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-22_01-12-42.217_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-22_01-12-42.217_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.22",
+      "takenAt": "2026.04.22 22:28:40.401",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-22_22-28-40.401_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-22_22-28-40.401_1920x1080.webp"
@@ -3326,15 +3482,26 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
-      "date": "2026.04.20",
+      "date": "2026.04.22",
+      "takenAt": "2026.04.22 01:12:42.217",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-20_01-03-26.036_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-20_01-03-26.036_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-22_01-12-42.217_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-22_01-12-42.217_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.20",
+      "takenAt": "2026.04.20 02:18:12.194",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-20_02-18-12.194_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-20_02-18-12.194_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.20",
+      "takenAt": "2026.04.20 02:14:25.851",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-20_02-14-25.851_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-20_02-14-25.851_1920x1080.webp"
@@ -3343,54 +3510,25 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.20",
+      "takenAt": "2026.04.20 01:03:26.036",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-20_02-18-12.194_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-20_02-18-12.194_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-20_01-03-26.036_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-20_01-03-26.036_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.18",
+      "takenAt": "2026.04.18 22:27:52.855",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_03-04-27.548_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_03-04-27.548_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-27-52.855_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_22-27-52.855_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.18",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_18-11-32.124_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_18-11-32.124_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.18",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_18-40-57.578_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_18-40-57.578_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.18",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-05-59.706_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_22-05-59.706_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.18",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-08-56.799_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_22-08-56.799_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.18",
+      "takenAt": "2026.04.18 22:10:52.575",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-10-52.575_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_22-10-52.575_1920x1080.webp"
@@ -3399,22 +3537,52 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.18",
+      "takenAt": "2026.04.18 22:08:56.799",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-27-52.855_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_22-27-52.855_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-08-56.799_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_22-08-56.799_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "takenAt": "2026.04.18 22:05:59.706",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_22-05-59.706_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_22-05-59.706_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "takenAt": "2026.04.18 18:40:57.578",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_18-40-57.578_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_18-40-57.578_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "takenAt": "2026.04.18 18:11:32.124",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_18-11-32.124_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_18-11-32.124_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.18",
+      "takenAt": "2026.04.18 03:04:27.548",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-18_03-04-27.548_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-18_03-04-27.548_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.17",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-17_20-27-39.143_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-17_20-27-39.143_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.17",
+      "takenAt": "2026.04.17 21:30:39.428",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-17_21-30-39.428_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-17_21-30-39.428_1920x1080.webp"
@@ -3422,7 +3590,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
+      "date": "2026.04.17",
+      "takenAt": "2026.04.17 20:27:39.143",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-17_20-27-39.143_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-17_20-27-39.143_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.04.16",
+      "takenAt": "2026.04.16 00:46:45.254",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-16_00-46-45.254_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-16_00-46-45.254_1920x1080.webp"
@@ -3431,14 +3609,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.15",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-15_00-32-39.246_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-15_00-32-39.246_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.15",
+      "takenAt": "2026.04.15 00:37:37.013",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-15_00-37-37.013_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-15_00-37-37.013_1920x1080.webp"
@@ -3446,63 +3617,26 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
-      "date": "2026.04.14",
+      "date": "2026.04.15",
+      "takenAt": "2026.04.15 00:32:39.246",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_00-50-15.309_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_00-50-15.309_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-15_00-32-39.246_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-15_00-32-39.246_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.14",
+      "takenAt": "2026.04.14 22:37:37.991",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-03-55.130_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_01-03-55.130_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_22-37-37.991_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_22-37-37.991_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.14",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-11-39.114_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_01-11-39.114_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.14",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-16-44.694_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_01-16-44.694_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.14",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-18-36.946_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_01-18-36.946_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.14",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-27-08.908_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_01-27-08.908_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.14",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_22-31-32.319_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_22-31-32.319_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.14",
+      "takenAt": "2026.04.14 22:32:21.977",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_22-32-21.977_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_22-32-21.977_1920x1080.webp"
@@ -3511,22 +3645,79 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.14",
+      "takenAt": "2026.04.14 22:31:32.319",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_22-37-37.991_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_22-37-37.991_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_22-31-32.319_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_22-31-32.319_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "takenAt": "2026.04.14 01:27:08.908",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-27-08.908_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_01-27-08.908_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "takenAt": "2026.04.14 01:18:36.946",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-18-36.946_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_01-18-36.946_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "takenAt": "2026.04.14 01:16:44.694",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-16-44.694_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_01-16-44.694_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "takenAt": "2026.04.14 01:11:39.114",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-11-39.114_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_01-11-39.114_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "takenAt": "2026.04.14 01:03:55.130",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_01-03-55.130_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_01-03-55.130_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.14",
+      "takenAt": "2026.04.14 00:50:15.309",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-14_00-50-15.309_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-14_00-50-15.309_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.13",
+      "takenAt": "2026.04.13 02:10:54.963",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/Nyamoa_sleep.webp",
-      "thumb": "./assets/thumbs/vrchat/Nyamoa_sleep.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-13_02-10-54.963_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-13_02-10-54.963_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.13",
+      "takenAt": "2026.04.13 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/vrchat/Shinano_Aristocratic_Uniform.webp",
       "thumb": "./assets/thumbs/vrchat/Shinano_Aristocratic_Uniform.webp"
@@ -3535,22 +3726,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.13",
+      "takenAt": "2026.04.13 00:00:00.000",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-13_02-10-54.963_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-13_02-10-54.963_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/Nyamoa_sleep.webp",
+      "thumb": "./assets/thumbs/vrchat/Nyamoa_sleep.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.12",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-12_00-38-33.046_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-12_00-38-33.046_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.12",
+      "takenAt": "2026.04.12 00:41:02.189",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-12_00-41-02.189_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-12_00-41-02.189_1920x1080.webp"
@@ -3558,15 +3743,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
-      "date": "2026.04.11",
+      "date": "2026.04.12",
+      "takenAt": "2026.04.12 00:38:33.046",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/Mao_nox_cade.webp",
-      "thumb": "./assets/thumbs/vrchat/Mao_nox_cade.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-12_00-38-33.046_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-12_00-38-33.046_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.11",
+      "takenAt": "2026.04.11 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/vrchat/Nyamoa_yuttariLooseClap.webp",
       "thumb": "./assets/thumbs/vrchat/Nyamoa_yuttariLooseClap.webp"
@@ -3574,47 +3761,26 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
-      "date": "2026.04.10",
+      "date": "2026.04.11",
+      "takenAt": "2026.04.11 00:00:00.000",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_03-41-00.367_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_03-41-00.367_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/Mao_nox_cade.webp",
+      "thumb": "./assets/thumbs/vrchat/Mao_nox_cade.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.10",
+      "takenAt": "2026.04.10 23:06:23.836",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_21-59-44.040_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_21-59-44.040_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_23-06-23.836_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_23-06-23.836_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.10",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_22-01-59.940_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_22-01-59.940_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.10",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_22-04-44.971_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_22-04-44.971_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.10",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_22-18-25.407_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_22-18-25.407_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.10",
+      "takenAt": "2026.04.10 22:34:30.624",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_22-34-30.624_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_22-34-30.624_1920x1080.webp"
@@ -3623,22 +3789,52 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.10",
+      "takenAt": "2026.04.10 22:18:25.407",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_23-06-23.836_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_23-06-23.836_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_22-18-25.407_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_22-18-25.407_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "takenAt": "2026.04.10 22:04:44.971",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_22-04-44.971_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_22-04-44.971_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "takenAt": "2026.04.10 22:01:59.940",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_22-01-59.940_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_22-01-59.940_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "takenAt": "2026.04.10 21:59:44.040",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_21-59-44.040_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_21-59-44.040_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
+      "date": "2026.04.10",
+      "takenAt": "2026.04.10 03:41:00.367",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-10_03-41-00.367_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-10_03-41-00.367_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.09",
-      "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-04-09_00-07-28.148_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-09_00-07-28.148_1920x1080.webp"
-    },
-    {
-      "title": "",
-      "game": "VRChat",
-      "date": "2026.04.09",
+      "takenAt": "2026.04.09 01:09:04.107",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-09_01-09-04.107_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-09_01-09-04.107_1920x1080.webp"
@@ -3646,7 +3842,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "VRChat",
+      "date": "2026.04.09",
+      "takenAt": "2026.04.09 00:07:28.148",
+      "caption": "",
+      "image": "./assets/screenshots/vrchat/VRChat_2026-04-09_00-07-28.148_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-09_00-07-28.148_1920x1080.webp"
+    },
+    {
+      "title": "",
+      "game": "VRChat",
       "date": "2026.04.08",
+      "takenAt": "2026.04.08 22:14:53.601",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-04-08_22-14-53.601_1920x1080.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-04-08_22-14-53.601_1920x1080.webp"
@@ -3655,6 +3861,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.04.07",
+      "takenAt": "2026.04.07 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/vrchat/mao_military.webp",
       "thumb": "./assets/thumbs/vrchat/mao_military.webp"
@@ -3663,14 +3870,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.03.30",
+      "takenAt": "2026.03.30 23:09:25.689",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-03-30_23-03-18.011_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-03-30_23-03-18.011_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-03-30_23-09-25.689_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-03-30_23-09-25.689_1920x1080.webp"
     },
     {
       "title": "",
       "game": "VRChat",
       "date": "2026.03.30",
+      "takenAt": "2026.03.30 23:08:55.411",
       "caption": "",
       "image": "./assets/screenshots/vrchat/VRChat_2026-03-30_23-08-55.411_1080x1920.webp",
       "thumb": "./assets/thumbs/vrchat/VRChat_2026-03-30_23-08-55.411_1080x1920.webp"
@@ -3679,14 +3888,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "VRChat",
       "date": "2026.03.30",
+      "takenAt": "2026.03.30 23:03:18.011",
       "caption": "",
-      "image": "./assets/screenshots/vrchat/VRChat_2026-03-30_23-09-25.689_1920x1080.webp",
-      "thumb": "./assets/thumbs/vrchat/VRChat_2026-03-30_23-09-25.689_1920x1080.webp"
+      "image": "./assets/screenshots/vrchat/VRChat_2026-03-30_23-03-18.011_1920x1080.webp",
+      "thumb": "./assets/thumbs/vrchat/VRChat_2026-03-30_23-03-18.011_1920x1080.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.12.31",
+      "takenAt": "2025.12.31 21:02:09.137",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20251231_210209_137.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20251231_210209_137.webp"
@@ -3695,14 +3906,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.12.20",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/2025-12-20_00-26-28-614_Wifi_Style2.webp",
-      "thumb": "./assets/thumbs/ff14/2025-12-20_00-26-28-614_Wifi_Style2.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2025.12.20",
+      "takenAt": "2025.12.20 00:28:39.053",
       "caption": "",
       "image": "./assets/screenshots/ff14/2025-12-20_00-28-39-053_OkamiClarity.webp",
       "thumb": "./assets/thumbs/ff14/2025-12-20_00-28-39-053_OkamiClarity.webp"
@@ -3710,15 +3914,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "Final Fantasy XIV",
-      "date": "2025.12.19",
+      "date": "2025.12.20",
+      "takenAt": "2025.12.20 00:26:28.614",
       "caption": "",
-      "image": "./assets/screenshots/ff14/2025-12-19_22-17-28-269_Wifi_Style2.webp",
-      "thumb": "./assets/thumbs/ff14/2025-12-19_22-17-28-269_Wifi_Style2.webp"
+      "image": "./assets/screenshots/ff14/2025-12-20_00-26-28-614_Wifi_Style2.webp",
+      "thumb": "./assets/thumbs/ff14/2025-12-20_00-26-28-614_Wifi_Style2.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.12.19",
+      "takenAt": "2025.12.19 22:20:02.220",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20251219_222002_220.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20251219_222002_220.webp"
@@ -3726,7 +3932,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "Final Fantasy XIV",
+      "date": "2025.12.19",
+      "takenAt": "2025.12.19 22:17:28.269",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-12-19_22-17-28-269_Wifi_Style2.webp",
+      "thumb": "./assets/thumbs/ff14/2025-12-19_22-17-28-269_Wifi_Style2.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
       "date": "2025.11.26",
+      "takenAt": "2025.11.26 23:46:08.003",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20251126_234608_003.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20251126_234608_003.webp"
@@ -3735,6 +3951,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.11.20",
+      "takenAt": "2025.11.20 00:20:28.469",
       "caption": "",
       "image": "./assets/screenshots/ff14/2025-11-20_00-20-28-469_OkamiClarity.webp",
       "thumb": "./assets/thumbs/ff14/2025-11-20_00-20-28-469_OkamiClarity.webp"
@@ -3743,6 +3960,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.11.15",
+      "takenAt": "2025.11.15 02:16:48.734",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20251115_021648_734.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20251115_021648_734.webp"
@@ -3751,38 +3969,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
+      "takenAt": "2025.10.28 00:00:00.000",
       "caption": "",
-      "image": "./assets/screenshots/ff14/GjcFAk-bwAAYJeS.webp",
-      "thumb": "./assets/thumbs/ff14/GjcFAk-bwAAYJeS.webp"
+      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
+      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/GjcFAk4aYAAAuoU.webp",
-      "thumb": "./assets/thumbs/ff14/GjcFAk4aYAAAuoU.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2025.10.28",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/Gmxr7pobwAAGC-T.webp",
-      "thumb": "./assets/thumbs/ff14/Gmxr7pobwAAGC-T.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2025.10.28",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/GrrWxSfX0AANbz6.webp",
-      "thumb": "./assets/thumbs/ff14/GrrWxSfX0AANbz6.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2025.10.28",
+      "takenAt": "2025.10.28 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/Gy1QiSgacAAYkun.webp",
       "thumb": "./assets/thumbs/ff14/Gy1QiSgacAAYkun.webp"
@@ -3791,14 +3987,43 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.28",
+      "takenAt": "2025.10.28 00:00:00.000",
       "caption": "",
-      "image": "./assets/screenshots/ff14/Gy1QiSgaUAAUrfu.webp",
-      "thumb": "./assets/thumbs/ff14/Gy1QiSgaUAAUrfu.webp"
+      "image": "./assets/screenshots/ff14/GrrWxSfX0AANbz6.webp",
+      "thumb": "./assets/thumbs/ff14/GrrWxSfX0AANbz6.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "takenAt": "2025.10.28 00:00:00.000",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/Gmxr7pobwAAGC-T.webp",
+      "thumb": "./assets/thumbs/ff14/Gmxr7pobwAAGC-T.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "takenAt": "2025.10.28 00:00:00.000",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GjcFAk4aYAAAuoU.webp",
+      "thumb": "./assets/thumbs/ff14/GjcFAk4aYAAAuoU.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.10.28",
+      "takenAt": "2025.10.28 00:00:00.000",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/GjcFAk-bwAAYJeS.webp",
+      "thumb": "./assets/thumbs/ff14/GjcFAk-bwAAYJeS.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.20",
+      "takenAt": "2025.10.20 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/content.webp",
       "thumb": "./assets/thumbs/ff14/content.webp"
@@ -3807,6 +4032,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.07",
+      "takenAt": "2025.10.07 22:38:22.475",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20251007_223822_475.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20251007_223822_475.webp"
@@ -3815,6 +4041,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.10.05",
+      "takenAt": "2025.10.05 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/GxbADJ8bMAA2WVF.webp",
       "thumb": "./assets/thumbs/ff14/GxbADJ8bMAA2WVF.webp"
@@ -3823,6 +4050,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.08.03",
+      "takenAt": "2025.08.03 00:30:27.879",
       "caption": "",
       "image": "./assets/screenshots/ff14/2025-08-03_00-30-27-879_Wifi_Style2.webp",
       "thumb": "./assets/thumbs/ff14/2025-08-03_00-30-27-879_Wifi_Style2.webp"
@@ -3831,6 +4059,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.08.02",
+      "takenAt": "2025.08.02 22:48:31.536",
       "caption": "",
       "image": "./assets/screenshots/ff14/2025-08-02_22-48-31-536_Wifi_Style2.webp",
       "thumb": "./assets/thumbs/ff14/2025-08-02_22-48-31-536_Wifi_Style2.webp"
@@ -3839,38 +4068,16 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.04.28",
+      "takenAt": "2025.04.28 00:20:48.729",
       "caption": "",
-      "image": "./assets/screenshots/ff14/2025-04-28_00-11-12-101_Wifi_Style2.webp",
-      "thumb": "./assets/thumbs/ff14/2025-04-28_00-11-12-101_Wifi_Style2.webp"
+      "image": "./assets/screenshots/ff14/2025-04-28_00-20-48-729_Wifi_Style2.webp",
+      "thumb": "./assets/thumbs/ff14/2025-04-28_00-20-48-729_Wifi_Style2.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.04.28",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/2025-04-28_00-11-46-250_Wifi_Style2.webp",
-      "thumb": "./assets/thumbs/ff14/2025-04-28_00-11-46-250_Wifi_Style2.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2025.04.28",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/2025-04-28_00-11-53-416_Wifi_Style2.webp",
-      "thumb": "./assets/thumbs/ff14/2025-04-28_00-11-53-416_Wifi_Style2.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2025.04.28",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/2025-04-28_00-20-18-935_Wifi_Style2.webp",
-      "thumb": "./assets/thumbs/ff14/2025-04-28_00-20-18-935_Wifi_Style2.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2025.04.28",
+      "takenAt": "2025.04.28 00:20:36.301",
       "caption": "",
       "image": "./assets/screenshots/ff14/2025-04-28_00-20-36-301_Wifi_Style2.webp",
       "thumb": "./assets/thumbs/ff14/2025-04-28_00-20-36-301_Wifi_Style2.webp"
@@ -3879,30 +4086,52 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.04.28",
+      "takenAt": "2025.04.28 00:20:18.935",
       "caption": "",
-      "image": "./assets/screenshots/ff14/2025-04-28_00-20-48-729_Wifi_Style2.webp",
-      "thumb": "./assets/thumbs/ff14/2025-04-28_00-20-48-729_Wifi_Style2.webp"
+      "image": "./assets/screenshots/ff14/2025-04-28_00-20-18-935_Wifi_Style2.webp",
+      "thumb": "./assets/thumbs/ff14/2025-04-28_00-20-18-935_Wifi_Style2.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.28",
+      "takenAt": "2025.04.28 00:11:53.416",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-28_00-11-53-416_Wifi_Style2.webp",
+      "thumb": "./assets/thumbs/ff14/2025-04-28_00-11-53-416_Wifi_Style2.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.28",
+      "takenAt": "2025.04.28 00:11:46.250",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-28_00-11-46-250_Wifi_Style2.webp",
+      "thumb": "./assets/thumbs/ff14/2025-04-28_00-11-46-250_Wifi_Style2.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.28",
+      "takenAt": "2025.04.28 00:11:12.101",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-28_00-11-12-101_Wifi_Style2.webp",
+      "thumb": "./assets/thumbs/ff14/2025-04-28_00-11-12-101_Wifi_Style2.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.04.21",
+      "takenAt": "2025.04.21 00:43:36.205",
       "caption": "",
-      "image": "./assets/screenshots/ff14/2025-04-21_00-43-02-758_Wifi_Style2.webp",
-      "thumb": "./assets/thumbs/ff14/2025-04-21_00-43-02-758_Wifi_Style2.webp"
+      "image": "./assets/screenshots/ff14/2025-04-21_00-43-36-205_Wifi_Style2.webp",
+      "thumb": "./assets/thumbs/ff14/2025-04-21_00-43-36-205_Wifi_Style2.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.04.21",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/2025-04-21_00-43-15-368_Wifi_Style2.webp",
-      "thumb": "./assets/thumbs/ff14/2025-04-21_00-43-15-368_Wifi_Style2.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2025.04.21",
+      "takenAt": "2025.04.21 00:43:26.192",
       "caption": "",
       "image": "./assets/screenshots/ff14/2025-04-21_00-43-26-192_Wifi_Style2.webp",
       "thumb": "./assets/thumbs/ff14/2025-04-21_00-43-26-192_Wifi_Style2.webp"
@@ -3911,14 +4140,25 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.04.21",
+      "takenAt": "2025.04.21 00:43:15.368",
       "caption": "",
-      "image": "./assets/screenshots/ff14/2025-04-21_00-43-36-205_Wifi_Style2.webp",
-      "thumb": "./assets/thumbs/ff14/2025-04-21_00-43-36-205_Wifi_Style2.webp"
+      "image": "./assets/screenshots/ff14/2025-04-21_00-43-15-368_Wifi_Style2.webp",
+      "thumb": "./assets/thumbs/ff14/2025-04-21_00-43-15-368_Wifi_Style2.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
+      "date": "2025.04.21",
+      "takenAt": "2025.04.21 00:43:02.758",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2025-04-21_00-43-02-758_Wifi_Style2.webp",
+      "thumb": "./assets/thumbs/ff14/2025-04-21_00-43-02-758_Wifi_Style2.webp"
     },
     {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.03.24",
+      "takenAt": "2025.03.24 00:41:59.694",
       "caption": "",
       "image": "./assets/screenshots/ff14/2025-03-24_00-41-59-694_Wifi_Style2.webp",
       "thumb": "./assets/thumbs/ff14/2025-03-24_00-41-59-694_Wifi_Style2.webp"
@@ -3927,6 +4167,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2025.03.23",
+      "takenAt": "2025.03.23 23:50:45.324",
       "caption": "",
       "image": "./assets/screenshots/ff14/2025-03-23_23-50-45-324_Wifi_Style2.webp",
       "thumb": "./assets/thumbs/ff14/2025-03-23_23-50-45-324_Wifi_Style2.webp"
@@ -3935,14 +4176,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2022.05.23",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/2022-05-23_22-50-34-361_Johtos_Studio4.webp",
-      "thumb": "./assets/thumbs/ff14/2022-05-23_22-50-34-361_Johtos_Studio4.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2022.05.23",
+      "takenAt": "2022.05.23 22:52:15.116",
       "caption": "",
       "image": "./assets/screenshots/ff14/2022-05-23_22-52-15-116_GlaceEorzea_a_CoolBloom-1.webp",
       "thumb": "./assets/thumbs/ff14/2022-05-23_22-52-15-116_GlaceEorzea_a_CoolBloom-1.webp"
@@ -3950,7 +4184,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "Final Fantasy XIV",
+      "date": "2022.05.23",
+      "takenAt": "2022.05.23 22:50:34.361",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/2022-05-23_22-50-34-361_Johtos_Studio4.webp",
+      "thumb": "./assets/thumbs/ff14/2022-05-23_22-50-34-361_Johtos_Studio4.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
       "date": "2020.02.10",
+      "takenAt": "2020.02.10 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/ELqnAh7UwAEM-9z.webp",
       "thumb": "./assets/thumbs/ff14/ELqnAh7UwAEM-9z.webp"
@@ -3959,6 +4203,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2015.09.07",
+      "takenAt": "2015.09.07 03:25:51.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/s_ffxiv_20150907_032551.webp",
       "thumb": "./assets/thumbs/ff14/s_ffxiv_20150907_032551.webp"
@@ -3967,6 +4212,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2015.08.09",
+      "takenAt": "2015.08.09 23:33:35.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20150809_233335.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20150809_233335.webp"
@@ -3975,6 +4221,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2015.03.17",
+      "takenAt": "2015.03.17 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/SnapCrab_NoName_2015-3-17_1-26-56_No-00.webp",
       "thumb": "./assets/thumbs/ff14/SnapCrab_NoName_2015-3-17_1-26-56_No-00.webp"
@@ -3983,6 +4230,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Blade & Soul",
       "date": "2015.03.02",
+      "takenAt": "2015.03.02 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/bns/スクリーンショット_150302_000.webp",
       "thumb": "./assets/thumbs/bns/スクリーンショット_150302_000.webp"
@@ -3991,6 +4239,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2015.01.31",
+      "takenAt": "2015.01.31 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/SnapCrab_NoName_2015-1-31_0-56-55_No-00.webp",
       "thumb": "./assets/thumbs/ff14/SnapCrab_NoName_2015-1-31_0-56-55_No-00.webp"
@@ -3999,6 +4248,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2014.12.20",
+      "takenAt": "2014.12.20 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/SnapCrab_NoName_2014-12-20_3-29-10_No-00.webp",
       "thumb": "./assets/thumbs/ff14/SnapCrab_NoName_2014-12-20_3-29-10_No-00.webp"
@@ -4007,14 +4257,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2014.11.18",
-      "caption": "",
-      "image": "./assets/screenshots/ff14/ffxiv_20141118_044937.webp",
-      "thumb": "./assets/thumbs/ff14/ffxiv_20141118_044937.webp"
-    },
-    {
-      "title": "",
-      "game": "Final Fantasy XIV",
-      "date": "2014.11.18",
+      "takenAt": "2014.11.18 04:50:00.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20141118_045000.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20141118_045000.webp"
@@ -4022,7 +4265,17 @@ window.SONIDO_DATA = {
     {
       "title": "",
       "game": "Final Fantasy XIV",
+      "date": "2014.11.18",
+      "takenAt": "2014.11.18 04:49:37.000",
+      "caption": "",
+      "image": "./assets/screenshots/ff14/ffxiv_20141118_044937.webp",
+      "thumb": "./assets/thumbs/ff14/ffxiv_20141118_044937.webp"
+    },
+    {
+      "title": "",
+      "game": "Final Fantasy XIV",
       "date": "2014.10.19",
+      "takenAt": "2014.10.19 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/SnapCrab_NoName_2014-10-19_1-46-51_No-00.webp",
       "thumb": "./assets/thumbs/ff14/SnapCrab_NoName_2014-10-19_1-46-51_No-00.webp"
@@ -4031,6 +4284,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2014.09.10",
+      "takenAt": "2014.09.10 01:46:50.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20140910_014650.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20140910_014650.webp"
@@ -4039,6 +4293,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2014.08.12",
+      "takenAt": "2014.08.12 23:45:28.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20140812_234528.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20140812_234528.webp"
@@ -4047,6 +4302,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Blade & Soul",
       "date": "2014.07.07",
+      "takenAt": "2014.07.07 00:00:12.000",
       "caption": "",
       "image": "./assets/screenshots/bns/s_スクリーンショット_140707_012.webp",
       "thumb": "./assets/thumbs/bns/s_スクリーンショット_140707_012.webp"
@@ -4055,6 +4311,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Blade & Soul",
       "date": "2014.07.05",
+      "takenAt": "2014.07.05 00:00:01.000",
       "caption": "",
       "image": "./assets/screenshots/bns/スクリーンショット_140705_001.webp",
       "thumb": "./assets/thumbs/bns/スクリーンショット_140705_001.webp"
@@ -4063,6 +4320,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Blade & Soul",
       "date": "2014.06.27",
+      "takenAt": "2014.06.27 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/bns/スクリーンショット_140627_000.webp",
       "thumb": "./assets/thumbs/bns/スクリーンショット_140627_000.webp"
@@ -4071,6 +4329,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2014.06.06",
+      "takenAt": "2014.06.06 01:44:49.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20140606_014449.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20140606_014449.webp"
@@ -4079,6 +4338,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Blade & Soul",
       "date": "2014.05.21",
+      "takenAt": "2014.05.21 00:00:00.000",
       "caption": "",
       "image": "./assets/screenshots/bns/スクリーンショット_140521_000.webp",
       "thumb": "./assets/thumbs/bns/スクリーンショット_140521_000.webp"
@@ -4087,6 +4347,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Blade & Soul",
       "date": "2014.05.09",
+      "takenAt": "2014.05.09 00:00:01.000",
       "caption": "",
       "image": "./assets/screenshots/bns/スクリーンショット_140509_001.webp",
       "thumb": "./assets/thumbs/bns/スクリーンショット_140509_001.webp"
@@ -4095,6 +4356,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2014.01.21",
+      "takenAt": "2014.01.21 02:51:24.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20140121_025124.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20140121_025124.webp"
@@ -4103,6 +4365,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2014.01.13",
+      "takenAt": "2014.01.13 16:13:25.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/ffxiv_20140113_161325.webp",
       "thumb": "./assets/thumbs/ff14/ffxiv_20140113_161325.webp"
@@ -4111,6 +4374,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Final Fantasy XIV",
       "date": "2013.09.22",
+      "takenAt": "2013.09.22 15:04:37.000",
       "caption": "",
       "image": "./assets/screenshots/ff14/s_ffxiv_20130922_150437.webp",
       "thumb": "./assets/thumbs/ff14/s_ffxiv_20130922_150437.webp"
@@ -4122,6 +4386,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Art",
       "date": "2026.12.13",
+      "takenAt": "2026.12.13 12:03:40.876",
       "caption": "",
       "image": "./assets/art/Gemini_Generated_Image_q533ihq533ihq533.webp",
       "thumb": "./assets/thumbs/art/Gemini_Generated_Image_q533ihq533ihq533.webp"
@@ -4130,6 +4395,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Art",
       "date": "2026.11.21",
+      "takenAt": "2026.11.21 10:34:25.731",
       "caption": "",
       "image": "./assets/art/47fadf73-aa6e-4739-8948-609e31bcdc50.webp",
       "thumb": "./assets/thumbs/art/47fadf73-aa6e-4739-8948-609e31bcdc50.webp"
@@ -4138,6 +4404,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Art",
       "date": "2026.07.03",
+      "takenAt": "2026.07.03 00:23:07.829",
       "caption": "",
       "image": "./assets/art/3887857-3-removebg-preview.webp",
       "thumb": "./assets/thumbs/art/3887857-3-removebg-preview.webp"
@@ -4146,6 +4413,7 @@ window.SONIDO_DATA = {
       "title": "",
       "game": "Art",
       "date": "2026.06.26",
+      "takenAt": "2026.06.26 22:16:41.051",
       "caption": "",
       "image": "./assets/art/Sonido_transparent.webp",
       "thumb": "./assets/thumbs/art/Sonido_transparent.webp"

@@ -22,52 +22,118 @@ function isValidCalendarDate(year, month, day) {
   );
 }
 
-function parseDateFromFilename(filename) {
-  const sepMatch = filename.match(/(20\d{2})[-_.](\d{1,2})[-_.](\d{1,2})/);
+function isValidClockTime(hour, minute, second) {
+  return (
+    hour >= 0 &&
+    hour <= 23 &&
+    minute >= 0 &&
+    minute <= 59 &&
+    second >= 0 &&
+    second <= 59
+  );
+}
+
+function formatDateTimeKey(year, month, day, hour = 0, minute = 0, second = 0, ms = 0) {
+  const dateStr = `${year}.${String(month).padStart(2, "0")}.${String(day).padStart(2, "0")}`;
+  const timeStr = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:${String(second).padStart(2, "0")}.${String(ms).padStart(3, "0")}`;
+  return { date: dateStr, takenAt: `${dateStr} ${timeStr}` };
+}
+
+function parseDateTimeFromFilename(filename) {
+  // YYYY-MM-DD_HH-MM-SS(.mmm / -mmm) or YYYY-MM-DD
+  const sepMatch = filename.match(
+    /(20\d{2})[-_.](\d{1,2})[-_.](\d{1,2})(?:[_T -](\d{2})[-_.:](\d{2})[-_.:](\d{2})(?:[-_.](\d{1,3}))?)?/
+  );
   if (sepMatch) {
     const y = Number(sepMatch[1]);
     const m = Number(sepMatch[2]);
     const d = Number(sepMatch[3]);
     if (isValidCalendarDate(y, m, d)) {
-      return `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")}`;
+      let hh = 0;
+      let mm = 0;
+      let ss = 0;
+      let ms = 0;
+      if (sepMatch[4] !== undefined) {
+        const ch = Number(sepMatch[4]);
+        const cm = Number(sepMatch[5]);
+        const cs = Number(sepMatch[6]);
+        if (isValidClockTime(ch, cm, cs)) {
+          hh = ch;
+          mm = cm;
+          ss = cs;
+          ms = sepMatch[7] ? Number(sepMatch[7].padEnd(3, "0").slice(0, 3)) : 0;
+        }
+      }
+      return formatDateTimeKey(y, m, d, hh, mm, ss, ms);
     }
   }
-  const compact8Match = filename.match(/(?:^|[^0-9])(20\d{2})(\d{2})(\d{2})(?:$|[^0-9])/);
+
+  // YYYYMMDD[_-]HHMMSS(.mmm) or YYYYMMDD
+  const compact8Match = filename.match(
+    /(?:^|[^0-9])(20\d{2})(\d{2})(\d{2})(?:[_T -]?(\d{2})(\d{2})(\d{2})(?:[-_.](\d{1,3}))?)?(?:$|[^0-9])/
+  );
   if (compact8Match) {
     const y = Number(compact8Match[1]);
     const m = Number(compact8Match[2]);
     const d = Number(compact8Match[3]);
     if (isValidCalendarDate(y, m, d)) {
-      return `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")}`;
+      let hh = 0;
+      let mm = 0;
+      let ss = 0;
+      let ms = 0;
+      if (compact8Match[4] !== undefined) {
+        const ch = Number(compact8Match[4]);
+        const cm = Number(compact8Match[5]);
+        const cs = Number(compact8Match[6]);
+        if (isValidClockTime(ch, cm, cs)) {
+          hh = ch;
+          mm = cm;
+          ss = cs;
+          ms = compact8Match[7] ? Number(compact8Match[7].padEnd(3, "0").slice(0, 3)) : 0;
+        }
+      }
+      return formatDateTimeKey(y, m, d, hh, mm, ss, ms);
     }
   }
-  // Support 6-digit YYMMDD screenshot names (e.g. Blade & Soul: スクリーンショット_140509_001.webp)
-  const compact6Match = filename.match(/(?:^|[^0-9])(\d{2})(\d{2})(\d{2})(?:$|[^0-9])/);
+
+  // Support 6-digit YYMMDD screenshot names with optional sequence (e.g. Blade & Soul: スクリーンショット_140509_001.webp)
+  const compact6Match = filename.match(
+    /(?:^|[^0-9])(\d{2})(\d{2})(\d{2})(?:[_-](\d{1,4}))?(?:$|[^0-9])/
+  );
   if (compact6Match) {
     const y = 2000 + Number(compact6Match[1]);
     const m = Number(compact6Match[2]);
     const d = Number(compact6Match[3]);
     if (isValidCalendarDate(y, m, d)) {
-      return `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")}`;
+      const seq = compact6Match[4] ? Math.min(Number(compact6Match[4]), 86399) : 0;
+      const hh = Math.floor(seq / 3600);
+      const mm = Math.floor((seq % 3600) / 60);
+      const ss = seq % 60;
+      return formatDateTimeKey(y, m, d, hh, mm, ss, 0);
     }
   }
   return null;
 }
 
-function parseDateFromExif(filePath) {
+function parseDateTimeFromExif(filePath) {
   try {
     const fd = fs.openSync(filePath, "r");
     const buf = Buffer.alloc(65536);
     const bytesRead = fs.readSync(fd, buf, 0, buf.length, 0);
     fs.closeSync(fd);
     const ascii = buf.subarray(0, bytesRead).toString("latin1");
-    const match = ascii.match(/(20\d{2}):(\d{2}):(\d{2}) \d{2}:\d{2}:\d{2}/);
+    const match = ascii.match(/(20\d{2}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})/);
     if (!match) return null;
     const y = Number(match[1]);
     const m = Number(match[2]);
     const d = Number(match[3]);
+    const hh = Number(match[4]);
+    const mm = Number(match[5]);
+    const ss = Number(match[6]);
     if (isValidCalendarDate(y, m, d)) {
-      return `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")}`;
+      return isValidClockTime(hh, mm, ss)
+        ? formatDateTimeKey(y, m, d, hh, mm, ss, 0)
+        : formatDateTimeKey(y, m, d);
     }
   } catch {
     // Ignore unreadable metadata
@@ -77,19 +143,42 @@ function parseDateFromExif(filePath) {
 
 function formatMtimeJst(mtime) {
   const jst = new Date(mtime.getTime() + 9 * 60 * 60 * 1000);
-  const yyyy = jst.getUTCFullYear();
-  const mm = String(jst.getUTCMonth() + 1).padStart(2, "0");
-  const dd = String(jst.getUTCDate()).padStart(2, "0");
-  return `${yyyy}.${mm}.${dd}`;
+  return formatDateTimeKey(
+    jst.getUTCFullYear(),
+    jst.getUTCMonth() + 1,
+    jst.getUTCDate(),
+    jst.getUTCHours(),
+    jst.getUTCMinutes(),
+    jst.getUTCSeconds(),
+    jst.getUTCMilliseconds()
+  );
 }
 
-function resolveMediaDate(filename, filePath, existingDate, mtime) {
-  const fromName = parseDateFromFilename(filename);
+function resolveMediaDateTime(filename, filePath, existing, mtime) {
+  const fromName = parseDateTimeFromFilename(filename);
   if (fromName) return fromName;
-  const fromExif = parseDateFromExif(filePath);
+  const fromExif = parseDateTimeFromExif(filePath);
   if (fromExif) return fromExif;
-  if (existingDate) return existingDate;
-  return formatMtimeJst(mtime);
+  const mtimeInfo = formatMtimeJst(mtime);
+  if (existing && existing.takenAt) {
+    return {
+      date: existing.date || existing.takenAt.slice(0, 10),
+      takenAt: existing.takenAt,
+    };
+  }
+  if (existing && existing.date) {
+    if (mtimeInfo.date === existing.date) return mtimeInfo;
+    return { date: existing.date, takenAt: `${existing.date} 00:00:00.000` };
+  }
+  return mtimeInfo;
+}
+
+function compareMediaDesc(a, b) {
+  const keyA = a.takenAt || a.date || "";
+  const keyB = b.takenAt || b.date || "";
+  const cmp = keyB.localeCompare(keyA);
+  if (cmp !== 0) return cmp;
+  return (b.image || "").localeCompare(a.image || "");
 }
 
 function stripExtPath(relPath) {
@@ -124,10 +213,10 @@ export function scanLocalScreenshots(existingScreenshots) {
         existingByImage.get(relPath) || existingByBase.get(stripExtPath(relPath));
       const fullDiskPath = path.join(dirPath, entry.name);
       const stat = fs.statSync(fullDiskPath);
-      const resolvedDate = resolveMediaDate(
+      const { date: resolvedDate, takenAt } = resolveMediaDateTime(
         entry.name,
         fullDiskPath,
-        existing ? existing.date : "",
+        existing,
         stat.mtime
       );
 
@@ -136,6 +225,7 @@ export function scanLocalScreenshots(existingScreenshots) {
             title: existing.title || "",
             game: existing.game || group.game,
             date: resolvedDate,
+            takenAt,
             caption: existing.caption || "",
             image: relPath,
           }
@@ -143,6 +233,7 @@ export function scanLocalScreenshots(existingScreenshots) {
             title: "",
             game: group.game,
             date: resolvedDate,
+            takenAt,
             caption: "",
             image: relPath,
           };
@@ -155,7 +246,7 @@ export function scanLocalScreenshots(existingScreenshots) {
     return existingScreenshots;
   }
 
-  discovered.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  discovered.sort(compareMediaDesc);
   return discovered;
 }
 
@@ -185,10 +276,10 @@ export function scanLocalPhotos(existingPhotos) {
       existingByImage.get(relPath) || existingByBase.get(stripExtPath(relPath));
     const fullDiskPath = path.join(dirPath, entry.name);
     const stat = fs.statSync(fullDiskPath);
-    const resolvedDate = resolveMediaDate(
+    const { date: resolvedDate, takenAt } = resolveMediaDateTime(
       entry.name,
       fullDiskPath,
-      existing ? existing.date : "",
+      existing,
       stat.mtime
     );
 
@@ -197,6 +288,7 @@ export function scanLocalPhotos(existingPhotos) {
           title: existing.title || "",
           game: existing.game || "Photo",
           date: resolvedDate,
+          takenAt,
           caption: existing.caption || "",
           image: relPath,
         }
@@ -204,6 +296,7 @@ export function scanLocalPhotos(existingPhotos) {
           title: "",
           game: "Photo",
           date: resolvedDate,
+          takenAt,
           caption: "",
           image: relPath,
         };
@@ -211,7 +304,7 @@ export function scanLocalPhotos(existingPhotos) {
     discovered.push(item);
   }
 
-  discovered.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  discovered.sort(compareMediaDesc);
   return discovered;
 }
 
@@ -260,10 +353,10 @@ export function scanLocalArt(existingArt) {
       existingByImage.get(relPath) || existingByBase.get(stripExtPath(relPath));
     const fullDiskPath = path.join(dirPath, entry.name);
     const stat = fs.statSync(fullDiskPath);
-    const resolvedDate = resolveMediaDate(
+    const { date: resolvedDate, takenAt } = resolveMediaDateTime(
       entry.name,
       fullDiskPath,
-      existing ? existing.date : "",
+      existing,
       stat.mtime
     );
 
@@ -277,6 +370,7 @@ export function scanLocalArt(existingArt) {
           game: existing.game || "Art",
           artist: (override && override.artist) || existing.artist || "",
           date: resolvedDate,
+          takenAt,
           caption: (override && override.caption) || existing.caption || "",
           image: relPath,
         }
@@ -285,6 +379,7 @@ export function scanLocalArt(existingArt) {
           game: "Art",
           artist: (override && override.artist) || "",
           date: resolvedDate,
+          takenAt,
           caption: (override && override.caption) || "",
           image: relPath,
         };
@@ -293,7 +388,7 @@ export function scanLocalArt(existingArt) {
     discovered.push(item);
   }
 
-  discovered.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  discovered.sort(compareMediaDesc);
   return discovered;
 }
 

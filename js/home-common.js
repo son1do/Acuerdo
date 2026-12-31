@@ -796,7 +796,7 @@
     });
     const latestShot = [...screenshots, ...photos]
       .filter((s) => s.date)
-      .sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0];
+      .sort((a, b) => (b.takenAt || b.date || "").localeCompare(a.takenAt || a.date || ""))[0];
     if (latestShot) {
       activityItems.push({
         kind: "Gallery",
@@ -809,7 +809,7 @@
 
     const latestArt = [...art]
       .filter((a) => a.date)
-      .sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0];
+      .sort((a, b) => (b.takenAt || b.date || "").localeCompare(a.takenAt || a.date || ""))[0];
     if (latestArt) {
       activityItems.push({
         kind: "Art",
