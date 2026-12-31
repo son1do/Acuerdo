@@ -97,6 +97,10 @@ window.SONIDO_DATA = {
       {
         "label": "MainJob",
         "value": "黒魔道士"
+      },
+      {
+        "label": "Started",
+        "value": "patch 2.0"
       }
     ],
     "spotifyPlaylists": [
