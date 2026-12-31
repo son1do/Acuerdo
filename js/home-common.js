@@ -163,6 +163,7 @@
   // About VRChat Avatar Switcher
   const vrchatMainImg = document.getElementById("about-vrchat-main-img");
   const vrchatStage = document.getElementById("about-vrchat-stage");
+  const vrchatName = document.getElementById("about-vrchat-name");
   const vrchatCounter = document.getElementById("about-vrchat-counter");
   const vrchatThumbs = Array.from(document.querySelectorAll("[data-vrchat-avatar-idx]"));
   if (vrchatMainImg && vrchatThumbs.length > 0) {
@@ -172,12 +173,16 @@
       const btn = vrchatThumbs[nextIdx];
       const src = btn ? btn.getAttribute("data-vrchat-avatar-src") : "";
       if (!src) return;
+      const avatarName = btn.getAttribute("data-vrchat-avatar-name") || `アバター ${nextIdx + 1}`;
       activeVrchatIdx = nextIdx;
       vrchatMainImg.classList.remove("is-switching");
       void vrchatMainImg.offsetWidth;
       vrchatMainImg.src = src;
-      vrchatMainImg.alt = `VRChat アバター ${nextIdx + 1}`;
+      vrchatMainImg.alt = `VRChat アバター ${avatarName}`;
       vrchatMainImg.classList.add("is-switching");
+      if (vrchatName) {
+        vrchatName.textContent = avatarName;
+      }
       if (vrchatCounter) {
         vrchatCounter.textContent = `${String(nextIdx + 1).padStart(2, "0")} / ${String(vrchatThumbs.length).padStart(2, "0")}`;
       }

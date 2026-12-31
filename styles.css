@@ -2377,6 +2377,22 @@ button {
   animation: panelReveal 260ms var(--ease-out);
 }
 
+.about-vrchat-avatar-name {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 3px 11px;
+  border-radius: var(--radius-full);
+  background: rgba(8, 8, 10, 0.72);
+  border: 1px solid rgba(245, 235, 210, 0.28);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent-ivory);
+  pointer-events: none;
+}
+
 .about-vrchat-counter {
   position: absolute;
   right: 12px;
@@ -2402,10 +2418,12 @@ button {
 .about-avatar-thumb {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  height: 84px;
-  padding: 6px 6px 2px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 104px;
+  padding: 8px 6px 6px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(245, 235, 210, 0.04) 100%);
@@ -2415,12 +2433,25 @@ button {
 }
 
 .about-avatar-thumb img {
-  max-height: 100%;
+  max-height: 70px;
   max-width: 100%;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
   transition: transform 220ms var(--ease-out);
+}
+
+.about-avatar-thumb-label {
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+  transition: color 180ms var(--ease-out);
+}
+
+.about-avatar-thumb.is-active .about-avatar-thumb-label {
+  color: var(--accent-ivory);
+  font-weight: 500;
 }
 
 .about-avatar-thumb:hover {
