@@ -52,7 +52,7 @@
 - `gallery.html` — ゲームスクリーンショット・リアル写真・イラスト専用のワイドギャラリーページ（All / Game / Photo / Art タブ切替・年別フィルタ・密度切替・Grid / 3D モメンタムカルーセル切替＆Auto 速度スライダー・シークバー・アンビエントグロー・並び替え・無限スクロール・スライドショー対応ライトボックス）
 - `world.html` — Snell の法則による物理屈折リキッドガラスリングで情景を巡るフルビューポート専用ページ（オンデマンド背景読み込み・オービット軌道線＆`01 / NN` カウンター・Auto 回転トグル＆`Space` 一時停止・フォーカル色光輪パルス・フルスクリーン拡大鑑賞モード対応）
 - `links.html` — SNS・GitHub・Note・YouTube・Twitch・Letterboxd・VRChat の全 9 アカウントを 3×3 カード（ブランドカラーホバー・サイト内ライブ件数バッジ・ハンドルコピー＆トースト通知・オフライン生成 QR コードモーダル付き）でまとめた専用リンクページ
-- `about.html` — プロフィール・Favorites・Environment をまとめた 2 カラム専用ページ
+- `about.html` — プロフィール・Favorites・Environment と FF14 キャラクター紹介を `Profile / FF14` タブで切り替えられる専用ページ
 - `contact.html` — Cloudflare Workers 経由で Discord Webhook へ安全に送信する専用お問い合わせページ（カテゴリ別 Embed 色分け・下書き自動保存・右カラムに難易度切替＆ランク付き「Orbital Rhythm」ミニゲーム）
 - `feed.xml` — Works・Note・Films・Movie の最新更新を自動生成する RSS 2.0 フィード
 - `robots.txt` / `sitemap.xml` / `opensearch.xml` / `llms.txt` / `humans.txt` / `.well-known/security.txt` — 検索エンジン・ブラウザ OpenSearch・AI クローラー案内、全 11 ページサイトマップ、制作クレジット、セキュリティ連絡先

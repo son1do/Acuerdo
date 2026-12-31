@@ -128,7 +128,12 @@
       </div>
     </section>
 
-    <div class="about-layout">
+    <div class="about-tab-bar" role="tablist" aria-label="About セクション切替">
+      <button type="button" class="about-tab is-active" id="about-tab-profile" role="tab" aria-selected="true" aria-controls="about-panel-profile" data-about-tab="profile">Profile</button>
+      <button type="button" class="about-tab" id="about-tab-ff14" role="tab" aria-selected="false" aria-controls="about-panel-ff14" data-about-tab="ff14">FF14</button>
+    </div>
+
+    <div class="about-layout" id="about-panel-profile" role="tabpanel" aria-labelledby="about-tab-profile" data-about-panel="profile">
       <div class="about-side-stack">
         <section class="surface-elevated about-page-card" id="about" aria-labelledby="about-profile-heading">
           <h2 class="pane-title" id="about-profile-heading">About This Site</h2>
@@ -165,6 +170,39 @@
         <dl class="about-meta-list about-meta-list-plain" id="about-env-list"></dl>
       </section>
     </div>
+
+    <section class="surface-elevated about-ff14-panel" id="about-panel-ff14" role="tabpanel" aria-labelledby="about-tab-ff14" data-about-panel="ff14" hidden>
+      <div class="about-ff14-stage">
+        <div class="about-ff14-glow" aria-hidden="true"></div>
+        <img
+          src="./assets/about/ff14-character.webp"
+          alt="Final Fantasy XIV キャラクター"
+          class="about-ff14-character"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="about-ff14-info">
+        <p class="about-ff14-kicker">FINAL FANTASY XIV</p>
+        <h2 class="pane-title" id="about-ff14-heading">Character</h2>
+        <p class="about-ff14-note" id="about-ff14-note">
+          エオルゼアでの活動記録・スクリーンショットやクリア動画は Gallery / Movie ページにもまとめています。
+        </p>
+        <dl class="about-meta-list about-meta-list-plain" id="about-ff14-list" hidden></dl>
+        <div class="about-ff14-actions">
+          <a href="./gallery.html" class="button-primary button-compact">
+            <span>FF14 スクリーンショットを見る</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+          <a href="./movie.html" class="button-secondary button-compact">
+            <span>クリア動画を見る (Movie)</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
     <section class="surface-card about-policy-card" aria-labelledby="about-policy-heading">
       <h2 class="pane-title" id="about-policy-heading">Privacy &amp; Site Policy</h2>

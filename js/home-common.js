@@ -99,6 +99,58 @@
   renderMetaRows(document.getElementById("about-meta-list"), site.aboutDetails);
   renderMetaRows(document.getElementById("about-favorites-list"), site.aboutFavorites, true);
   renderMetaRows(document.getElementById("about-env-list"), site.aboutEnvironment, true);
+  renderMetaRows(document.getElementById("about-ff14-list"), site.aboutFf14, true);
+
+  // About Page Tabs (Profile / FF14) + Hash Sync
+  const aboutTabBar = document.querySelector(".about-tab-bar");
+  const aboutTabs = Array.from(document.querySelectorAll("[data-about-tab]"));
+  const aboutPanels = Array.from(document.querySelectorAll("[data-about-panel]"));
+  if (aboutTabs.length > 0 && aboutPanels.length > 0) {
+    const updateAboutIndicator = attachTabIndicator(aboutTabBar, ".about-tab");
+    const activateAboutTab = (tabKey, updateHash = false) => {
+      const valid = aboutTabs.some((t) => t.getAttribute("data-about-tab") === tabKey);
+      const key = valid ? tabKey : "profile";
+      aboutTabs.forEach((btn) => {
+        const active = btn.getAttribute("data-about-tab") === key;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      aboutPanels.forEach((panel) => {
+        const active = panel.getAttribute("data-about-panel") === key;
+        panel.hidden = !active;
+        if (active) {
+          panel.classList.remove("is-entering");
+          void panel.offsetWidth;
+          panel.classList.add("is-entering");
+        }
+      });
+      updateAboutIndicator();
+      if (updateHash && window.history && window.history.replaceState) {
+        const nextHash = key === "profile" ? "" : `#${key}`;
+        window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${nextHash}`);
+      }
+    };
+
+    aboutTabs.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        activateAboutTab(btn.getAttribute("data-about-tab"), true);
+      });
+      btn.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const dir = e.key === "ArrowRight" ? 1 : -1;
+        const nextBtn = aboutTabs[(idx + dir + aboutTabs.length) % aboutTabs.length];
+        if (nextBtn) {
+          nextBtn.focus();
+          activateAboutTab(nextBtn.getAttribute("data-about-tab"), true);
+        }
+      });
+    });
+
+    const hashTab = window.location.hash.replace(/^#/, "").toLowerCase();
+    const queryTab = (new URLSearchParams(window.location.search).get("tab") || "").toLowerCase();
+    activateAboutTab(queryTab || hashTab || "profile", false);
+  }
 
   // Music Playlists Embed Section (#2 Chill search, #3 lazy mount in Home tab, #18 play overlay, #22 platform icons)
   const playlistsGrid = document.getElementById("music-playlists-grid");
