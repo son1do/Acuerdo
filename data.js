@@ -92,7 +92,7 @@ window.SONIDO_DATA = {
       },
       {
         "label": "Server",
-        "value": "Kujata"
+        "value": "Elemental / Kujata"
       },
       {
         "label": "MainJob",
