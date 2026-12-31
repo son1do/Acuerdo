@@ -6,6 +6,20 @@
     <description>Small artifacts of a wandering mind.</description>
     <language>ja</language>
     <item>
+      <title>[Work] Snipex</title>
+      <link>https://github.com/son1do/Snipex</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/Snipex:2026.12.31</guid>
+      <pubDate>Thu, 31 Dec 2026 03:00:00 GMT</pubDate>
+      <description>範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。</description>
+    </item>
+    <item>
+      <title>[Work] MultiTimeline</title>
+      <link>https://github.com/son1do/MultiTimeline</link>
+      <guid isPermaLink="false">work:https://github.com/son1do/MultiTimeline:2026.12.31</guid>
+      <pubDate>Thu, 31 Dec 2026 03:00:00 GMT</pubDate>
+      <description>X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。</description>
+    </item>
+    <item>
       <title>[Work] Acuerdo</title>
       <link>https://github.com/son1do/Acuerdo</link>
       <guid isPermaLink="false">work:https://github.com/son1do/Acuerdo:2026.12.31</guid>
@@ -13,25 +27,11 @@
       <description>Membrane インタラクティブデザインと Material 3 Canonical Layouts を組み合わせて構築した、Sonido/Acuerdo の個人ホームページです。</description>
     </item>
     <item>
-      <title>[Work] Snipex</title>
-      <link>https://github.com/son1do/Snipex</link>
-      <guid isPermaLink="false">work:https://github.com/son1do/Snipex:2026.12.30</guid>
-      <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
-      <description>範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。</description>
-    </item>
-    <item>
       <title>[Work] SpotifyPlayer</title>
       <link>https://github.com/son1do/SpotifyPlayer</link>
       <guid isPermaLink="false">work:https://github.com/son1do/SpotifyPlayer:2026.12.30</guid>
       <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
       <description>Spotify を聴きながらの作業・ゲームを快適にする小型デスクトップ常駐ミニプレイヤー。</description>
-    </item>
-    <item>
-      <title>[Work] MultiTimeline</title>
-      <link>https://github.com/son1do/MultiTimeline</link>
-      <guid isPermaLink="false">work:https://github.com/son1do/MultiTimeline:2026.12.30</guid>
-      <pubDate>Wed, 30 Dec 2026 03:00:00 GMT</pubDate>
-      <description>X・Bluesky・Threads・Mastodon・Misskey や RSS/Atom に対応したマルチカラムビューア。</description>
     </item>
     <item>
       <title>[Work] AIAssistant</title>
