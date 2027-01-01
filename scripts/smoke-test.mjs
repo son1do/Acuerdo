@@ -16,6 +16,8 @@ const PAGES = [
   "world.html",
   "links.html",
   "about.html",
+  "about.html#ff14",
+  "about.html#vrchat",
   "contact.html",
 ];
 

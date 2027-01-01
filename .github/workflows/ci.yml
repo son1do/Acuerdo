@@ -47,6 +47,7 @@ jobs:
           node --check scripts/studio-cms.js
           node --check scripts/check-site.mjs
           node --check scripts/smoke-test.mjs
+          node --check worker/src/index.js
 
       - name: Run site integrity checks
         run: node scripts/check-site.mjs

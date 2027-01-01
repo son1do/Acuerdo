@@ -1297,17 +1297,24 @@
     renderWorldPreview(currentWorldIdx, false);
     worldPreviewCard.hidden = false;
 
-    if (worldsSource.length > 1 && !S.prefersReducedMotion()) {
-      let worldPaused = false;
-      worldPreviewCard.addEventListener("pointerenter", () => { worldPaused = true; });
-      worldPreviewCard.addEventListener("pointerleave", () => { worldPaused = false; });
-      worldPreviewCard.addEventListener("focusin", () => { worldPaused = true; });
-      worldPreviewCard.addEventListener("focusout", () => { worldPaused = false; });
-      setInterval(() => {
+    let worldAutoTimer = null;
+    let worldPaused = false;
+    const resetWorldAutoTimer = () => {
+      if (worldAutoTimer) clearInterval(worldAutoTimer);
+      if (worldsSource.length <= 1 || S.prefersReducedMotion()) return;
+      worldAutoTimer = setInterval(() => {
         if (worldPaused || document.hidden) return;
         currentWorldIdx = (currentWorldIdx + 1) % worldsSource.length;
         renderWorldPreview(currentWorldIdx, true);
       }, 6500);
+    };
+
+    if (worldsSource.length > 1 && !S.prefersReducedMotion()) {
+      worldPreviewCard.addEventListener("pointerenter", () => { worldPaused = true; });
+      worldPreviewCard.addEventListener("pointerleave", () => { worldPaused = false; });
+      worldPreviewCard.addEventListener("focusin", () => { worldPaused = true; });
+      worldPreviewCard.addEventListener("focusout", () => { worldPaused = false; });
+      resetWorldAutoTimer();
     }
 
     if (wShuffle && worldsSource.length > 1) {
@@ -1321,6 +1328,7 @@
         void wShuffle.offsetWidth;
         wShuffle.classList.add("is-spinning");
         renderWorldPreview(currentWorldIdx, true);
+        resetWorldAutoTimer();
       });
     }
   }

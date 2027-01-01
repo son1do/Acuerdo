@@ -334,7 +334,15 @@ function main() {
       title: "About",
       eyebrow: "Profile · FF14 · VRChat",
       subtitle: "プロフィール・Favorites・使用環境、FinalFantasy XIV・VRChat アバター紹介のまとめ。",
-      metric: "3 Tabs · 7 Portraits",
+      metric: (() => {
+        try {
+          const aboutHtml = fs.readFileSync(path.join(ROOT, "about.html"), "utf8");
+          const count = (aboutHtml.match(/data-vrchat-avatar-idx="\d+"/g) || []).length;
+          return count > 0 ? `3 Tabs · ${count} Portraits` : "3 Tabs · Profile";
+        } catch {
+          return "3 Tabs · Profile";
+        }
+      })(),
       accent: "#e5d6b8",
       urlPath: "about.html",
     },

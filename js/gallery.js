@@ -146,10 +146,11 @@
     }
     restartSlideshowProgress();
     slideshowTimer = setInterval(() => {
-      if (!lightbox || lightbox.hidden || document.hidden) {
+      if (!lightbox || lightbox.hidden) {
         stopSlideshow();
         return;
       }
+      if (document.hidden) return;
       stepLightbox(1);
       restartSlideshowProgress();
     }, 4000);
@@ -849,11 +850,16 @@
   }
 
   if (lightboxShare) {
+    let shareCopiedTimer = null;
     lightboxShare.addEventListener("click", async () => {
       try {
         await copyTextWithFallback(window.location.href);
         lightboxShare.classList.add("is-copied");
-        setTimeout(() => lightboxShare.classList.remove("is-copied"), 1400);
+        if (shareCopiedTimer) clearTimeout(shareCopiedTimer);
+        shareCopiedTimer = setTimeout(() => {
+          lightboxShare.classList.remove("is-copied");
+          shareCopiedTimer = null;
+        }, 1400);
       } catch {
         // Clipboard copy unavailable
       }
