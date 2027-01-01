@@ -162,9 +162,7 @@ export function createAvatarHandlers(ctx) {
     const responder = createStreamResponder(res, useStream);
     const logs = [];
     const aboutDir = path.join(ROOT, "assets", "about");
-    const aboutHtmlPath = path.join(ROOT, "about.html");
-    const prevAboutHtml = fs.existsSync(aboutHtmlPath) ? fs.readFileSync(aboutHtmlPath, "utf8") : "";
-    const prevDataBackup = target === "vrchat" && addToProfileTag ? loadSiteDataFile() : null;
+    const prevDataBackup = target === "vrchat" ? loadSiteDataFile() : null;
     const tmpInput = path.join(os.tmpdir(), `sonido-avatar-${Date.now()}.${m[1] === "jpeg" ? "jpg" : m[1]}`);
     let destAbs = "";
     let prevDestBuf = null;
@@ -326,7 +324,6 @@ export function createAvatarHandlers(ctx) {
       responder.finish(200, { ok: true, target, path: relAssetPath, name: avatarName, pushed, logs });
     } catch (err) {
       try {
-        if (prevAboutHtml) fs.writeFileSync(aboutHtmlPath, prevAboutHtml, "utf8");
         if (prevDataBackup) writeSiteDataFile(prevDataBackup);
         if (destAbs) {
           if (prevDestBuf) fs.writeFileSync(destAbs, prevDestBuf);

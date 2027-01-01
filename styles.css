@@ -2655,7 +2655,6 @@ button {
 @media (max-width: 959px) {
   .workspace,
   .contact-layout,
-  .about-layout,
   .about-playlists-grid,
   .yt-track-list {
     grid-template-columns: 1fr;

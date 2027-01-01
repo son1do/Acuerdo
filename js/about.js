@@ -93,6 +93,39 @@
   renderMetaRows(document.getElementById("about-ff14-list"), site.aboutFf14, true);
   renderMetaRows(document.getElementById("about-vrchat-list"), site.aboutVrchat, true);
 
+  // Render VRChat Portrait Thumbnails before initial tab activation so neighbor preloading works on #vrchat direct loads
+  const vrchatMainImg = document.getElementById("about-vrchat-main-img");
+  const vrchatStage = document.getElementById("about-vrchat-stage");
+  const vrchatName = document.getElementById("about-vrchat-name");
+  const vrchatCounter = document.getElementById("about-vrchat-counter");
+  const vrchatPrevBtn = document.getElementById("about-vrchat-prev");
+  const vrchatNextBtn = document.getElementById("about-vrchat-next");
+  const vrchatThumbsContainer = document.getElementById("about-avatar-thumbs");
+  const vrchatPortraits = Array.isArray(site.aboutVrchatPortraits) ? site.aboutVrchatPortraits : [];
+
+  if (vrchatThumbsContainer && vrchatPortraits.length > 0) {
+    vrchatThumbsContainer.innerHTML = vrchatPortraits
+      .map((av, idx) => {
+        const active = idx === 0;
+        const accent = av.accent || "rgba(245, 235, 210, 0.24)";
+        return `
+          <button type="button" class="about-avatar-thumb${active ? " is-active" : ""}" data-vrchat-avatar-idx="${idx}" data-vrchat-avatar-name="${escapeHtml(av.name)}" data-vrchat-avatar-accent="${escapeHtml(accent)}" data-vrchat-avatar-src="${escapeHtml(av.src)}" aria-label="${escapeHtml(av.name)} を表示" aria-pressed="${active ? "true" : "false"}">
+            <img src="${escapeHtml(av.src)}" alt="" loading="lazy" decoding="async" />
+            <span class="about-avatar-thumb-label">${escapeHtml(av.name)}</span>
+          </button>
+        `;
+      })
+      .join("");
+    const first = vrchatPortraits[0];
+    if (vrchatMainImg && first.src) {
+      vrchatMainImg.src = first.src;
+      vrchatMainImg.alt = `VRChat アバター ${first.name}`;
+    }
+    if (vrchatName) vrchatName.textContent = first.name || "";
+    if (vrchatCounter) vrchatCounter.textContent = `01 / ${String(vrchatPortraits.length).padStart(2, "0")}`;
+    if (vrchatStage && first.accent) vrchatStage.style.setProperty("--avatar-glow", first.accent);
+  }
+
   // About Page Tabs (Profile / FF14 / VRChat) + Hash Sync
   const aboutTabBar = document.querySelector(".about-tab-bar");
   const aboutTabs = Array.from(document.querySelectorAll("[data-about-tab]"));
@@ -182,39 +215,6 @@
     syncAboutFromLocation();
   }
 
-  // About VRChat Avatar Switcher (Data-Driven from site.aboutVrchatPortraits)
-  const vrchatMainImg = document.getElementById("about-vrchat-main-img");
-  const vrchatStage = document.getElementById("about-vrchat-stage");
-  const vrchatName = document.getElementById("about-vrchat-name");
-  const vrchatCounter = document.getElementById("about-vrchat-counter");
-  const vrchatPrevBtn = document.getElementById("about-vrchat-prev");
-  const vrchatNextBtn = document.getElementById("about-vrchat-next");
-  const vrchatThumbsContainer = document.getElementById("about-avatar-thumbs");
-  const vrchatPortraits = Array.isArray(site.aboutVrchatPortraits) ? site.aboutVrchatPortraits : [];
-
-  if (vrchatThumbsContainer && vrchatPortraits.length > 0) {
-    vrchatThumbsContainer.innerHTML = vrchatPortraits
-      .map((av, idx) => {
-        const active = idx === 0;
-        const accent = av.accent || "rgba(245, 235, 210, 0.24)";
-        return `
-          <button type="button" class="about-avatar-thumb${active ? " is-active" : ""}" data-vrchat-avatar-idx="${idx}" data-vrchat-avatar-name="${escapeHtml(av.name)}" data-vrchat-avatar-accent="${escapeHtml(accent)}" data-vrchat-avatar-src="${escapeHtml(av.src)}" aria-label="${escapeHtml(av.name)} を表示" aria-pressed="${active ? "true" : "false"}">
-            <img src="${escapeHtml(av.src)}" alt="" loading="lazy" decoding="async" />
-            <span class="about-avatar-thumb-label">${escapeHtml(av.name)}</span>
-          </button>
-        `;
-      })
-      .join("");
-    const first = vrchatPortraits[0];
-    if (vrchatMainImg && first.src) {
-      vrchatMainImg.src = first.src;
-      vrchatMainImg.alt = `VRChat アバター ${first.name}`;
-    }
-    if (vrchatName) vrchatName.textContent = first.name || "";
-    if (vrchatCounter) vrchatCounter.textContent = `01 / ${String(vrchatPortraits.length).padStart(2, "0")}`;
-    if (vrchatStage && first.accent) vrchatStage.style.setProperty("--avatar-glow", first.accent);
-  }
-
   const vrchatThumbs = Array.from(document.querySelectorAll("[data-vrchat-avatar-idx]"));
   if (vrchatMainImg && vrchatThumbs.length > 0) {
     let activeVrchatIdx = 0;
@@ -236,6 +236,7 @@
         ? String(avatarRow.value || "").split("·").map((s) => s.trim()).filter(Boolean).length
         : vrchatThumbs.length;
       vrchatMetaBadge.textContent = `${totalAvatars} Avatars · ${vrchatThumbs.length} Portraits`;
+      vrchatMetaBadge.hidden = false;
     }
 
     const vrchatListEl = document.getElementById("about-vrchat-list");
@@ -296,8 +297,15 @@
       });
       syncAvatarAccentAndTags(nextIdx);
       preloadVrchatNeighbors(nextIdx);
-      if (btn && typeof btn.scrollIntoView === "function") {
-        btn.scrollIntoView({ block: "nearest", inline: "center", behavior: S.prefersReducedMotion && S.prefersReducedMotion() ? "auto" : "smooth" });
+      if (btn && vrchatThumbsContainer && typeof vrchatThumbsContainer.scrollTo === "function") {
+        const targetLeft = Math.max(
+          0,
+          btn.offsetLeft - (vrchatThumbsContainer.clientWidth - btn.offsetWidth) / 2
+        );
+        vrchatThumbsContainer.scrollTo({
+          left: targetLeft,
+          behavior: S.prefersReducedMotion && S.prefersReducedMotion() ? "auto" : "smooth",
+        });
       }
 
       const applyImage = () => {
