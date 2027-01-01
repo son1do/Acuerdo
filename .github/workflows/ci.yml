@@ -43,6 +43,7 @@ jobs:
           node --check scripts/optimize-images.mjs
           node --check scripts/generate-ogp.mjs
           node --check scripts/dev-server.mjs
+          for f in scripts/studio/*.mjs; do node --check "$f"; done
           node --check scripts/studio-uploader.js
           node --check scripts/studio-cms.js
           node --check scripts/check-site.mjs

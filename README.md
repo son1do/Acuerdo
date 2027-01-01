@@ -72,11 +72,13 @@
   - `css/contact.css` — Contact フォーム強化 & Orbital Rhythm ミニゲーム専用スタイル
   - `css/links.css` — Links グリッド・ブランドグロー・QR モーダル専用スタイル
   - `css/movie.css` — Movie 埋め込みシアター＆動画アーカイブ専用スタイル
+  - `css/about.css` — About ページ（Profile / FinalFantasy XIV / VRChat ショーケース・立ち絵ライトボックス）専用スタイル
 - `data.js` — プロフィール、SNS・配信リンク、Works、Note 記事、Films、Music、Movie、Gallery、World の設定データ
 - `js/` — 機能別に分割したフロントエンドスクリプト（各ページで必要なモジュールのみ読み込み）
   - `js/core.js` — 共通ユーティリティ（`prefersReducedMotion`・`createModalController`・`isModalOpen` 等）・`window.SONIDO` 名前空間・ヘッダー/フッター描画・モバイルドロワー・`Ctrl+K` コマンドパレット・画像エラーフォールバック・SW 更新通知・磁気ホバー
   - `js/membrane.js` — 50×30 コズミック時空メッシュヒーロー & サブページ軽量背景 Canvas
-  - `js/home-common.js` — About・Music プレイリスト・Links（QR モーダル／コピー）・Recent Updates・ホーム World プレビュー・6 タブ切替
+  - `js/home-common.js` — Music プレイリスト・Links（QR モーダル／コピー）・Recent Updates・ホーム World プレビュー・6 タブ切替
+  - `js/about.js` — About ページ（Profile / FinalFantasy XIV / VRChat タブ切替・データ駆動アバターショーケース・立ち絵ライトボックス・パララックス）
   - `js/works.js` — GitHub リポジトリ一覧・詳細モーダル・言語バー・検索・ソート
   - `js/films.js` / `js/films-deck.js` — Letterboxd 映画ログ一覧＆評価分布と Fan-Stack Deck コントローラー
   - `js/gallery.js` / `js/gallery-3d.js` — ギャラリー一覧＆ライトボックスと 3D モメンタムカルーセル
@@ -97,7 +99,7 @@
 - `assets/worlds/` — `world.html`（Visionaries リキッドガラスリング）に表示する画像を配置するフォルダ（任意の `worlds.json` でタイトル・キャプション・フォーカス位置の個別指定も可能）
 - `assets/thumbs/` — ギャラリー一覧表示用の軽量サムネイル（幅 640px WebP）を格納するフォルダ
 - `assets/ogp/` — 各サブページ専用の 1200×630 OGP 画像（`scripts/generate-ogp.mjs` で自動生成）
-- `scripts/dev-server.mjs` / `scripts/uploader-ui.html` / `scripts/studio.css` / `scripts/studio-uploader.js` / `scripts/studio-cms.js` / `start-uploader.bat` — ローカルプレビューサーバー＆`127.0.0.1` 限定の Local Studio（最近の SS ピッカー・ドラッグ＆ドロップ・`Ctrl+V`・トリミング＆回転・公開済み管理＆Art/World メタデータ事後編集・About（Profile / FF14 / VRChat・立ち絵 D&D 追加＆並び替え/削除管理含む） / Links / Music / Films / Movie の CMS 直接編集・保存時自動 SW キャッシュ更新・ワンクリック全同期＆Push・サーバー終了対応）
+- `scripts/dev-server.mjs` / `scripts/studio/` / `scripts/uploader-ui.html` / `scripts/studio.css` / `scripts/studio-uploader.js` / `scripts/studio-cms.js` / `start-uploader.bat` — ローカルプレビューサーバー＆`127.0.0.1` 限定の Local Studio（最近の SS ピッカー・ドラッグ＆ドロップ・`Ctrl+V`・トリミング＆回転・公開済み管理＆Art/World メタデータ事後編集・About（Profile / FF14 / VRChat・立ち絵 D&D 追加＆並び替え/削除管理含む） / Links / Music / Films / Movie の CMS 直接編集・保存時自動 SW キャッシュ更新・ワンクリック全同期＆Push・サーバー終了対応）
 - `scripts/generate-ogp.mjs` — `data.js` の件数とページごとのテーマカラーから 1200×630 のページ別 OGP 画像を一括生成するスクリプト
 - `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
 - `scripts/sync-content.mjs` / `scripts/sync/` — GitHub・Note・Letterboxd・YouTube・Spotify・ローカル画像スキャン・RSS/Sitemap/SW キャッシュ自動バンプを責務別モジュール（`common` / `github` / `notes` / `letterboxd` / `media` / `youtube-music` / `outputs`）で統合実行する同期スクリプト
