@@ -1,4 +1,4 @@
-const SHELL_CACHE = "sonido-shell-ea93fd01";
+const SHELL_CACHE = "sonido-shell-5525bfed";
 const MEDIA_CACHE = "sonido-media-v1";
 const MAX_MEDIA_ENTRIES = 60;
 const CORE_ASSETS = [
@@ -25,6 +25,7 @@ const CORE_ASSETS = [
   "./css/contact.css",
   "./css/links.css",
   "./css/movie.css",
+  "./css/about.css",
   "./js/core.js",
   "./js/membrane.js",
   "./js/home-common.js",
