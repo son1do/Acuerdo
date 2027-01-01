@@ -13,6 +13,20 @@
     "homepage": "https://son1do.github.io/Acuerdo/"
   },
   {
+    "title": "Snipex",
+    "category": "Project",
+    "language": "Python",
+    "stack": "Python",
+    "description": "範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。",
+    "stars": 0,
+    "createdAt": "2026.12.16",
+    "updatedAt": "2027.01.01",
+    "pinned": true,
+    "url": "https://github.com/son1do/Snipex",
+    "releaseTag": "v0.1.4",
+    "releaseUrl": "https://github.com/son1do/Snipex/releases/tag/v0.1.4"
+  },
+  {
     "title": "SpotifyPlayer",
     "category": "Desktop App · Music",
     "language": "TypeScript",
@@ -25,20 +39,6 @@
     "url": "https://github.com/son1do/SpotifyPlayer",
     "releaseTag": "v0.1.5",
     "releaseUrl": "https://github.com/son1do/SpotifyPlayer/releases/tag/v0.1.5"
-  },
-  {
-    "title": "Snipex",
-    "category": "Project",
-    "language": "Python",
-    "stack": "Python",
-    "description": "範囲 / UI 要素の自動吸着キャプチャ (Ctrl+Shift+S): Win32 API と UI Automation を併用し、ボタン・パネル・ウィンドウ単位でカーソルを合わせるだけで自動吸着します（Tab / ホイールで親・子階層切替、Space で ON/OFF）。",
-    "stars": 0,
-    "createdAt": "2026.12.16",
-    "updatedAt": "2026.12.31",
-    "pinned": true,
-    "url": "https://github.com/son1do/Snipex",
-    "releaseTag": "v0.1.4",
-    "releaseUrl": "https://github.com/son1do/Snipex/releases/tag/v0.1.4"
   },
   {
     "title": "MultiTimeline",
