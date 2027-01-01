@@ -2411,6 +2411,13 @@ button {
 .about-vrchat-stage {
   cursor: pointer;
   outline: none;
+  height: 480px;
+  align-items: center;
+  padding: 20px 16px 40px;
+}
+
+.about-vrchat-character {
+  max-height: 420px;
 }
 
 .about-vrchat-stage:focus-visible {
@@ -2927,8 +2934,16 @@ button {
     min-height: 300px;
   }
 
+  .about-vrchat-stage {
+    height: 380px;
+  }
+
   .about-ff14-character {
     max-height: 360px;
+  }
+
+  .about-vrchat-character {
+    max-height: 320px;
   }
 }
 
