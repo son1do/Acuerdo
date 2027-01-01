@@ -748,7 +748,7 @@
       { type: "Page", title: "Links", sub: "SNS・外部プラットフォーム一覧", href: "./links.html" },
       { type: "Page", title: "About — Profile", sub: "プロフィール・Favorites・使用機材 (Environment)", href: "./about.html" },
       { type: "Page", title: "About — FinalFantasy XIV", sub: "FF14 キャラクター · Sonido Noob · Elemental / Kujata · 黒魔道士", href: "./about.html#ff14" },
-      { type: "Page", title: "About — VRChat", sub: "VRChat プロフィール · sonido3 · 真央 しなの ルルネ りりか にゃもあ さなしろ ムルル はむ", href: "./about.html#vrchat" },
+      { type: "Page", title: "About — VRChat", sub: "VRChat プロフィール · sonido3 · 真央 しなの ルルネ りりか にゃもあ さなしろ ムルル はむ 墨惺", href: "./about.html#vrchat" },
       { type: "Page", title: "Contact", sub: "お問い合わせ・ミニゲーム", href: "./contact.html" },
     ];
 
