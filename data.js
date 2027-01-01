@@ -96,7 +96,7 @@ window.SONIDO_DATA = {
       },
       {
         "label": "Started",
-        "value": "patch 2.0"
+        "value": "patch 2.0 新生エオルゼア"
       },
       {
         "label": "Play Style",
