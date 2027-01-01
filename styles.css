@@ -2548,15 +2548,30 @@ button {
 
 .about-avatar-thumbs {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
   gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 235, 210, 0.22) transparent;
+}
+
+.about-avatar-thumbs::-webkit-scrollbar {
+  height: 5px;
+}
+
+.about-avatar-thumbs::-webkit-scrollbar-thumb {
+  background: rgba(245, 235, 210, 0.22);
+  border-radius: var(--radius-full);
 }
 
 .about-avatar-thumb {
   position: relative;
-  flex: 0 0 calc((100% - 24px) / 4);
-  max-width: calc((100% - 24px) / 4);
+  flex: 0 0 84px;
+  width: 84px;
+  scroll-snap-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2972,8 +2987,8 @@ button {
 
 @media (max-width: 480px) {
   .about-avatar-thumb {
-    flex: 0 0 calc((100% - 16px) / 3);
-    max-width: calc((100% - 16px) / 3);
+    flex: 0 0 76px;
+    width: 76px;
   }
 }
 
@@ -5070,6 +5085,23 @@ textarea:focus-visible,
 
 .spotify-card.youtube-card::before {
   background: linear-gradient(90deg, rgba(255, 82, 82, 0.7), rgba(255, 82, 82, 0.16) 60%, transparent);
+}
+
+.lightbox-media.is-zoomed {
+  overflow: auto;
+  cursor: zoom-out;
+}
+
+.lightbox-media.is-zoomed img {
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  cursor: zoom-out;
+}
+
+.lightbox-media img {
+  cursor: zoom-in;
 }
 
 .is-dragging-view {

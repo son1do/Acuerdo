@@ -572,6 +572,14 @@
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
         stepBy(1);
+      } else if ((e.key === "Enter" || e.key === " ") && tag !== "BUTTON" && tag !== "A") {
+        const centerCard = viewport ? viewport.querySelector(".films-deck-card.is-center") : null;
+        if (centerCard) {
+          e.preventDefault();
+          const toggle = centerCard.querySelector(".film-review-toggle");
+          if (toggle) toggle.click();
+          else activateDeckCard(centerCard);
+        }
       }
     });
 

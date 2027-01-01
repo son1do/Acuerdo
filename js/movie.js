@@ -631,22 +631,13 @@
   if (prevBtn) prevBtn.addEventListener("click", () => stepVideo(-1));
   if (nextBtn) nextBtn.addEventListener("click", () => stepVideo(1));
 
-  // #1 Keyboard shortcuts: ArrowLeft/Right, M mute, Space play/pause
+  // #1 Keyboard shortcuts: ArrowLeft/Right, M mute, K/Space play/pause, J/L seek +-10s
   window.addEventListener("keydown", (e) => {
     if (S.isModalOpen && S.isModalOpen()) return;
     const tag = document.activeElement ? document.activeElement.tagName : "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      stepVideo(-1);
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault();
-      stepVideo(1);
-    } else if (e.key.toLowerCase() === "m") {
-      e.preventDefault();
-      toggleMute();
-    } else if (e.key === " " && tag !== "BUTTON" && tag !== "A") {
-      e.preventDefault();
+    const lowerKey = e.key.toLowerCase();
+    const togglePlayPause = () => {
       if (ytPlayer && typeof ytPlayer.getPlayerState === "function" && window.YT) {
         const st = ytPlayer.getPlayerState();
         if (st === window.YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
@@ -655,6 +646,39 @@
         const active = movies.find((m) => m.id === activeId);
         if (active) renderPlayer(active, true);
       }
+    };
+    const seekBy = (deltaSec) => {
+      if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function" || typeof ytPlayer.seekTo !== "function") return;
+      try {
+        const cur = Number(ytPlayer.getCurrentTime()) || 0;
+        const dur = typeof ytPlayer.getDuration === "function" ? Number(ytPlayer.getDuration()) || 0 : 0;
+        const next = Math.max(0, dur > 0 ? Math.min(dur, cur + deltaSec) : cur + deltaSec);
+        ytPlayer.seekTo(next, true);
+      } catch {
+        // Ignore transient player errors
+      }
+    };
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      stepVideo(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      stepVideo(1);
+    } else if (lowerKey === "m") {
+      e.preventDefault();
+      toggleMute();
+    } else if (lowerKey === "k") {
+      e.preventDefault();
+      togglePlayPause();
+    } else if (lowerKey === "j") {
+      e.preventDefault();
+      seekBy(-10);
+    } else if (lowerKey === "l") {
+      e.preventDefault();
+      seekBy(10);
+    } else if (e.key === " " && tag !== "BUTTON" && tag !== "A") {
+      e.preventDefault();
+      togglePlayPause();
     }
   });
 

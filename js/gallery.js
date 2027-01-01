@@ -911,9 +911,12 @@
       if (lightboxRetry) lightboxRetry.hidden = false;
     });
     lightboxImg.addEventListener("load", () => {
-      lightboxMedia.classList.remove("is-img-fallback");
+      lightboxMedia.classList.remove("is-img-fallback", "is-zoomed");
       if (lightboxRetry) lightboxRetry.hidden = true;
       updateLightboxAmbientColor(lightboxImg);
+    });
+    lightboxImg.addEventListener("dblclick", () => {
+      lightboxMedia.classList.toggle("is-zoomed");
     });
   }
 
@@ -1009,7 +1012,12 @@
     if (document.querySelector(".cmd-palette-overlay:not([hidden])")) return;
     if (e.key === "Escape") {
       e.stopImmediatePropagation();
+      if (lightboxMedia) lightboxMedia.classList.remove("is-zoomed");
       closeLightbox();
+    }
+    if (e.key.toLowerCase() === "z") {
+      e.preventDefault();
+      if (lightboxMedia) lightboxMedia.classList.toggle("is-zoomed");
     }
     if (e.key === " " && document.activeElement && document.activeElement.tagName !== "BUTTON" && document.activeElement.tagName !== "A") {
       e.preventDefault();
@@ -1017,10 +1025,12 @@
     }
     if (e.key === "ArrowLeft") {
       stopSlideshow();
+      if (lightboxMedia) lightboxMedia.classList.remove("is-zoomed");
       stepLightbox(-1);
     }
     if (e.key === "ArrowRight") {
       stopSlideshow();
+      if (lightboxMedia) lightboxMedia.classList.remove("is-zoomed");
       stepLightbox(1);
     }
     if (e.key === "Tab") {

@@ -381,8 +381,11 @@
     lastRenderedPos = NaN;
   }
 
-  // Motion & interaction state
-  let pos = 0;
+  // Motion & interaction state (support ?world=N 1-indexed permalink)
+  const initialWorldParam = Number(new URLSearchParams(window.location.search).get("world") || 0);
+  let pos = Number.isInteger(initialWorldParam) && initialWorldParam >= 1 && initialWorldParam <= N
+    ? initialWorldParam - 1
+    : 0;
   let tweenFrom = 0;
   let tweenTo = 0;
   let tweenStart = 0;
@@ -741,6 +744,28 @@
       e.stopPropagation();
       markInput();
       step(1);
+    });
+  }
+  const inspectCopyBtn = document.getElementById("vis-inspect-copy");
+  if (inspectCopyBtn) {
+    let copyTimer = null;
+    inspectCopyBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const idx = focalIndex >= 0 ? focalIndex : 0;
+      const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set("world", String(idx + 1));
+      const S = window.SONIDO;
+      const ok = S && S.copyTextWithFallback
+        ? await S.copyTextWithFallback(shareUrl.toString())
+        : false;
+      inspectCopyBtn.classList.toggle("is-copied", ok);
+      inspectCopyBtn.title = ok ? "URL をコピーしました" : "コピー失敗";
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        inspectCopyBtn.classList.remove("is-copied");
+        inspectCopyBtn.title = "この情景の URL をコピー";
+        copyTimer = null;
+      }, 1500);
     });
   }
   root.addEventListener("click", (e) => {
