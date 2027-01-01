@@ -2408,7 +2408,7 @@ button {
   gap: 12px;
 }
 
-.about-vrchat-stage {
+.about-ff14-stage.about-vrchat-stage {
   cursor: pointer;
   outline: none;
   height: 480px;
@@ -2416,7 +2416,7 @@ button {
   padding: 20px 16px 40px;
 }
 
-.about-vrchat-character {
+.about-ff14-character.about-vrchat-character {
   max-height: 420px;
 }
 
@@ -2563,6 +2563,7 @@ button {
 }
 
 .about-avatar-thumb img {
+  margin: auto 0;
   max-height: 70px;
   max-width: 100%;
   width: auto;
@@ -2934,7 +2935,7 @@ button {
     min-height: 300px;
   }
 
-  .about-vrchat-stage {
+  .about-ff14-stage.about-vrchat-stage {
     height: 380px;
   }
 
@@ -2942,7 +2943,7 @@ button {
     max-height: 360px;
   }
 
-  .about-vrchat-character {
+  .about-ff14-character.about-vrchat-character {
     max-height: 320px;
   }
 }
