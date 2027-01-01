@@ -112,6 +112,8 @@
         about: data.site.about || "",
         aboutFavorites: clone(data.site.aboutFavorites || []),
         aboutEnvironment: clone(data.site.aboutEnvironment || []),
+        aboutFf14: clone(data.site.aboutFf14 || []),
+        aboutVrchat: clone(data.site.aboutVrchat || []),
       };
       linksDraft = clone(data.platforms || []);
       musicDraft = clone(data.site.playlists || []);
@@ -278,14 +280,24 @@
 
   /* ======================== 1. About / Site ======================== */
 
-  function renderKvRows(list, kind) {
+  function getAboutKvList(kind) {
+    if (!aboutDraft) return null;
+    if (kind === "fav") return aboutDraft.aboutFavorites;
+    if (kind === "env") return aboutDraft.aboutEnvironment;
+    if (kind === "ff14") return aboutDraft.aboutFf14;
+    if (kind === "vrchat") return aboutDraft.aboutVrchat;
+    return null;
+  }
+
+  function renderKvRows(list, kind, withUrl = false) {
     return list
       .map(
         (item, idx) => `
-        <div class="cms-kv-row" draggable="true" data-kv-kind="${kind}" data-kv-idx="${idx}">
+        <div class="cms-kv-row ${withUrl ? "cms-kv-row-url" : ""}" draggable="true" data-kv-kind="${kind}" data-kv-idx="${idx}">
           <span class="cms-drag-handle" title="ドラッグして並び替え" aria-hidden="true">⋮⋮</span>
-          <input type="text" class="cms-input" data-kv-field="label" value="${escapeHtml(item.label)}" placeholder="ラベル (例: Music)" />
+          <input type="text" class="cms-input" data-kv-field="label" value="${escapeHtml(item.label)}" placeholder="ラベル (例: Name)" />
           <input type="text" class="cms-input" data-kv-field="value" value="${escapeHtml(item.value)}" placeholder="値 (「 · 」区切りでタグ表示)" />
+          ${withUrl ? `<input type="url" class="cms-input" data-kv-field="url" value="${escapeHtml(item.url || "")}" placeholder="リンク URL (任意)" />` : ""}
           <div class="cms-row-btns">
             <button type="button" class="btn cms-mini-btn" data-kv-act="up" ${idx === 0 ? "disabled" : ""} title="上へ">↑</button>
             <button type="button" class="btn cms-mini-btn" data-kv-act="down" ${idx === list.length - 1 ? "disabled" : ""} title="下へ">↓</button>
@@ -296,6 +308,14 @@
       )
       .join("");
   }
+
+  let aboutAvatarPending = {
+    target: "vrchat",
+    name: "",
+    accent: "rgba(245, 235, 210, 0.24)",
+    dataUrl: "",
+    fileName: "",
+  };
 
   function buildAboutPreviewHtml() {
     if (!aboutDraft) return "";
@@ -365,6 +385,50 @@
         <div class="cms-kv-list">${renderKvRows(aboutDraft.aboutEnvironment, "env")}</div>
       </div>
 
+      <div class="cms-section">
+        <div class="row" style="margin-bottom:8px;">
+          <strong class="cms-sec-title">FinalFantasy XIV（${aboutDraft.aboutFf14.length} 件）</strong>
+          <button type="button" class="btn cms-mini-btn" data-kv-add="ff14">＋ 項目を追加</button>
+        </div>
+        <div class="cms-kv-list">${renderKvRows(aboutDraft.aboutFf14, "ff14", true)}</div>
+      </div>
+
+      <div class="cms-section">
+        <div class="row" style="margin-bottom:8px;">
+          <strong class="cms-sec-title">VRChat（${aboutDraft.aboutVrchat.length} 件）</strong>
+          <button type="button" class="btn cms-mini-btn" data-kv-add="vrchat">＋ 項目を追加</button>
+        </div>
+        <div class="cms-kv-list">${renderKvRows(aboutDraft.aboutVrchat, "vrchat", true)}</div>
+      </div>
+
+      <div class="cms-section">
+        <div class="row" style="margin-bottom:8px;">
+          <strong class="cms-sec-title">About 立ち絵アバター追加（D&amp;D・自動トリミング＆WebP最適化）</strong>
+        </div>
+        <div class="cms-avatar-form">
+          <select id="cms-avatar-target" class="cms-input">
+            <option value="vrchat" ${aboutAvatarPending.target === "vrchat" ? "selected" : ""}>VRChat ショーケースに追加</option>
+            <option value="ff14" ${aboutAvatarPending.target === "ff14" ? "selected" : ""}>FF14 立ち絵を差し替え</option>
+          </select>
+          <input type="text" id="cms-avatar-name" class="cms-input" value="${escapeHtml(aboutAvatarPending.name)}" placeholder="アバター名 (VRChat用 例: 桔梗)" ${aboutAvatarPending.target === "ff14" ? "disabled" : ""} />
+          <select id="cms-avatar-accent" class="cms-input" ${aboutAvatarPending.target === "ff14" ? "disabled" : ""}>
+            <option value="rgba(245, 235, 210, 0.24)" ${aboutAvatarPending.accent === "rgba(245, 235, 210, 0.24)" ? "selected" : ""}>アイボリー</option>
+            <option value="rgba(244, 174, 204, 0.28)" ${aboutAvatarPending.accent === "rgba(244, 174, 204, 0.28)" ? "selected" : ""}>パステルピンク</option>
+            <option value="rgba(124, 144, 224, 0.28)" ${aboutAvatarPending.accent === "rgba(124, 144, 224, 0.28)" ? "selected" : ""}>インディゴブルー</option>
+            <option value="rgba(192, 186, 242, 0.28)" ${aboutAvatarPending.accent === "rgba(192, 186, 242, 0.28)" ? "selected" : ""}>ラベンダー</option>
+            <option value="rgba(244, 198, 178, 0.26)" ${aboutAvatarPending.accent === "rgba(244, 198, 178, 0.26)" ? "selected" : ""}>ピーチ</option>
+          </select>
+        </div>
+        <div class="cms-avatar-drop" id="cms-avatar-drop" tabindex="0">
+          ${aboutAvatarPending.dataUrl ? `<img src="${aboutAvatarPending.dataUrl}" alt="プレビュー" class="cms-avatar-preview" /><span>${escapeHtml(aboutAvatarPending.fileName || "選択済み")}（クリックで変更）</span>` : `<span>ここに透過 PNG / WebP をドラッグ＆ドロップ、またはクリックして選択</span>`}
+          <input type="file" id="cms-avatar-file" accept="image/png,image/webp,image/jpeg" hidden />
+        </div>
+        <div class="cms-actions" style="margin-top:10px;">
+          <button type="button" class="btn" id="btn-cms-avatar-local" ${aboutAvatarPending.dataUrl ? "" : "disabled"}>立ち絵をローカル追加</button>
+          <button type="button" class="btn btn-primary" id="btn-cms-avatar-publish" ${aboutAvatarPending.dataUrl ? "" : "disabled"}>立ち絵を追加して公開（Git Push）</button>
+        </div>
+      </div>
+
       <div class="cms-preview-card" id="cms-about-preview">${buildAboutPreviewHtml()}</div>
 
       <div class="cms-actions">
@@ -390,16 +454,75 @@
         updateAboutPreview();
         return;
       }
+      if (e.target.id === "cms-avatar-name") {
+        aboutAvatarPending.name = e.target.value;
+        return;
+      }
+      if (e.target.id === "cms-avatar-target") {
+        aboutAvatarPending.target = e.target.value;
+        renderAboutPanel();
+        return;
+      }
+      if (e.target.id === "cms-avatar-accent") {
+        aboutAvatarPending.accent = e.target.value;
+        return;
+      }
       const row = e.target.closest("[data-kv-kind]");
       if (!row) return;
-      const list = row.dataset.kvKind === "fav" ? aboutDraft.aboutFavorites : aboutDraft.aboutEnvironment;
+      const list = getAboutKvList(row.dataset.kvKind);
       const idx = Number(row.dataset.kvIdx);
       const field = e.target.dataset.kvField;
-      if (list[idx] && field) {
+      if (list && list[idx] && field) {
         list[idx][field] = e.target.value;
         setDirty("about", true);
         updateAboutPreview();
       }
+    });
+
+    const loadAvatarFile = (file) => {
+      if (!file || !/^image\/(png|webp|jpeg)$/i.test(file.type)) {
+        showToast("PNG / WebP / JPEG 画像を選択してください。");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        aboutAvatarPending.dataUrl = String(reader.result || "");
+        aboutAvatarPending.fileName = file.name;
+        renderAboutPanel();
+      };
+      reader.readAsDataURL(file);
+    };
+
+    panelAbout.addEventListener("change", (e) => {
+      if (e.target.id === "cms-avatar-file" && e.target.files?.[0]) {
+        loadAvatarFile(e.target.files[0]);
+      } else if (e.target.id === "cms-avatar-target") {
+        aboutAvatarPending.target = e.target.value;
+        renderAboutPanel();
+      } else if (e.target.id === "cms-avatar-accent") {
+        aboutAvatarPending.accent = e.target.value;
+      }
+    });
+
+    panelAbout.addEventListener("dragover", (e) => {
+      const drop = e.target.closest("#cms-avatar-drop");
+      if (!drop) return;
+      e.preventDefault();
+      drop.classList.add("is-drag-over");
+    });
+
+    panelAbout.addEventListener("dragleave", (e) => {
+      const drop = e.target.closest("#cms-avatar-drop");
+      if (drop) drop.classList.remove("is-drag-over");
+    });
+
+    panelAbout.addEventListener("drop", (e) => {
+      const drop = e.target.closest("#cms-avatar-drop");
+      if (!drop) return;
+      e.preventDefault();
+      drop.classList.remove("is-drag-over");
+      const file = e.dataTransfer?.files?.[0];
+      if (file) loadAvatarFile(file);
     });
 
     bindDragReorder(
@@ -409,8 +532,8 @@
         return row ? { el: row, group: row.dataset.kvKind, idx: Number(row.dataset.kvIdx) } : null;
       },
       (group, fromIdx, toIdx) => {
-        if (!aboutDraft) return;
-        const list = group === "fav" ? aboutDraft.aboutFavorites : aboutDraft.aboutEnvironment;
+        const list = getAboutKvList(group);
+        if (!list) return;
         const [moved] = list.splice(fromIdx, 1);
         list.splice(toIdx, 0, moved);
         setDirty("about", true);
@@ -418,7 +541,48 @@
       }
     );
 
-    panelAbout.addEventListener("click", (e) => {
+    panelAbout.addEventListener("click", async (e) => {
+      if (e.target.closest("#cms-avatar-drop")) {
+        const fileInput = document.getElementById("cms-avatar-file");
+        if (fileInput) fileInput.click();
+        return;
+      }
+      if (e.target.id === "btn-cms-avatar-local" || e.target.id === "btn-cms-avatar-publish") {
+        const publish = e.target.id === "btn-cms-avatar-publish";
+        if (aboutAvatarPending.target === "vrchat" && !aboutAvatarPending.name.trim()) {
+          showToast("アバター名を入力してください。");
+          return;
+        }
+        if (!aboutAvatarPending.dataUrl) {
+          showToast("立ち絵画像を選択してください。");
+          return;
+        }
+        try {
+          const data = await runNdjsonRequest(
+            "/__api/about-avatar?stream=1",
+            {
+              target: aboutAvatarPending.target,
+              name: aboutAvatarPending.name.trim(),
+              accent: aboutAvatarPending.accent,
+              dataUrl: aboutAvatarPending.dataUrl,
+              publish,
+            },
+            { defaultLogsMessage: "立ち絵アバターを追加しました。" }
+          );
+          if (data?.ok) {
+            aboutAvatarPending.dataUrl = "";
+            aboutAvatarPending.fileName = "";
+            aboutAvatarPending.name = "";
+            renderAboutPanel();
+            showToast(data.pushed ? "立ち絵を追加して Git Push しました！" : "立ち絵をローカルに追加しました。");
+          } else {
+            showToast(`失敗: ${data?.error || "不明なエラー"}`);
+          }
+        } catch (err) {
+          showToast(`通信エラー: ${err.message}`);
+        }
+        return;
+      }
       if (e.target.id === "btn-cms-reload-about") {
         if (dirty.about && !window.confirm("About の未保存の変更を破棄して再読込しますか？")) return;
         loadSiteData(true);
@@ -426,17 +590,19 @@
       }
       const addBtn = e.target.closest("[data-kv-add]");
       if (addBtn && aboutDraft) {
-        const list = addBtn.dataset.kvAdd === "fav" ? aboutDraft.aboutFavorites : aboutDraft.aboutEnvironment;
-        list.push({ label: "", value: "" });
-        setDirty("about", true);
-        renderAboutPanel();
+        const list = getAboutKvList(addBtn.dataset.kvAdd);
+        if (list) {
+          list.push({ label: "", value: "" });
+          setDirty("about", true);
+          renderAboutPanel();
+        }
         return;
       }
       const actBtn = e.target.closest("[data-kv-act]");
       if (actBtn && aboutDraft) {
         const row = actBtn.closest("[data-kv-kind]");
-        const list = row.dataset.kvKind === "fav" ? aboutDraft.aboutFavorites : aboutDraft.aboutEnvironment;
-        if (mutateListOrder(list, Number(row.dataset.kvIdx), actBtn.dataset.kvAct)) {
+        const list = getAboutKvList(row.dataset.kvKind);
+        if (list && mutateListOrder(list, Number(row.dataset.kvIdx), actBtn.dataset.kvAct)) {
           setDirty("about", true);
           renderAboutPanel();
         }
@@ -1016,6 +1182,8 @@
         about: siteData.site.about || "",
         aboutFavorites: siteData.site.aboutFavorites || [],
         aboutEnvironment: siteData.site.aboutEnvironment || [],
+        aboutFf14: siteData.site.aboutFf14 || [],
+        aboutVrchat: siteData.site.aboutVrchat || [],
       };
     }
     if (sec === "links") return { platforms: siteData.platforms || [] };

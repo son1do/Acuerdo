@@ -10,7 +10,7 @@ import { fetchAllPublicRepos, fetchPinnedWorks } from "./sync/github.mjs";
 import { fetchNoteArticles } from "./sync/notes.mjs";
 import { fetchLetterboxdFilms } from "./sync/letterboxd.mjs";
 import { fetchYoutubeChannelVideos, syncYoutubePlaylistTracks } from "./sync/youtube-music.mjs";
-import { writeFeedIfChanged, writeSitemapIfChanged, writeSplitDataJsonIfChanged } from "./sync/outputs.mjs";
+import { writeFeedIfChanged, writeSitemapIfChanged, writeSplitDataJsonIfChanged, writeSwVersionIfChanged } from "./sync/outputs.mjs";
 
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = "127.0.0.1";
@@ -947,7 +947,25 @@ async function handleSiteDataSave(req, res, useStream) {
           }))
           .filter((r) => r.label);
       }
-      logs.push("About / Favorites / Environment を更新しました。");
+      const sanitizeProfileRows = (rows) =>
+        rows
+          .map((r) => {
+            const item = {
+              label: String(r?.label || "").trim(),
+              value: String(r?.value || "").trim(),
+            };
+            const url = String(r?.url || "").trim();
+            if (url && /^https?:\/\//i.test(url)) item.url = url;
+            return item;
+          })
+          .filter((r) => r.label);
+      if (Array.isArray(payload?.aboutFf14)) {
+        next.site.aboutFf14 = sanitizeProfileRows(payload.aboutFf14);
+      }
+      if (Array.isArray(payload?.aboutVrchat)) {
+        next.site.aboutVrchat = sanitizeProfileRows(payload.aboutVrchat);
+      }
+      logs.push("About / Favorites / Environment / FF14 / VRChat を更新しました。");
     } else if (section === "links") {
       if (!Array.isArray(payload?.platforms)) {
         throw new Error("platforms 配列が不正です。");
@@ -1077,8 +1095,9 @@ async function handleSiteDataSave(req, res, useStream) {
 
     writeSiteDataFile(next);
     writeSplitDataJsonIfChanged(next);
-    gitPaths.push("data/");
-    responder.step("place", "done", "data.js 保存完了");
+    writeSwVersionIfChanged();
+    gitPaths.push("data/", "sw.js");
+    responder.step("place", "done", "data.js & SW キャッシュ更新完了");
     responder.step("optimize", "skipped", "スキップ");
     responder.step("sync", "skipped", "スキップ");
 
@@ -1116,6 +1135,214 @@ async function handleSiteDataSave(req, res, useStream) {
     logs.push(`[error] ${err.message}`);
     responder.finish(500, { ok: false, error: err.message, logs });
   } finally {
+    isProcessingJob = false;
+  }
+}
+
+async function handleAboutAvatarUploadApi(req, res, useStream) {
+  if (isProcessingJob) {
+    sendJson(res, 409, { ok: false, error: "別の処理を実行中です。完了までお待ちください。" });
+    return;
+  }
+  let body;
+  try {
+    body = await readJsonBody(req);
+  } catch (err) {
+    sendJson(res, 400, { ok: false, error: err.message });
+    return;
+  }
+
+  const target = body?.target === "ff14" ? "ff14" : "vrchat";
+  const avatarName = String(body?.name || "").trim();
+  const accentRaw = String(body?.accent || "").trim();
+  const accent = /^rgba?\([0-9.,\s]+\)$/.test(accentRaw) ? accentRaw : "rgba(245, 235, 210, 0.24)";
+  const dataUrl = String(body?.dataUrl || "");
+  const publish = Boolean(body?.publish);
+
+  if (target === "vrchat" && !avatarName) {
+    sendJson(res, 400, { ok: false, error: "VRChat アバター名を入力してください。" });
+    return;
+  }
+  const m = dataUrl.match(/^data:image\/(png|webp|jpeg|jpg);base64,([A-Za-z0-9+/=]+)$/);
+  if (!m) {
+    sendJson(res, 400, { ok: false, error: "対応している画像形式（PNG / WebP / JPEG）を選択してください。" });
+    return;
+  }
+
+  isProcessingJob = true;
+  const responder = createStreamResponder(res, useStream);
+  const logs = [];
+  const aboutDir = path.join(ROOT, "assets", "about");
+  const aboutHtmlPath = path.join(ROOT, "about.html");
+  const prevAboutHtml = fs.existsSync(aboutHtmlPath) ? fs.readFileSync(aboutHtmlPath, "utf8") : "";
+  const tmpInput = path.join(os.tmpdir(), `sonido-avatar-${Date.now()}.${m[1] === "jpeg" ? "jpg" : m[1]}`);
+  let destAbs = "";
+  let prevDestBuf = null;
+
+  try {
+    fs.mkdirSync(aboutDir, { recursive: true });
+    fs.writeFileSync(tmpInput, Buffer.from(m[2], "base64"));
+
+    let relAssetPath = "";
+    let nextAvatarNum = 0;
+    if (target === "ff14") {
+      relAssetPath = "./assets/about/ff14-character.webp";
+      destAbs = path.join(aboutDir, "ff14-character.webp");
+      if (fs.existsSync(destAbs)) prevDestBuf = fs.readFileSync(destAbs);
+    } else {
+      const existingNums = fs
+        .readdirSync(aboutDir)
+        .map((f) => f.match(/^vrchat-avatar-(\d+)\.webp$/i))
+        .filter(Boolean)
+        .map((mm) => Number(mm[1]));
+      nextAvatarNum = existingNums.length > 0 ? Math.max(...existingNums) + 1 : 1;
+      relAssetPath = `./assets/about/vrchat-avatar-${nextAvatarNum}.webp`;
+      destAbs = path.join(aboutDir, `vrchat-avatar-${nextAvatarNum}.webp`);
+    }
+
+    responder.step("optimize", "running", "透過トリミング＆WebP変換中...");
+    let vf = "scale=-1:min(1100\\,ih):flags=lanczos";
+    if (process.platform === "win32") {
+      const psScript = `
+Add-Type -AssemblyName System.Drawing
+$bmp = [System.Drawing.Bitmap]::FromFile($args[0])
+$w = $bmp.Width; $h = $bmp.Height
+$minX = $w; $minY = $h; $maxX = 0; $maxY = 0
+$rect = New-Object System.Drawing.Rectangle(0, 0, $w, $h)
+$data = $bmp.LockBits($rect, [System.Drawing.Imaging.ImageLockMode]::ReadOnly, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+$bytes = New-Object byte[] ($data.Stride * $h)
+[System.Runtime.InteropServices.Marshal]::Copy($data.Scan0, $bytes, 0, $bytes.Length)
+$bmp.UnlockBits($data)
+$stride = $data.Stride
+for ($y = 0; $y -lt $h; $y++) {
+  $row = $y * $stride
+  for ($x = 0; $x -lt $w; $x++) {
+    if ($bytes[$row + $x * 4 + 3] -gt 8) {
+      if ($x -lt $minX) { $minX = $x }
+      if ($x -gt $maxX) { $maxX = $x }
+      if ($y -lt $minY) { $minY = $y }
+      if ($y -gt $maxY) { $maxY = $y }
+    }
+  }
+}
+$bmp.Dispose()
+if ($maxX -ge $minX -and $maxY -ge $minY) {
+  $pad = 16
+  $cx = [Math]::Max(0, $minX - $pad)
+  $cy = [Math]::Max(0, $minY - $pad)
+  $cw = [Math]::Min($w - $cx, ($maxX - $minX + 1) + $pad * 2)
+  $ch = [Math]::Min($h - $cy, ($maxY - $minY + 1) + $pad * 2)
+  Write-Output "$cw:$ch:$cx:$cy"
+}`;
+      const bboxRes = await runProcess("powershell.exe", ["-NoProfile", "-Command", psScript, tmpInput]);
+      const cropText = (bboxRes.stdout || "").trim();
+      if (bboxRes.ok && /^\d+:\d+:\d+:\d+$/.test(cropText)) {
+        vf = `crop=${cropText},scale=-1:min(1100\\,ih):flags=lanczos`;
+        logs.push(`[crop] ${cropText}`);
+      }
+    }
+
+    const ffRes = await runProcess("ffmpeg", [
+      "-y",
+      "-v",
+      "error",
+      "-i",
+      tmpInput,
+      "-vf",
+      vf,
+      "-c:v",
+      "libwebp",
+      "-quality",
+      "90",
+      "-compression_level",
+      "4",
+      destAbs,
+    ]);
+    if (!ffRes.ok || !fs.existsSync(destAbs)) {
+      throw new Error(`WebP変換に失敗しました: ${ffRes.stderr || "ffmpeg error"}`);
+    }
+    logs.push(`[webp] ${relAssetPath} (${fs.statSync(destAbs).size} bytes)`);
+    responder.step("optimize", "done", "WebP最適化完了");
+
+    responder.step("place", "running", "about.html と SW キャッシュを更新中...");
+    const gitPaths = [relAssetPath.replace(/^\.\//, ""), "sw.js"];
+    if (target === "vrchat") {
+      const escAttr = (s) =>
+        String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      const existingButtons = [...prevAboutHtml.matchAll(/data-vrchat-avatar-idx="(\d+)"/g)];
+      const nextIdx = existingButtons.length;
+      const totalCount = String(nextIdx + 1).padStart(2, "0");
+      const newBtn = `          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="${nextIdx}" data-vrchat-avatar-name="${escAttr(avatarName)}" data-vrchat-avatar-accent="${escAttr(accent)}" data-vrchat-avatar-src="${escAttr(relAssetPath)}" aria-label="${escAttr(avatarName)} を表示" aria-pressed="false">\n            <img src="${escAttr(relAssetPath)}" alt="" loading="lazy" decoding="async" />\n            <span class="about-avatar-thumb-label">${escAttr(avatarName)}</span>\n          </button>`;
+
+      let updatedHtml = prevAboutHtml.replace(
+        /(<span class="about-vrchat-counter" id="about-vrchat-counter" aria-live="polite">01 \/ )\d+(<\/span>)/,
+        `$1${totalCount}$2`
+      );
+      const thumbsEndRe = /(<div class="about-avatar-thumbs"[\s\S]*?)(\r?\n\s*<\/div>\r?\n\s*<\/div>\r?\n\s*<div class="about-ff14-info">)/;
+      if (!thumbsEndRe.test(updatedHtml)) {
+        throw new Error("about.html の VRChat サムネイル領域が見つかりませんでした。");
+      }
+      updatedHtml = updatedHtml.replace(thumbsEndRe, `$1\n${newBtn}$2`);
+      fs.writeFileSync(aboutHtmlPath, updatedHtml, "utf8");
+      gitPaths.push("about.html");
+      logs.push(`[about.html] VRChat アバター「${avatarName}」(#${nextIdx + 1}) を追加しました。`);
+    }
+    writeSwVersionIfChanged();
+    responder.step("place", "done", "配置＆SWキャッシュ更新完了");
+    responder.step("sync", "skipped", "スキップ");
+
+    responder.step("check", "running", "サイト整合性チェック中...");
+    const checkRes = await runProcess(process.execPath, ["scripts/check-site.mjs"]);
+    logs.push(`[check-site] ${checkRes.stdout || (checkRes.ok ? "OK" : checkRes.stderr)}`);
+    if (!checkRes.ok) {
+      throw new Error("整合性チェックに失敗したため変更を元に戻しました。");
+    }
+    responder.step("check", "done", "チェック通過");
+
+    let pushed = false;
+    if (publish) {
+      const msg =
+        target === "ff14"
+          ? "update FF14 character image via local studio"
+          : `add ${avatarName} avatar to VRChat showcase via local studio`;
+      const gitRes = await gitCommitAndPush({
+        paths: gitPaths,
+        commitMessage: msg,
+        responder,
+        logs,
+      });
+      if (!gitRes.ok) {
+        responder.finish(500, { ok: false, error: gitRes.error, logs });
+        return;
+      }
+      pushed = gitRes.pushed;
+    } else {
+      responder.step("git", "skipped", "ローカルのみ");
+    }
+
+    responder.finish(200, { ok: true, target, path: relAssetPath, name: avatarName, pushed, logs });
+  } catch (err) {
+    try {
+      if (prevAboutHtml) fs.writeFileSync(aboutHtmlPath, prevAboutHtml, "utf8");
+      if (destAbs) {
+        if (prevDestBuf) fs.writeFileSync(destAbs, prevDestBuf);
+        else if (fs.existsSync(destAbs)) fs.unlinkSync(destAbs);
+      }
+    } catch {
+      // Ignore rollback error
+    }
+    logs.push(`[error] ${err.message}`);
+    responder.finish(500, { ok: false, error: err.message, logs });
+  } finally {
+    try {
+      if (fs.existsSync(tmpInput)) fs.unlinkSync(tmpInput);
+    } catch {
+      // Ignore temp cleanup error
+    }
     isProcessingJob = false;
   }
 }
@@ -1428,6 +1655,8 @@ const server = http.createServer(async (req, res) => {
             about: d.site?.about || "",
             aboutFavorites: Array.isArray(d.site?.aboutFavorites) ? d.site.aboutFavorites : [],
             aboutEnvironment: Array.isArray(d.site?.aboutEnvironment) ? d.site.aboutEnvironment : [],
+            aboutFf14: Array.isArray(d.site?.aboutFf14) ? d.site.aboutFf14 : [],
+            aboutVrchat: Array.isArray(d.site?.aboutVrchat) ? d.site.aboutVrchat : [],
             playlists: (d.site?.spotifyPlaylists || []).map((p) => ({
               title: p.title || "",
               url: p.url || "",
@@ -1536,6 +1765,11 @@ const server = http.createServer(async (req, res) => {
 
   if (reqPath === "/__api/studio-tool" && req.method === "POST") {
     await handleStudioToolApi(req, res, useStream);
+    return;
+  }
+
+  if (reqPath === "/__api/about-avatar" && req.method === "POST") {
+    await handleAboutAvatarUploadApi(req, res, useStream);
     return;
   }
 
