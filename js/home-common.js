@@ -208,7 +208,6 @@
   const vrchatPrevBtn = document.getElementById("about-vrchat-prev");
   const vrchatNextBtn = document.getElementById("about-vrchat-next");
   const vrchatThumbs = Array.from(document.querySelectorAll("[data-vrchat-avatar-idx]"));
-  let vrchatStageClickTimer = null;
   if (vrchatMainImg && vrchatThumbs.length > 0) {
     let activeVrchatIdx = 0;
     let switchToken = 0;
@@ -364,11 +363,7 @@
           touchSwiped = false;
           return;
         }
-        if (vrchatStageClickTimer) clearTimeout(vrchatStageClickTimer);
-        vrchatStageClickTimer = setTimeout(() => {
-          vrchatStageClickTimer = null;
-          selectVrchatAvatar(activeVrchatIdx + 1, 1);
-        }, 220);
+        selectVrchatAvatar(activeVrchatIdx + 1, 1);
       });
       vrchatStage.addEventListener("keydown", (e) => {
         if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
@@ -478,21 +473,6 @@
         openPortraitLightbox(kind, e.detail === 0);
       });
     });
-
-    const ff14Stage = document.querySelector("#about-panel-ff14 .about-ff14-stage");
-    if (ff14Stage) {
-      ff14Stage.addEventListener("dblclick", () => openPortraitLightbox("ff14", false));
-    }
-    if (vrchatStage) {
-      vrchatStage.addEventListener("dblclick", (e) => {
-        e.stopPropagation();
-        if (vrchatStageClickTimer) {
-          clearTimeout(vrchatStageClickTimer);
-          vrchatStageClickTimer = null;
-        }
-        openPortraitLightbox("vrchat", false);
-      });
-    }
 
     if (portraitPrev) {
       portraitPrev.addEventListener("click", (e) => {
