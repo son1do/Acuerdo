@@ -4315,6 +4315,13 @@ textarea:focus-visible,
   cursor: zoom-in;
 }
 
+.cmd-palette-badge[data-cmd-type="page"] { color: var(--accent-ivory); border-color: rgba(245, 235, 210, 0.28); }
+.cmd-palette-badge[data-cmd-type="work"] { color: #9ec5ff; border-color: rgba(158, 197, 255, 0.28); }
+.cmd-palette-badge[data-cmd-type="note"] { color: #7be0cc; border-color: rgba(123, 224, 204, 0.28); }
+.cmd-palette-badge[data-cmd-type="film"] { color: #f6b87e; border-color: rgba(246, 184, 126, 0.28); }
+.cmd-palette-badge[data-cmd-type="movie"] { color: #ff9c9c; border-color: rgba(255, 156, 156, 0.28); }
+.cmd-palette-badge[data-cmd-type="world"] { color: #9ce6ff; border-color: rgba(156, 230, 255, 0.28); }
+
 .is-dragging-view {
   user-select: none;
   -webkit-user-select: none;

@@ -122,9 +122,17 @@
       "その他": "メッセージを入力してください",
     };
 
+    const CATEGORY_ACCENTS = {
+      "ご感想・メッセージ": "rgba(245, 235, 210, 0.65)",
+      "制作・開発の相談": "rgba(122, 167, 255, 0.72)",
+      "ゲーム": "rgba(139, 233, 184, 0.72)",
+      "その他": "rgba(160, 160, 173, 0.55)",
+    };
+
     const syncCategoryUI = (val) => {
       const next = val && val in CATEGORY_PLACEHOLDERS ? val : "ご感想・メッセージ";
       if (contactCategory) contactCategory.value = next;
+      contactForm.style.setProperty("--contact-cat-accent", CATEGORY_ACCENTS[next] || "rgba(245, 235, 210, 0.65)");
       contactCatPills.forEach((pill) => {
         const active = pill.getAttribute("data-contact-cat") === next;
         pill.classList.toggle("is-active", active);

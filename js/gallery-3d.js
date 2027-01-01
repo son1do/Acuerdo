@@ -649,14 +649,49 @@
       });
     }
     if (carouselScrubInput) {
+      let scrubPill = null;
+      const scrubWrap = carouselScrubInput.parentElement;
+      if (scrubWrap) {
+        scrubWrap.classList.add("gallery-scrub-wrap");
+        scrubPill = document.createElement("span");
+        scrubPill.className = "gallery-scrub-pill";
+        scrubPill.setAttribute("aria-hidden", "true");
+        scrubWrap.appendChild(scrubPill);
+      }
+      const updateScrubPill = (idx, total) => {
+        if (!scrubPill || total <= 0) return;
+        const shot = getShots()[idx];
+        const pct = total > 1 ? idx / (total - 1) : 0;
+        const label = `#${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}${shot && shot.date ? ` · ${shot.date}` : ""}`;
+        scrubPill.textContent = label;
+        scrubPill.style.left = `${(pct * 100).toFixed(2)}%`;
+      };
+      const showScrubPill = () => {
+        if (!scrubPill) return;
+        const total = getShots().length;
+        const idx = Math.max(0, Math.min(total - 1, Number(carouselScrubInput.value) || 0));
+        updateScrubPill(idx, total);
+        scrubPill.classList.add("is-visible");
+      };
+      const hideScrubPill = () => {
+        if (scrubPill) scrubPill.classList.remove("is-visible");
+      };
+
       carouselScrubInput.addEventListener("pointerdown", () => {
         isScrubbing = true;
+        showScrubPill();
       });
       carouselScrubInput.addEventListener("pointerup", () => {
         isScrubbing = false;
+        hideScrubPill();
+      });
+      carouselScrubInput.addEventListener("pointercancel", () => {
+        isScrubbing = false;
+        hideScrubPill();
       });
       carouselScrubInput.addEventListener("change", () => {
         isScrubbing = false;
+        hideScrubPill();
       });
       carouselScrubInput.addEventListener("input", (e) => {
         const total = getShots().length;
@@ -665,6 +700,8 @@
         const baseCycle = Math.floor(Math.round(scrollX / stride) / total) * total;
         scrollTarget = (baseCycle + targetIdx) * stride;
         lastInteractionAt = performance.now();
+        updateScrubPill(targetIdx, total);
+        if (scrubPill) scrubPill.classList.add("is-visible");
       });
     }
 

@@ -847,7 +847,7 @@
         .map(
           (item, i) => `
           <button type="button" class="cmd-palette-item${i === activeIdx ? " is-active" : ""}" role="option" aria-selected="${i === activeIdx ? "true" : "false"}" data-cmd-idx="${i}">
-            <span class="cmd-palette-badge">${escapeHtml(item.type)}</span>
+            <span class="cmd-palette-badge" data-cmd-type="${escapeHtml(String(item.type || "").toLowerCase())}">${escapeHtml(item.type)}</span>
             <span class="cmd-palette-text">
               <span class="cmd-palette-title">${escapeHtml(item.title)}</span>
               ${item.sub ? `<span class="cmd-palette-sub">${escapeHtml(item.sub)}</span>` : ""}
