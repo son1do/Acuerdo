@@ -205,6 +205,7 @@
   const vrchatPrevBtn = document.getElementById("about-vrchat-prev");
   const vrchatNextBtn = document.getElementById("about-vrchat-next");
   const vrchatThumbs = Array.from(document.querySelectorAll("[data-vrchat-avatar-idx]"));
+  let vrchatStageClickTimer = null;
   if (vrchatMainImg && vrchatThumbs.length > 0) {
     let activeVrchatIdx = 0;
     let switchToken = 0;
@@ -356,7 +357,11 @@
           touchSwiped = false;
           return;
         }
-        selectVrchatAvatar(activeVrchatIdx + 1, 1);
+        if (vrchatStageClickTimer) clearTimeout(vrchatStageClickTimer);
+        vrchatStageClickTimer = setTimeout(() => {
+          vrchatStageClickTimer = null;
+          selectVrchatAvatar(activeVrchatIdx + 1, 1);
+        }, 220);
       });
       vrchatStage.addEventListener("keydown", (e) => {
         if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
@@ -457,6 +462,10 @@
     if (vrchatStage) {
       vrchatStage.addEventListener("dblclick", (e) => {
         e.stopPropagation();
+        if (vrchatStageClickTimer) {
+          clearTimeout(vrchatStageClickTimer);
+          vrchatStageClickTimer = null;
+        }
         openPortraitLightbox("vrchat", false);
       });
     }

@@ -535,18 +535,33 @@
      -------------------------------------------------------------------------- */
   function initBackToTop() {
     if (document.body && document.body.classList.contains("world-page-body")) return;
+    const RING_R = 19;
+    const RING_CIRC = 2 * Math.PI * RING_R;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "back-to-top";
     btn.setAttribute("aria-label", "ページ上部へ戻る");
     btn.title = "ページ上部へ戻る";
-    btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>`;
+    btn.innerHTML = `
+      <svg class="scroll-top-ring" viewBox="0 0 42 42" aria-hidden="true">
+        <circle class="scroll-top-ring-track" cx="21" cy="21" r="${RING_R}" />
+        <circle class="scroll-top-ring-fill" cx="21" cy="21" r="${RING_R}" stroke-dasharray="${RING_CIRC.toFixed(2)}" stroke-dashoffset="${RING_CIRC.toFixed(2)}" />
+      </svg>
+      <svg class="icon scroll-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    `;
     document.body.appendChild(btn);
+    const ringFill = btn.querySelector(".scroll-top-ring-fill");
 
     let rafPending = false;
     const update = () => {
       rafPending = false;
-      btn.classList.toggle("is-visible", window.scrollY > 420);
+      const y = window.scrollY;
+      btn.classList.toggle("is-visible", y > 420);
+      if (ringFill) {
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(1, y / docH));
+        ringFill.style.strokeDashoffset = (RING_CIRC * (1 - pct)).toFixed(2);
+      }
     };
     update();
     window.addEventListener(
@@ -559,7 +574,7 @@
       { passive: true }
     );
     btn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
     });
   }
 
@@ -1354,53 +1369,6 @@
   initHeaderScroll();
   initMobileNavDrawer();
   initCommandPalette();
-
-  /* --------------------------------------------------------------------------
-     Floating Scroll-to-Top Button with Circular Progress Ring
-     -------------------------------------------------------------------------- */
-  if (!document.body.classList.contains("world-page") && document.querySelector("main")) {
-    const RING_R = 18;
-    const RING_CIRC = 2 * Math.PI * RING_R;
-    const topBtn = document.createElement("button");
-    topBtn.type = "button";
-    topBtn.className = "scroll-top-fab";
-    topBtn.setAttribute("aria-label", "ページ上部へ戻る");
-    topBtn.title = "ページ上部へ戻る";
-    topBtn.innerHTML = `
-      <svg class="scroll-top-ring" viewBox="0 0 40 40" aria-hidden="true">
-        <circle class="scroll-top-ring-track" cx="20" cy="20" r="${RING_R}" />
-        <circle class="scroll-top-ring-fill" cx="20" cy="20" r="${RING_R}" stroke-dasharray="${RING_CIRC.toFixed(2)}" stroke-dashoffset="${RING_CIRC.toFixed(2)}" />
-      </svg>
-      <svg class="scroll-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
-    `;
-    document.body.appendChild(topBtn);
-    const ringFill = topBtn.querySelector(".scroll-top-ring-fill");
-
-    let scrollTopTicking = false;
-    const syncScrollTopVisibility = () => {
-      scrollTopTicking = false;
-      const y = window.scrollY;
-      topBtn.classList.toggle("is-visible", y > 420);
-      if (ringFill) {
-        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const pct = Math.max(0, Math.min(1, y / docH));
-        ringFill.style.strokeDashoffset = (RING_CIRC * (1 - pct)).toFixed(2);
-      }
-    };
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (scrollTopTicking) return;
-        scrollTopTicking = true;
-        window.requestAnimationFrame(syncScrollTopVisibility);
-      },
-      { passive: true }
-    );
-    syncScrollTopVisibility();
-    topBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-    });
-  }
   initNotFoundActions();
   initImageErrorFallback();
   initScrollReveal();
