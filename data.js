@@ -131,6 +131,10 @@ window.SONIDO_DATA = {
         "value": "2026/3/30"
       },
       {
+        "label": "VR",
+        "value": "Oculus Quest3"
+      },
+      {
         "label": "Play Style",
         "value": "雑談 · チルワ巡り · 写真撮影 · 謎解き · ホラー · 改変"
       },
