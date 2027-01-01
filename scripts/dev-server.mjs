@@ -1323,6 +1323,7 @@ async function handleAboutAvatarUploadApi(req, res, useStream) {
   const avatarName = String(body?.name || "").trim();
   const accentRaw = String(body?.accent || "").trim();
   const accent = /^rgba?\([0-9.,\s]+\)$/.test(accentRaw) ? accentRaw : "rgba(245, 235, 210, 0.24)";
+  const addToProfileTag = body?.addToProfileTag !== false;
   const dataUrl = String(body?.dataUrl || "");
   const publish = Boolean(body?.publish);
 
@@ -1342,6 +1343,7 @@ async function handleAboutAvatarUploadApi(req, res, useStream) {
   const aboutDir = path.join(ROOT, "assets", "about");
   const aboutHtmlPath = path.join(ROOT, "about.html");
   const prevAboutHtml = fs.existsSync(aboutHtmlPath) ? fs.readFileSync(aboutHtmlPath, "utf8") : "";
+  const prevDataBackup = target === "vrchat" && addToProfileTag ? loadSiteDataFile() : null;
   const tmpInput = path.join(os.tmpdir(), `sonido-avatar-${Date.now()}.${m[1] === "jpeg" ? "jpg" : m[1]}`);
   let destAbs = "";
   let prevDestBuf = null;
@@ -1440,6 +1442,28 @@ if ($maxX -ge $minX -and $maxY -ge $minY) {
       fs.writeFileSync(aboutHtmlPath, updatedHtml, "utf8");
       gitPaths.push("about.html");
       logs.push(`[about.html] VRChat アバター「${avatarName}」(#${currentAvatars.length}) を追加しました。`);
+
+      if (addToProfileTag && prevDataBackup) {
+        const nextData = JSON.parse(JSON.stringify(prevDataBackup));
+        if (!Array.isArray(nextData.site.aboutVrchat)) nextData.site.aboutVrchat = [];
+        let avatarRow = nextData.site.aboutVrchat.find((r) => r && r.label === "Avatar");
+        if (!avatarRow) {
+          avatarRow = { label: "Avatar", value: "" };
+          nextData.site.aboutVrchat.push(avatarRow);
+        }
+        const existingNames = String(avatarRow.value || "")
+          .split("·")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (!existingNames.includes(avatarName)) {
+          existingNames.push(avatarName);
+          avatarRow.value = existingNames.join(" · ");
+          writeSiteDataFile(nextData);
+          writeSplitDataJsonIfChanged(nextData);
+          gitPaths.push("data.js", "data/");
+          logs.push(`[data.js] VRChat Avatar 一覧に「${avatarName}」を自動追記しました。`);
+        }
+      }
     }
     writeSwVersionIfChanged();
     responder.step("place", "done", "配置＆SWキャッシュ更新完了");
@@ -1478,6 +1502,7 @@ if ($maxX -ge $minX -and $maxY -ge $minY) {
   } catch (err) {
     try {
       if (prevAboutHtml) fs.writeFileSync(aboutHtmlPath, prevAboutHtml, "utf8");
+      if (prevDataBackup) writeSiteDataFile(prevDataBackup);
       if (destAbs) {
         if (prevDestBuf) fs.writeFileSync(destAbs, prevDestBuf);
         else if (fs.existsSync(destAbs)) fs.unlinkSync(destAbs);

@@ -312,10 +312,21 @@
 
   let vrchatAvatarsDraft = [];
 
+  const AVATAR_ACCENT_PRESETS = [
+    { label: "アイボリー", value: "rgba(218, 206, 184, 0.24)", hex: "#daceb8" },
+    { label: "ベージュ", value: "rgba(235, 204, 186, 0.26)", hex: "#ebccba" },
+    { label: "インディゴ", value: "rgba(124, 144, 224, 0.28)", hex: "#7c90e0" },
+    { label: "ピンク", value: "rgba(244, 174, 204, 0.28)", hex: "#f4aecc" },
+    { label: "ピーチ", value: "rgba(244, 198, 178, 0.26)", hex: "#f4c6b2" },
+    { label: "ラベンダー", value: "rgba(192, 186, 242, 0.28)", hex: "#c0baf2" },
+    { label: "エメラルド", value: "rgba(140, 226, 196, 0.26)", hex: "#8ce2c4" },
+  ];
+
   let aboutAvatarPending = {
     target: "vrchat",
     name: "",
     accent: "rgba(245, 235, 210, 0.24)",
+    addToProfileTag: true,
     dataUrl: "",
     fileName: "",
   };
@@ -428,10 +439,11 @@
             <option value="rgba(244, 198, 178, 0.26)" ${aboutAvatarPending.accent === "rgba(244, 198, 178, 0.26)" ? "selected" : ""}>ピーチ</option>
           </select>
         </div>
-        <div class="cms-avatar-drop" id="cms-avatar-drop" tabindex="0">
+        <div class="cms-avatar-drop" id="cms-avatar-drop" style="--av-glow:${escapeHtml(aboutAvatarPending.accent)}" tabindex="0">
           ${aboutAvatarPending.dataUrl ? `<img src="${aboutAvatarPending.dataUrl}" alt="プレビュー" class="cms-avatar-preview" /><span>${escapeHtml(aboutAvatarPending.fileName || "選択済み")}（クリックで変更）</span>` : `<span>ここに透過 PNG / WebP をドラッグ＆ドロップ、またはクリックして選択</span>`}
           <input type="file" id="cms-avatar-file" accept="image/png,image/webp,image/jpeg" hidden />
         </div>
+        ${aboutAvatarPending.target === "vrchat" ? `<label class="cms-checkbox-row"><input type="checkbox" id="cms-avatar-auto-tag" ${aboutAvatarPending.addToProfileTag ? "checked" : ""} /><span>VRChat プロフィールの <code>Avatar</code> 一覧にも名前を自動追記する</span></label>` : ""}
         <div class="cms-actions" style="margin-top:10px;">
           <button type="button" class="btn" id="btn-cms-avatar-local" ${aboutAvatarPending.dataUrl ? "" : "disabled"}>立ち絵をローカル追加</button>
           <button type="button" class="btn btn-primary" id="btn-cms-avatar-publish" ${aboutAvatarPending.dataUrl ? "" : "disabled"}>立ち絵を追加して公開（Git Push）</button>
@@ -447,9 +459,18 @@
             .map(
               (av, idx) => `
               <div class="cms-avatar-manage-row" data-av-idx="${idx}">
-                <img src="${escapeHtml(av.src)}" alt="" class="cms-avatar-manage-thumb" />
+                <div class="cms-avatar-manage-stage" style="--av-glow:${escapeHtml(av.accent || "rgba(245, 235, 210, 0.24)")}">
+                  <img src="${escapeHtml(av.src)}" alt="" class="cms-avatar-manage-thumb" />
+                </div>
                 <input type="text" class="cms-input" data-av-field="name" value="${escapeHtml(av.name)}" placeholder="アバター名" />
-                <input type="text" class="cms-input" data-av-field="accent" value="${escapeHtml(av.accent || "")}" placeholder="rgba(...)" />
+                <div class="cms-avatar-accent-wrap">
+                  <div class="cms-accent-swatches">
+                    ${AVATAR_ACCENT_PRESETS.map(
+                      (p) => `<button type="button" class="cms-accent-swatch${av.accent === p.value ? " is-active" : ""}" data-av-swatch="${escapeHtml(p.value)}" style="background:${p.hex}" title="${p.label}"></button>`
+                    ).join("")}
+                  </div>
+                  <input type="text" class="cms-input cms-accent-input" data-av-field="accent" value="${escapeHtml(av.accent || "")}" placeholder="rgba(...)" />
+                </div>
                 <div class="cms-row-btns">
                   <button type="button" class="btn cms-mini-btn" data-av-act="up" ${idx === 0 ? "disabled" : ""} title="上へ">↑</button>
                   <button type="button" class="btn cms-mini-btn" data-av-act="down" ${idx === vrchatAvatarsDraft.length - 1 ? "disabled" : ""} title="下へ">↓</button>
@@ -509,6 +530,10 @@
         const avIdx = Number(avRow.dataset.avIdx);
         if (vrchatAvatarsDraft[avIdx]) {
           vrchatAvatarsDraft[avIdx][e.target.dataset.avField] = e.target.value;
+          if (e.target.dataset.avField === "accent") {
+            const stage = avRow.querySelector(".cms-avatar-manage-stage");
+            if (stage) stage.style.setProperty("--av-glow", e.target.value || "rgba(245, 235, 210, 0.24)");
+          }
         }
         return;
       }
@@ -546,6 +571,10 @@
         renderAboutPanel();
       } else if (e.target.id === "cms-avatar-accent") {
         aboutAvatarPending.accent = e.target.value;
+        const drop = document.getElementById("cms-avatar-drop");
+        if (drop) drop.style.setProperty("--av-glow", aboutAvatarPending.accent);
+      } else if (e.target.id === "cms-avatar-auto-tag") {
+        aboutAvatarPending.addToProfileTag = Boolean(e.target.checked);
       }
     });
 
@@ -609,6 +638,7 @@
               target: aboutAvatarPending.target,
               name: aboutAvatarPending.name.trim(),
               accent: aboutAvatarPending.accent,
+              addToProfileTag: aboutAvatarPending.addToProfileTag,
               dataUrl: aboutAvatarPending.dataUrl,
               publish,
             },
@@ -625,6 +655,17 @@
           }
         } catch (err) {
           showToast(`通信エラー: ${err.message}`);
+        }
+        return;
+      }
+      const swatchBtn = e.target.closest("[data-av-swatch]");
+      if (swatchBtn) {
+        const avRow = swatchBtn.closest("[data-av-idx]");
+        const avIdx = avRow ? Number(avRow.dataset.avIdx) : -1;
+        const val = swatchBtn.getAttribute("data-av-swatch");
+        if (avIdx >= 0 && vrchatAvatarsDraft[avIdx] && val) {
+          vrchatAvatarsDraft[avIdx].accent = val;
+          renderAboutPanel();
         }
         return;
       }
