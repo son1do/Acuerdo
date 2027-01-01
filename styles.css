@@ -2326,8 +2326,11 @@ button {
   padding: 5px;
   margin-top: -6px;
   border-radius: var(--radius-full);
-  background: var(--surface);
+  background: rgba(16, 16, 20, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .about-tab-bar::-webkit-scrollbar {
@@ -4936,6 +4939,33 @@ textarea:focus-visible,
   stroke-width: 1.8;
   stroke-linecap: round;
   transition: stroke-dashoffset 80ms linear;
+}
+
+.notfound-world-credit[hidden] {
+  display: none;
+}
+
+.notfound-world-credit {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 4;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: rgba(10, 10, 14, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-secondary);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.notfound-world-credit:hover {
+  color: var(--accent-ivory);
+  border-color: rgba(245, 235, 210, 0.45);
 }
 
 .is-dragging-view {

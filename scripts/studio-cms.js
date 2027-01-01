@@ -602,6 +602,22 @@
       if (file) loadAvatarFile(file);
     });
 
+    window.addEventListener("paste", (e) => {
+      if (panelAbout.hidden) return;
+      const activeTag = document.activeElement ? document.activeElement.tagName : "";
+      if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+      const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];
+      const imgItem = items.find((it) => it.type && it.type.startsWith("image/"));
+      if (!imgItem) return;
+      const blob = imgItem.getAsFile();
+      if (!blob) return;
+      e.preventDefault();
+      const ext = blob.type === "image/jpeg" ? "jpg" : blob.type === "image/webp" ? "webp" : "png";
+      const file = new File([blob], `clipboard_avatar.${ext}`, { type: blob.type });
+      loadAvatarFile(file);
+      showToast("クリップボードから立ち絵画像を貼り付けました");
+    });
+
     bindDragReorder(
       panelAbout,
       (target) => {

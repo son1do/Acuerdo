@@ -419,6 +419,8 @@
 
   // #4 Global Ctrl+V Clipboard Image Paste
   window.addEventListener("paste", (e) => {
+    const aboutCmsPanel = document.getElementById("panel-cms-about");
+    if (aboutCmsPanel && !aboutCmsPanel.hidden) return;
     const activeTag = document.activeElement ? document.activeElement.tagName : "";
     if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
     const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];

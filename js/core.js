@@ -1305,6 +1305,12 @@
         worldBg.style.backgroundImage = `url("${encodeURI(picked.image)}")`;
         worldBg.classList.add("is-ready");
       }
+      const creditEl = document.getElementById("notfound-world-credit");
+      if (creditEl && picked) {
+        const label = picked.title ? `World ${picked.title}` : "World Archive";
+        creditEl.textContent = `Scene · ${label} ↗`;
+        creditEl.hidden = false;
+      }
       if (triviaEl) {
         const totalItems =
           (data.allWorks || data.works || []).length +

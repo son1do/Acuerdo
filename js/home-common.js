@@ -1297,6 +1297,19 @@
     renderWorldPreview(currentWorldIdx, false);
     worldPreviewCard.hidden = false;
 
+    if (worldsSource.length > 1 && !S.prefersReducedMotion()) {
+      let worldPaused = false;
+      worldPreviewCard.addEventListener("pointerenter", () => { worldPaused = true; });
+      worldPreviewCard.addEventListener("pointerleave", () => { worldPaused = false; });
+      worldPreviewCard.addEventListener("focusin", () => { worldPaused = true; });
+      worldPreviewCard.addEventListener("focusout", () => { worldPaused = false; });
+      setInterval(() => {
+        if (worldPaused || document.hidden) return;
+        currentWorldIdx = (currentWorldIdx + 1) % worldsSource.length;
+        renderWorldPreview(currentWorldIdx, true);
+      }, 6500);
+    }
+
     if (wShuffle && worldsSource.length > 1) {
       wShuffle.addEventListener("click", () => {
         let nextIdx = currentWorldIdx;
