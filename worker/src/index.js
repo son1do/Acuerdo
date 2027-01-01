@@ -13,6 +13,7 @@ const MAX_CATEGORY_LEN = 40;
 const CATEGORY_COLORS = {
   "ご感想・メッセージ": 0xf5ebd2,
   "制作・開発の相談": 0x7aa7ff,
+  "ゲーム": 0x8be9b8,
   "ゲーム・VRChat": 0x8be9b8,
   "その他": 0xa0a0ad,
 };
