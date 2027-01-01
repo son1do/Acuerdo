@@ -103,6 +103,10 @@ window.SONIDO_DATA = {
         "value": "高難易度 · ミラプリ"
       },
       {
+        "label": "Raid Team",
+        "value": "Kanpeki Penguin · Acuerdo · Ofuton Kingdom"
+      },
+      {
         "label": "Lodestone",
         "value": "Character Profile",
         "url": "https://jp.finalfantasyxiv.com/lodestone/character/6948468/"
