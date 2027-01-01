@@ -2,8 +2,21 @@
    Works Page Enhancements (#2 Pinned, #8 List View, #9 Topics, #10 Release, #11 Active)
    ========================================================================== */
 .work-card.is-pinned-work {
+  position: relative;
   border-color: rgba(245, 235, 210, 0.24);
   background: linear-gradient(180deg, rgba(245, 235, 210, 0.045) 0%, var(--surface) 42%);
+}
+
+.work-card.is-pinned-work::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border-top-right-radius: inherit;
+  background: linear-gradient(225deg, rgba(245, 235, 210, 0.22) 0%, transparent 55%);
+  pointer-events: none;
 }
 
 .work-card.is-pinned-work:hover {

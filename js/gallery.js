@@ -518,6 +518,7 @@
 
     if (galleryEmpty) {
       galleryEmpty.hidden = currentShots.length > 0;
+      const canReset = allMedia.length > 0 && (currentYear !== "all" || currentGame !== "all" || currentTab !== "all");
       if (galleryEmptyText && currentShots.length === 0) {
         if (allMedia.length > 0 && (currentYear !== "all" || currentGame !== "all")) {
           galleryEmptyText.textContent = "現在の絞り込み条件に一致する画像がありません。";
@@ -527,6 +528,34 @@
               ? "None"
               : "画像がまだ登録されていません。<code>assets/screenshots/</code>・<code>assets/photos/</code>・<code>assets/art/</code> に画像を追加して同期してください。";
         }
+      }
+      let resetBtn = galleryEmpty.querySelector(".empty-reset-btn");
+      if (currentShots.length === 0 && canReset) {
+        if (!resetBtn) {
+          resetBtn = document.createElement("button");
+          resetBtn.type = "button";
+          resetBtn.className = "button-secondary button-compact empty-reset-btn";
+          resetBtn.textContent = "フィルタをリセット";
+          resetBtn.addEventListener("click", () => {
+            currentTab = "all";
+            currentGame = "all";
+            currentYear = "all";
+            if (galleryYearFilter) galleryYearFilter.value = "all";
+            galleryTabs.forEach((t) => {
+              const active = t.getAttribute("data-gallery-tab") === "all";
+              t.classList.toggle("is-active", active);
+              t.setAttribute("aria-selected", active ? "true" : "false");
+            });
+            gameSubTabs.forEach((t) => {
+              t.classList.toggle("is-active", t.getAttribute("data-game-filter") === "all");
+            });
+            applyGalleryFilter();
+          });
+          galleryEmpty.appendChild(resetBtn);
+        }
+        resetBtn.hidden = false;
+      } else if (resetBtn) {
+        resetBtn.hidden = true;
       }
     }
 

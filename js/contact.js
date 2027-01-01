@@ -315,7 +315,7 @@
         const isTimeout = err && err.name === "AbortError";
         setContactStatus(
           isTimeout
-            ? "送信がタイムアウトしました。通信環境をご確認のうえ再度お試しください。"
+            ? "送信がタイムアウトしました。入力中の下書きは保持されていますので、通信環境をご確認のうえ再度「送信する」を押してください。"
             : err instanceof Error && err.message
               ? err.message
               : "送信に失敗しました。時間をおいて再度お試しください。",

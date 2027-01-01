@@ -350,7 +350,7 @@
       const platformHtml = platforms
         .map(
           (p) => `
-            <a class="footer-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer me">
+            <a class="footer-link" data-platform-id="${escapeHtml(p.id || "")}" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer me" title="${escapeHtml(`${p.name}${p.handle ? ` (${p.handle})` : ""}`)}">
               ${escapeHtml(p.name)}
             </a>
           `
@@ -1322,6 +1322,13 @@
         window.location.href = dest;
       });
     }
+    const backBtn = document.getElementById("notfound-back-btn");
+    if (backBtn && window.history.length > 1) {
+      backBtn.hidden = false;
+      backBtn.addEventListener("click", () => {
+        window.history.back();
+      });
+    }
     if (cmdBtn) {
       cmdBtn.addEventListener("click", () => {
         window.dispatchEvent(new Event("sonido:open-cmd"));
@@ -1349,21 +1356,36 @@
   initCommandPalette();
 
   /* --------------------------------------------------------------------------
-     Floating Scroll-to-Top Button (for long archive pages)
+     Floating Scroll-to-Top Button with Circular Progress Ring
      -------------------------------------------------------------------------- */
   if (!document.body.classList.contains("world-page") && document.querySelector("main")) {
+    const RING_R = 18;
+    const RING_CIRC = 2 * Math.PI * RING_R;
     const topBtn = document.createElement("button");
     topBtn.type = "button";
     topBtn.className = "scroll-top-fab";
     topBtn.setAttribute("aria-label", "ページ上部へ戻る");
     topBtn.title = "ページ上部へ戻る";
-    topBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>`;
+    topBtn.innerHTML = `
+      <svg class="scroll-top-ring" viewBox="0 0 40 40" aria-hidden="true">
+        <circle class="scroll-top-ring-track" cx="20" cy="20" r="${RING_R}" />
+        <circle class="scroll-top-ring-fill" cx="20" cy="20" r="${RING_R}" stroke-dasharray="${RING_CIRC.toFixed(2)}" stroke-dashoffset="${RING_CIRC.toFixed(2)}" />
+      </svg>
+      <svg class="scroll-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    `;
     document.body.appendChild(topBtn);
+    const ringFill = topBtn.querySelector(".scroll-top-ring-fill");
 
     let scrollTopTicking = false;
     const syncScrollTopVisibility = () => {
       scrollTopTicking = false;
-      topBtn.classList.toggle("is-visible", window.scrollY > 420);
+      const y = window.scrollY;
+      topBtn.classList.toggle("is-visible", y > 420);
+      if (ringFill) {
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(1, y / docH));
+        ringFill.style.strokeDashoffset = (RING_CIRC * (1 - pct)).toFixed(2);
+      }
     };
     window.addEventListener(
       "scroll",

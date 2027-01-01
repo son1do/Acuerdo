@@ -388,6 +388,9 @@
 }
 
 .contact-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   height: 34px;
   padding: 0 14px;
   border-radius: var(--radius-full);
@@ -401,18 +404,36 @@
   transition:
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.contact-cat-pill::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
 }
 
 .contact-cat-pill:hover {
   color: var(--text-primary);
   border-color: var(--border-warm);
+  transform: translateY(-1px);
 }
 
 .contact-cat-pill.is-active {
   background: var(--text-primary);
   border-color: var(--text-primary);
   color: var(--bg);
+  box-shadow: 0 4px 14px rgba(245, 235, 210, 0.16);
+}
+
+.contact-cat-pill.is-active::before {
+  opacity: 0.9;
+  transform: scale(1.15);
 }
 
 .contact-char-bar {

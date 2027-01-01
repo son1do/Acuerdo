@@ -161,6 +161,32 @@
     }
 
     const showDeck = filmsMode === "all" && currentFilmsView === "deck" && list.length > 0;
+    if (filmsEmpty) {
+      filmsEmpty.hidden = list.length > 0;
+      if (list.length === 0 && !filmsEmpty.querySelector(".empty-reset-btn")) {
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "button-secondary button-compact empty-reset-btn";
+        resetBtn.textContent = "フィルタをリセット";
+        resetBtn.addEventListener("click", () => {
+          currentFilmQuery = "";
+          currentFilmRating = "all";
+          currentFilmExactBucket = "";
+          currentFilmYear = "all";
+          currentFilmReviewOnly = false;
+          if (filmsSearch) filmsSearch.value = "";
+          if (filmsRatingFilter) filmsRatingFilter.value = "all";
+          if (filmsYearFilter) filmsYearFilter.value = "all";
+          if (filmsReviewOnlyBtn) {
+            filmsReviewOnlyBtn.classList.remove("is-active");
+            filmsReviewOnlyBtn.setAttribute("aria-pressed", "false");
+          }
+          renderFilms();
+          syncFilmsQueryToUrl();
+        });
+        filmsEmpty.appendChild(resetBtn);
+      }
+    }
     filmsGrid.hidden = showDeck || list.length === 0;
     if (filmsDeckStage) {
       filmsDeckStage.hidden = !showDeck;

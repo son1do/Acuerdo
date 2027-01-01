@@ -94,6 +94,21 @@
 
     if (worksEmpty) {
       worksEmpty.hidden = list.length > 0;
+      if (list.length === 0 && !worksEmpty.querySelector(".empty-reset-btn")) {
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "button-secondary button-compact empty-reset-btn";
+        resetBtn.textContent = "フィルタをリセット";
+        resetBtn.addEventListener("click", () => {
+          currentWorkQuery = "";
+          currentWorkLang = "all";
+          if (worksSearch) worksSearch.value = "";
+          if (worksLangFilter) worksLangFilter.value = "all";
+          renderWorks();
+          syncWorksQueryToUrl();
+        });
+        worksEmpty.appendChild(resetBtn);
+      }
     }
 
     const isActiveWithinDays = (dateStr, days = 7) => {
@@ -246,13 +261,22 @@
     const mSpecs = modalBackdrop.querySelector("#work-modal-specs");
     const mActions = modalBackdrop.querySelector("#work-modal-actions");
     const mClose = modalBackdrop.querySelector(".work-modal-close");
+    const syncRepoParam = (repoName) => {
+      if (!window.history || !window.history.replaceState) return;
+      const url = new URL(window.location.href);
+      if (repoName) url.searchParams.set("repo", repoName);
+      else url.searchParams.delete("repo");
+      window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    };
+
     const workModalCtrl = S.createModalController({
       backdrop: modalBackdrop,
       closeBtn: mClose,
       lockScroll: true,
+      onClose: () => syncRepoParam(""),
     });
 
-    function openWorkModal(work) {
+    function openWorkModal(work, updateUrl = true) {
       if (!work) return;
       if (mMeta) {
         mMeta.innerHTML = [
@@ -295,8 +319,22 @@
           relHref
             ? `<a class="button-secondary button-compact" href="${escapeHtml(relHref)}" target="_blank" rel="noopener noreferrer"><span>Release ${escapeHtml(work.releaseTag)} ↗</span></a>`
             : "",
+          `<button type="button" class="button-secondary button-compact" id="work-modal-copy-link">リンクをコピー</button>`,
         ].join("");
+        const copyBtn = mActions.querySelector("#work-modal-copy-link");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async () => {
+            const shareUrl = new URL(window.location.href);
+            shareUrl.searchParams.set("repo", work.title || "");
+            const ok = S.copyTextWithFallback ? await S.copyTextWithFallback(shareUrl.toString()) : false;
+            copyBtn.textContent = ok ? "コピーしました" : "コピー失敗";
+            setTimeout(() => {
+              copyBtn.textContent = "リンクをコピー";
+            }, 1800);
+          });
+        }
       }
+      if (updateUrl && work.title) syncRepoParam(work.title);
       workModalCtrl.open();
     }
 
@@ -305,8 +343,14 @@
       if (!btn) return;
       const titleKey = btn.getAttribute("data-work-detail");
       const found = worksSource.find((w) => w.title === titleKey);
-      if (found) openWorkModal(found);
+      if (found) openWorkModal(found, true);
     });
+
+    const initialRepo = new URLSearchParams(window.location.search).get("repo");
+    if (initialRepo) {
+      const matched = worksSource.find((w) => w.title === initialRepo);
+      if (matched) openWorkModal(matched, false);
+    }
   }
 
   const worksLangBar = document.getElementById("works-lang-bar");
