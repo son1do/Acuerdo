@@ -140,7 +140,7 @@ window.SONIDO_DATA = {
       },
       {
         "label": "Avatar",
-        "value": "真央 · しなの · ルルネ · りりか · にゃもあ · さなしろ · ミルフィ · Nayu · 桔梗 · ムルル · トネール · 墨惺 · 真冬 · アッシュ · はむ · リンネ"
+        "value": "真央 · しなの · ルルネ · りりか · にゃもあ · さなしろ · ミルフィ · Nayu · 桔梗 · ムルル · トネール · 墨惺 · 真冬 · アッシュ · はむ · リンネ · エク"
       },
       {
         "label": "Profile",
@@ -208,6 +208,11 @@ window.SONIDO_DATA = {
         "name": "真冬",
         "src": "./assets/about/vrchat-avatar-11.webp",
         "accent": "rgba(218, 92, 114, 0.28)"
+      },
+      {
+        "name": "エク",
+        "src": "./assets/about/vrchat-avatar-12.webp",
+        "accent": "rgba(240, 176, 202, 0.28)"
       }
     ],
     "spotifyPlaylists": [
