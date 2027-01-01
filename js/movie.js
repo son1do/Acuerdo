@@ -91,7 +91,9 @@
   }
 
   function saveResumeMap() {
+    const cutoff = Date.now() - 180 * 24 * 60 * 60 * 1000;
     const entries = Object.entries(resumeMap)
+      .filter(([, v]) => v && Number.isFinite(v.t) && v.t >= 5 && (!v.u || v.u >= cutoff))
       .sort((a, b) => (b[1]?.u || 0) - (a[1]?.u || 0))
       .slice(0, 30);
     resumeMap = Object.fromEntries(entries);

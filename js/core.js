@@ -333,9 +333,15 @@
     }
     if (heroSubtitleEl && site.subtitle) heroSubtitleEl.textContent = site.subtitle;
     if (footerCopyEl) {
+      const nowYear = new Date().getFullYear();
+      const baseCopy = String(site.copyright || "© 2026 Sonido/Acuerdo");
+      const formattedCopy =
+        nowYear > 2026 && /\b2026\b/.test(baseCopy) && !baseCopy.includes(String(nowYear))
+          ? baseCopy.replace(/\b2026\b/, `2026–${nowYear}`)
+          : baseCopy;
       footerCopyEl.textContent = site.syncedAt
-        ? `${site.copyright} · Last synced ${site.syncedAt}`
-        : site.copyright;
+        ? `${formattedCopy} · Last synced ${site.syncedAt}`
+        : formattedCopy;
     }
 
     // Footer links (+ #23 RSS link)
@@ -725,7 +731,9 @@
       { type: "Page", title: "Gallery", sub: "スクリーンショット & 3D ビュー", href: "./gallery.html" },
       { type: "Page", title: "World", sub: "リキッドガラスリングのワールド鑑賞", href: "./world.html" },
       { type: "Page", title: "Links", sub: "SNS・外部プラットフォーム一覧", href: "./links.html" },
-      { type: "Page", title: "About", sub: "プロフィール・使用機材・好み", href: "./about.html" },
+      { type: "Page", title: "About — Profile", sub: "プロフィール・Favorites・使用機材 (Environment)", href: "./about.html" },
+      { type: "Page", title: "About — FinalFantasy XIV", sub: "FF14 キャラクター · Sonido Noob · Elemental / Kujata · 黒魔道士", href: "./about.html#ff14" },
+      { type: "Page", title: "About — VRChat", sub: "VRChat プロフィール · sonido3 · 真央 しなの ルルネ りりか にゃもあ さなしろ ムルル", href: "./about.html#vrchat" },
       { type: "Page", title: "Contact", sub: "お問い合わせ・ミニゲーム", href: "./contact.html" },
     ];
 
@@ -1339,6 +1347,38 @@
   initHeaderScroll();
   initMobileNavDrawer();
   initCommandPalette();
+
+  /* --------------------------------------------------------------------------
+     Floating Scroll-to-Top Button (for long archive pages)
+     -------------------------------------------------------------------------- */
+  if (!document.body.classList.contains("world-page") && document.querySelector("main")) {
+    const topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "scroll-top-fab";
+    topBtn.setAttribute("aria-label", "ページ上部へ戻る");
+    topBtn.title = "ページ上部へ戻る";
+    topBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>`;
+    document.body.appendChild(topBtn);
+
+    let scrollTopTicking = false;
+    const syncScrollTopVisibility = () => {
+      scrollTopTicking = false;
+      topBtn.classList.toggle("is-visible", window.scrollY > 420);
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (scrollTopTicking) return;
+        scrollTopTicking = true;
+        window.requestAnimationFrame(syncScrollTopVisibility);
+      },
+      { passive: true }
+    );
+    syncScrollTopVisibility();
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    });
+  }
   initNotFoundActions();
   initImageErrorFallback();
   initScrollReveal();

@@ -356,7 +356,7 @@ body.movie-wide-active .movie-archive-section:hover {
 .movie-card:hover {
   border-color: var(--border-warm);
   transform: translateY(-2px);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(245, 235, 210, 0.24);
 }
 
 .movie-card.is-playing {

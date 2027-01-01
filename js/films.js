@@ -293,12 +293,17 @@
   if (filmsMode === "all" && filmsHistogram && films.length > 0) {
     const buckets = FILM_RATING_BUCKETS.map((key) => ({ key, label: key }));
     const counts = Object.fromEntries(buckets.map((b) => [b.key, 0]));
+    const samples = Object.fromEntries(buckets.map((b) => [b.key, []]));
     let totalRated = 0;
     films.forEach((f) => {
       const b = getFilmRatingBucket(f.rating);
       if (b && b in counts) {
         counts[b] += 1;
         totalRated += 1;
+        if (samples[b].length < 3) {
+          const title = f.titleJa || f.title || "";
+          if (title) samples[b].push(title);
+        }
       }
     });
     const maxCount = Math.max(1, ...Object.values(counts));
@@ -314,6 +319,9 @@
             const count = counts[b.key] || 0;
             const pct = count > 0 ? Math.max(14, Math.round((count / maxCount) * 100)) : 4;
             const sharePct = totalRated > 0 ? Math.round((count / totalRated) * 100) : 0;
+            const sampleText = samples[b.key].length > 0
+              ? `<span class="films-hist-tooltip-samples">${escapeHtml(samples[b.key].join(" / "))}</span>`
+              : "";
             return `
               <button
                 type="button"
@@ -322,7 +330,7 @@
                 aria-pressed="false"
                 title="★${b.label}（${count} 本 / ${sharePct}%）で絞り込み"
               >
-                <span class="films-hist-tooltip" aria-hidden="true">★${b.label} · ${count}本 (${sharePct}%)</span>
+                <span class="films-hist-tooltip" aria-hidden="true"><span>★${b.label} · ${count}本 (${sharePct}%)</span>${sampleText}</span>
                 <span class="films-hist-count">${count > 0 ? count : ""}</span>
                 <span class="films-hist-track">
                   <span class="films-hist-fill" style="height:${pct}%;--bar-delay:${idx * 35}ms"></span>

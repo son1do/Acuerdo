@@ -43,7 +43,8 @@
 .platform-live-badge {
   display: inline-flex;
   align-items: center;
-  padding: 1px 7px;
+  gap: 5px;
+  padding: 1px 8px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border);
   background: var(--surface-control);
@@ -52,6 +53,21 @@
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.platform-live-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(var(--brand-rgb, 245, 235, 210), 0.9);
+  box-shadow: 0 0 6px rgba(var(--brand-rgb, 245, 235, 210), 0.65);
+  animation: livePulseDot 2.6s ease-in-out infinite;
+}
+
+@keyframes livePulseDot {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
 
 .platform-card-actions {

@@ -703,6 +703,7 @@
       e.preventDefault();
       step(-1);
     } else if (e.key === " ") {
+      if (isInspecting) return;
       if (tag === "BUTTON" && document.activeElement) document.activeElement.blur();
       e.preventDefault();
       autoRotateEnabled = !autoRotateEnabled;
