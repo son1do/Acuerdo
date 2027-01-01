@@ -2842,6 +2842,53 @@ button {
   transform: scale(1.06);
 }
 
+.about-portrait-lightbox-nav[hidden] {
+  display: none;
+}
+
+.about-portrait-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgba(16, 16, 20, 0.86);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.about-portrait-lightbox-nav svg {
+  width: 20px;
+  height: 20px;
+}
+
+.about-portrait-lightbox-prev {
+  left: 20px;
+}
+
+.about-portrait-lightbox-next {
+  right: 20px;
+}
+
+.about-portrait-lightbox-nav:hover {
+  border-color: var(--accent-ivory);
+  color: var(--accent-ivory);
+  transform: translateY(-50%) scale(1.06);
+}
+
+@media (max-width: 640px) {
+  .about-portrait-lightbox-prev { left: 10px; }
+  .about-portrait-lightbox-next { right: 10px; }
+}
+
 .about-ff14-info {
   display: flex;
   flex-direction: column;

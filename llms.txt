@@ -17,7 +17,7 @@
 - [Gallery](https://son1do.github.io/Acuerdo/gallery.html): Screenshots (FF14, VRChat, Blade & Soul), photography, and commissioned art.
 - [World](https://son1do.github.io/Acuerdo/world.html): Interactive liquid-glass ring showcase of VRChat worlds and scenery.
 - [Links](https://son1do.github.io/Acuerdo/links.html): Official social and platform links (X, GitHub, Note, Bluesky, YouTube, Twitch, Letterboxd, VRChat).
-- [About](https://son1do.github.io/Acuerdo/about.html): Site philosophy, favorites (music, games, movies), hardware/audio environment, and privacy policy.
+- [About](https://son1do.github.io/Acuerdo/about.html): Site philosophy, favorites (music, games, movies), hardware/audio environment, FinalFantasy XIV character profile, VRChat avatar showcase, and privacy policy.
 - [Contact](https://son1do.github.io/Acuerdo/contact.html): Direct contact form backed by Cloudflare Workers.
 
 ## Technical Notes

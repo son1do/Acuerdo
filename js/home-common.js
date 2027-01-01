@@ -150,6 +150,11 @@
       if (key === "vrchat") {
         preloadVrchatAvatars();
       }
+      try {
+        sessionStorage.setItem("sonido_about_tab_v1", key);
+      } catch {
+        // Ignore storage restrictions
+      }
       updateAboutIndicator();
       if (updateHash) {
         window.dispatchEvent(new CustomEvent("sonido:ripple"));
@@ -179,7 +184,13 @@
     const syncAboutFromLocation = () => {
       const hashTab = window.location.hash.replace(/^#/, "").toLowerCase();
       const queryTab = (new URLSearchParams(window.location.search).get("tab") || "").toLowerCase();
-      activateAboutTab(hashTab || queryTab || "profile", false);
+      let savedTab = "";
+      try {
+        savedTab = (sessionStorage.getItem("sonido_about_tab_v1") || "").toLowerCase();
+      } catch {
+        // Ignore storage restrictions
+      }
+      activateAboutTab(hashTab || queryTab || savedTab || "profile", false);
     };
 
     window.addEventListener("hashchange", syncAboutFromLocation);
@@ -361,52 +372,155 @@
     syncAvatarAccentAndTags(0);
   }
 
-  // About Portrait Fullscreen Lightbox (FF14 / VRChat)
+  // About Portrait Fullscreen Lightbox (FF14 / VRChat + Prev/Next + Swipe + Focus Trap)
   const portraitModal = document.getElementById("about-portrait-lightbox");
   const portraitImg = document.getElementById("about-portrait-lightbox-img");
   const portraitCaption = document.getElementById("about-portrait-lightbox-caption");
   const portraitClose = document.getElementById("about-portrait-lightbox-close");
+  const portraitPrev = document.getElementById("about-portrait-lightbox-prev");
+  const portraitNext = document.getElementById("about-portrait-lightbox-next");
   if (portraitModal && portraitImg) {
     let prevFocus = null;
-    const openPortraitLightbox = (src, caption, glow) => {
-      if (!src) return;
+    let restoreFocusOnClose = false;
+    let portraitMode = "ff14";
+    let portraitVrchatIdx = 0;
+
+    const renderPortraitVrchat = (idx) => {
+      const len = vrchatThumbs.length;
+      if (len === 0) return;
+      const nextIdx = ((idx % len) + len) % len;
+      portraitVrchatIdx = nextIdx;
+      const btn = vrchatThumbs[nextIdx];
+      const src = btn ? btn.getAttribute("data-vrchat-avatar-src") : "";
+      const name = btn ? btn.getAttribute("data-vrchat-avatar-name") || `アバター ${nextIdx + 1}` : "VRChat";
+      const glow = btn ? btn.getAttribute("data-vrchat-avatar-accent") || "rgba(245, 235, 210, 0.24)" : "rgba(245, 235, 210, 0.24)";
+      const countStr = `${String(nextIdx + 1).padStart(2, "0")} / ${String(len).padStart(2, "0")}`;
+      if (src) portraitImg.src = src;
+      portraitImg.alt = `VRChat アバター ${name}`;
+      if (portraitCaption) portraitCaption.textContent = `VRChat · ${name} · ${countStr}`;
+      portraitModal.style.setProperty("--portrait-glow", glow);
+      // Sync underlying VRChat showcase silently
+      if (btn && !btn.classList.contains("is-active")) {
+        btn.click();
+      }
+    };
+
+    const openPortraitLightbox = (mode, triggeredByKeyboard = false) => {
+      portraitMode = mode;
+      restoreFocusOnClose = triggeredByKeyboard;
       prevFocus = document.activeElement;
-      portraitImg.src = src;
-      portraitImg.alt = caption || "";
-      if (portraitCaption) portraitCaption.textContent = caption || "";
-      portraitModal.style.setProperty("--portrait-glow", glow || "rgba(245, 235, 210, 0.24)");
+      const showNav = mode === "vrchat" && vrchatThumbs.length > 1;
+      if (portraitPrev) portraitPrev.hidden = !showNav;
+      if (portraitNext) portraitNext.hidden = !showNav;
+
+      if (mode === "ff14") {
+        const img = document.getElementById("about-ff14-main-img");
+        const src = img ? img.getAttribute("src") : "";
+        if (!src) return;
+        portraitImg.src = src;
+        portraitImg.alt = "FINAL FANTASY XIV — Sonido Noob";
+        if (portraitCaption) portraitCaption.textContent = "FINAL FANTASY XIV · Sonido Noob";
+        portraitModal.style.setProperty("--portrait-glow", "rgba(245, 235, 210, 0.24)");
+      } else {
+        const activeIdx = Math.max(0, vrchatThumbs.findIndex((t) => t.classList.contains("is-active")));
+        renderPortraitVrchat(activeIdx);
+      }
+
       portraitModal.hidden = false;
       document.body.style.overflow = "hidden";
-      if (portraitClose) portraitClose.focus();
+      if (portraitClose) portraitClose.focus({ preventScroll: true });
     };
+
     const closePortraitLightbox = () => {
       if (portraitModal.hidden) return;
       portraitModal.hidden = true;
       document.body.style.overflow = "";
-      if (prevFocus && typeof prevFocus.focus === "function") prevFocus.focus();
+      if (restoreFocusOnClose && prevFocus && typeof prevFocus.focus === "function") {
+        prevFocus.focus({ preventScroll: true });
+      } else if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
     };
 
     document.querySelectorAll("[data-portrait-zoom]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const kind = btn.getAttribute("data-portrait-zoom");
-        if (kind === "ff14") {
-          const img = document.getElementById("about-ff14-main-img");
-          openPortraitLightbox(img ? img.getAttribute("src") : "", "FINAL FANTASY XIV — Sonido Noob", "rgba(245, 235, 210, 0.24)");
-        } else if (kind === "vrchat" && vrchatMainImg) {
-          const label = vrchatName ? vrchatName.textContent : "VRChat";
-          const glow = vrchatStage ? vrchatStage.style.getPropertyValue("--avatar-glow") : "";
-          openPortraitLightbox(vrchatMainImg.getAttribute("src") || vrchatMainImg.src, `VRChat — ${label}`, glow);
-        }
+        const kind = btn.getAttribute("data-portrait-zoom") === "vrchat" ? "vrchat" : "ff14";
+        openPortraitLightbox(kind, e.detail === 0);
       });
     });
 
+    const ff14Stage = document.querySelector("#about-panel-ff14 .about-ff14-stage");
+    if (ff14Stage) {
+      ff14Stage.addEventListener("dblclick", () => openPortraitLightbox("ff14", false));
+    }
+    if (vrchatStage) {
+      vrchatStage.addEventListener("dblclick", (e) => {
+        e.stopPropagation();
+        openPortraitLightbox("vrchat", false);
+      });
+    }
+
+    if (portraitPrev) {
+      portraitPrev.addEventListener("click", (e) => {
+        e.stopPropagation();
+        renderPortraitVrchat(portraitVrchatIdx - 1);
+      });
+    }
+    if (portraitNext) {
+      portraitNext.addEventListener("click", (e) => {
+        e.stopPropagation();
+        renderPortraitVrchat(portraitVrchatIdx + 1);
+      });
+    }
     if (portraitClose) portraitClose.addEventListener("click", closePortraitLightbox);
     portraitModal.addEventListener("click", (e) => {
       if (e.target === portraitModal) closePortraitLightbox();
     });
+
+    let lbTouchX = 0;
+    let lbTouchY = 0;
+    portraitModal.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      lbTouchX = e.touches[0].clientX;
+      lbTouchY = e.touches[0].clientY;
+    }, { passive: true });
+    portraitModal.addEventListener("touchend", (e) => {
+      if (portraitMode !== "vrchat" || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - lbTouchX;
+      const dy = e.changedTouches[0].clientY - lbTouchY;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        renderPortraitVrchat(portraitVrchatIdx + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !portraitModal.hidden) closePortraitLightbox();
+      if (portraitModal.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closePortraitLightbox();
+      } else if (portraitMode === "vrchat" && e.key === "ArrowRight") {
+        e.preventDefault();
+        renderPortraitVrchat(portraitVrchatIdx + 1);
+      } else if (portraitMode === "vrchat" && e.key === "ArrowLeft") {
+        e.preventDefault();
+        renderPortraitVrchat(portraitVrchatIdx - 1);
+      } else if (e.key === "Tab") {
+        const focusables = Array.from(
+          portraitModal.querySelectorAll('button:not([hidden]):not([disabled])')
+        );
+        if (focusables.length > 0) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
     });
   }
 

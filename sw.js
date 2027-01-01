@@ -1,4 +1,4 @@
-const SHELL_CACHE = "sonido-shell-85269f88";
+const SHELL_CACHE = "sonido-shell-94235e5a";
 const MEDIA_CACHE = "sonido-media-v1";
 const MAX_MEDIA_ENTRIES = 60;
 const CORE_ASSETS = [
@@ -82,7 +82,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const isMediaAsset = /\.(?:webp|png|jpe?g|gif|avif)$/i.test(url.pathname);
+  const isAboutAsset = /\/assets\/about\//i.test(url.pathname);
+  const isMediaAsset = !isAboutAsset && /\.(?:webp|png|jpe?g|gif|avif)$/i.test(url.pathname);
   const isDataScript = /(?:^|\/)data\.js$/i.test(url.pathname);
   const targetCache = isMediaAsset ? MEDIA_CACHE : SHELL_CACHE;
 

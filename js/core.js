@@ -214,7 +214,7 @@
     if (document.body && document.body.classList.contains("is-drawer-open")) return true;
     return Boolean(
       document.querySelector(
-        ".cmd-palette-overlay:not([hidden]), .work-modal-backdrop:not([hidden]), #links-qr-modal:not([hidden]), .lightbox-backdrop:not([hidden])"
+        ".cmd-palette-overlay:not([hidden]), .work-modal-backdrop:not([hidden]), #links-qr-modal:not([hidden]), .lightbox-backdrop:not([hidden]), .about-portrait-lightbox:not([hidden])"
       )
     );
   }
