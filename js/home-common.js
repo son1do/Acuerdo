@@ -151,6 +151,9 @@
         preloadVrchatAvatars();
       }
       updateAboutIndicator();
+      if (updateHash) {
+        window.dispatchEvent(new CustomEvent("sonido:ripple"));
+      }
       if (updateHash && window.history && window.history.replaceState) {
         const nextHash = key === "profile" ? "" : `#${key}`;
         window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${nextHash}`);
@@ -195,12 +198,23 @@
     let activeVrchatIdx = 0;
     let switchToken = 0;
 
-    // Map avatar name -> index for bi-directional tag sync
+    // Map avatar name -> index for bi-directional tag sync + apply per-thumb accent glow
     const avatarIndexByName = new Map();
     vrchatThumbs.forEach((btn, i) => {
       const name = (btn.getAttribute("data-vrchat-avatar-name") || "").trim();
+      const accent = btn.getAttribute("data-vrchat-avatar-accent");
       if (name) avatarIndexByName.set(name, i);
+      if (accent) btn.style.setProperty("--thumb-glow", accent);
     });
+
+    const vrchatMetaBadge = document.getElementById("about-vrchat-meta-badge");
+    if (vrchatMetaBadge) {
+      const avatarRow = (site.aboutVrchat || []).find((r) => r && r.label === "Avatar");
+      const totalAvatars = avatarRow
+        ? String(avatarRow.value || "").split("·").map((s) => s.trim()).filter(Boolean).length
+        : vrchatThumbs.length;
+      vrchatMetaBadge.textContent = `${totalAvatars} Avatars · ${vrchatThumbs.length} Portraits`;
+    }
 
     const vrchatListEl = document.getElementById("about-vrchat-list");
     const linkedAvatarTags = [];
@@ -345,6 +359,55 @@
     }
 
     syncAvatarAccentAndTags(0);
+  }
+
+  // About Portrait Fullscreen Lightbox (FF14 / VRChat)
+  const portraitModal = document.getElementById("about-portrait-lightbox");
+  const portraitImg = document.getElementById("about-portrait-lightbox-img");
+  const portraitCaption = document.getElementById("about-portrait-lightbox-caption");
+  const portraitClose = document.getElementById("about-portrait-lightbox-close");
+  if (portraitModal && portraitImg) {
+    let prevFocus = null;
+    const openPortraitLightbox = (src, caption, glow) => {
+      if (!src) return;
+      prevFocus = document.activeElement;
+      portraitImg.src = src;
+      portraitImg.alt = caption || "";
+      if (portraitCaption) portraitCaption.textContent = caption || "";
+      portraitModal.style.setProperty("--portrait-glow", glow || "rgba(245, 235, 210, 0.24)");
+      portraitModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (portraitClose) portraitClose.focus();
+    };
+    const closePortraitLightbox = () => {
+      if (portraitModal.hidden) return;
+      portraitModal.hidden = true;
+      document.body.style.overflow = "";
+      if (prevFocus && typeof prevFocus.focus === "function") prevFocus.focus();
+    };
+
+    document.querySelectorAll("[data-portrait-zoom]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const kind = btn.getAttribute("data-portrait-zoom");
+        if (kind === "ff14") {
+          const img = document.getElementById("about-ff14-main-img");
+          openPortraitLightbox(img ? img.getAttribute("src") : "", "FINAL FANTASY XIV — Sonido Noob", "rgba(245, 235, 210, 0.24)");
+        } else if (kind === "vrchat" && vrchatMainImg) {
+          const label = vrchatName ? vrchatName.textContent : "VRChat";
+          const glow = vrchatStage ? vrchatStage.style.getPropertyValue("--avatar-glow") : "";
+          openPortraitLightbox(vrchatMainImg.getAttribute("src") || vrchatMainImg.src, `VRChat — ${label}`, glow);
+        }
+      });
+    });
+
+    if (portraitClose) portraitClose.addEventListener("click", closePortraitLightbox);
+    portraitModal.addEventListener("click", (e) => {
+      if (e.target === portraitModal) closePortraitLightbox();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !portraitModal.hidden) closePortraitLightbox();
+    });
   }
 
   // Subtle Pointer Parallax on About Character Stages

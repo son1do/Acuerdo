@@ -203,12 +203,19 @@
           src="./assets/about/ff14-character.webp"
           alt="Final Fantasy XIV キャラクター"
           class="about-ff14-character"
+          id="about-ff14-main-img"
           loading="lazy"
           decoding="async"
         />
+        <button type="button" class="about-stage-zoom-btn" data-portrait-zoom="ff14" aria-label="立ち絵を拡大表示" title="拡大表示">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
       </div>
       <div class="about-ff14-info">
-        <p class="about-ff14-kicker">EORZEA PROFILE</p>
+        <div class="about-panel-kicker-row">
+          <p class="about-ff14-kicker">EORZEA PROFILE</p>
+          <span class="about-panel-meta-badge">Since Patch 2.0</span>
+        </div>
         <h2 class="pane-title" id="about-ff14-heading">FINAL FANTASY XIV</h2>
         <p class="about-ff14-note" id="about-ff14-note">
           新生エオルゼア（Patch 2.0）から活動しているキャラクタープロフィールです。高難易度コンテンツやミラプリを中心に遊んでいます。
@@ -222,6 +229,7 @@
         <div
           class="about-ff14-stage about-vrchat-stage"
           id="about-vrchat-stage"
+          style="--avatar-glow: rgba(218, 206, 184, 0.24)"
           data-parallax-stage
           tabindex="0"
           role="region"
@@ -238,6 +246,9 @@
             loading="lazy"
             decoding="async"
           />
+          <button type="button" class="about-stage-zoom-btn" data-portrait-zoom="vrchat" aria-label="アバター立ち絵を拡大表示" title="拡大表示">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
           <button type="button" class="about-vrchat-nav about-vrchat-nav-prev" id="about-vrchat-prev" aria-label="前のアバター">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
           </button>
@@ -279,7 +290,10 @@
         </div>
       </div>
       <div class="about-ff14-info">
-        <p class="about-ff14-kicker">VRCHAT PROFILE</p>
+        <div class="about-panel-kicker-row">
+          <p class="about-ff14-kicker">VRCHAT PROFILE</p>
+          <span class="about-panel-meta-badge" id="about-vrchat-meta-badge">14 Avatars · 7 Portraits</span>
+        </div>
         <h2 class="pane-title" id="about-vrchat-heading">VRChat</h2>
         <p class="about-ff14-note">
           VRChat のプロフィールとメインで使用しているアバターのまとめです。右のアバター名や下のサムネイルから立ち絵を切り替えられます。
@@ -288,6 +302,14 @@
       </div>
     </section>
   </main>
+
+  <div class="about-portrait-lightbox" id="about-portrait-lightbox" role="dialog" aria-modal="true" aria-label="立ち絵拡大表示" hidden>
+    <div class="about-portrait-lightbox-inner">
+      <button type="button" class="about-portrait-lightbox-close" id="about-portrait-lightbox-close" aria-label="閉じる">×</button>
+      <img src="" alt="" id="about-portrait-lightbox-img" class="about-portrait-lightbox-img" />
+      <p class="about-portrait-lightbox-caption" id="about-portrait-lightbox-caption"></p>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="shell footer-inner">

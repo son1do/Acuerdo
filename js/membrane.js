@@ -796,6 +796,19 @@
       });
     }
 
+    window.addEventListener("sonido:ripple", (e) => {
+      if (reducedMotion || !width || !height) return;
+      const rx = typeof e?.detail?.x === "number" ? e.detail.x : width * 0.5;
+      const ry = typeof e?.detail?.y === "number" ? e.detail.y : height * 0.32;
+      clickRipples.push({
+        x: rx,
+        y: ry,
+        radius: 18,
+        alpha: 0.28,
+      });
+      if (clickRipples.length > 6) clickRipples.shift();
+    });
+
     // Entrance animations (GSAP if loaded, graceful immediate fallback otherwise)
     if (!reducedMotion && window.gsap) {
       window.gsap.fromTo(
