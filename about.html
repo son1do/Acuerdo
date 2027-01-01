@@ -6,21 +6,21 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://www.youtube.com https://s.ytimg.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com; connect-src 'self' https://cloudflareinsights.com https://*.workers.dev; object-src 'none'; base-uri 'self'" />
   <title>About | Sonido/Acuerdo</title>
-  <meta name="description" content="Sonido/Acuerdo のプロフィール・好きな音楽やゲーム・食べ物（Favorites）・開発環境やオーディオ機材（Environment）をまとめています。" />
+  <meta name="description" content="Sonido/Acuerdo のプロフィール・Favorites・使用環境（Environment）と、FinalFantasy XIV・VRChat のキャラクター／アバタープロフィールをまとめています。" />
   <link rel="canonical" href="https://son1do.github.io/Acuerdo/about.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://son1do.github.io/Acuerdo/about.html" />
   <meta property="og:site_name" content="Sonido/Acuerdo" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:title" content="About | Sonido/Acuerdo" />
-  <meta property="og:description" content="Sonido/Acuerdo のプロフィール・Favorites・使用環境（オーディオ・デバイス・開発環境）のまとめ。" />
+  <meta property="og:description" content="Sonido/Acuerdo のプロフィール・Favorites・使用環境・FinalFantasy XIV・VRChat アバター紹介。" />
   <meta property="og:image" content="https://son1do.github.io/Acuerdo/assets/ogp/about.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="About | Sonido/Acuerdo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="About | Sonido/Acuerdo" />
-  <meta name="twitter:description" content="Sonido/Acuerdo のプロフィール・Favorites・使用環境（オーディオ・デバイス・開発環境）のまとめ。" />
+  <meta name="twitter:description" content="Sonido/Acuerdo のプロフィール・Favorites・使用環境・FinalFantasy XIV・VRChat アバター紹介。" />
   <meta name="twitter:image" content="https://son1do.github.io/Acuerdo/assets/ogp/about.png" />
   <meta name="twitter:image:alt" content="About | Sonido/Acuerdo" />
   <meta name="color-scheme" content="dark" />
@@ -129,9 +129,18 @@
     </section>
 
     <div class="about-tab-bar" role="tablist" aria-label="About セクション切替">
-      <button type="button" class="about-tab is-active" id="about-tab-profile" role="tab" aria-selected="true" aria-controls="about-panel-profile" data-about-tab="profile">Profile</button>
-      <button type="button" class="about-tab" id="about-tab-ff14" role="tab" aria-selected="false" aria-controls="about-panel-ff14" data-about-tab="ff14">FinalFantasy XIV</button>
-      <button type="button" class="about-tab" id="about-tab-vrchat" role="tab" aria-selected="false" aria-controls="about-panel-vrchat" data-about-tab="vrchat">VRChat</button>
+      <button type="button" class="about-tab is-active" id="about-tab-profile" role="tab" aria-selected="true" aria-controls="about-panel-profile" data-about-tab="profile">
+        <svg class="about-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+        <span>Profile</span>
+      </button>
+      <button type="button" class="about-tab" id="about-tab-ff14" role="tab" aria-selected="false" aria-controls="about-panel-ff14" data-about-tab="ff14">
+        <svg class="about-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.5 9.5 22 12 15.5 14.5 12 22 8.5 14.5 2 12 8.5 9.5 12 2"/></svg>
+        <span>FinalFantasy XIV</span>
+      </button>
+      <button type="button" class="about-tab" id="about-tab-vrchat" role="tab" aria-selected="false" aria-controls="about-panel-vrchat" data-about-tab="vrchat">
+        <svg class="about-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="3"/><path d="M9.5 17l2.5-3 2.5 3"/></svg>
+        <span>VRChat</span>
+      </button>
     </div>
 
     <div class="about-profile-panel" id="about-panel-profile" role="tabpanel" aria-labelledby="about-tab-profile" data-about-panel="profile">
@@ -188,7 +197,7 @@
     </div>
 
     <section class="surface-elevated about-ff14-panel" id="about-panel-ff14" role="tabpanel" aria-labelledby="about-tab-ff14" data-about-panel="ff14" hidden>
-      <div class="about-ff14-stage">
+      <div class="about-ff14-stage" data-parallax-stage>
         <div class="about-ff14-glow" aria-hidden="true"></div>
         <img
           src="./assets/about/ff14-character.webp"
@@ -199,10 +208,10 @@
         />
       </div>
       <div class="about-ff14-info">
-        <p class="about-ff14-kicker">FINAL FANTASY XIV</p>
+        <p class="about-ff14-kicker">EORZEA PROFILE</p>
         <h2 class="pane-title" id="about-ff14-heading">FINAL FANTASY XIV</h2>
         <p class="about-ff14-note" id="about-ff14-note">
-          エオルゼアでの活動記録・スクリーンショットやクリア動画は Gallery / Movie ページにもまとめています。
+          新生エオルゼア（Patch 2.0）から活動しているキャラクタープロフィールです。高難易度コンテンツやミラプリを中心に遊んでいます。
         </p>
         <dl class="about-meta-list about-meta-list-plain" id="about-ff14-list" hidden></dl>
       </div>
@@ -210,7 +219,16 @@
 
     <section class="surface-elevated about-vrchat-panel" id="about-panel-vrchat" role="tabpanel" aria-labelledby="about-tab-vrchat" data-about-panel="vrchat" hidden>
       <div class="about-vrchat-showcase">
-        <div class="about-ff14-stage about-vrchat-stage" id="about-vrchat-stage" title="クリックで次のアバターを表示">
+        <div
+          class="about-ff14-stage about-vrchat-stage"
+          id="about-vrchat-stage"
+          data-parallax-stage
+          tabindex="0"
+          role="region"
+          aria-roledescription="アバターショーケース"
+          aria-label="VRChat アバター表示（クリックまたは左右キーで切替）"
+          title="クリックまたは左右キーでアバターを切替"
+        >
           <div class="about-ff14-glow" aria-hidden="true"></div>
           <img
             src="./assets/about/vrchat-avatar-1.webp"
@@ -220,45 +238,51 @@
             loading="lazy"
             decoding="async"
           />
+          <button type="button" class="about-vrchat-nav about-vrchat-nav-prev" id="about-vrchat-prev" aria-label="前のアバター">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="about-vrchat-nav about-vrchat-nav-next" id="about-vrchat-next" aria-label="次のアバター">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
           <span class="about-vrchat-avatar-name" id="about-vrchat-name" aria-live="polite">真央</span>
           <span class="about-vrchat-counter" id="about-vrchat-counter" aria-live="polite">01 / 07</span>
         </div>
         <div class="about-avatar-thumbs" role="group" aria-label="VRChat アバター切替">
-          <button type="button" class="about-avatar-thumb is-active" data-vrchat-avatar-idx="0" data-vrchat-avatar-name="真央" data-vrchat-avatar-src="./assets/about/vrchat-avatar-1.webp" aria-label="真央 を表示" aria-pressed="true">
+          <button type="button" class="about-avatar-thumb is-active" data-vrchat-avatar-idx="0" data-vrchat-avatar-name="真央" data-vrchat-avatar-accent="rgba(218, 206, 184, 0.24)" data-vrchat-avatar-src="./assets/about/vrchat-avatar-1.webp" aria-label="真央 を表示" aria-pressed="true">
             <img src="./assets/about/vrchat-avatar-1.webp" alt="" loading="lazy" decoding="async" />
             <span class="about-avatar-thumb-label">真央</span>
           </button>
-          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="1" data-vrchat-avatar-name="しなの" data-vrchat-avatar-src="./assets/about/vrchat-avatar-2.webp" aria-label="しなの を表示" aria-pressed="false">
+          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="1" data-vrchat-avatar-name="しなの" data-vrchat-avatar-accent="rgba(235, 204, 186, 0.26)" data-vrchat-avatar-src="./assets/about/vrchat-avatar-2.webp" aria-label="しなの を表示" aria-pressed="false">
             <img src="./assets/about/vrchat-avatar-2.webp" alt="" loading="lazy" decoding="async" />
             <span class="about-avatar-thumb-label">しなの</span>
           </button>
-          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="2" data-vrchat-avatar-name="ルルネ" data-vrchat-avatar-src="./assets/about/vrchat-avatar-3.webp" aria-label="ルルネ を表示" aria-pressed="false">
+          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="2" data-vrchat-avatar-name="ルルネ" data-vrchat-avatar-accent="rgba(124, 144, 224, 0.28)" data-vrchat-avatar-src="./assets/about/vrchat-avatar-3.webp" aria-label="ルルネ を表示" aria-pressed="false">
             <img src="./assets/about/vrchat-avatar-3.webp" alt="" loading="lazy" decoding="async" />
             <span class="about-avatar-thumb-label">ルルネ</span>
           </button>
-          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="3" data-vrchat-avatar-name="りりか" data-vrchat-avatar-src="./assets/about/vrchat-avatar-4.webp" aria-label="りりか を表示" aria-pressed="false">
+          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="3" data-vrchat-avatar-name="りりか" data-vrchat-avatar-accent="rgba(244, 174, 204, 0.28)" data-vrchat-avatar-src="./assets/about/vrchat-avatar-4.webp" aria-label="りりか を表示" aria-pressed="false">
             <img src="./assets/about/vrchat-avatar-4.webp" alt="" loading="lazy" decoding="async" />
             <span class="about-avatar-thumb-label">りりか</span>
           </button>
-          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="4" data-vrchat-avatar-name="にゃもあ" data-vrchat-avatar-src="./assets/about/vrchat-avatar-5.webp" aria-label="にゃもあ を表示" aria-pressed="false">
+          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="4" data-vrchat-avatar-name="にゃもあ" data-vrchat-avatar-accent="rgba(244, 198, 178, 0.26)" data-vrchat-avatar-src="./assets/about/vrchat-avatar-5.webp" aria-label="にゃもあ を表示" aria-pressed="false">
             <img src="./assets/about/vrchat-avatar-5.webp" alt="" loading="lazy" decoding="async" />
             <span class="about-avatar-thumb-label">にゃもあ</span>
           </button>
-          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="5" data-vrchat-avatar-name="さなしろ" data-vrchat-avatar-src="./assets/about/vrchat-avatar-6.webp" aria-label="さなしろ を表示" aria-pressed="false">
+          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="5" data-vrchat-avatar-name="さなしろ" data-vrchat-avatar-accent="rgba(192, 186, 242, 0.28)" data-vrchat-avatar-src="./assets/about/vrchat-avatar-6.webp" aria-label="さなしろ を表示" aria-pressed="false">
             <img src="./assets/about/vrchat-avatar-6.webp" alt="" loading="lazy" decoding="async" />
             <span class="about-avatar-thumb-label">さなしろ</span>
           </button>
-          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="6" data-vrchat-avatar-name="ムルル" data-vrchat-avatar-src="./assets/about/vrchat-avatar-7.webp" aria-label="ムルル を表示" aria-pressed="false">
+          <button type="button" class="about-avatar-thumb" data-vrchat-avatar-idx="6" data-vrchat-avatar-name="ムルル" data-vrchat-avatar-accent="rgba(214, 206, 198, 0.24)" data-vrchat-avatar-src="./assets/about/vrchat-avatar-7.webp" aria-label="ムルル を表示" aria-pressed="false">
             <img src="./assets/about/vrchat-avatar-7.webp" alt="" loading="lazy" decoding="async" />
             <span class="about-avatar-thumb-label">ムルル</span>
           </button>
         </div>
       </div>
       <div class="about-ff14-info">
-        <p class="about-ff14-kicker">VRCHAT</p>
+        <p class="about-ff14-kicker">VRCHAT PROFILE</p>
         <h2 class="pane-title" id="about-vrchat-heading">VRChat</h2>
         <p class="about-ff14-note">
-          VRChat で使用しているアバターのまとめです。スクリーンショットや巡ったワールドは Gallery / World ページに掲載しています。
+          VRChat のプロフィールとメインで使用しているアバターのまとめです。右のアバター名や下のサムネイルから立ち絵を切り替えられます。
         </p>
         <dl class="about-meta-list about-meta-list-plain" id="about-vrchat-list" hidden></dl>
       </div>
