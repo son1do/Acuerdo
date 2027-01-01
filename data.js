@@ -106,6 +106,11 @@ window.SONIDO_DATA = {
         "label": "Lodestone",
         "value": "Character Profile",
         "url": "https://jp.finalfantasyxiv.com/lodestone/character/6948468/"
+      },
+      {
+        "label": "X",
+        "value": "@mkt_sonido",
+        "url": "https://x.com/mkt_sonido"
       }
     ],
     "aboutVrchat": [
