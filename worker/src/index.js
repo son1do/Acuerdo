@@ -40,11 +40,13 @@ function buildCorsHeaders(origin, allowedOrigins) {
   return headers;
 }
 
-function jsonResponse(body, status, corsHeaders) {
+function jsonResponse(body, status, corsHeaders, requestId = "") {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...(requestId ? { "X-Request-Id": requestId } : {}),
       ...corsHeaders,
     },
   });
@@ -62,7 +64,10 @@ export default {
     const requestId = crypto.randomUUID();
     const origin = request.headers.get("Origin") || "";
     const allowedOrigins = parseAllowedOrigins(env);
-    const corsHeaders = buildCorsHeaders(origin, allowedOrigins);
+    const corsHeaders = {
+      ...buildCorsHeaders(origin, allowedOrigins),
+      "X-Request-Id": requestId,
+    };
 
     if (request.method === "GET" && new URL(request.url).pathname === "/health") {
       return jsonResponse(

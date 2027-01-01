@@ -436,6 +436,7 @@
       touchAxis = null;
       velocity = 0;
       if (viewport) viewport.classList.add("is-dragging");
+      document.body.classList.add("is-dragging-view");
     }
 
     function moveDrag(cx, cy, isTouch) {
@@ -462,6 +463,7 @@
       if (!isDragging) return;
       isDragging = false;
       if (viewport) viewport.classList.remove("is-dragging");
+      document.body.classList.remove("is-dragging-view");
       velocity = dragVel * 1.1;
       if (dragTotal > 6) {
         suppressClickUntil = performance.now() + 220;

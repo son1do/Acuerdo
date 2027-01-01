@@ -332,9 +332,9 @@ function main() {
     {
       slug: "about",
       title: "About",
-      eyebrow: "Profile · Favorites · Environment",
-      subtitle: "Sonido/Acuerdo の成り立ち、好きなもの、オーディオ機材・開発環境のまとめ。",
-      metric: "Sonido / Acuerdo",
+      eyebrow: "Profile · FF14 · VRChat",
+      subtitle: "プロフィール・Favorites・使用環境、FinalFantasy XIV・VRChat アバター紹介のまとめ。",
+      metric: "3 Tabs · 7 Portraits",
       accent: "#e5d6b8",
       urlPath: "about.html",
     },

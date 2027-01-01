@@ -471,6 +471,7 @@
       scrollTarget = null;
       lastInteractionAt = performance.now();
       carouselViewport.classList.add("is-dragging");
+      document.body.classList.add("is-dragging-view");
     }
 
     function moveDrag(clientX, clientY, isTouch) {
@@ -483,6 +484,7 @@
         if (touchAxis === "v") {
           isDragging = false;
           carouselViewport.classList.remove("is-dragging");
+      document.body.classList.remove("is-dragging-view");
           return false;
         }
       }
@@ -505,6 +507,7 @@
       if (!isDragging) return;
       isDragging = false;
       carouselViewport.classList.remove("is-dragging");
+      document.body.classList.remove("is-dragging-view");
       velocity = Math.max(-45, Math.min(45, dragVelocity));
       lastInteractionAt = performance.now();
       if (dragTotalDist > 5) {

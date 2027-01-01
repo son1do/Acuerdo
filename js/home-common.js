@@ -389,21 +389,38 @@
     let restoreFocusOnClose = false;
     let portraitMode = "ff14";
     let portraitVrchatIdx = 0;
+    let portraitSwitchToken = 0;
 
     const renderPortraitVrchat = (idx) => {
       const len = vrchatThumbs.length;
       if (len === 0) return;
       const nextIdx = ((idx % len) + len) % len;
       portraitVrchatIdx = nextIdx;
+      const token = ++portraitSwitchToken;
       const btn = vrchatThumbs[nextIdx];
       const src = btn ? btn.getAttribute("data-vrchat-avatar-src") : "";
       const name = btn ? btn.getAttribute("data-vrchat-avatar-name") || `アバター ${nextIdx + 1}` : "VRChat";
       const glow = btn ? btn.getAttribute("data-vrchat-avatar-accent") || "rgba(245, 235, 210, 0.24)" : "rgba(245, 235, 210, 0.24)";
       const countStr = `${String(nextIdx + 1).padStart(2, "0")} / ${String(len).padStart(2, "0")}`;
-      if (src) portraitImg.src = src;
-      portraitImg.alt = `VRChat アバター ${name}`;
       if (portraitCaption) portraitCaption.textContent = `VRChat · ${name} · ${countStr}`;
       portraitModal.style.setProperty("--portrait-glow", glow);
+      if (src) {
+        const applyImg = () => {
+          if (token !== portraitSwitchToken) return;
+          portraitImg.src = src;
+          portraitImg.alt = `VRChat アバター ${name}`;
+        };
+        const loader = new Image();
+        loader.src = src;
+        if (typeof loader.decode === "function") {
+          loader.decode().then(applyImg, applyImg);
+        } else if (loader.complete) {
+          applyImg();
+        } else {
+          loader.onload = applyImg;
+          loader.onerror = applyImg;
+        }
+      }
       // Sync underlying VRChat showcase silently
       if (btn && !btn.classList.contains("is-active")) {
         btn.click();

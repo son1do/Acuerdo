@@ -338,6 +338,9 @@
         .filter((r) => r.label)
         .slice(0, limit)
         .map((r) => {
+          if (r.url) {
+            return `<div class="cms-preview-kv"><span style="color:var(--ink-muted)">${escapeHtml(r.label)}</span><span class="cms-preview-tag" style="color:var(--ivory);border-color:rgba(245,235,210,0.35)">${escapeHtml(r.value || r.url)} ↗</span></div>`;
+          }
           const tags = String(r.value || "")
             .split(/\s*·\s*/)
             .filter(Boolean)

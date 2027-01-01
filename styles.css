@@ -4938,6 +4938,11 @@ textarea:focus-visible,
   transition: stroke-dashoffset 80ms linear;
 }
 
+.is-dragging-view {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 .empty-reset-btn {
   margin-top: 14px;
 }
