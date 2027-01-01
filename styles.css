@@ -2817,22 +2817,29 @@ button {
 
 .about-portrait-lightbox-close {
   position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 36px;
-  height: 36px;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border-radius: 50%;
   border: 1px solid var(--border-strong);
-  background: rgba(16, 16, 20, 0.9);
+  background: rgba(16, 16, 20, 0.92);
   color: var(--text-primary);
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
+  transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
 .about-portrait-lightbox-close:hover {
   border-color: var(--accent-ivory);
   color: var(--accent-ivory);
+  transform: scale(1.06);
 }
 
 .about-ff14-info {
