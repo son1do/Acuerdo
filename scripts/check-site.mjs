@@ -64,8 +64,8 @@ for (const file of ALL_HTML) {
     );
   }
 
-  // Check relative local asset references in script/link/img tags
-  for (const refMatch of html.matchAll(/(?:src|href)="\.\/([^"?#]+)"/g)) {
+  // Check relative local asset references in script/link/img/data-vrchat-avatar-src tags
+  for (const refMatch of html.matchAll(/(?:src|href|data-vrchat-avatar-src)="\.\/([^"?#]+)"/g)) {
     const rel = refMatch[1];
     if (!rel) continue;
     check(fs.existsSync(path.join(ROOT, rel)), `${file}: missing local reference ./${rel}`);

@@ -97,7 +97,7 @@
 - `assets/worlds/` — `world.html`（Visionaries リキッドガラスリング）に表示する画像を配置するフォルダ（任意の `worlds.json` でタイトル・キャプション・フォーカス位置の個別指定も可能）
 - `assets/thumbs/` — ギャラリー一覧表示用の軽量サムネイル（幅 640px WebP）を格納するフォルダ
 - `assets/ogp/` — 各サブページ専用の 1200×630 OGP 画像（`scripts/generate-ogp.mjs` で自動生成）
-- `scripts/dev-server.mjs` / `scripts/uploader-ui.html` / `scripts/studio.css` / `scripts/studio-uploader.js` / `scripts/studio-cms.js` / `start-uploader.bat` — ローカルプレビューサーバー＆`127.0.0.1` 限定の Local Studio（最近の SS ピッカー・ドラッグ＆ドロップ・`Ctrl+V`・トリミング＆回転・公開済み管理＆Art/World メタデータ事後編集・About（Profile / FF14 / VRChat・立ち絵 D&D 追加含む） / Links / Music / Films / Movie の CMS 直接編集・保存時自動 SW キャッシュ更新・ワンクリック全同期＆Push・サーバー終了対応）
+- `scripts/dev-server.mjs` / `scripts/uploader-ui.html` / `scripts/studio.css` / `scripts/studio-uploader.js` / `scripts/studio-cms.js` / `start-uploader.bat` — ローカルプレビューサーバー＆`127.0.0.1` 限定の Local Studio（最近の SS ピッカー・ドラッグ＆ドロップ・`Ctrl+V`・トリミング＆回転・公開済み管理＆Art/World メタデータ事後編集・About（Profile / FF14 / VRChat・立ち絵 D&D 追加＆並び替え/削除管理含む） / Links / Music / Films / Movie の CMS 直接編集・保存時自動 SW キャッシュ更新・ワンクリック全同期＆Push・サーバー終了対応）
 - `scripts/generate-ogp.mjs` — `data.js` の件数とページごとのテーマカラーから 1200×630 のページ別 OGP 画像を一括生成するスクリプト
 - `scripts/optimize-images.mjs` — `ffmpeg` を用いて画像を WebP（最大幅 1920px）＋一覧用サムネイル（幅 640px）へ自動最適化するスクリプト
 - `scripts/sync-content.mjs` / `scripts/sync/` — GitHub・Note・Letterboxd・YouTube・Spotify・ローカル画像スキャン・RSS/Sitemap/SW キャッシュ自動バンプを責務別モジュール（`common` / `github` / `notes` / `letterboxd` / `media` / `youtube-music` / `outputs`）で統合実行する同期スクリプト

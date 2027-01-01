@@ -115,6 +115,7 @@
         aboutFf14: clone(data.site.aboutFf14 || []),
         aboutVrchat: clone(data.site.aboutVrchat || []),
       };
+      vrchatAvatarsDraft = clone(data.vrchatAvatars || []);
       linksDraft = clone(data.platforms || []);
       musicDraft = clone(data.site.playlists || []);
       Object.keys(dirty).forEach((k) => {
@@ -309,6 +310,8 @@
       .join("");
   }
 
+  let vrchatAvatarsDraft = [];
+
   let aboutAvatarPending = {
     target: "vrchat",
     name: "",
@@ -319,23 +322,29 @@
 
   function buildAboutPreviewHtml() {
     if (!aboutDraft) return "";
-    const favRows = aboutDraft.aboutFavorites
-      .filter((r) => r.label)
-      .slice(0, 6)
-      .map((r) => {
-        const tags = String(r.value || "")
-          .split(/\s*·\s*/)
-          .filter(Boolean)
-          .map((t) => `<span class="cms-preview-tag">${escapeHtml(t)}</span>`)
-          .join("");
-        return `<div class="cms-preview-kv"><span style="color:var(--ink-muted)">${escapeHtml(r.label)}</span><div class="cms-preview-tags">${tags || '<span style="color:var(--ink-muted)">—</span>'}</div></div>`;
-      })
-      .join("");
+    const renderPreviewRows = (rows, limit = 6) =>
+      (rows || [])
+        .filter((r) => r.label)
+        .slice(0, limit)
+        .map((r) => {
+          const tags = String(r.value || "")
+            .split(/\s*·\s*/)
+            .filter(Boolean)
+            .map((t) => `<span class="cms-preview-tag">${escapeHtml(t)}</span>`)
+            .join("");
+          return `<div class="cms-preview-kv"><span style="color:var(--ink-muted)">${escapeHtml(r.label)}</span><div class="cms-preview-tags">${tags || '<span style="color:var(--ink-muted)">—</span>'}</div></div>`;
+        })
+        .join("");
+    const favRows = renderPreviewRows(aboutDraft.aboutFavorites, 6);
+    const ff14Rows = renderPreviewRows(aboutDraft.aboutFf14, 6);
+    const vrcRows = renderPreviewRows(aboutDraft.aboutVrchat, 6);
     return `
       <div class="cms-preview-kicker">Live Mini Preview · About</div>
       <h3 class="cms-preview-title">${escapeHtml(aboutDraft.subtitle || "Subtitle")}</h3>
       <p class="cms-preview-body">${escapeHtml(aboutDraft.about || "")}</p>
       ${favRows}
+      ${ff14Rows ? `<div class="cms-preview-kicker" style="margin-top:10px;">FinalFantasy XIV</div>${ff14Rows}` : ""}
+      ${vrcRows ? `<div class="cms-preview-kicker" style="margin-top:10px;">VRChat</div>${vrcRows}` : ""}
     `;
   }
 
@@ -429,6 +438,34 @@
         </div>
       </div>
 
+      <div class="cms-section">
+        <div class="row" style="margin-bottom:8px;">
+          <strong class="cms-sec-title">登録済み VRChat 立ち絵管理（${vrchatAvatarsDraft.length} 体・並び替え / 名前 / テーマ色 / 削除）</strong>
+        </div>
+        <div class="cms-avatar-manage-list">
+          ${vrchatAvatarsDraft
+            .map(
+              (av, idx) => `
+              <div class="cms-avatar-manage-row" data-av-idx="${idx}">
+                <img src="${escapeHtml(av.src)}" alt="" class="cms-avatar-manage-thumb" />
+                <input type="text" class="cms-input" data-av-field="name" value="${escapeHtml(av.name)}" placeholder="アバター名" />
+                <input type="text" class="cms-input" data-av-field="accent" value="${escapeHtml(av.accent || "")}" placeholder="rgba(...)" />
+                <div class="cms-row-btns">
+                  <button type="button" class="btn cms-mini-btn" data-av-act="up" ${idx === 0 ? "disabled" : ""} title="上へ">↑</button>
+                  <button type="button" class="btn cms-mini-btn" data-av-act="down" ${idx === vrchatAvatarsDraft.length - 1 ? "disabled" : ""} title="下へ">↓</button>
+                  <button type="button" class="btn btn-danger cms-mini-btn" data-av-act="del" ${vrchatAvatarsDraft.length <= 1 ? "disabled" : ""} title="削除">×</button>
+                </div>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+        <div class="cms-actions" style="margin-top:10px;">
+          <button type="button" class="btn" id="btn-cms-av-manage-local">立ち絵構成をローカル保存</button>
+          <button type="button" class="btn btn-primary" id="btn-cms-av-manage-publish">立ち絵構成を保存して公開（Git Push）</button>
+        </div>
+      </div>
+
       <div class="cms-preview-card" id="cms-about-preview">${buildAboutPreviewHtml()}</div>
 
       <div class="cms-actions">
@@ -465,6 +502,14 @@
       }
       if (e.target.id === "cms-avatar-accent") {
         aboutAvatarPending.accent = e.target.value;
+        return;
+      }
+      const avRow = e.target.closest("[data-av-idx]");
+      if (avRow && e.target.dataset.avField) {
+        const avIdx = Number(avRow.dataset.avIdx);
+        if (vrchatAvatarsDraft[avIdx]) {
+          vrchatAvatarsDraft[avIdx][e.target.dataset.avField] = e.target.value;
+        }
         return;
       }
       const row = e.target.closest("[data-kv-kind]");
@@ -573,8 +618,35 @@
             aboutAvatarPending.dataUrl = "";
             aboutAvatarPending.fileName = "";
             aboutAvatarPending.name = "";
-            renderAboutPanel();
+            await loadSiteData(true);
             showToast(data.pushed ? "立ち絵を追加して Git Push しました！" : "立ち絵をローカルに追加しました。");
+          } else {
+            showToast(`失敗: ${data?.error || "不明なエラー"}`);
+          }
+        } catch (err) {
+          showToast(`通信エラー: ${err.message}`);
+        }
+        return;
+      }
+      const avActBtn = e.target.closest("[data-av-act]");
+      if (avActBtn) {
+        const avRow = avActBtn.closest("[data-av-idx]");
+        if (avRow && mutateListOrder(vrchatAvatarsDraft, Number(avRow.dataset.avIdx), avActBtn.dataset.avAct)) {
+          renderAboutPanel();
+        }
+        return;
+      }
+      if (e.target.id === "btn-cms-av-manage-local" || e.target.id === "btn-cms-av-manage-publish") {
+        const publish = e.target.id === "btn-cms-av-manage-publish";
+        try {
+          const data = await runNdjsonRequest(
+            "/__api/about-avatar-manage?stream=1",
+            { avatars: vrchatAvatarsDraft, publish },
+            { defaultLogsMessage: "VRChat 立ち絵構成を更新しました。" }
+          );
+          if (data?.ok) {
+            await loadSiteData(true);
+            showToast(data.pushed ? "立ち絵構成を保存して Git Push しました！" : "立ち絵構成をローカルに保存しました。");
           } else {
             showToast(`失敗: ${data?.error || "不明なエラー"}`);
           }
