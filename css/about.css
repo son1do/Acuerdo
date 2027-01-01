@@ -161,6 +161,12 @@
   font-weight: 600;
 }
 
+.about-profile-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 .about-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
@@ -735,6 +741,13 @@
   color: var(--text-secondary);
 }
 
+@media (max-width: 959px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
 @media (max-width: 820px) {
   .about-ff14-panel,
   .about-vrchat-panel {
@@ -764,10 +777,47 @@
   }
 }
 
+@media (max-width: 520px) {
+  .about-meta-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 12px 0;
+  }
+
+  .about-policy-card {
+    padding: 16px 18px;
+  }
+}
+
 @media (max-width: 480px) {
+  .about-tab-bar {
+    width: 100%;
+    justify-content: space-between;
+  }
+
   .about-tab {
-    padding: 8px 14px;
-    font-size: 13px;
+    padding: 7px 11px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .about-tab-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .about-ff14-panel,
+  .about-vrchat-panel {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .about-ff14-stage.about-vrchat-stage {
+    height: 340px;
+  }
+
+  .about-ff14-character.about-vrchat-character {
+    max-height: 280px;
   }
 
   .about-avatar-thumb {
