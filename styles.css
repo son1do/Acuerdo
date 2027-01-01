@@ -2317,13 +2317,14 @@ button {
 .about-tab-bar {
   position: relative;
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
   gap: 4px;
   max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
   padding: 5px;
-  margin-bottom: 22px;
+  margin-top: -6px;
   border-radius: var(--radius-full);
   background: var(--surface);
   border: 1px solid var(--border);
