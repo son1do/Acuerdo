@@ -750,13 +750,13 @@
       {
         type: "Page",
         title: "About — FinalFantasy XIV",
-        sub: `FF14 キャラクター · ${(site.aboutFf14 || []).map((r) => r.value).filter(Boolean).join(" · ")}`,
+        sub: `FF14 キャラクター · ${((data.site && data.site.aboutFf14) || []).map((r) => r.value).filter(Boolean).join(" · ")}`,
         href: "./about.html#ff14",
       },
       {
         type: "Page",
         title: "About — VRChat",
-        sub: `VRChat プロフィール · ${(site.aboutVrchat || []).map((r) => r.value).filter(Boolean).join(" · ")}`,
+        sub: `VRChat プロフィール · ${((data.site && data.site.aboutVrchat) || []).map((r) => r.value).filter(Boolean).join(" · ")}`,
         href: "./about.html#vrchat",
       },
       { type: "Page", title: "Contact", sub: "お問い合わせ・ミニゲーム", href: "./contact.html" },

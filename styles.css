@@ -2395,7 +2395,7 @@ button {
 .about-ff14-panel,
 .about-vrchat-panel {
   display: grid;
-  grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: 32px;
   align-items: center;
   padding: 28px;
@@ -2405,17 +2405,21 @@ button {
 .about-vrchat-panel {
   align-items: start;
   overflow: visible;
+  overflow-x: clip;
 }
 
 .about-vrchat-panel .about-ff14-info {
   position: sticky;
   top: 96px;
+  min-width: 0;
 }
 
 .about-vrchat-showcase {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .about-ff14-stage.about-vrchat-stage {
