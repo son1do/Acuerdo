@@ -1260,6 +1260,11 @@ async function handleAboutAvatarManageApi(req, res, useStream) {
         }
       }
     }
+    const ogpRes = await runProcess(process.execPath, ["scripts/generate-ogp.mjs"]);
+    if (ogpRes.ok) {
+      gitPaths.push("assets/ogp/about.png");
+      logs.push("[ogp] assets/ogp/about.png を更新しました。");
+    }
     writeSwVersionIfChanged();
     responder.step("place", "done", `VRChat アバター (${cleaned.length} 体) を更新しました`);
     responder.step("optimize", "skipped", "スキップ");
@@ -1464,6 +1469,11 @@ if ($maxX -ge $minX -and $maxY -ge $minY) {
           logs.push(`[data.js] VRChat Avatar 一覧に「${avatarName}」を自動追記しました。`);
         }
       }
+    }
+    const ogpRes = await runProcess(process.execPath, ["scripts/generate-ogp.mjs"]);
+    if (ogpRes.ok) {
+      gitPaths.push("assets/ogp/about.png");
+      logs.push("[ogp] assets/ogp/about.png を更新しました。");
     }
     writeSwVersionIfChanged();
     responder.step("place", "done", "配置＆SWキャッシュ更新完了");

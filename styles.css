@@ -2402,6 +2402,16 @@ button {
   overflow: hidden;
 }
 
+.about-vrchat-panel {
+  align-items: start;
+  overflow: visible;
+}
+
+.about-vrchat-panel .about-ff14-info {
+  position: sticky;
+  top: 96px;
+}
+
 .about-vrchat-showcase {
   display: flex;
   flex-direction: column;
@@ -2552,8 +2562,8 @@ button {
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-  height: 104px;
-  padding: 8px 6px 6px;
+  height: 88px;
+  padding: 6px 6px 5px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(245, 235, 210, 0.04) 100%);
@@ -2564,7 +2574,7 @@ button {
 
 .about-avatar-thumb img {
   margin: auto 0;
-  max-height: 70px;
+  max-height: 56px;
   max-width: 100%;
   width: auto;
   object-fit: contain;
@@ -2930,6 +2940,10 @@ button {
     grid-template-columns: 1fr;
     padding: 20px;
     gap: 20px;
+  }
+
+  .about-vrchat-panel .about-ff14-info {
+    position: static;
   }
 
   .about-ff14-stage {

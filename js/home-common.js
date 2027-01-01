@@ -115,13 +115,16 @@
   const aboutTabBar = document.querySelector(".about-tab-bar");
   const aboutTabs = Array.from(document.querySelectorAll("[data-about-tab]"));
   const aboutPanels = Array.from(document.querySelectorAll("[data-about-panel]"));
-  let vrchatPreloaded = false;
-  const preloadVrchatAvatars = () => {
-    if (vrchatPreloaded) return;
-    vrchatPreloaded = true;
-    document.querySelectorAll("[data-vrchat-avatar-src]").forEach((btn) => {
-      const src = btn.getAttribute("data-vrchat-avatar-src");
-      if (!src) return;
+  const preloadedVrchatSrcs = new Set();
+  const preloadVrchatNeighbors = (centerIdx = 0) => {
+    const thumbs = document.querySelectorAll("[data-vrchat-avatar-src]");
+    const len = thumbs.length;
+    if (len === 0) return;
+    [centerIdx - 1, centerIdx + 1, centerIdx + 2].forEach((offset) => {
+      const idx = ((offset % len) + len) % len;
+      const src = thumbs[idx] ? thumbs[idx].getAttribute("data-vrchat-avatar-src") : "";
+      if (!src || preloadedVrchatSrcs.has(src)) return;
+      preloadedVrchatSrcs.add(src);
       const img = new Image();
       img.decoding = "async";
       img.src = src;
@@ -148,7 +151,7 @@
         }
       });
       if (key === "vrchat") {
-        preloadVrchatAvatars();
+        preloadVrchatNeighbors(0);
       }
       try {
         sessionStorage.setItem("sonido_about_tab_v1", key);
@@ -285,6 +288,10 @@
         t.setAttribute("aria-pressed", active ? "true" : "false");
       });
       syncAvatarAccentAndTags(nextIdx);
+      preloadVrchatNeighbors(nextIdx);
+      if (btn && typeof btn.scrollIntoView === "function") {
+        btn.scrollIntoView({ block: "nearest", inline: "center", behavior: S.prefersReducedMotion && S.prefersReducedMotion() ? "auto" : "smooth" });
+      }
 
       const applyImage = () => {
         if (token !== switchToken) return;
