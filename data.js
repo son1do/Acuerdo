@@ -153,6 +153,63 @@ window.SONIDO_DATA = {
         "url": "https://x.com/sonido_vrc"
       }
     ],
+    "aboutVrchatPortraits": [
+      {
+        "name": "真央",
+        "src": "./assets/about/vrchat-avatar-1.webp",
+        "accent": "rgba(218, 206, 184, 0.24)"
+      },
+      {
+        "name": "しなの",
+        "src": "./assets/about/vrchat-avatar-2.webp",
+        "accent": "rgba(235, 204, 186, 0.26)"
+      },
+      {
+        "name": "ルルネ",
+        "src": "./assets/about/vrchat-avatar-3.webp",
+        "accent": "rgba(124, 144, 224, 0.28)"
+      },
+      {
+        "name": "りりか",
+        "src": "./assets/about/vrchat-avatar-4.webp",
+        "accent": "rgba(244, 174, 204, 0.28)"
+      },
+      {
+        "name": "にゃもあ",
+        "src": "./assets/about/vrchat-avatar-5.webp",
+        "accent": "rgba(244, 198, 178, 0.26)"
+      },
+      {
+        "name": "さなしろ",
+        "src": "./assets/about/vrchat-avatar-6.webp",
+        "accent": "rgba(192, 186, 242, 0.28)"
+      },
+      {
+        "name": "ムルル",
+        "src": "./assets/about/vrchat-avatar-7.webp",
+        "accent": "rgba(214, 206, 198, 0.24)"
+      },
+      {
+        "name": "はむ",
+        "src": "./assets/about/vrchat-avatar-8.webp",
+        "accent": "rgba(232, 186, 224, 0.28)"
+      },
+      {
+        "name": "墨惺",
+        "src": "./assets/about/vrchat-avatar-9.webp",
+        "accent": "rgba(186, 146, 214, 0.26)"
+      },
+      {
+        "name": "リンネ",
+        "src": "./assets/about/vrchat-avatar-10.webp",
+        "accent": "rgba(120, 152, 214, 0.28)"
+      },
+      {
+        "name": "真冬",
+        "src": "./assets/about/vrchat-avatar-11.webp",
+        "accent": "rgba(218, 92, 114, 0.28)"
+      }
+    ],
     "spotifyPlaylists": [
       {
         "title": "Playlist_sonido",

@@ -126,6 +126,11 @@ if (fs.existsSync(dataPath)) {
     );
   }
   check(Array.isArray(data.platforms) && data.platforms.length > 0, "data.js: missing platforms");
+  for (const av of data.site?.aboutVrchatPortraits || []) {
+    if (av && av.src && av.src.startsWith("./")) {
+      check(fs.existsSync(path.join(ROOT, av.src.slice(2))), `data.js: missing VRChat portrait ${av.src}`);
+    }
+  }
   check(Array.isArray(data.works) && data.works.length > 0, "data.js: missing works");
   check(Array.isArray(data.allWorks) && data.allWorks.length > 0, "data.js: missing allWorks");
 

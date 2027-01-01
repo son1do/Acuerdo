@@ -1139,68 +1139,16 @@ async function handleSiteDataSave(req, res, useStream) {
   }
 }
 
-function parseVrchatAvatarsFromHtml(html) {
-  const list = [];
-  const btnRe = /<button\b[^>]*class="about-avatar-thumb[^"]*"[^>]*>/g;
-  for (const m of html.matchAll(btnRe)) {
-    const tag = m[0];
-    const nameM = tag.match(/data-vrchat-avatar-name="([^"]*)"/);
-    const srcM = tag.match(/data-vrchat-avatar-src="([^"]*)"/);
-    const accentM = tag.match(/data-vrchat-avatar-accent="([^"]*)"/);
-    if (srcM) {
-      list.push({
-        name: nameM ? nameM[1] : "",
-        src: srcM[1],
-        accent: accentM ? accentM[1] : "rgba(245, 235, 210, 0.24)",
-      });
-    }
-  }
-  return list;
-}
-
-function rebuildVrchatAvatarsInHtml(html, avatars) {
-  const escAttr = (s) =>
-    String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  const safeList = avatars.filter((a) => a && a.src && a.name);
-  if (safeList.length === 0) {
-    throw new Error("最低 1 体のアバターが必要です。");
-  }
-  const first = safeList[0];
-  const totalCount = String(safeList.length).padStart(2, "0");
-  const buttonsHtml = safeList
-    .map((a, idx) => {
-      const active = idx === 0;
-      return `          <button type="button" class="about-avatar-thumb${active ? " is-active" : ""}" data-vrchat-avatar-idx="${idx}" data-vrchat-avatar-name="${escAttr(a.name)}" data-vrchat-avatar-accent="${escAttr(a.accent || "rgba(245, 235, 210, 0.24)")}" data-vrchat-avatar-src="${escAttr(a.src)}" aria-label="${escAttr(a.name)} を表示" aria-pressed="${active ? "true" : "false"}">\n            <img src="${escAttr(a.src)}" alt="" loading="lazy" decoding="async" />\n            <span class="about-avatar-thumb-label">${escAttr(a.name)}</span>\n          </button>`;
-    })
-    .join("\n");
-
-  let nextHtml = html;
-  nextHtml = nextHtml.replace(
-    /(<div[\s\S]*?id="about-vrchat-stage"[\s\S]*?style="--avatar-glow:\s*)[^"]+(")/,
-    `$1${escAttr(first.accent || "rgba(245, 235, 210, 0.24)")}$2`
-  );
-  nextHtml = nextHtml.replace(
-    /(<img\s+src=")[^"]+("\s+alt=")[^"]+("\s+class="about-ff14-character about-vrchat-character"\s+id="about-vrchat-main-img")/,
-    `$1${escAttr(first.src)}$2VRChat アバター ${escAttr(first.name)}$3`
-  );
-  nextHtml = nextHtml.replace(
-    /(<span class="about-vrchat-avatar-name" id="about-vrchat-name" aria-live="polite">)[^<]*(<\/span>)/,
-    `$1${escAttr(first.name)}$2`
-  );
-  nextHtml = nextHtml.replace(
-    /(<span class="about-vrchat-counter" id="about-vrchat-counter" aria-live="polite">01 \/ )\d+(<\/span>)/,
-    `$1${totalCount}$2`
-  );
-  const thumbsBlockRe = /(<div class="about-avatar-thumbs" role="group" aria-label="VRChat アバター切替">)[\s\S]*?(\r?\n\s*<\/div>\r?\n\s*<\/div>\r?\n\s*<div class="about-ff14-info">)/;
-  if (!thumbsBlockRe.test(nextHtml)) {
-    throw new Error("about.html の VRChat サムネイル領域が見つかりませんでした。");
-  }
-  nextHtml = nextHtml.replace(thumbsBlockRe, `$1\n${buttonsHtml}$2`);
-  return nextHtml;
+function getVrchatPortraitsFromData(d) {
+  return Array.isArray(d?.site?.aboutVrchatPortraits)
+    ? d.site.aboutVrchatPortraits
+        .filter((a) => a && a.src && a.name)
+        .map((a) => ({
+          name: String(a.name).trim(),
+          src: String(a.src).trim(),
+          accent: String(a.accent || "rgba(245, 235, 210, 0.24)").trim(),
+        }))
+    : [];
 }
 
 async function handleAboutAvatarManageApi(req, res, useStream) {
@@ -1236,18 +1184,19 @@ async function handleAboutAvatarManageApi(req, res, useStream) {
   isProcessingJob = true;
   const responder = createStreamResponder(res, useStream);
   const logs = [];
-  const aboutHtmlPath = path.join(ROOT, "about.html");
-  const prevAboutHtml = fs.readFileSync(aboutHtmlPath, "utf8");
-  const prevAvatars = parseVrchatAvatarsFromHtml(prevAboutHtml);
+  const prevData = loadSiteDataFile();
+  const prevAvatars = getVrchatPortraitsFromData(prevData);
   const keepSrcs = new Set(cleaned.map((a) => a.src));
   const removedBackups = [];
 
   try {
-    responder.step("place", "running", "about.html の VRChat アバター一覧を更新中...");
-    const updatedHtml = rebuildVrchatAvatarsInHtml(prevAboutHtml, cleaned);
-    fs.writeFileSync(aboutHtmlPath, updatedHtml, "utf8");
+    responder.step("place", "running", "data.js の VRChat アバター一覧を更新中...");
+    const nextData = JSON.parse(JSON.stringify(prevData));
+    nextData.site.aboutVrchatPortraits = cleaned;
+    writeSiteDataFile(nextData);
+    writeSplitDataJsonIfChanged(nextData);
 
-    const gitPaths = ["about.html", "sw.js"];
+    const gitPaths = ["data.js", "data/", "sw.js"];
     for (const prev of prevAvatars) {
       if (!keepSrcs.has(prev.src) && /^\.\/assets\/about\/vrchat-avatar-\d+\.webp$/i.test(prev.src)) {
         const rel = prev.src.replace(/^\.\//, "");
@@ -1297,7 +1246,7 @@ async function handleAboutAvatarManageApi(req, res, useStream) {
     responder.finish(200, { ok: true, avatars: cleaned, pushed, logs });
   } catch (err) {
     try {
-      fs.writeFileSync(aboutHtmlPath, prevAboutHtml, "utf8");
+      writeSiteDataFile(prevData);
       for (const b of removedBackups) {
         fs.writeFileSync(b.abs, b.buf);
       }
@@ -1441,15 +1390,13 @@ if ($maxX -ge $minX -and $maxY -ge $minY) {
     responder.step("place", "running", "about.html と SW キャッシュを更新中...");
     const gitPaths = [relAssetPath.replace(/^\.\//, ""), "sw.js"];
     if (target === "vrchat") {
-      const currentAvatars = parseVrchatAvatarsFromHtml(prevAboutHtml);
+      const prevData = prevDataBackup || loadSiteDataFile();
+      const nextData = JSON.parse(JSON.stringify(prevData));
+      const currentAvatars = getVrchatPortraitsFromData(nextData);
       currentAvatars.push({ name: avatarName, src: relAssetPath, accent });
-      const updatedHtml = rebuildVrchatAvatarsInHtml(prevAboutHtml, currentAvatars);
-      fs.writeFileSync(aboutHtmlPath, updatedHtml, "utf8");
-      gitPaths.push("about.html");
-      logs.push(`[about.html] VRChat アバター「${avatarName}」(#${currentAvatars.length}) を追加しました。`);
+      nextData.site.aboutVrchatPortraits = currentAvatars;
 
-      if (addToProfileTag && prevDataBackup) {
-        const nextData = JSON.parse(JSON.stringify(prevDataBackup));
+      if (addToProfileTag) {
         if (!Array.isArray(nextData.site.aboutVrchat)) nextData.site.aboutVrchat = [];
         let avatarRow = nextData.site.aboutVrchat.find((r) => r && r.label === "Avatar");
         if (!avatarRow) {
@@ -1463,12 +1410,13 @@ if ($maxX -ge $minX -and $maxY -ge $minY) {
         if (!existingNames.includes(avatarName)) {
           existingNames.push(avatarName);
           avatarRow.value = existingNames.join(" · ");
-          writeSiteDataFile(nextData);
-          writeSplitDataJsonIfChanged(nextData);
-          gitPaths.push("data.js", "data/");
           logs.push(`[data.js] VRChat Avatar 一覧に「${avatarName}」を自動追記しました。`);
         }
       }
+      writeSiteDataFile(nextData);
+      writeSplitDataJsonIfChanged(nextData);
+      gitPaths.push("data.js", "data/");
+      logs.push(`[data.js] VRChat アバター「${avatarName}」(#${currentAvatars.length}) を追加しました。`);
     }
     const ogpRes = await runProcess(process.execPath, ["scripts/generate-ogp.mjs"]);
     if (ogpRes.ok) {
@@ -1854,9 +1802,7 @@ const server = http.createServer(async (req, res) => {
           movies: Array.isArray(d.movies) ? d.movies : [],
           art: Array.isArray(d.art) ? d.art : [],
           worlds: Array.isArray(d.worlds) ? d.worlds : [],
-          vrchatAvatars: fs.existsSync(path.join(ROOT, "about.html"))
-            ? parseVrchatAvatarsFromHtml(fs.readFileSync(path.join(ROOT, "about.html"), "utf8"))
-            : [],
+          vrchatAvatars: getVrchatPortraitsFromData(d),
         });
       } catch (err) {
         sendJson(res, 500, { ok: false, error: err.message });
